@@ -1,4 +1,4 @@
-"""Reproducible session renderer CLI for dogfood-jazz-sessions."""
+"""Reproducible session & full-length themed album renderer CLI for dogfood-jazz-sessions."""
 
 from __future__ import annotations
 
@@ -10,13 +10,24 @@ import shutil
 import subprocess
 import sys
 
-from jazz_improv import PRESETS, improvise_jazz
+import numpy as np
+
+from jazz_improv import (
+    PRESETS,
+    THEMED_SESSIONS,
+    compose_full_arrangement,
+    improvise_jazz,
+)
 from rhythm_dsp import (
     BassNote,
     DrumHit,
+    JazzVocalSynthesizer,
     PianoNote,
     SalamanderGrandSampler,
     StereoStem,
+    VocalCueReceipt,
+    VocalCueSpec,
+    apply_vocal_midrange_duck,
     mix_quartet,
     render_brushed_drums,
     render_upright_bass,
@@ -46,6 +57,227 @@ def _encode_mp3(wav_path: Path, mp3_path: Path) -> bool:
     return res.returncode == 0
 
 
+def render_themed_session(
+    session_key: str,
+    out_dir: Path,
+    seed: int | None = None,
+    with_vocals: bool = True,
+    write_stems: bool = True,
+) -> dict[str, object]:
+    """Render a full 3.5-4.5 minute 7-section themed composition with 3D club stage & Kokoro vocals."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    arr = compose_full_arrangement(session_key=session_key, seed_override=seed)
+    style = arr.preset.style
+    dur = arr.total_duration_sec
+    sr = 44_100
+    n_total = max(1, int(round(dur * sr)))
+
+    # 1. Write reproducible SMF-1 MIDI files
+    piano_mid = out_dir / f"{arr.theme.slug}_piano.mid"
+    quartet_mid = out_dir / f"{arr.theme.slug}_quartet.mid"
+    piano_mid.write_bytes(arr.piano_only_midi_bytes())
+    quartet_mid.write_bytes(arr.quartet_midi_bytes())
+
+    # 2. Convert microtimed tracks into DSP events
+    solo_piano_notes = [
+        PianoNote(
+            start_sec=e.start_sec,
+            duration_sec=e.duration_sec,
+            midi=e.midi,
+            velocity=e.velocity,
+            sustain_tail_sec=0.72 if style == "modal_ballad" else 0.38,
+        )
+        for e in arr.piano_solo_timed
+    ]
+    comp_piano_notes = [
+        PianoNote(
+            start_sec=e.start_sec,
+            duration_sec=e.duration_sec,
+            midi=e.midi,
+            velocity=e.velocity,
+            sustain_tail_sec=0.92 if style == "modal_ballad" else 0.42,
+        )
+        for e in arr.comp_timed
+    ]
+    bass_acc_notes = [
+        BassNote(e.start_sec, e.duration_sec, e.midi, e.velocity)
+        for e in arr.bass_accompany_timed
+    ]
+    bass_solo_notes = [
+        BassNote(e.start_sec, e.duration_sec, e.midi, e.velocity)
+        for e in arr.bass_solo_timed
+    ]
+    drum_hits = [
+        DrumHit(e.start_sec, e.midi, e.velocity, e.duration_sec)
+        for e in arr.drums_timed
+    ]
+
+    # 3. Synthesize 16-layer Salamander Concert Grand + Velvet Midnight Pad + Upright Bass + Brushed Kit
+    sampler = SalamanderGrandSampler()
+    piano_solo_audio = sampler.render(solo_piano_notes, dur, warmth_tilt_hz=8400.0)
+    piano_comp_audio = sampler.render(comp_piano_notes, dur, warmth_tilt_hz=6800.0)
+    pad_audio = render_warm_pad(comp_piano_notes, dur)
+
+    bass_acc_audio = render_upright_bass(bass_acc_notes, dur, seed=arr.theme.seed, pan=-0.12)
+    bass_solo_audio = render_upright_bass(bass_solo_notes, dur, seed=arr.theme.seed + 101, pan=-0.04)
+    # Spotlight the Upright Bass Feature Solo (+3.2 dB warm presence over standard walking accompaniment)
+    bass_full_audio = bass_acc_audio + bass_solo_audio * (10.0 ** (3.2 / 20.0))
+
+    stir = 0.028 if style == "modal_ballad" else (0.012 if style == "bebop_swing" else 0.0)
+    drums_audio = render_brushed_drums(
+        drum_hits,
+        dur,
+        bpm=arr.preset.bpm,
+        seed=arr.theme.seed,
+        continuous_stir_level=stir,
+    )
+
+    # 4. Synthesize & P-Center / Void-MLU schedule Kokoro-82M jazz-club vocal cues
+    vocal_front_bus = np.zeros((n_total, 2), dtype=np.float64)
+    vocal_band_bus = np.zeros((n_total, 2), dtype=np.float64)
+    vocal_receipts: list[VocalCueReceipt] = []
+
+    if with_vocals and arr.vocal_windows:
+        # Build union of active lead solo intervals (Piano RH + Upright Bass Solo) so voice NEVER steps on a lead note!
+        lead_intervals = [
+            (e.start_sec, e.start_sec + e.duration_sec)
+            for e in (*arr.piano_solo_timed, *arr.bass_solo_timed)
+        ]
+        vsynth = JazzVocalSynthesizer()
+        for w in arr.vocal_windows:
+            spec = VocalCueSpec(
+                cue_id=str(w["cue_id"]),
+                archetype=str(w["archetype"]),
+                text=str(w["text"]),
+                target_window_start_sec=float(w["window_start_sec"]),
+                target_window_end_sec=float(w["window_end_sec"]),
+                chord_root_pc=int(w["chord_root_pc"]),
+                chord_quality=str(w["chord_quality"]),
+            )
+            res = vsynth.synthesize_cue(
+                spec,
+                solo_intervals_sec=lead_intervals,
+                bpm=arr.preset.bpm,
+                k_swing=arr.preset.swing_scale,
+                sr=sr,
+            )
+            if res is None:
+                continue
+            clip, rec = res
+            vocal_receipts.append(rec)
+            # Also register this cue's span so consecutive cues never overlap
+            lead_intervals.append((rec.wav_start_sec, rec.wav_end_sec))
+            s_idx = max(0, int(round(rec.wav_start_sec * sr)))
+            e_idx = min(n_total, s_idx + len(clip))
+            target_bus = vocal_band_bus if spec.archetype == "bandstand_affirm" else vocal_front_bus
+            target_bus[s_idx:e_idx] += clip[: e_idx - s_idx]
+
+    # Dynamic midrange comping ducking (-1.6 dB @ 250-2500 Hz) while front ribbon vocal speaks
+    ducked_comp = apply_vocal_midrange_duck(piano_comp_audio, vocal_front_bus, duck_db=-1.6, sr=sr)
+    ducked_pad = apply_vocal_midrange_duck(pad_audio, vocal_front_bus, duck_db=-1.8, sr=sr)
+
+    piano_combined_ducked = piano_solo_audio * (10.0 ** (1.6 / 20.0)) + ducked_comp * (10.0 ** (-1.8 / 20.0))
+    piano_combined_inst = piano_solo_audio * (10.0 ** (1.6 / 20.0)) + piano_comp_audio * (10.0 ** (-1.8 / 20.0))
+
+    if write_stems:
+        stems_dir = out_dir / "stems"
+        stems_dir.mkdir(exist_ok=True)
+        for s_name, s_aud, s_rev, s_pd in (
+            ("piano", piano_combined_inst, 0.21, 9.1),
+            ("pad", pad_audio, 0.36, 9.1),
+            ("bass", bass_full_audio, 0.08, 12.6),
+            ("drums", drums_audio, 0.17, 7.8),
+            ("vocals", vocal_front_bus + vocal_band_bus, 0.16, 16.1),
+        ):
+            if float(np.max(np.abs(s_aud))) > 1e-7:
+                sm, _ = mix_quartet([StereoStem(s_name, s_aud, 0.0, s_rev, s_pd)], target_lufs=-19.0)
+                write_wav_stereo(stems_dir / f"{s_name}.wav", sm)
+
+    # 5. Master Primary Flagship Cut (B: Acoustic Trio + Velvet Midnight Pad + Bandstand Vocals, 3D Club Stage!)
+    flagship_stems = [
+        StereoStem("piano", piano_combined_ducked, gain_db=0.0, reverb_send=0.21, predelay_ms=9.1),
+        StereoStem("pad", ducked_pad, gain_db=4.0, reverb_send=0.36, predelay_ms=9.1),
+        StereoStem("bass", bass_full_audio, gain_db=-3.0, reverb_send=0.08, predelay_ms=12.6),
+        StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.17, predelay_ms=7.8),
+    ]
+    if with_vocals and vocal_receipts:
+        # Front ribbon mic (16.1 ms pre-delay) + bass bandstand (12.6 ms pre-delay), tucked tastefully into the club!
+        flagship_stems.append(
+            StereoStem("vocal_front", vocal_front_bus, gain_db=-4.8, reverb_send=0.15, predelay_ms=16.1)
+        )
+        flagship_stems.append(
+            StereoStem("vocal_band", vocal_band_bus, gain_db=-5.5, reverb_send=0.24, predelay_ms=12.6)
+        )
+
+    master_mix, master_report = mix_quartet(
+        flagship_stems,
+        target_lufs=-16.0,
+        ceiling_dbfs=-1.2,
+        reverb_rt60=0.78,
+    )
+    # Smooth 2.4-second studio fade-out at the end of the Coda tail
+    fo_n = min(len(master_mix) // 6, int(2.4 * sr))
+    if fo_n > 10:
+        fade_curve = (0.5 * (1.0 + np.cos(np.pi * np.arange(fo_n) / fo_n)))[:, None]
+        master_mix[-fo_n:] *= fade_curve
+
+    master_wav = write_wav_stereo(out_dir / "master_studio.wav", master_mix)
+    master_mp3_ok = _encode_mp3(master_wav, out_dir / "master_studio.mp3")
+
+    # Also write Instrumental Studio Master (Trio + Velvet Pad, no vocals) & Pure Unplugged Trio B-Side!
+    inst_mix, inst_report = mix_quartet(
+        [
+            StereoStem("piano", piano_combined_inst, gain_db=0.0, reverb_send=0.21, predelay_ms=9.1),
+            StereoStem("pad", pad_audio, gain_db=4.0, reverb_send=0.36, predelay_ms=9.1),
+            StereoStem("bass", bass_full_audio, gain_db=-3.0, reverb_send=0.08, predelay_ms=12.6),
+            StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.17, predelay_ms=7.8),
+        ],
+        target_lufs=-16.0,
+        ceiling_dbfs=-1.2,
+        reverb_rt60=0.78,
+    )
+    if fo_n > 10:
+        inst_mix[-fo_n:] *= fade_curve
+    inst_wav = write_wav_stereo(out_dir / "master_instrumental.wav", inst_mix)
+    inst_mp3_ok = _encode_mp3(inst_wav, out_dir / "master_instrumental.mp3")
+
+    unplug_mix, unplug_report = mix_quartet(
+        [
+            StereoStem("piano", piano_combined_inst, gain_db=0.0, reverb_send=0.21, predelay_ms=9.1),
+            StereoStem("bass", bass_full_audio, gain_db=-3.0, reverb_send=0.08, predelay_ms=12.6),
+            StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.17, predelay_ms=7.8),
+        ],
+        target_lufs=-16.0,
+        ceiling_dbfs=-1.2,
+        reverb_rt60=0.78,
+    )
+    if fo_n > 10:
+        unplug_mix[-fo_n:] *= fade_curve
+    unplug_wav = write_wav_stereo(out_dir / "master_unplugged_trio.wav", unplug_mix)
+    unplug_mp3_ok = _encode_mp3(unplug_wav, out_dir / "master_unplugged_trio.mp3")
+
+    manifest: dict[str, object] = {
+        "theme": asdict(arr.theme),
+        "preset": asdict(arr.preset),
+        "sections": [asdict(s) for s in arr.sections],
+        "metrics": arr.metrics.to_dict(),
+        "bass_feature_solo_notes": len(arr.bass_solo_timed),
+        "vocal_cues": [r.to_dict() for r in vocal_receipts],
+        "audio_master_studio": asdict(master_report),
+        "audio_master_instrumental": asdict(inst_report),
+        "audio_master_unplugged": asdict(unplug_report),
+        "artifacts": {
+            "piano_midi": piano_mid.name,
+            "quartet_midi": quartet_mid.name,
+            "master_studio_mp3": "master_studio.mp3" if master_mp3_ok else None,
+            "master_instrumental_mp3": "master_instrumental.mp3" if inst_mp3_ok else None,
+            "master_unplugged_mp3": "master_unplugged_trio.mp3" if unplug_mp3_ok else None,
+        },
+    }
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
 def render_session(
     preset_id: str,
     out_dir: Path,
@@ -55,154 +287,101 @@ def render_session(
     include_pad_ab: bool = True,
     write_stems: bool = True,
 ) -> dict[str, object]:
-    """Generate MIDI, render 16-layer Salamander Grand + Upright Bass + Brushed Drums, and master."""
+    """Short-form preset take renderer (kept for quick A/B prototyping)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     take = improvise_jazz(preset_id, seed=seed, choruses=choruses, bpm=bpm)
 
-    # 1. Write reproducible SMF-1 MIDI files
     piano_mid = out_dir / f"{preset_id}_piano.mid"
-    trio_pb_mid = out_dir / f"{preset_id}_piano_bass.mid"
     quartet_mid = out_dir / f"{preset_id}_quartet.mid"
     piano_mid.write_bytes(take.piano_only_midi_bytes())
-    trio_pb_mid.write_bytes(take.trio_piano_bass_midi_bytes())
     quartet_mid.write_bytes(take.quartet_midi_bytes())
 
-    # 2. Convert microtimed tracks to DSP note events
     solo_piano_notes = [
-        PianoNote(
-            start_sec=e.start_sec,
-            duration_sec=e.duration_sec,
-            midi=e.midi,
-            velocity=e.velocity,
-            sustain_tail_sec=0.68 if take.preset.style == "modal_ballad" else 0.38,
-        )
+        PianoNote(e.start_sec, e.duration_sec, e.midi, e.velocity, 0.68)
         for e in take.solo_timed
     ]
     comp_piano_notes = [
-        PianoNote(
-            start_sec=e.start_sec,
-            duration_sec=e.duration_sec,
-            midi=e.midi,
-            velocity=e.velocity,
-            sustain_tail_sec=0.88 if take.preset.style == "modal_ballad" else 0.42,
-        )
+        PianoNote(e.start_sec, e.duration_sec, e.midi, e.velocity, 0.88)
         for e in take.comp_timed
     ]
-    bass_notes = [
-        BassNote(
-            start_sec=e.start_sec,
-            duration_sec=e.duration_sec,
-            midi=e.midi,
-            velocity=e.velocity,
-        )
-        for e in take.bass_timed
-    ]
-    drum_hits = [
-        DrumHit(
-            start_sec=e.start_sec,
-            midi=e.midi,
-            velocity=e.velocity,
-            duration_sec=e.duration_sec,
-        )
-        for e in take.drums_timed
-    ]
+    bass_notes = [BassNote(e.start_sec, e.duration_sec, e.midi, e.velocity) for e in take.bass_timed]
+    drum_hits = [DrumHit(e.start_sec, e.midi, e.velocity, e.duration_sec) for e in take.drums_timed]
 
-    # 3. Render acoustic stems at 44.1 kHz stereo
     dur = take.total_duration_sec
     sampler = SalamanderGrandSampler()
-    piano_solo_audio = sampler.render(solo_piano_notes, dur, warmth_tilt_hz=8400.0)
-    piano_comp_audio = sampler.render(comp_piano_notes, dur, warmth_tilt_hz=6800.0)
-    # Give solo piano +1.5 dB prominence over comping voicings for effortless late-night clarity
-    piano_audio = piano_solo_audio * (10.0 ** (1.5 / 20.0)) + piano_comp_audio * (10.0 ** (-1.8 / 20.0))
-
-    bass_audio = render_upright_bass(bass_notes, dur, seed=take.preset.seed)
-    stir = 0.030 if take.preset.style == "modal_ballad" else (0.012 if take.preset.style == "bebop_swing" else 0.0)
-    drums_audio = render_brushed_drums(
-        drum_hits,
-        dur,
-        bpm=take.preset.bpm,
-        seed=take.preset.seed,
-        continuous_stir_level=stir,
+    piano_audio = (
+        sampler.render(solo_piano_notes, dur, warmth_tilt_hz=8400.0) * (10.0 ** (1.5 / 20.0))
+        + sampler.render(comp_piano_notes, dur, warmth_tilt_hz=6800.0) * (10.0 ** (-1.8 / 20.0))
     )
+    bass_audio = render_upright_bass(bass_notes, dur, seed=take.preset.seed)
+    drums_audio = render_brushed_drums(drum_hits, dur, bpm=take.preset.bpm, seed=take.preset.seed)
 
-    if write_stems:
-        stems_dir = out_dir / "stems"
-        stems_dir.mkdir(exist_ok=True)
-        for name, audio, rev in (
-            ("piano", piano_audio, 0.22),
-            ("bass", bass_audio, 0.08),
-            ("drums", drums_audio, 0.16),
-        ):
-            s_mix, _ = mix_quartet([StereoStem(name, audio, 0.0, rev)], target_lufs=-18.0)
-            write_wav_stereo(stems_dir / f"{name}.wav", s_mix)
-
-    # 4. Master pure acoustic Trio mix (Concert Grand + Upright Bass + Brushed Drums)
-    reverb_rt = 1.15 if take.preset.style == "modal_ballad" else 0.85
     trio_mix, trio_report = mix_quartet(
         [
-            StereoStem("piano", piano_audio, gain_db=0.0, reverb_send=0.22),
-            StereoStem("bass", bass_audio, gain_db=-3.2, reverb_send=0.08),
-            StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.16),
+            StereoStem("piano", piano_audio, 0.0, 0.21, 9.1),
+            StereoStem("bass", bass_audio, -3.2, 0.08, 12.6),
+            StereoStem("drums", drums_audio, -6.8, 0.17, 7.8),
         ],
         target_lufs=-16.0,
-        ceiling_dbfs=-1.2,
-        reverb_rt60=reverb_rt,
     )
     trio_wav = write_wav_stereo(out_dir / "mix_trio.wav", trio_mix)
-    trio_mp3_ok = _encode_mp3(trio_wav, out_dir / "mix_trio.mp3")
+    _encode_mp3(trio_wav, out_dir / "mix_trio.mp3")
 
-    pad_report_dict = None
-    pad_mp3_ok = False
     if include_pad_ab:
         pad_audio = render_warm_pad(comp_piano_notes, dur)
-        pad_mix, pad_report = mix_quartet(
+        pad_mix, _ = mix_quartet(
             [
-                StereoStem("piano", piano_audio, gain_db=0.0, reverb_send=0.22),
-                StereoStem("pad", pad_audio, gain_db=4.0, reverb_send=0.38),
-                StereoStem("bass", bass_audio, gain_db=-3.2, reverb_send=0.08),
-                StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.16),
+                StereoStem("piano", piano_audio, 0.0, 0.21, 9.1),
+                StereoStem("pad", pad_audio, 4.0, 0.36, 9.1),
+                StereoStem("bass", bass_audio, -3.2, 0.08, 12.6),
+                StereoStem("drums", drums_audio, -6.8, 0.17, 7.8),
             ],
             target_lufs=-16.0,
-            ceiling_dbfs=-1.2,
-            reverb_rt60=reverb_rt,
         )
         pad_wav = write_wav_stereo(out_dir / "mix_trio_pad.wav", pad_mix)
-        pad_mp3_ok = _encode_mp3(pad_wav, out_dir / "mix_trio_pad.mp3")
-        pad_report_dict = asdict(pad_report)
+        _encode_mp3(pad_wav, out_dir / "mix_trio_pad.mp3")
 
-    manifest: dict[str, object] = {
-        "preset": asdict(take.preset),
-        "viterbi_voicings_first_chorus": [list(v) for v in take.voicings[: len(take.preset.progression)]],
-        "viterbi_step_l1_first_chorus": list(take.step_l1s[: len(take.preset.progression)]),
-        "viterbi_total_cost": take.viterbi_cost,
-        "oracle_states": take.oracle_states,
-        "metrics": take.metrics.to_dict(),
-        "audio_trio": asdict(trio_report),
-        "audio_trio_pad": pad_report_dict,
-        "artifacts": {
-            "piano_midi": piano_mid.name,
-            "piano_bass_midi": trio_pb_mid.name,
-            "quartet_midi": quartet_mid.name,
-            "trio_wav": "mix_trio.wav",
-            "trio_mp3": "mix_trio.mp3" if trio_mp3_ok else None,
-            "trio_pad_wav": "mix_trio_pad.wav" if include_pad_ab else None,
-            "trio_pad_mp3": "mix_trio_pad.mp3" if pad_mp3_ok else None,
-        },
-    }
+    manifest = {"preset": asdict(take.preset), "metrics": take.metrics.to_dict(), "audio_trio": asdict(trio_report)}
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Render a dogfood-jazz-sessions showcase take.")
+    parser = argparse.ArgumentParser(description="Render a dogfood-jazz-sessions showcase composition.")
+    parser.add_argument("--session", choices=sorted(THEMED_SESSIONS.keys()), default=None,
+                        help="Render a full 3.5-4.5 min 7-section themed composition (001, 002, 003).")
     parser.add_argument("--preset", choices=sorted(PRESETS.keys()), default="modal_ballad")
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--choruses", type=int, default=None)
     parser.add_argument("--bpm", type=float, default=None)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--no-vocals", action="store_true")
     parser.add_argument("--no-pad", action="store_true")
     parser.add_argument("--no-stems", action="store_true")
     args = parser.parse_args(argv)
+
+    if args.session is not None:
+        manifest = render_themed_session(
+            session_key=args.session,
+            out_dir=args.out,
+            seed=args.seed,
+            with_vocals=not args.no_vocals,
+            write_stems=not args.no_stems,
+        )
+        print(
+            json.dumps(
+                {
+                    "title": manifest["theme"]["title"],
+                    "composer": manifest["theme"]["composer"],
+                    "duration_sec": manifest["audio_master_studio"]["duration_sec"],
+                    "vocal_cues": len(manifest["vocal_cues"]),
+                    "bass_feature_solo_notes": manifest["bass_feature_solo_notes"],
+                    "audio_master_studio": manifest["audio_master_studio"],
+                },
+                indent=2,
+            )
+        )
+        return 0
 
     manifest = render_session(
         preset_id=args.preset,
@@ -213,7 +392,7 @@ def main(argv: list[str] | None = None) -> int:
         include_pad_ab=not args.no_pad,
         write_stems=not args.no_stems,
     )
-    print(json.dumps({"metrics": manifest["metrics"], "audio_trio": manifest["audio_trio"]}, indent=2))
+    print(json.dumps(manifest, indent=2))
     return 0
 
 

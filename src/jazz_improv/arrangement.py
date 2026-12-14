@@ -1,0 +1,722 @@
+"""Full-length 3.5-4.5 minute 7-section narrative jazz arrangement composer.
+
+Transforms an 8-bar or 4-bar modal/bebop/bossa form into a complete album-grade
+studio performance with a recognizable Head theme, dynamic multi-chorus arc,
+dedicated Upright Bass Feature Solo, Rubato Coda, and declarative Void-MLU
+vocal cue windows.
+"""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from typing import Sequence
+
+from .factor_oracle import FactorOracle, classify_duration_beats
+from .harmony_viterbi import (
+    ChordSymbol,
+    SymbolicNote,
+    generate_bass_line,
+    parse_chord,
+    solve_viterbi_voicings,
+)
+from .melody_ir import SoloNoteEvent, generate_solo_melody
+from .metrics import ImprovMetrics, compute_improv_metrics
+from .microtiming import (
+    TimedEvent,
+    apply_rhythm_microtiming,
+    apply_solo_microtiming_and_dynamics,
+    to_midi_notes,
+)
+from .presets import PRESETS, JazzPreset
+from .prng import Mulberry32
+from .rhythm_euclid import (
+    GM_BRUSH_SWISH,
+    GM_BRUSH_TAP,
+    GM_HIHAT_PEDAL,
+    GM_KICK,
+    GM_RIDE_PING,
+    PhraseSpan,
+    plan_phrase_structure,
+    schedule_comping_rhythm,
+)
+from .smf1 import MidiTrack, encode_smf1_midi
+
+
+COMPOSER_CREDIT = "Carbon (Antigravity) · mcp-tool-shop"
+
+
+@dataclass(frozen=True)
+class SongThemeSpec:
+    """Named composition theme, story, and bandstand vocal script."""
+
+    session_number: str
+    slug: str
+    title: str
+    composer: str
+    preset_id: str
+    seed: int
+    story: str
+    vocal_script: tuple[tuple[str, str, str], ...]  # (section_name, archetype, text)
+
+
+THEMED_SESSIONS: dict[str, SongThemeSpec] = {
+    "001": SongThemeSpec(
+        session_number="001",
+        slug="001-sodium-rain-on-fifth",
+        title="Sodium Rain on Fifth",
+        composer=COMPOSER_CREDIT,
+        preset_id="modal_ballad",
+        seed=19590817,
+        story=(
+            "2:14 AM in a nearly empty wood-paneled basement club after rain; warm sodium "
+            "streetlights reflecting on wet asphalt; patient D Dorian So What quartals "
+            "breathing slowly into a walking second chorus and a singing upright bass "
+            "feature before drifting back into quiet rain."
+        ),
+        vocal_script=(
+            ("intro", "midnight_aside_alto", "Easy now, take your time."),
+            ("piano_solo_1_end", "bandstand_affirm", "Yeah."),
+            ("bass_feature_start", "midnight_aside", "Let that bass walk."),
+            ("head_out_start", "midnight_aside_alto", "Right there, bring it home."),
+        ),
+    ),
+    "002": SongThemeSpec(
+        session_number="002",
+        slug="002-fifty-second-street-checkout",
+        title="Fifty-Second Street Checkout",
+        composer=COMPOSER_CREDIT,
+        preset_id="bebop_swing",
+        seed=20261214,
+        story=(
+            "Brisk midnight club bounce — 1-semitone Bill Evans rootless glides, scale-aware "
+            "Parker chromatic enclosures, driving 4/4 walking upright bass, and joyful "
+            "bandstand encouragement across chorus turns."
+        ),
+        vocal_script=(
+            ("intro", "midnight_aside", "One, two, you know what to do."),
+            ("piano_solo_1_end", "bandstand_affirm", "Yeah, cookin now."),
+            ("bass_feature_start", "bandstand_affirm", "Walk it."),
+            ("head_out_start", "midnight_aside", "Take it on home."),
+        ),
+    ),
+    "003": SongThemeSpec(
+        session_number="003",
+        slug="003-salt-air-and-nylon",
+        title="Salt Air & Nylon",
+        composer=COMPOSER_CREDIT,
+        preset_id="euclidean_bossa",
+        seed=19610625,
+        story=(
+            "Warm ocean breeze at dusk — hypnotic 3rd-onset rotated E(5,16) (3,3,4,3,3) "
+            "bossa nova clave on playable 4-fret nylon-string guitar grips with unhurried "
+            "coastal lyricism."
+        ),
+        vocal_script=(
+            ("intro", "midnight_aside_alto", "Salt air, and warm nylon."),
+            ("bass_feature_start", "midnight_aside_alto", "Softly on the low strings."),
+            ("head_out_start", "midnight_aside_alto", "Back to the shore."),
+        ),
+    ),
+}
+
+
+@dataclass(frozen=True)
+class SectionMarker:
+    """Section boundary in bars and seconds for liner notes and vocal slot lookup."""
+
+    name: str
+    label: str
+    start_bar: int
+    end_bar: int  # exclusive
+    start_sec: float
+    end_sec: float
+
+
+@dataclass(frozen=True)
+class FullArrangementTake:
+    """Complete 7-section ~4-minute studio arrangement ready for stem synthesis."""
+
+    theme: SongThemeSpec
+    preset: JazzPreset
+    sections: tuple[SectionMarker, ...]
+    bar_chords: tuple[ChordSymbol, ...]
+    voicings: tuple[tuple[int, ...], ...]
+    step_l1s: tuple[int, ...]
+    piano_solo_timed: tuple[TimedEvent, ...]
+    comp_timed: tuple[TimedEvent, ...]
+    bass_accompany_timed: tuple[TimedEvent, ...]
+    bass_solo_timed: tuple[TimedEvent, ...]
+    drums_timed: tuple[TimedEvent, ...]
+    vocal_windows: tuple[dict[str, object], ...]
+    total_duration_sec: float
+    metrics: ImprovMetrics
+    oracle_states: int
+
+    def piano_only_midi_bytes(self) -> bytes:
+        prog = 24 if self.preset.style == "euclidean_bossa" else 0
+        tracks = [
+            MidiTrack("Lead Solo", channel=0, program=prog, notes=to_midi_notes(self.piano_solo_timed)),
+            MidiTrack("Comping", channel=1, program=prog, notes=to_midi_notes(self.comp_timed)),
+        ]
+        return encode_smf1_midi(tracks, bpm=self.preset.bpm, ppqn=self.preset.ppqn)
+
+    def quartet_midi_bytes(self) -> bytes:
+        prog = 24 if self.preset.style == "euclidean_bossa" else 0
+        all_bass = sorted(
+            [*self.bass_accompany_timed, *self.bass_solo_timed],
+            key=lambda e: (e.start_tick, e.midi),
+        )
+        tracks = [
+            MidiTrack("Lead Solo", channel=0, program=prog, notes=to_midi_notes(self.piano_solo_timed)),
+            MidiTrack("Comping", channel=1, program=prog, notes=to_midi_notes(self.comp_timed)),
+            MidiTrack("Upright Bass", channel=2, program=32, notes=to_midi_notes(all_bass)),
+            MidiTrack("Brushed Jazz Drums", channel=9, program=0, notes=to_midi_notes(self.drums_timed)),
+        ]
+        return encode_smf1_midi(tracks, bpm=self.preset.bpm, ppqn=self.preset.ppqn)
+
+
+def _offset_solo_events(
+    events: Sequence[SoloNoteEvent],
+    bar_offset: int,
+    phrase_offset: int,
+    trim_final_anchor: bool = True,
+) -> list[SoloNoteEvent]:
+    """Shift section-local SoloNoteEvents onto the global arrangement bar timeline."""
+    beat_shift = bar_offset * 4.0
+    src = list(events[:-1]) if (trim_final_anchor and len(events) > 1) else list(events)
+    out: list[SoloNoteEvent] = []
+    for ev in src:
+        out.append(
+            SoloNoteEvent(
+                start_beat=ev.start_beat + beat_shift,
+                duration_beat=ev.duration_beat,
+                midi=ev.midi,
+                chord_idx=ev.chord_idx + bar_offset,
+                phrase_idx=ev.phrase_idx + phrase_offset,
+                is_phrase_start=ev.is_phrase_start,
+                is_phrase_end=ev.is_phrase_end,
+                is_enclosure_approach=ev.is_enclosure_approach,
+                is_strong_target=ev.is_strong_target,
+                is_syncopated_hold=ev.is_syncopated_hold,
+                prev_leap_semitones=ev.prev_leap_semitones,
+                is_motif_recall=ev.is_motif_recall,
+            )
+        )
+    return out
+
+
+def _vary_head_events(
+    head_a: Sequence[SoloNoteEvent],
+    chords_a: Sequence[ChordSymbol],
+    rng: Mulberry32,
+    lift_climax: bool = False,
+) -> list[SoloNoteEvent]:
+    """Create A' / A'' thematic statement: keeps recognizable melody with subtle jazz inflection."""
+    varied: list[SoloNoteEvent] = []
+    n = len(head_a)
+    for idx, ev in enumerate(head_a):
+        ch = chords_a[max(0, min(len(chords_a) - 1, ev.chord_idx))]
+        new_midi = ev.midi
+        # Preserve phrase openings & endings verbatim so the hook is unmistakable;
+        # gently inflect 1-2 interior notes along the chord-scale!
+        if not ev.is_phrase_start and not ev.is_phrase_end and 0 < idx < n - 1:
+            if lift_climax and (0.45 * n <= idx <= 0.72 * n) and rng.random() < 0.50:
+                sc = ch.scale_pitches_in_range(62, 85, exclude_avoid=True)
+                higher = [p for p in sc if p > ev.midi]
+                if higher:
+                    new_midi = higher[min(1, len(higher) - 1)]
+            elif rng.random() < 0.22:
+                sc = ch.scale_pitches_in_range(60, 84, exclude_avoid=True)
+                if sc:
+                    ni = min(range(len(sc)), key=lambda i: abs(sc[i] - ev.midi))
+                    step = rng.choice((-1, 1))
+                    new_midi = sc[max(0, min(len(sc) - 1, ni + step))]
+        varied.append(
+            SoloNoteEvent(
+                start_beat=ev.start_beat,
+                duration_beat=ev.duration_beat,
+                midi=new_midi,
+                chord_idx=ev.chord_idx,
+                phrase_idx=ev.phrase_idx,
+                is_phrase_start=ev.is_phrase_start,
+                is_phrase_end=ev.is_phrase_end,
+                is_enclosure_approach=ev.is_enclosure_approach,
+                is_strong_target=ev.is_strong_target,
+                is_syncopated_hold=ev.is_syncopated_hold,
+                prev_leap_semitones=ev.prev_leap_semitones,
+                is_motif_recall=True,
+            )
+        )
+    return varied
+
+
+def compose_full_arrangement(
+    session_key: str = "001",
+    seed_override: int | None = None,
+) -> FullArrangementTake:
+    """Compose a full 3.5-4.5 minute 7-section narrative jazz performance."""
+    theme = THEMED_SESSIONS[session_key]
+    base_preset = PRESETS[theme.preset_id]
+    seed = seed_override if seed_override is not None else theme.seed
+    rng = Mulberry32(seed)
+
+    unit_chords = [parse_chord(s) for s in base_preset.progression]
+    unit_len = len(unit_chords)  # 8 bars for modal_ballad & bossa, 4 bars for bebop
+
+    # Calibrate choruses per section so total runtime lands cleanly in 3:45 - 4:35!
+    if base_preset.style == "modal_ballad":
+        # 82 BPM: 1 bar = 2.927s -> 92 bars = 269.3s = 4m 29s (+ room tail ~4m 33s!)
+        sec_units = {
+            "intro": 1,          # 8 bars  (0:00 - 0:23)
+            "head_in": 2,        # 16 bars (0:23 - 1:10)
+            "piano_solo_1": 2,   # 16 bars (1:10 - 1:57)
+            "piano_solo_2": 2,   # 16 bars (1:57 - 2:44)
+            "bass_feature": 2,   # 16 bars (2:44 - 3:31)
+            "head_out": 2,       # 16 bars (3:31 - 4:18)
+        }
+        coda_bars = 4            # 4 bars  (4:18 - 4:32) -> 92 bars total!
+    elif base_preset.style == "euclidean_bossa":
+        # 108 BPM: 1 bar = 2.222s -> 108 bars = 240.0s = 4m 00s
+        sec_units = {
+            "intro": 1,          # 8 bars
+            "head_in": 2,        # 16 bars
+            "piano_solo_1": 3,   # 24 bars
+            "piano_solo_2": 3,   # 24 bars
+            "bass_feature": 2,   # 16 bars
+            "head_out": 2,       # 16 bars
+        }
+        coda_bars = 4
+    else:  # bebop_swing (4-bar ii-V-I-VI7alt unit @ 132 BPM: 1 bar = 1.818s -> 132 bars = 4m 00s)
+        sec_units = {
+            "intro": 2,          # 8 bars
+            "head_in": 4,        # 16 bars
+            "piano_solo_1": 8,   # 32 bars
+            "piano_solo_2": 8,   # 32 bars
+            "bass_feature": 6,   # 24 bars
+            "head_out": 4,       # 16 bars
+        }
+        coda_bars = 4
+
+    section_labels = {
+        "intro": "I. Midnight Rain Intro",
+        "head_in": "II. Thematic Head (A / A')",
+        "piano_solo_1": "III. First Solo Chorus — Lyric Space",
+        "piano_solo_2": "IV. Second Solo Chorus — Full Swung Ride Crest",
+        "bass_feature": "V. Upright Double-Bass Feature Solo",
+        "head_out": "VI. Head Out — Return Home",
+        "coda": "VII. Rubato Bell-Tone Coda",
+    }
+
+    # Build global chord timeline & section markers
+    bar_chords: list[ChordSymbol] = []
+    sections: list[SectionMarker] = []
+    bar_cursor = 0
+    sec_per_bar = 4.0 * (60.0 / base_preset.bpm)
+
+    for sec_name in ("intro", "head_in", "piano_solo_1", "piano_solo_2", "bass_feature", "head_out"):
+        n_bars = sec_units[sec_name] * unit_len
+        bar_chords.extend(unit_chords * sec_units[sec_name])
+        sections.append(
+            SectionMarker(
+                name=sec_name,
+                label=section_labels[sec_name],
+                start_bar=bar_cursor,
+                end_bar=bar_cursor + n_bars,
+                start_sec=round(bar_cursor * sec_per_bar, 2),
+                end_sec=round((bar_cursor + n_bars) * sec_per_bar, 2),
+            )
+        )
+        bar_cursor += n_bars
+
+    # Coda sustains tonic chord (Dm9 / Gm7 / Am9) for 4 atmospheric bars
+    tonic_chord = unit_chords[0]
+    bar_chords.extend([tonic_chord] * coda_bars)
+    sections.append(
+        SectionMarker(
+            name="coda",
+            label=section_labels["coda"],
+            start_bar=bar_cursor,
+            end_bar=bar_cursor + coda_bars,
+            start_sec=round(bar_cursor * sec_per_bar, 2),
+            end_sec=round((bar_cursor + coda_bars) * sec_per_bar, 2),
+        )
+    )
+    total_bars = len(bar_chords)
+    sec_map = {s.name: s for s in sections}
+
+    # Layer 1: Globally optimal Viterbi voice-leading across the entire 92+ bar chart!
+    voicings, step_l1s, _ = solve_viterbi_voicings(bar_chords, style=base_preset.style)
+
+    # ── Compose Recognizable Head Theme (1st half of head_in = 8 bars) ──
+    head_half_bars = (sec_map["head_in"].end_bar - sec_map["head_in"].start_bar) // 2
+    head_chords_a = bar_chords[sec_map["head_in"].start_bar : sec_map["head_in"].start_bar + head_half_bars]
+    head_phrases_a = plan_phrase_structure(
+        head_half_bars,
+        base_preset.style,
+        rest_density=min(0.50, base_preset.rest_density + 0.05),
+        rng=rng,
+    )
+    head_events_a_raw, shared_oracle = generate_solo_melody(
+        bar_chords=head_chords_a,
+        phrases=head_phrases_a,
+        style=base_preset.style,
+        tau=max(0.62, base_preset.tau - 0.08),
+        enclosure_prob=max(0.10, base_preset.enclosure_prob * 0.5),
+        motif_recall_prob=0.45,
+        rng=rng,
+        p_min=64 if base_preset.style != "euclidean_bossa" else 59,
+        p_max=80 if base_preset.style != "euclidean_bossa" else 76,
+    )
+    head_a_body = head_events_a_raw[:-1]
+    head_ap_body = _vary_head_events(head_a_body, head_chords_a, rng, lift_climax=False)
+    head_app_body = _vary_head_events(head_a_body, head_chords_a, rng, lift_climax=True)
+
+    piano_solo_all: list[SoloNoteEvent] = []
+    phrase_counter = 0
+
+    # Place Head In (A + A')
+    piano_solo_all.extend(_offset_solo_events(head_a_body, sec_map["head_in"].start_bar, phrase_counter, trim_final_anchor=False))
+    phrase_counter += len(head_phrases_a) + 1
+    piano_solo_all.extend(_offset_solo_events(head_ap_body, sec_map["head_in"].start_bar + head_half_bars, phrase_counter, trim_final_anchor=False))
+    phrase_counter += len(head_phrases_a) + 1
+
+    # ── Compose Piano Solo Chorus 1 (Lyric & Spacious, draws from Head's Factor Oracle!) ──
+    s1 = sec_map["piano_solo_1"]
+    s1_bars = s1.end_bar - s1.start_bar
+    s1_phrases = plan_phrase_structure(s1_bars, base_preset.style, base_preset.rest_density, rng)
+    s1_events, s1_oracle = generate_solo_melody(
+        bar_chords=bar_chords[s1.start_bar : s1.end_bar],
+        phrases=s1_phrases,
+        style=base_preset.style,
+        tau=base_preset.tau,
+        enclosure_prob=base_preset.enclosure_prob,
+        motif_recall_prob=base_preset.motif_recall_prob,
+        rng=rng,
+        p_min=62 if base_preset.style != "euclidean_bossa" else 57,
+        p_max=82 if base_preset.style != "euclidean_bossa" else 78,
+    )
+    # Feed Head motifs into Solo 2's influence pool as well
+    for sym in shared_oracle.symbols[:10]:
+        s1_oracle.add_external_influence([sym])
+    piano_solo_all.extend(_offset_solo_events(s1_events, s1.start_bar, phrase_counter, trim_final_anchor=True))
+    phrase_counter += len(s1_phrases) + 1
+
+    # ── Compose Piano Solo Chorus 2 (Dynamic Crest — brighter register, higher energy!) ──
+    s2 = sec_map["piano_solo_2"]
+    s2_bars = s2.end_bar - s2.start_bar
+    s2_phrases = plan_phrase_structure(
+        s2_bars,
+        base_preset.style,
+        rest_density=max(0.26, base_preset.rest_density - 0.08),
+        rng=rng,
+    )
+    s2_events, _ = generate_solo_melody(
+        bar_chords=bar_chords[s2.start_bar : s2.end_bar],
+        phrases=s2_phrases,
+        style=base_preset.style,
+        tau=min(1.05, base_preset.tau + 0.12),
+        enclosure_prob=min(0.68, base_preset.enclosure_prob + 0.14),
+        motif_recall_prob=min(0.62, base_preset.motif_recall_prob + 0.08),
+        rng=rng,
+        p_min=65 if base_preset.style != "euclidean_bossa" else 60,
+        p_max=86 if base_preset.style != "euclidean_bossa" else 81,
+    )
+    piano_solo_all.extend(_offset_solo_events(s2_events, s2.start_bar, phrase_counter, trim_final_anchor=True))
+    phrase_counter += len(s2_phrases) + 1
+
+    # ── Compose Upright Double-Bass Feature Solo (Bars 57-72 — Piano RH rests!) ──
+    bf = sec_map["bass_feature"]
+    bf_bars = bf.end_bar - bf.start_bar
+    bf_phrases = plan_phrase_structure(
+        bf_bars,
+        "modal_ballad" if base_preset.style == "modal_ballad" else base_preset.style,
+        rest_density=0.38,
+        rng=rng,
+    )
+    bass_solo_events_local, _ = generate_solo_melody(
+        bar_chords=bar_chords[bf.start_bar : bf.end_bar],
+        phrases=bf_phrases,
+        style=base_preset.style,
+        tau=0.72,
+        enclosure_prob=0.25,
+        motif_recall_prob=0.50,
+        rng=rng,
+        p_min=43,  # G2..A3 singing thumb-position acoustic double-bass solo register!
+        p_max=57,
+    )
+    bass_solo_events = _offset_solo_events(bass_solo_events_local, bf.start_bar, 0, trim_final_anchor=True)
+
+    # ── Place Head Out (A + lifted A'') ──
+    ho = sec_map["head_out"]
+    piano_solo_all.extend(_offset_solo_events(head_a_body, ho.start_bar, phrase_counter, trim_final_anchor=False))
+    phrase_counter += len(head_phrases_a) + 1
+    piano_solo_all.extend(_offset_solo_events(head_app_body, ho.start_bar + head_half_bars, phrase_counter, trim_final_anchor=False))
+    phrase_counter += len(head_phrases_a) + 1
+
+    # ── Compose Rubato Bell-Tone Coda (final 4 bars) ──
+    cd = sec_map["coda"]
+    coda_v = voicings[cd.start_bar]
+    # Gentle ascending bell-like So What arpeggio slowing across Bars 89-91 + final glowing high 9th/5th
+    bell_pitches = [p + 12 for p in coda_v]
+    bell_beats = (0.5, 2.2, 4.2, 6.5, 9.2)
+    for bi, (b_off, b_pitch) in enumerate(zip(bell_beats, bell_pitches)):
+        piano_solo_all.append(
+            SoloNoteEvent(
+                start_beat=cd.start_bar * 4.0 + b_off,
+                duration_beat=2.6 if bi < len(bell_pitches) - 1 else 5.8,
+                midi=min(86, b_pitch),
+                chord_idx=cd.start_bar,
+                phrase_idx=phrase_counter,
+                is_phrase_start=(bi == 0),
+                is_phrase_end=(bi == len(bell_pitches) - 1),
+                is_enclosure_approach=False,
+                is_strong_target=True,
+                is_syncopated_hold=False,
+                prev_leap_semitones=5,
+                is_motif_recall=True,
+            )
+        )
+
+    # Build global active-phrase spans for interactive comping & drummer dialogue
+    global_phrases: list[PhraseSpan] = []
+    for p_i, ev in enumerate(piano_solo_all):
+        global_phrases.append(PhraseSpan(p_i, ev.start_beat, ev.start_beat + ev.duration_beat, False, False))
+
+    # ── Schedule Section-Aware Comping, Accompaniment Upright Bass, and Brushed Kit ──
+    comp_sym = schedule_comping_rhythm(voicings, global_phrases, base_preset.style, rng)
+    # Soften comping velocity by -8 during Intro, Bass Feature, and Coda for true studio dynamics!
+    shaped_comp: list[SymbolicNote] = []
+    for n in comp_sym:
+        bar_i = int(n.start_beat // 4.0)
+        if sec_map["bass_feature"].start_bar <= bar_i < sec_map["bass_feature"].end_bar:
+            # During Bass Feature, thin out mid-bar jabs & soften holds so double bass shines
+            if n.role == "comp_jab" and rng.random() < 0.65:
+                continue
+            shaped_comp.append(SymbolicNote(n.start_beat, n.duration_beat, n.midi, max(42, n.velocity - 8), n.role, n.chord_idx))
+        elif bar_i < sec_map["head_in"].start_bar or bar_i >= cd.start_bar:
+            if n.role == "comp_jab":
+                continue
+            shaped_comp.append(SymbolicNote(n.start_beat, n.duration_beat + 0.6, n.midi, max(44, n.velocity - 6), n.role, n.chord_idx))
+        elif sec_map["piano_solo_2"].start_bar <= bar_i < sec_map["piano_solo_2"].end_bar:
+            shaped_comp.append(SymbolicNote(n.start_beat, n.duration_beat, n.midi, min(76, n.velocity + 4), n.role, n.chord_idx))
+        else:
+            shaped_comp.append(n)
+
+    # Accompaniment Upright Bass (omitted during bass_feature bars where Bass Solo takes over!)
+    raw_bass = generate_bass_line(bar_chords, style=base_preset.style, rng=rng, bars_per_chorus=unit_len * 2)
+    accompany_bass: list[SymbolicNote] = []
+    for n in raw_bass:
+        bar_i = int(n.start_beat // 4.0)
+        if bf.start_bar <= bar_i < bf.end_bar:
+            continue  # Same single bassist is playing the melodic solo in Bars 57-72!
+        if bar_i < sec_map["head_in"].start_bar:
+            # Intro: sparse deep pedal roots on Beat 1 only
+            if (n.start_beat % 4.0) > 0.2:
+                continue
+            accompany_bass.append(SymbolicNote(n.start_beat, 3.6, n.midi, 78, "bass_pedal", bar_i))
+        elif bar_i >= cd.start_bar:
+            if (n.start_beat % 8.0) < 0.2:
+                accompany_bass.append(SymbolicNote(n.start_beat, 7.2, n.midi, 76, "bass_coda", bar_i))
+        else:
+            accompany_bass.append(n)
+
+    # Section-Aware Brushed Jazz Drum Architecture
+    drums_sym = _schedule_arrangement_drums(sections, total_bars, global_phrases, base_preset.style, rng)
+
+    # Apply Layer 5 KTH/WJD Microtiming & Bayesian Dynamics
+    piano_solo_timed = apply_solo_microtiming_and_dynamics(
+        piano_solo_all,
+        bpm=base_preset.bpm,
+        k_swing=base_preset.swing_scale,
+        solo_delay_ms=base_preset.solo_delay_ms,
+        rng=rng,
+        ppqn=base_preset.ppqn,
+    )
+    bass_solo_timed = apply_solo_microtiming_and_dynamics(
+        bass_solo_events,
+        bpm=base_preset.bpm,
+        k_swing=base_preset.swing_scale,
+        solo_delay_ms=max(10.0, base_preset.solo_delay_ms * 0.72),
+        rng=rng,
+        ppqn=base_preset.ppqn,
+        base_velocity=82,
+    )
+    comp_timed = apply_rhythm_microtiming(
+        shaped_comp, base_preset.bpm, base_preset.swing_scale, rng, ppqn=base_preset.ppqn, track_kind="comp"
+    )
+    bass_acc_timed = apply_rhythm_microtiming(
+        accompany_bass, base_preset.bpm, base_preset.swing_scale, rng, ppqn=base_preset.ppqn, track_kind="bass"
+    )
+    drums_timed = apply_rhythm_microtiming(
+        drums_sym, base_preset.bpm, base_preset.swing_scale, rng, ppqn=base_preset.ppqn, track_kind="drums"
+    )
+
+    # Build exact Void-MLU target windows for our 3-4 declarative vocal cues!
+    vocal_windows = _resolve_vocal_windows(theme, sec_map, bar_chords, sec_per_bar)
+
+    max_end = max(
+        e.start_sec + e.duration_sec
+        for e in (*piano_solo_timed, *comp_timed, *bass_acc_timed, *bass_solo_timed, *drums_timed)
+    )
+    total_dur = round(max_end + 3.2, 3)
+
+    metrics = compute_improv_metrics(
+        seed=seed,
+        style=base_preset.style,
+        bpm=base_preset.bpm,
+        k_swing=base_preset.swing_scale,
+        solo_delay_ms=base_preset.solo_delay_ms,
+        bar_chords=bar_chords,
+        voicings=voicings,
+        step_l1s=step_l1s,
+        phrases=global_phrases,
+        solo_events=piano_solo_all,
+        solo_timed=piano_solo_timed,
+    )
+
+    return FullArrangementTake(
+        theme=theme,
+        preset=base_preset,
+        sections=tuple(sections),
+        bar_chords=tuple(bar_chords),
+        voicings=tuple(voicings),
+        step_l1s=tuple(step_l1s),
+        piano_solo_timed=tuple(piano_solo_timed),
+        comp_timed=tuple(comp_timed),
+        bass_accompany_timed=tuple(bass_acc_timed),
+        bass_solo_timed=tuple(bass_solo_timed),
+        drums_timed=tuple(drums_timed),
+        vocal_windows=tuple(vocal_windows),
+        total_duration_sec=total_dur,
+        metrics=metrics,
+        oracle_states=len(shared_oracle.states) + len(s1_oracle.states),
+    )
+
+
+def _schedule_arrangement_drums(
+    sections: Sequence[SectionMarker],
+    total_bars: int,
+    phrases: Sequence[PhraseSpan],
+    style: str,
+    rng: Mulberry32,
+) -> list[SymbolicNote]:
+    """Shape drummer texture dynamically across all 7 arrangement sections."""
+    sec_by_bar: dict[int, str] = {}
+    for s in sections:
+        for b in range(s.start_bar, s.end_bar):
+            sec_by_bar[b] = s.name
+
+    hits: list[SymbolicNote] = []
+    for bar in range(total_bars):
+        b0 = bar * 4.0
+        sec = sec_by_bar.get(bar, "head_in")
+
+        if sec == "coda":
+            # Whisper brush sweep on bar 1 of coda + gentle final ride shimmer
+            if bar == sections[-1].start_bar:
+                hits.append(SymbolicNote(b0, 0.80, GM_RIDE_PING, 46, "drum_coda", bar))
+                hits.append(SymbolicNote(b0, 0.40, GM_KICK, 40, "drum_coda", bar))
+            if bar < total_bars - 1:
+                hits.append(SymbolicNote(b0 + 1.0, 0.65, GM_BRUSH_SWISH, 38, "drum_coda", bar))
+            continue
+
+        if style == "euclidean_bossa":
+            from .rhythm_euclid import bjorklund
+            clave = bjorklund(5, 16, onset_rotation=2)
+            vel_scale = 0.72 if sec in ("intro", "bass_feature") else (1.08 if sec == "piano_solo_2" else 0.92)
+            for k_off, k_v in ((0.0, 48), (1.5, 36), (2.0, 46), (3.5, 36)):
+                hits.append(SymbolicNote(b0 + k_off, 0.25, GM_KICK, int(k_v * vel_scale), "drum_kick", bar))
+            if sec != "intro":
+                for step, act in enumerate(clave):
+                    if act:
+                        hits.append(SymbolicNote(b0 + step * 0.25, 0.20, GM_BRUSH_TAP, int(44 * vel_scale), "drum_clave", bar))
+            for hh_off in (0.0, 1.0, 2.0, 3.0) if sec in ("intro", "bass_feature") else (0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5):
+                hits.append(SymbolicNote(b0 + hh_off, 0.18, GM_HIHAT_PEDAL, int(38 * vel_scale), "drum_hh", bar))
+            continue
+
+        # Swing / Modal Ballad multi-section drum orchestration:
+        if sec == "intro":
+            # Whisper brushes on 2 & 4 + soft ride kiss every 2 bars
+            hits.append(SymbolicNote(b0 + 1.0, 0.65, GM_BRUSH_SWISH, 44, "drum_brush", bar))
+            hits.append(SymbolicNote(b0 + 3.0, 0.65, GM_BRUSH_SWISH, 46, "drum_brush", bar))
+            if bar % 2 == 0:
+                hits.append(SymbolicNote(b0 + 0.0, 0.50, GM_RIDE_PING, 44, "drum_ride", bar))
+
+        elif sec == "bass_feature":
+            # Intimate double-bass spotlight: hi-hat foot chick on 2 & 4 + soft brush swish (no ride clutter!)
+            hits.append(SymbolicNote(b0 + 1.0, 0.20, GM_HIHAT_PEDAL, 44, "drum_hh", bar))
+            hits.append(SymbolicNote(b0 + 3.0, 0.20, GM_HIHAT_PEDAL, 46, "drum_hh", bar))
+            hits.append(SymbolicNote(b0 + 1.0, 0.60, GM_BRUSH_SWISH, 42, "drum_brush", bar))
+            hits.append(SymbolicNote(b0 + 3.0, 0.60, GM_BRUSH_SWISH, 44, "drum_brush", bar))
+
+        elif sec in ("head_in", "head_out", "piano_solo_1"):
+            # Warm intimate ballad / medium groove: brushes + gentle ride pulse
+            hits.append(SymbolicNote(b0 + 0.0, 0.25, GM_KICK, 44, "drum_kick", bar))
+            hits.append(SymbolicNote(b0 + 1.0, 0.20, GM_HIHAT_PEDAL, 48, "drum_hh", bar))
+            hits.append(SymbolicNote(b0 + 3.0, 0.20, GM_HIHAT_PEDAL, 52, "drum_hh", bar))
+            hits.append(SymbolicNote(b0 + 1.0, 0.65, GM_BRUSH_SWISH, 48, "drum_brush", bar))
+            hits.append(SymbolicNote(b0 + 3.0, 0.65, GM_BRUSH_SWISH, 52, "drum_brush", bar))
+            if sec == "piano_solo_1" or style == "bebop_swing":
+                for r_off, r_v in ((0.0, 52), (1.0, 44), (1.5, 40), (2.0, 50), (3.0, 44), (3.5, 42)):
+                    hits.append(SymbolicNote(b0 + r_off, 0.45, GM_RIDE_PING, r_v, "drum_ride", bar))
+            else:
+                if bar % 2 == 0:
+                    hits.append(SymbolicNote(b0 + 0.0, 0.50, GM_RIDE_PING, 48, "drum_ride", bar))
+                hits.append(SymbolicNote(b0 + 2.0, 0.50, GM_RIDE_PING, 44, "drum_ride", bar))
+                if rng.random() < 0.55:
+                    hits.append(SymbolicNote(b0 + 3.5, 0.35, GM_RIDE_PING, 40, "drum_ride_skip", bar))
+
+        else:  # piano_solo_2 — Full Swung Dark Ride Crest + interactive brush comping!
+            hits.append(SymbolicNote(b0 + 0.0, 0.25, GM_KICK, 48, "drum_kick", bar))
+            if bar % 2 == 1:
+                hits.append(SymbolicNote(b0 + 2.0, 0.25, GM_KICK, 40, "drum_kick", bar))
+            hits.append(SymbolicNote(b0 + 1.0, 0.20, GM_HIHAT_PEDAL, 54, "drum_hh", bar))
+            hits.append(SymbolicNote(b0 + 3.0, 0.20, GM_HIHAT_PEDAL, 58, "drum_hh", bar))
+            hits.append(SymbolicNote(b0 + 1.0, 0.60, GM_BRUSH_SWISH, 50, "drum_brush", bar))
+            hits.append(SymbolicNote(b0 + 3.0, 0.60, GM_BRUSH_SWISH, 54, "drum_brush", bar))
+            for r_off, r_v in ((0.0, 58), (1.0, 50), (1.5, 46), (2.0, 56), (3.0, 50), (3.5, 48)):
+                hits.append(SymbolicNote(b0 + r_off, 0.45, GM_RIDE_PING, r_v, "drum_ride", bar))
+            if rng.random() < 0.42:
+                hits.append(SymbolicNote(b0 + rng.choice((2.5, 3.5)), 0.25, GM_BRUSH_TAP, 46, "drum_comp", bar))
+
+    return hits
+
+
+def _resolve_vocal_windows(
+    theme: SongThemeSpec,
+    sec_map: dict[str, SectionMarker],
+    bar_chords: Sequence[ChordSymbol],
+    sec_per_bar: float,
+) -> list[dict[str, object]]:
+    """Map semantic section anchors to concrete Void-MLU search windows (in seconds)."""
+    windows: list[dict[str, object]] = []
+    for idx, (anchor_tag, archetype, text) in enumerate(theme.vocal_script):
+        if anchor_tag == "intro":
+            s = sec_map["intro"]
+            b_lo, b_hi = s.start_bar + 1, max(s.start_bar + 3, s.end_bar - 1)
+        elif anchor_tag == "piano_solo_1_end":
+            s = sec_map["piano_solo_1"]
+            b_lo, b_hi = max(s.start_bar, s.end_bar - 3), s.end_bar + 1
+        elif anchor_tag == "bass_feature_start":
+            s = sec_map["bass_feature"]
+            b_lo, b_hi = max(0, s.start_bar - 1), min(len(bar_chords), s.start_bar + 3)
+        elif anchor_tag == "head_out_start":
+            s = sec_map["head_out"]
+            b_lo, b_hi = max(0, s.start_bar - 2), min(len(bar_chords), s.start_bar + 2)
+        else:
+            s = sec_map["head_in"]
+            b_lo, b_hi = s.start_bar, s.start_bar + 3
+
+        ch = bar_chords[min(len(bar_chords) - 1, b_lo)]
+        windows.append(
+            {
+                "cue_id": f"cue_{idx + 1:02d}_{anchor_tag}",
+                "archetype": archetype,
+                "text": text,
+                "window_start_sec": round(b_lo * sec_per_bar, 3),
+                "window_end_sec": round(b_hi * sec_per_bar, 3),
+                "chord_root_pc": ch.root_pc,
+                "chord_quality": ch.quality,
+            }
+        )
+    return windows

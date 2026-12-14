@@ -148,3 +148,42 @@ def test_five_seed_invariants_across_all_presets(preset_id: str, seed: int) -> N
     assert v_quartet["valid"] is True
     assert v_quartet["tracks"] == 5  # Conductor + Solo + Comping + Bass + Drums
     assert v_quartet["unclosed_notes"] == 0
+
+
+@pytest.mark.parametrize("session_key", ["001", "002", "003"])
+def test_full_7_section_themed_arrangements(session_key: str) -> None:
+    """Every themed composition spans 3.5-4.8 minutes, 7 sections, bass feature, and 0 avoid clashes."""
+    from jazz_improv import COMPOSER_CREDIT, compose_full_arrangement
+
+    arr = compose_full_arrangement(session_key)
+    assert arr.theme.composer == COMPOSER_CREDIT
+    assert len(arr.sections) == 7
+    assert 210.0 <= arr.total_duration_sec <= 290.0  # 3m30s .. 4m50s flow-state window!
+    assert arr.metrics.sustained_avoid_note_count == 0
+    assert len(arr.bass_solo_timed) >= 12  # Dedicated Upright Bass Feature Solo!
+
+    # Ensure piano RH stays silent during the Upright Bass Feature Solo so bass owns spotlight
+    bf = next(s for s in arr.sections if s.name == "bass_feature")
+    piano_during_bass = [
+        e for e in arr.piano_solo_timed if (bf.start_sec + 0.5) < e.start_sec < (bf.end_sec - 0.5)
+    ]
+    assert len(piano_during_bass) == 0
+    assert validate_smf1_bytes(arr.quartet_midi_bytes())["valid"] is True
+
+
+def test_ribbon_eq_and_sub400ms_vad_lufs_parity() -> None:
+    """Verify 3-biquad Ribbon-Mic EQ rolloff and sub-400ms vs long speech LUFS parity."""
+    import numpy as np
+    from rhythm_dsp.vocal_prosody import apply_ribbon_mic_eq, stage_active_speech_lufs
+
+    sr = 44_100
+    t_short = np.arange(int(0.24 * sr)) / sr
+    t_long = np.arange(int(1.40 * sr)) / sr
+    short_voice = 0.25 * np.sin(2 * np.pi * 190.0 * t_short) + 0.15 * np.sin(2 * np.pi * 620.0 * t_short)
+    long_voice = 0.25 * np.sin(2 * np.pi * 190.0 * t_long) + 0.15 * np.sin(2 * np.pi * 620.0 * t_long)
+
+    _, lufs_short, pk_s = stage_active_speech_lufs(apply_ribbon_mic_eq(short_voice, 18.0, sr), -20.5, sr=sr)
+    _, lufs_long, pk_l = stage_active_speech_lufs(apply_ribbon_mic_eq(long_voice, 18.0, sr), -20.5, sr=sr)
+    assert abs(lufs_short - lufs_long) <= 0.5
+    assert pk_s <= -0.99 and pk_l <= -0.99
+

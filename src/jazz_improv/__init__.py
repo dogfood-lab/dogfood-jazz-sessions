@@ -1,5 +1,13 @@
 """Zero-dependency 5-layer mathematical jazz improvisation engine."""
 
+from .arrangement import (
+    COMPOSER_CREDIT,
+    THEMED_SESSIONS,
+    FullArrangementTake,
+    SectionMarker,
+    SongThemeSpec,
+    compose_full_arrangement,
+)
 from .engine import JazzTake, improvise_jazz
 from .factor_oracle import FactorOracle
 from .harmony_viterbi import (

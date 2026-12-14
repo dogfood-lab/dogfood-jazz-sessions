@@ -1,0 +1,234 @@
+{
+  "theme": {
+    "session_number": "001",
+    "slug": "001-sodium-rain-on-fifth",
+    "title": "Sodium Rain on Fifth",
+    "composer": "Carbon (Antigravity) \u00b7 mcp-tool-shop",
+    "preset_id": "modal_ballad",
+    "seed": 19590817,
+    "story": "2:14 AM in a nearly empty wood-paneled basement club after rain; warm sodium streetlights reflecting on wet asphalt; patient D Dorian So What quartals breathing slowly into a walking second chorus and a singing upright bass feature before drifting back into quiet rain.",
+    "vocal_script": [
+      [
+        "intro",
+        "midnight_aside_alto",
+        "Easy now, take your time."
+      ],
+      [
+        "piano_solo_1_end",
+        "bandstand_affirm",
+        "Yeah."
+      ],
+      [
+        "bass_feature_start",
+        "midnight_aside",
+        "Let that bass walk."
+      ],
+      [
+        "head_out_start",
+        "midnight_aside_alto",
+        "Right there, bring it home."
+      ]
+    ]
+  },
+  "preset": {
+    "preset_id": "modal_ballad",
+    "title": "Late-Night Modal Jazz Ballad",
+    "style": "modal_ballad",
+    "key_label": "D Dorian",
+    "progression": [
+      "Dm9",
+      "Dm9",
+      "Em7phryg",
+      "Em7phryg",
+      "Fmaj7#11",
+      "Fmaj7#11",
+      "G13",
+      "G13"
+    ],
+    "choruses": 3,
+    "bpm": 82.0,
+    "swing_scale": 0.75,
+    "solo_delay_ms": 24.0,
+    "tau": 0.75,
+    "enclosure_prob": 0.22,
+    "motif_recall_prob": 0.5,
+    "rest_density": 0.42,
+    "seed": 20261214,
+    "ppqn": 480
+  },
+  "sections": [
+    {
+      "name": "intro",
+      "label": "I. Midnight Rain Intro",
+      "start_bar": 0,
+      "end_bar": 8,
+      "start_sec": 0.0,
+      "end_sec": 23.41
+    },
+    {
+      "name": "head_in",
+      "label": "II. Thematic Head (A / A')",
+      "start_bar": 8,
+      "end_bar": 24,
+      "start_sec": 23.41,
+      "end_sec": 70.24
+    },
+    {
+      "name": "piano_solo_1",
+      "label": "III. First Solo Chorus \u2014 Lyric Space",
+      "start_bar": 24,
+      "end_bar": 40,
+      "start_sec": 70.24,
+      "end_sec": 117.07
+    },
+    {
+      "name": "piano_solo_2",
+      "label": "IV. Second Solo Chorus \u2014 Full Swung Ride Crest",
+      "start_bar": 40,
+      "end_bar": 56,
+      "start_sec": 117.07,
+      "end_sec": 163.9
+    },
+    {
+      "name": "bass_feature",
+      "label": "V. Upright Double-Bass Feature Solo",
+      "start_bar": 56,
+      "end_bar": 72,
+      "start_sec": 163.9,
+      "end_sec": 210.73
+    },
+    {
+      "name": "head_out",
+      "label": "VI. Head Out \u2014 Return Home",
+      "start_bar": 72,
+      "end_bar": 88,
+      "start_sec": 210.73,
+      "end_sec": 257.56
+    },
+    {
+      "name": "coda",
+      "label": "VII. Rubato Bell-Tone Coda",
+      "start_bar": 88,
+      "end_bar": 92,
+      "start_sec": 257.56,
+      "end_sec": 269.27
+    }
+  ],
+  "metrics": {
+    "seed": 19590817,
+    "style": "modal_ballad",
+    "bpm": 82.0,
+    "total_bars": 92,
+    "solo_note_count": 155,
+    "phrase_count": 155,
+    "realized_rest_density": 0.583,
+    "strong_beat_guide_or_chord_rate": 0.606,
+    "strong_beat_guide_or_tension_rate": 1.0,
+    "sustained_avoid_note_count": 0,
+    "mean_melodic_interval_st": 2.48,
+    "pitch_class_entropy_bits": 2.798,
+    "motif_recall_notes": 49,
+    "enclosure_approach_notes": 6,
+    "viterbi_total_l1": 304,
+    "grid_bur": 2.332,
+    "solo_effective_bur": 2.003,
+    "bossa_playable_voicing_rate": null
+  },
+  "bass_feature_solo_notes": 43,
+  "vocal_cues": [
+    {
+      "cue_id": "cue_01_intro",
+      "archetype": "midnight_aside_alto",
+      "text": "Easy now, take your time.",
+      "anchor_sec": 6.613,
+      "wav_start_sec": 6.447,
+      "wav_end_sec": 8.407,
+      "duration_sec": 1.961,
+      "onset_ms": 5.99,
+      "pcenter_ms": 166.67,
+      "preroll_ms": 166.67,
+      "voiced_median_hz_before": 169.27,
+      "target_pitch_hz": 174.61,
+      "applied_shift_st": 0.242,
+      "staged_lufs": -21.0,
+      "peak_dbfs": -6.95,
+      "predelay_ms": 16.1,
+      "duck_comp_db": -1.5
+    },
+    {
+      "cue_id": "cue_02_piano_solo_1_end",
+      "archetype": "bandstand_affirm",
+      "text": "Yeah.",
+      "anchor_sec": 111.0,
+      "wav_start_sec": 110.842,
+      "wav_end_sec": 111.398,
+      "duration_sec": 0.556,
+      "onset_ms": 40.91,
+      "pcenter_ms": 157.69,
+      "preroll_ms": 157.69,
+      "voiced_median_hz_before": 93.9,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": 0.281,
+      "staged_lufs": -22.0,
+      "peak_dbfs": -8.47,
+      "predelay_ms": 12.6,
+      "duck_comp_db": 0.0
+    },
+    {
+      "cue_id": "cue_03_bass_feature_start",
+      "archetype": "midnight_aside",
+      "text": "Let that bass walk.",
+      "anchor_sec": 169.784,
+      "wav_start_sec": 169.599,
+      "wav_end_sec": 171.151,
+      "duration_sec": 1.552,
+      "onset_ms": 27.94,
+      "pcenter_ms": 185.0,
+      "preroll_ms": 185.0,
+      "voiced_median_hz_before": 92.63,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": 0.439,
+      "staged_lufs": -21.0,
+      "peak_dbfs": -3.75,
+      "predelay_ms": 16.1,
+      "duck_comp_db": -1.5
+    }
+  ],
+  "audio_master_studio": {
+    "duration_sec": 277.374,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -19.33,
+    "lufs_integrated": -17.09,
+    "crest_db": 18.07,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_instrumental": {
+    "duration_sec": 277.374,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -19.34,
+    "lufs_integrated": -17.1,
+    "crest_db": 18.08,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_unplugged": {
+    "duration_sec": 277.374,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -19.93,
+    "lufs_integrated": -17.33,
+    "crest_db": 18.67,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "artifacts": {
+    "piano_midi": "001-sodium-rain-on-fifth_piano.mid",
+    "quartet_midi": "001-sodium-rain-on-fifth_quartet.mid",
+    "master_studio_mp3": "master_studio.mp3",
+    "master_instrumental_mp3": "master_instrumental.mp3",
+    "master_unplugged_mp3": "master_unplugged_trio.mp3"
+  }
+}
