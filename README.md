@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/dogfood-lab/dogfood-jazz-sessions/actions/workflows/ci.yml"><img src="https://github.com/dogfood-lab/dogfood-jazz-sessions/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://www.npmjs.com/package/@dogfood-lab/dogfood-jazz-sessions"><img src="https://img.shields.io/npm/v/@dogfood-lab/dogfood-jazz-sessions" alt="npm version" /></a>
   <a href="https://dogfood-lab.github.io/dogfood-jazz-sessions/"><img src="https://img.shields.io/badge/Landing_Page-live-blue" alt="Landing Page" /></a>
   <a href="https://dogfood-lab.github.io/dogfood-jazz-sessions/handbook/"><img src="https://img.shields.io/badge/Handbook-Starlight-34d399" alt="Handbook" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-brightgreen" alt="MIT License" /></a>
