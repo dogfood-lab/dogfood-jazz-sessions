@@ -17,9 +17,9 @@ Each piece is named and scored around a narrative theme prior to composition, st
 
 | Session | Title | Composer | Form / Mode | Tempo | Duration | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [`001`](sessions/001-sodium-rain-on-fifth/) | ***Sodium Rain on Fifth*** | Carbon (Antigravity) · `mcp-tool-shop` | D Dorian (`Dm9 -> Em7 -> Fmaj7#11 -> G13`) | `82 BPM` | `~4:31` | Studio Master Ready |
-| `002` | ***Fifty-Second Street Checkout*** | Carbon (Antigravity) · `mcp-tool-shop` | F Major (`Gm7 -> C13 -> Fmaj7 -> D7alt`) | `132 BPM` | `~4:00` | Arrangement Verified (`pytest` green) |
-| `003` | ***Salt Air &amp; Nylon*** | Carbon (Antigravity) · `mcp-tool-shop` | A Minor (`Am9 -> Dm9 -> G13 -> Cmaj7 -> Fmaj7 -> Bm7b5 -> E7alt -> Am9`) | `108 BPM` | `~4:00` | Arrangement Verified (`pytest` green) |
+| [`001`](sessions/001-sodium-rain-on-fifth/) | ***Sodium Rain on Fifth*** | Carbon (Antigravity) · `mcp-tool-shop` | D Dorian (`Dm9 -> Em7 -> Fmaj7#11 -> G13`) | `82 BPM` | `~4:37` | Studio Master Ready |
+| [`002`](sessions/002-fifty-second-street-checkout/) | ***Fifty-Second Street Checkout*** | Carbon (Antigravity) · `mcp-tool-shop` | F Major (`Gm7 -> C13 -> Fmaj7 -> D7alt`) | `132 BPM` | `~4:06` | Studio Master Ready |
+| [`003`](sessions/003-salt-air-and-nylon/) | ***Salt Air &amp; Nylon*** | Carbon (Antigravity) · `mcp-tool-shop` | A Minor (`Am9 -> Dm9 -> G13 -> Cmaj7 -> Fmaj7 -> Bm7b5 -> E7alt -> Am9`) | `108 BPM` | `~4:07` | Studio Master Ready |
 
 *(Early 75-second prototype A/B study archived in [`sessions/001-late-night-modal-ballad/`](sessions/001-late-night-modal-ballad/).)*
 
@@ -33,11 +33,11 @@ Each piece is named and scored around a narrative theme prior to composition, st
    - **Layer 5 — Expressive Microtiming & Dynamics:** KTH tempo-dependent swing grid, laid-back soloist downbeat delay, and Abeßer/Frieler Bayesian dynamic accents.
    - Bit-exact `mulberry32` PRNG parity with `ai-jam-sessions/scripts/p6-stats.ts` + zero-dependency 480 PPQN SMF Format-1 `.mid` encoder.
 2. **Acoustic Ensemble & 3D Club Stage Renderer (`src/rhythm_dsp/`):**
-   - **16-Velocity-Layer Salamander Concert Grand + Velvet Midnight Pad:** Local Yamaha C5 SFZ sampler (CC-BY 3.0) paired with our warm stereo `piano+synth` midnight pad halo.
-   - **Pizzicato Upright Double Bass:** Damped Karplus-Strong waveguide string + Helmholtz/spruce body resonances (`68 Hz` / `195 Hz`), featured both in walking accompaniment and a dedicated 16-bar thumb-position **Upright Bass Feature Solo**.
+   - **16-Velocity-Layer Salamander Concert Grand, Spanish Cedar Nylon Guitar & Velvet Midnight Pad:** Local Yamaha C5 SFZ sampler (CC-BY 3.0) paired with our warm stereo `piano+synth` midnight pad halo, plus a physical Fletcher-Rossing plucked Spanish classical nylon-string guitar (`nylon_guitar.py`) playing syncopated Bossa Nova *batida* comping grips.
+   - **Pizzicato Upright Double Bass:** Damped Karplus-Strong waveguide string + Helmholtz/spruce body resonances (`68 Hz` / `195 Hz`), featured both in walking accompaniment and a dedicated 16–24 bar thumb-position **Upright Bass Feature Solo**.
    - **Brushed Jazz Drum Kit:** Vintage ribbon-mic circular brushed snare stir + taps, dark FM-bronze ride cymbal *spang-a-lang*, 2 & 4 hi-hat chick, feathered 18" bop kick.
-   - **Kokoro-82M Jazz-Club Vocal Prosody Lane (`vocal_prosody.py`):** CPU-only local Kokoro-82M synthesis conditioned through **4-step Acoustic P-Center Pre-Roll**, **Void-MLU Zero-Collision Scheduling**, **YIN + TD-PSOLA Formant-Preserving Harmonic Pitch Centering**, **3-Biquad Figure-8 Ribbon-Mic EQ**, and **Sub-400 ms Active-Speech VAD LUFS Staging**.
-   - **3D Geometric Pre-Delay Club Mixer (`mixer.py`):** 336 m³ wood-paneled room (`RT60 = 0.78 s`, `180 Hz` return HPF) with stage-depth pre-delays (`16.1 ms` front ribbon vocal, `12.6 ms` bass/bandstand, `9.1 ms` piano/pad, `7.8 ms` drums) and dynamic midrange comping ducking.
+   - **Kokoro-82M Off-Mic Bandstand Vocal Prosody Lane (`vocal_prosody.py`):** CPU-only local Kokoro-82M synthesis conditioned through **4-step Acoustic P-Center Pre-Roll**, **Void-MLU Zero-Collision Scheduling**, **YIN + TD-PSOLA Formant-Preserving Harmonic Pitch Centering**, **3-Biquad Off-Mic Figure-8 Ribbon-Mic EQ** (`50–56 cm` virtual distance, `165 Hz` proximity roll-off, `4.35 kHz` air absorption), and **Sub-400 ms Active-Speech VAD LUFS Staging**.
+   - **3D Geometric Pre-Delay Club Mixer (`mixer.py`):** 336 m³ wood-paneled room (`RT60 = 0.78 s`, `180 Hz` return HPF) with stage-depth pre-delays (`12.6 ms` bass, `10.5 ms` / `9.2 ms` off-mic bandstand remarks, `9.1 ms` piano/guitar/pad, `7.8 ms` drums).
 
 ## Quick Start
 

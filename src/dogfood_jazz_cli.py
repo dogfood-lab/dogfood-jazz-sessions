@@ -21,6 +21,7 @@ from jazz_improv import (
 from rhythm_dsp import (
     BassNote,
     DrumHit,
+    GuitarNote,
     JazzVocalSynthesizer,
     PianoNote,
     SalamanderGrandSampler,
@@ -30,6 +31,7 @@ from rhythm_dsp import (
     apply_vocal_midrange_duck,
     mix_quartet,
     render_brushed_drums,
+    render_nylon_guitar,
     render_upright_bass,
     render_warm_pad,
     write_wav_stereo,
@@ -112,10 +114,33 @@ def render_themed_session(
         for e in arr.drums_timed
     ]
 
-    # 3. Synthesize 16-layer Salamander Concert Grand + Velvet Midnight Pad + Upright Bass + Brushed Kit
+    # 3. Synthesize Primary Lead/Comping Instruments:
+    #    - Modal Ballad & Bebop: 16-velocity-layer Yamaha C5 Salamander Concert Grand
+    #    - Euclidean Bossa ('Salt Air & Nylon'): Jobim Concert Grand melody + Gilberto Spanish Nylon-String batida comping!
     sampler = SalamanderGrandSampler()
-    piano_solo_audio = sampler.render(solo_piano_notes, dur, warmth_tilt_hz=8400.0)
-    piano_comp_audio = sampler.render(comp_piano_notes, dur, warmth_tilt_hz=6800.0)
+    if style == "euclidean_bossa":
+        solo_bossa_piano = [
+            PianoNote(e.start_sec, e.duration_sec, e.midi, e.velocity, 0.54)
+            for e in arr.piano_solo_timed
+        ]
+        solo_g_notes = [
+            GuitarNote(e.start_sec, e.duration_sec, e.midi, e.velocity, is_lead=True)
+            for e in arr.piano_solo_timed
+        ]
+        comp_g_notes = [
+            GuitarNote(e.start_sec, e.duration_sec, e.midi, e.velocity, is_lead=False)
+            for e in arr.comp_timed
+        ]
+        piano_solo_audio = (
+            sampler.render(solo_bossa_piano, dur, warmth_tilt_hz=7600.0)
+            + render_nylon_guitar(solo_g_notes, dur, seed=arr.theme.seed, pan=0.14) * (10.0 ** (-6.5 / 20.0))
+        )
+        piano_comp_audio = render_nylon_guitar(comp_g_notes, dur, seed=arr.theme.seed + 7, pan=-0.22) * (10.0 ** (-0.6 / 20.0))
+        pad_gain_db = 0.6
+    else:
+        piano_solo_audio = sampler.render(solo_piano_notes, dur, warmth_tilt_hz=8400.0)
+        piano_comp_audio = sampler.render(comp_piano_notes, dur, warmth_tilt_hz=6800.0)
+        pad_gain_db = 4.0 if style == "modal_ballad" else 1.6
     pad_audio = render_warm_pad(comp_piano_notes, dur)
 
     bass_acc_audio = render_upright_bass(bass_acc_notes, dur, seed=arr.theme.seed, pan=-0.12)
@@ -123,7 +148,7 @@ def render_themed_session(
     # Spotlight the Upright Bass Feature Solo (+3.2 dB warm presence over standard walking accompaniment)
     bass_full_audio = bass_acc_audio + bass_solo_audio * (10.0 ** (3.2 / 20.0))
 
-    stir = 0.028 if style == "modal_ballad" else (0.012 if style == "bebop_swing" else 0.0)
+    stir = 0.028 if style == "modal_ballad" else (0.012 if style == "bebop_swing" else 0.010)
     drums_audio = render_brushed_drums(
         drum_hits,
         dur,
@@ -172,12 +197,10 @@ def render_themed_session(
             target_bus = vocal_band_bus if spec.archetype == "bandstand_affirm" else vocal_front_bus
             target_bus[s_idx:e_idx] += clip[: e_idx - s_idx]
 
-    # Dynamic midrange comping ducking (-1.6 dB @ 250-2500 Hz) while front ribbon vocal speaks
-    ducked_comp = apply_vocal_midrange_duck(piano_comp_audio, vocal_front_bus, duck_db=-1.6, sr=sr)
-    ducked_pad = apply_vocal_midrange_duck(pad_audio, vocal_front_bus, duck_db=-1.8, sr=sr)
-
-    piano_combined_ducked = piano_solo_audio * (10.0 ** (1.6 / 20.0)) + ducked_comp * (10.0 ** (-1.8 / 20.0))
+    # Off-mic room perspective: no comping ducking so remarks float naturally behind the instruments!
     piano_combined_inst = piano_solo_audio * (10.0 ** (1.6 / 20.0)) + piano_comp_audio * (10.0 ** (-1.8 / 20.0))
+    piano_combined_ducked = piano_combined_inst
+    ducked_pad = pad_audio
 
     if write_stems:
         stems_dir = out_dir / "stems"
@@ -187,26 +210,26 @@ def render_themed_session(
             ("pad", pad_audio, 0.36, 9.1),
             ("bass", bass_full_audio, 0.08, 12.6),
             ("drums", drums_audio, 0.17, 7.8),
-            ("vocals", vocal_front_bus + vocal_band_bus, 0.16, 16.1),
+            ("vocals", vocal_front_bus + vocal_band_bus, 0.52, 10.5),
         ):
             if float(np.max(np.abs(s_aud))) > 1e-7:
                 sm, _ = mix_quartet([StereoStem(s_name, s_aud, 0.0, s_rev, s_pd)], target_lufs=-19.0)
                 write_wav_stereo(stems_dir / f"{s_name}.wav", sm)
 
-    # 5. Master Primary Flagship Cut (B: Acoustic Trio + Velvet Midnight Pad + Bandstand Vocals, 3D Club Stage!)
+    # 5. Master Primary Flagship Cut (B: Acoustic Trio + Velvet Midnight Pad + Off-Mic Bandstand Vocals!)
     flagship_stems = [
         StereoStem("piano", piano_combined_ducked, gain_db=0.0, reverb_send=0.21, predelay_ms=9.1),
-        StereoStem("pad", ducked_pad, gain_db=4.0, reverb_send=0.36, predelay_ms=9.1),
+        StereoStem("pad", ducked_pad, gain_db=pad_gain_db, reverb_send=0.36, predelay_ms=9.1),
         StereoStem("bass", bass_full_audio, gain_db=-3.0, reverb_send=0.08, predelay_ms=12.6),
         StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.17, predelay_ms=7.8),
     ]
     if with_vocals and vocal_receipts:
-        # Front ribbon mic (16.1 ms pre-delay) + bass bandstand (12.6 ms pre-delay), tucked tastefully into the club!
+        # Spoken away from the mic across the room: -12.2 dB / -13.0 dB direct + 0.62 / 0.68 club room reverb send!
         flagship_stems.append(
-            StereoStem("vocal_front", vocal_front_bus, gain_db=-4.8, reverb_send=0.15, predelay_ms=16.1)
+            StereoStem("vocal_front", vocal_front_bus, gain_db=-12.2, reverb_send=0.62, predelay_ms=10.5)
         )
         flagship_stems.append(
-            StereoStem("vocal_band", vocal_band_bus, gain_db=-5.5, reverb_send=0.24, predelay_ms=12.6)
+            StereoStem("vocal_band", vocal_band_bus, gain_db=-13.0, reverb_send=0.68, predelay_ms=9.2)
         )
 
     master_mix, master_report = mix_quartet(
@@ -228,7 +251,7 @@ def render_themed_session(
     inst_mix, inst_report = mix_quartet(
         [
             StereoStem("piano", piano_combined_inst, gain_db=0.0, reverb_send=0.21, predelay_ms=9.1),
-            StereoStem("pad", pad_audio, gain_db=4.0, reverb_send=0.36, predelay_ms=9.1),
+            StereoStem("pad", pad_audio, gain_db=pad_gain_db, reverb_send=0.36, predelay_ms=9.1),
             StereoStem("bass", bass_full_audio, gain_db=-3.0, reverb_send=0.08, predelay_ms=12.6),
             StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.17, predelay_ms=7.8),
         ],

@@ -17,13 +17,13 @@
 
 | Movement | Bars | Timestamp | Ensemble Texture & Narrative |
 | :--- | :--- | :--- | :--- |
-| **I. Midnight Rain Intro** | `1–8` | `0:00 – 0:23` | Deep `D2` pedal upright bass + circular brushed snare stir + *So What* quartals & blooming velvet pad; close-ribbon alto aside (*"Easy now, take your time."*) |
+| **I. Midnight Rain Intro** | `1–8` | `0:00 – 0:23` | Deep `D2` pedal upright bass + circular brushed snare stir + *So What* quartals & blooming velvet pad; off-mic bandstand murmur (*"Easy now, take your time."*) |
 | **II. Thematic Head (A / A')** | `9–24` | `0:23 – 1:10` | Singing D Dorian theme stated in A (`mm. 9–16`) and inflected in A' (`mm. 17–24`), seeding the Factor Oracle motif graph |
-| **III. First Solo Chorus** | `25–40` | `1:10 – 1:57` | Lyric, spacious piano exploration (`42%` rest), soft ride kisses; bandstand baritone affirm (*"Yeah."*) on the turnaround |
+| **III. First Solo Chorus** | `25–40` | `1:10 – 1:57` | Lyric, spacious piano exploration (`42%` rest), soft ride kisses; off-mic bandstand affirm (*"Yeah."*) on the turnaround |
 | **IV. Second Solo Chorus** | `41–56` | `1:57 – 2:44` | Dynamic crest — drummer opens onto full swung dark ride *spang-a-lang*, upright bass shifts into a 4-beat walk, pianist climbs into upper tessitura (`G4–C6`) with Factor Oracle motif callbacks |
-| **V. Upright Bass Feature** | `57–72` | `2:44 – 3:31` | Bandleader cue (*"Let that bass walk."*); piano RH rests while the Karplus-Strong double bass steps forward (`+3.2 dB`) in singing thumb-position register (`G2–A3`) over whisper brushes & velvet pad |
-| **VI. Head Out — Return Home** | `73–88` | `3:31 – 4:18` | Close-ribbon cue (*"Right there, bring it home."*) leads the piano back into the recognizable Head melody as bass eases home |
-| **VII. Rubato Bell-Tone Coda** | `89–92` | `4:18 – 4:31` | Ascending crystalline *So What* bell tones (`D4 -> G4 -> C5 -> F5 -> A5`) over deep `D2` pedal dissolving into the `0.78 s` club room |
+| **V. Upright Bass Feature** | `57–72` | `2:44 – 3:31` | Off-mic bandstand cue (*"Let that bass walk."*); piano RH rests while the Karplus-Strong double bass steps forward (`+3.2 dB`) in singing thumb-position register (`G2–A3`) over whisper brushes & velvet pad |
+| **VI. Head Out — Return Home** | `73–88` | `3:31 – 4:18` | Off-mic room cue (*"Right there, bring it home."*) leads the piano back into the recognizable Head melody as bass eases home |
+| **VII. Rubato Bell-Tone Coda** | `89–92` | `4:18 – 4:37` | Ascending crystalline *So What* bell tones (`D4 -> G4 -> C5 -> F5 -> A5`) over deep `D2` pedal dissolving into the `0.78 s` club room |
 
 ## Master Cuts & Artifacts
 

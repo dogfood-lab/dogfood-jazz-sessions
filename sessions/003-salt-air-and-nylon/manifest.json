@@ -1,0 +1,229 @@
+{
+  "theme": {
+    "session_number": "003",
+    "slug": "003-salt-air-and-nylon",
+    "title": "Salt Air & Nylon",
+    "composer": "Carbon (Antigravity) \u00b7 mcp-tool-shop",
+    "preset_id": "euclidean_bossa",
+    "seed": 19610625,
+    "story": "Warm ocean breeze at dusk \u2014 hypnotic 3rd-onset rotated E(5,16) (3,3,4,3,3) bossa nova clave on playable 4-fret nylon-string guitar grips with unhurried coastal lyricism.",
+    "vocal_script": [
+      [
+        "intro",
+        "midnight_aside_alto",
+        "Salt air, and warm nylon."
+      ],
+      [
+        "bass_feature_start",
+        "midnight_aside_alto",
+        "Softly on the low strings."
+      ],
+      [
+        "head_out_start",
+        "midnight_aside_alto",
+        "Back to the shore."
+      ]
+    ]
+  },
+  "preset": {
+    "preset_id": "euclidean_bossa",
+    "title": "Euclidean Bossa / Fingerstyle Improv",
+    "style": "euclidean_bossa",
+    "key_label": "A Minor",
+    "progression": [
+      "Am9",
+      "Dm9",
+      "G13",
+      "Cmaj7",
+      "Fmaj7",
+      "Bm7b5",
+      "E7alt",
+      "Am9"
+    ],
+    "choruses": 2,
+    "bpm": 108.0,
+    "swing_scale": 0.08,
+    "solo_delay_ms": 10.0,
+    "tau": 0.8,
+    "enclosure_prob": 0.35,
+    "motif_recall_prob": 0.45,
+    "rest_density": 0.35,
+    "seed": 20261214,
+    "ppqn": 480
+  },
+  "sections": [
+    {
+      "name": "intro",
+      "label": "I. Midnight Rain Intro",
+      "start_bar": 0,
+      "end_bar": 8,
+      "start_sec": 0.0,
+      "end_sec": 17.78
+    },
+    {
+      "name": "head_in",
+      "label": "II. Thematic Head (A / A')",
+      "start_bar": 8,
+      "end_bar": 24,
+      "start_sec": 17.78,
+      "end_sec": 53.33
+    },
+    {
+      "name": "piano_solo_1",
+      "label": "III. First Solo Chorus \u2014 Lyric Space",
+      "start_bar": 24,
+      "end_bar": 48,
+      "start_sec": 53.33,
+      "end_sec": 106.67
+    },
+    {
+      "name": "piano_solo_2",
+      "label": "IV. Second Solo Chorus \u2014 Full Swung Ride Crest",
+      "start_bar": 48,
+      "end_bar": 72,
+      "start_sec": 106.67,
+      "end_sec": 160.0
+    },
+    {
+      "name": "bass_feature",
+      "label": "V. Upright Double-Bass Feature Solo",
+      "start_bar": 72,
+      "end_bar": 88,
+      "start_sec": 160.0,
+      "end_sec": 195.56
+    },
+    {
+      "name": "head_out",
+      "label": "VI. Head Out \u2014 Return Home",
+      "start_bar": 88,
+      "end_bar": 104,
+      "start_sec": 195.56,
+      "end_sec": 231.11
+    },
+    {
+      "name": "coda",
+      "label": "VII. Rubato Bell-Tone Coda",
+      "start_bar": 104,
+      "end_bar": 108,
+      "start_sec": 231.11,
+      "end_sec": 240.0
+    }
+  ],
+  "metrics": {
+    "seed": 19610625,
+    "style": "euclidean_bossa",
+    "bpm": 108.0,
+    "total_bars": 108,
+    "solo_note_count": 240,
+    "phrase_count": 240,
+    "realized_rest_density": 0.511,
+    "strong_beat_guide_or_chord_rate": 0.559,
+    "strong_beat_guide_or_tension_rate": 1.0,
+    "sustained_avoid_note_count": 0,
+    "mean_melodic_interval_st": 2.47,
+    "pitch_class_entropy_bits": 3.037,
+    "motif_recall_notes": 82,
+    "enclosure_approach_notes": 2,
+    "viterbi_total_l1": 924,
+    "grid_bur": 1.084,
+    "solo_effective_bur": 1.008,
+    "bossa_playable_voicing_rate": 1.0
+  },
+  "bass_feature_solo_notes": 43,
+  "vocal_cues": [
+    {
+      "cue_id": "cue_01_intro",
+      "archetype": "midnight_aside_alto",
+      "text": "Salt air, and warm nylon.",
+      "anchor_sec": 5.026,
+      "wav_start_sec": 4.841,
+      "wav_end_sec": 7.057,
+      "duration_sec": 2.216,
+      "onset_ms": 5.99,
+      "pcenter_ms": 185.0,
+      "preroll_ms": 185.0,
+      "voiced_median_hz_before": 166.01,
+      "target_pitch_hz": 164.81,
+      "applied_shift_st": -0.057,
+      "staged_lufs": -24.5,
+      "peak_dbfs": -7.92,
+      "predelay_ms": 10.5,
+      "duck_comp_db": 0.0
+    },
+    {
+      "cue_id": "cue_02_bass_feature_start",
+      "archetype": "midnight_aside_alto",
+      "text": "Softly on the low strings.",
+      "anchor_sec": 163.915,
+      "wav_start_sec": 163.73,
+      "wav_end_sec": 165.775,
+      "duration_sec": 2.046,
+      "onset_ms": 2.99,
+      "pcenter_ms": 185.0,
+      "preroll_ms": 185.0,
+      "voiced_median_hz_before": 157.64,
+      "target_pitch_hz": 164.81,
+      "applied_shift_st": 0.346,
+      "staged_lufs": -24.5,
+      "peak_dbfs": -7.15,
+      "predelay_ms": 10.5,
+      "duck_comp_db": 0.0
+    },
+    {
+      "cue_id": "cue_03_head_out_start",
+      "archetype": "midnight_aside_alto",
+      "text": "Back to the shore.",
+      "anchor_sec": 194.733,
+      "wav_start_sec": 194.698,
+      "wav_end_sec": 195.838,
+      "duration_sec": 1.14,
+      "onset_ms": 45.9,
+      "pcenter_ms": 34.97,
+      "preroll_ms": 34.97,
+      "voiced_median_hz_before": 170.24,
+      "target_pitch_hz": 164.81,
+      "applied_shift_st": -0.252,
+      "staged_lufs": -24.5,
+      "peak_dbfs": -8.23,
+      "predelay_ms": 10.5,
+      "duck_comp_db": 0.0
+    }
+  ],
+  "audio_master_studio": {
+    "duration_sec": 246.926,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -19.6,
+    "lufs_integrated": -17.38,
+    "crest_db": 18.34,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_instrumental": {
+    "duration_sec": 246.926,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -19.6,
+    "lufs_integrated": -17.36,
+    "crest_db": 18.34,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_unplugged": {
+    "duration_sec": 246.926,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -19.58,
+    "lufs_integrated": -16.94,
+    "crest_db": 18.32,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "artifacts": {
+    "piano_midi": "003-salt-air-and-nylon_piano.mid",
+    "quartet_midi": "003-salt-air-and-nylon_quartet.mid",
+    "master_studio_mp3": "master_studio.mp3",
+    "master_instrumental_mp3": "master_instrumental.mp3",
+    "master_unplugged_mp3": "master_unplugged_trio.mp3"
+  }
+}

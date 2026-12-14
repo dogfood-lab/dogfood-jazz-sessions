@@ -1,0 +1,230 @@
+{
+  "theme": {
+    "session_number": "002",
+    "slug": "002-fifty-second-street-checkout",
+    "title": "Fifty-Second Street Checkout",
+    "composer": "Carbon (Antigravity) \u00b7 mcp-tool-shop",
+    "preset_id": "bebop_swing",
+    "seed": 20261214,
+    "story": "Brisk midnight club bounce \u2014 1-semitone Bill Evans rootless glides, scale-aware Parker chromatic enclosures, driving 4/4 walking upright bass, and joyful bandstand encouragement across chorus turns.",
+    "vocal_script": [
+      [
+        "intro",
+        "midnight_aside",
+        "One, two, you know what to do."
+      ],
+      [
+        "piano_solo_1_end",
+        "bandstand_affirm",
+        "Yeah, cookin now."
+      ],
+      [
+        "bass_feature_start",
+        "bandstand_affirm",
+        "Walk it."
+      ],
+      [
+        "head_out_start",
+        "midnight_aside",
+        "Take it on home."
+      ]
+    ]
+  },
+  "preset": {
+    "preset_id": "bebop_swing",
+    "title": "Medium-Swing Bebop ii-V-I Solo",
+    "style": "bebop_swing",
+    "key_label": "F Major",
+    "progression": [
+      "Gm7",
+      "C13",
+      "Fmaj7",
+      "D7alt"
+    ],
+    "choruses": 4,
+    "bpm": 132.0,
+    "swing_scale": 0.75,
+    "solo_delay_ms": 18.0,
+    "tau": 0.9,
+    "enclosure_prob": 0.58,
+    "motif_recall_prob": 0.38,
+    "rest_density": 0.32,
+    "seed": 20261214,
+    "ppqn": 480
+  },
+  "sections": [
+    {
+      "name": "intro",
+      "label": "I. Midnight Rain Intro",
+      "start_bar": 0,
+      "end_bar": 8,
+      "start_sec": 0.0,
+      "end_sec": 14.55
+    },
+    {
+      "name": "head_in",
+      "label": "II. Thematic Head (A / A')",
+      "start_bar": 8,
+      "end_bar": 24,
+      "start_sec": 14.55,
+      "end_sec": 43.64
+    },
+    {
+      "name": "piano_solo_1",
+      "label": "III. First Solo Chorus \u2014 Lyric Space",
+      "start_bar": 24,
+      "end_bar": 56,
+      "start_sec": 43.64,
+      "end_sec": 101.82
+    },
+    {
+      "name": "piano_solo_2",
+      "label": "IV. Second Solo Chorus \u2014 Full Swung Ride Crest",
+      "start_bar": 56,
+      "end_bar": 88,
+      "start_sec": 101.82,
+      "end_sec": 160.0
+    },
+    {
+      "name": "bass_feature",
+      "label": "V. Upright Double-Bass Feature Solo",
+      "start_bar": 88,
+      "end_bar": 112,
+      "start_sec": 160.0,
+      "end_sec": 203.64
+    },
+    {
+      "name": "head_out",
+      "label": "VI. Head Out \u2014 Return Home",
+      "start_bar": 112,
+      "end_bar": 128,
+      "start_sec": 203.64,
+      "end_sec": 232.73
+    },
+    {
+      "name": "coda",
+      "label": "VII. Rubato Bell-Tone Coda",
+      "start_bar": 128,
+      "end_bar": 132,
+      "start_sec": 232.73,
+      "end_sec": 240.0
+    }
+  ],
+  "metrics": {
+    "seed": 20261214,
+    "style": "bebop_swing",
+    "bpm": 132.0,
+    "total_bars": 132,
+    "solo_note_count": 415,
+    "phrase_count": 415,
+    "realized_rest_density": 0.479,
+    "strong_beat_guide_or_chord_rate": 0.72,
+    "strong_beat_guide_or_tension_rate": 1.0,
+    "sustained_avoid_note_count": 0,
+    "mean_melodic_interval_st": 2.25,
+    "pitch_class_entropy_bits": 3.256,
+    "motif_recall_notes": 94,
+    "enclosure_approach_notes": 85,
+    "viterbi_total_l1": 574,
+    "grid_bur": 2.093,
+    "solo_effective_bur": 1.755,
+    "bossa_playable_voicing_rate": null
+  },
+  "bass_feature_solo_notes": 89,
+  "vocal_cues": [
+    {
+      "cue_id": "cue_01_intro",
+      "archetype": "midnight_aside",
+      "text": "One, two, you know what to do.",
+      "anchor_sec": 4.115,
+      "wav_start_sec": 3.991,
+      "wav_end_sec": 6.009,
+      "duration_sec": 2.018,
+      "onset_ms": 61.86,
+      "pcenter_ms": 123.76,
+      "preroll_ms": 123.76,
+      "voiced_median_hz_before": 92.85,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": 0.42,
+      "staged_lufs": -24.5,
+      "peak_dbfs": -4.93,
+      "predelay_ms": 10.5,
+      "duck_comp_db": 0.0
+    },
+    {
+      "cue_id": "cue_02_piano_solo_1_end",
+      "archetype": "bandstand_affirm",
+      "text": "Yeah, cookin now.",
+      "anchor_sec": 97.734,
+      "wav_start_sec": 97.58,
+      "wav_end_sec": 98.888,
+      "duration_sec": 1.307,
+      "onset_ms": 2.99,
+      "pcenter_ms": 153.7,
+      "preroll_ms": 153.7,
+      "voiced_median_hz_before": 98.53,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": -0.036,
+      "staged_lufs": -25.5,
+      "peak_dbfs": -6.95,
+      "predelay_ms": 9.2,
+      "duck_comp_db": 0.0
+    },
+    {
+      "cue_id": "cue_03_bass_feature_start",
+      "archetype": "bandstand_affirm",
+      "text": "Walk it.",
+      "anchor_sec": 159.552,
+      "wav_start_sec": 159.368,
+      "wav_end_sec": 160.052,
+      "duration_sec": 0.685,
+      "onset_ms": 15.96,
+      "pcenter_ms": 184.63,
+      "preroll_ms": 184.63,
+      "voiced_median_hz_before": 103.19,
+      "target_pitch_hz": 92.5,
+      "applied_shift_st": -0.72,
+      "staged_lufs": -25.5,
+      "peak_dbfs": -9.27,
+      "predelay_ms": 9.2,
+      "duck_comp_db": 0.0
+    }
+  ],
+  "audio_master_studio": {
+    "duration_sec": 246.253,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.23,
+    "rms_dbfs": -18.29,
+    "lufs_integrated": -16.0,
+    "crest_db": 17.06,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_instrumental": {
+    "duration_sec": 246.253,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.23,
+    "rms_dbfs": -18.29,
+    "lufs_integrated": -16.0,
+    "crest_db": 17.06,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_unplugged": {
+    "duration_sec": 246.253,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -19.09,
+    "lufs_integrated": -16.73,
+    "crest_db": 17.83,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "artifacts": {
+    "piano_midi": "002-fifty-second-street-checkout_piano.mid",
+    "quartet_midi": "002-fifty-second-street-checkout_quartet.mid",
+    "master_studio_mp3": "master_studio.mp3",
+    "master_instrumental_mp3": "master_instrumental.mp3",
+    "master_unplugged_mp3": "master_unplugged_trio.mp3"
+  }
+}

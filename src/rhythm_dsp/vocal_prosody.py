@@ -49,12 +49,12 @@ ARCHETYPE_PROFILES: dict[str, ArchetypeProfile] = {
         layback_mult=1.48,
         eta=0.45,
         max_shift_st=1.8,
-        mic_distance_cm=18.0,
-        target_lufs=-21.0,
-        pan_deg=-5.0,
-        predelay_ms=16.1,
-        room_send_db=-15.5,
-        duck_comp_db=-1.5,
+        mic_distance_cm=52.0,   # Off-mic across the bandstand (zero radio-announcer proximity boom!)
+        target_lufs=-24.5,
+        pan_deg=-18.0,          # Co-located over by the piano bench / bass stand
+        predelay_ms=10.5,
+        room_send_db=-7.0,
+        duck_comp_db=0.0,
         min_gap_ms=900.0,
     ),
     "midnight_aside_alto": ArchetypeProfile(
@@ -64,12 +64,12 @@ ARCHETYPE_PROFILES: dict[str, ArchetypeProfile] = {
         layback_mult=1.48,
         eta=0.45,
         max_shift_st=1.8,
-        mic_distance_cm=18.0,
-        target_lufs=-21.0,
-        pan_deg=-5.0,
-        predelay_ms=16.1,
-        room_send_db=-15.5,
-        duck_comp_db=-1.5,
+        mic_distance_cm=50.0,   # Off-mic room perspective
+        target_lufs=-24.5,
+        pan_deg=-16.0,
+        predelay_ms=10.5,
+        room_send_db=-7.0,
+        duck_comp_db=0.0,
         min_gap_ms=900.0,
     ),
     "bandstand_affirm": ArchetypeProfile(
@@ -79,11 +79,11 @@ ARCHETYPE_PROFILES: dict[str, ArchetypeProfile] = {
         layback_mult=0.42,
         eta=0.38,
         max_shift_st=1.4,
-        mic_distance_cm=35.0,
-        target_lufs=-22.0,
-        pan_deg=12.0,
-        predelay_ms=12.6,
-        room_send_db=-12.0,
+        mic_distance_cm=56.0,
+        target_lufs=-25.5,
+        pan_deg=18.0,           # Over by the bass / drum riser
+        predelay_ms=9.2,
+        room_send_db=-6.5,
         duck_comp_db=0.0,
         min_gap_ms=450.0,
     ),
@@ -487,14 +487,25 @@ def apply_ribbon_mic_eq(
         [[(1 + al2 * a_lin) / a0_2, (-2 * c2) / a0_2, (1 - al2 * a_lin) / a0_2, 1.0, (-2 * c2) / a0_2, (1 - al2 / a_lin) / a0_2]]
     )
 
-    # Stage 3: 7350 Hz 2nd-order Bessel LPF (Q = 1/sqrt(3) = 0.57735 -> -3.65 dB @ 6.5 kHz)
-    w3 = 2.0 * np.pi * 7350.0 / sr
+    # Stage 3: Off-axis ribbon high-frequency air absorption when speaking away from the mic (>35 cm)
+    cutoff_hz = 4350.0 if mic_distance_cm >= 38.0 else 7350.0
+    w3 = 2.0 * np.pi * cutoff_hz / sr
     c3, s3 = np.cos(w3), np.sin(w3)
     al3 = s3 / (2.0 * 0.57735027)
     a0_3 = 1.0 + al3
     sos3 = np.array(
         [[(1 - c3) / 2 / a0_3, (1 - c3) / a0_3, (1 - c3) / 2 / a0_3, 1.0, (-2 * c3) / a0_3, (1 - al3) / a0_3]]
     )
+
+    # Also raise HPF gently to 165 Hz when off-mic (>=38 cm) so chest boom drops away naturally over distance
+    if mic_distance_cm >= 38.0:
+        w1b = 2.0 * np.pi * 165.0 / sr
+        cb, sb = np.cos(w1b), np.sin(w1b)
+        alb = sb / (2.0 * 0.70710678)
+        a0_b = 1.0 + alb
+        sos1 = np.array(
+            [[(1 + cb) / 2 / a0_b, -(1 + cb) / a0_b, (1 + cb) / 2 / a0_b, 1.0, (-2 * cb) / a0_b, (1 - alb) / a0_b]]
+        )
 
     return sosfilt(np.vstack([sos1, sos2, sos3]), mono)
 

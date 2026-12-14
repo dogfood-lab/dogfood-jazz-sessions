@@ -18,6 +18,7 @@ from .mixer import (
     mix_quartet,
     write_wav_stereo,
 )
+from .nylon_guitar import GuitarNote, render_nylon_guitar
 from .salamander_piano import PianoNote, SalamanderGrandSampler, render_warm_pad
 from .upright_bass import BassNote, render_upright_bass
 from .vocal_prosody import JazzVocalSynthesizer, VocalCueReceipt, VocalCueSpec
@@ -32,12 +33,18 @@ __all__ = [
     "GM_KICK",
     "GM_RIDE_BELL",
     "GM_RIDE_PING",
+    "GuitarNote",
+    "JazzVocalSynthesizer",
     "PianoNote",
     "SalamanderGrandSampler",
     "StereoStem",
+    "VocalCueReceipt",
+    "VocalCueSpec",
     "analyze_stereo",
+    "apply_vocal_midrange_duck",
     "mix_quartet",
     "render_brushed_drums",
+    "render_nylon_guitar",
     "render_upright_bass",
     "render_warm_pad",
     "write_wav_stereo",

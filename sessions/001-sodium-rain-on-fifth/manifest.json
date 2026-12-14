@@ -150,10 +150,10 @@
       "voiced_median_hz_before": 169.27,
       "target_pitch_hz": 174.61,
       "applied_shift_st": 0.242,
-      "staged_lufs": -21.0,
-      "peak_dbfs": -6.95,
-      "predelay_ms": 16.1,
-      "duck_comp_db": -1.5
+      "staged_lufs": -24.5,
+      "peak_dbfs": -9.42,
+      "predelay_ms": 10.5,
+      "duck_comp_db": 0.0
     },
     {
       "cue_id": "cue_02_piano_solo_1_end",
@@ -169,9 +169,9 @@
       "voiced_median_hz_before": 93.9,
       "target_pitch_hz": 98.0,
       "applied_shift_st": 0.281,
-      "staged_lufs": -22.0,
-      "peak_dbfs": -8.47,
-      "predelay_ms": 12.6,
+      "staged_lufs": -25.5,
+      "peak_dbfs": -11.65,
+      "predelay_ms": 9.2,
       "duck_comp_db": 0.0
     },
     {
@@ -188,19 +188,19 @@
       "voiced_median_hz_before": 92.63,
       "target_pitch_hz": 98.0,
       "applied_shift_st": 0.439,
-      "staged_lufs": -21.0,
-      "peak_dbfs": -3.75,
-      "predelay_ms": 16.1,
-      "duck_comp_db": -1.5
+      "staged_lufs": -24.5,
+      "peak_dbfs": -5.65,
+      "predelay_ms": 10.5,
+      "duck_comp_db": 0.0
     }
   ],
   "audio_master_studio": {
     "duration_sec": 277.374,
     "sample_rate": 44100,
     "peak_dbfs": -1.26,
-    "rms_dbfs": -19.33,
-    "lufs_integrated": -17.09,
-    "crest_db": 18.07,
+    "rms_dbfs": -19.34,
+    "lufs_integrated": -17.1,
+    "crest_db": 18.08,
     "clipped_samples": 0,
     "dc_offset": 0.0
   },
