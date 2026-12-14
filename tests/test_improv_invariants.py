@@ -187,3 +187,29 @@ def test_ribbon_eq_and_sub400ms_vad_lufs_parity() -> None:
     assert abs(lufs_short - lufs_long) <= 0.5
     assert pk_s <= -0.99 and pk_l <= -0.99
 
+
+
+def test_character_roster_off_mic_vs_lead_vocalist_recipes() -> None:
+    """Verify persistent roster/characters.json recipes and MusicalVoiceDirective v1 export."""
+    from rhythm_dsp import load_character_roster, resolve_character_voice
+
+    by_id, _, ethos = load_character_roster()
+    assert "Jazz" in ethos
+    assert {"carbon-keys", "ray-wood", "clara-nylon", "celeste-ribbon", "julian-poet", "keith-breath"} <= set(by_id)
+
+    # Instrumental bandstand voices default to off-mic room perspective (>= 42 cm, 0 dB ducking)
+    for cid in ("carbon-keys", "ray-wood", "clara-nylon"):
+        rec = resolve_character_voice(cid)
+        assert rec.mic_mode == "off_mic_bandstand"
+        assert rec.mic_distance_cm >= 45.0
+        assert rec.duck_comp_db == 0.0
+
+    # Billed Featured Vocalists use deliberate close-ribbon in-the-mic recipes (<= 22 cm, gentle ducking)
+    for vid in ("celeste-ribbon", "julian-poet"):
+        vrec = resolve_character_voice(vid)
+        assert vrec.mic_mode == "in_the_mic_lead_vocalist"
+        assert vrec.mic_distance_cm <= 22.0
+        assert vrec.duck_comp_db < 0.0
+        mvd = vrec.to_musical_voice_directive(bpm=82.0, chord_symbol="Dm9")
+        assert mvd["schemaVersion"] == "musical-voice-directive/v1"
+        assert mvd["characterId"] == vid

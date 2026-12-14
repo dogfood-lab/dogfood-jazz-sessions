@@ -10,17 +10,17 @@
     "vocal_script": [
       [
         "intro",
-        "midnight_aside_alto",
+        "clara-nylon",
         "Salt air, and warm nylon."
       ],
       [
         "bass_feature_start",
-        "midnight_aside_alto",
+        "clara-nylon",
         "Softly on the low strings."
       ],
       [
         "head_out_start",
-        "midnight_aside_alto",
+        "clara-nylon",
         "Back to the shore."
       ]
     ]
@@ -148,7 +148,11 @@
       "staged_lufs": -24.5,
       "peak_dbfs": -7.92,
       "predelay_ms": 10.5,
-      "duck_comp_db": 0.0
+      "duck_comp_db": 0.0,
+      "character_id": "clara-nylon",
+      "character_name": "Clara",
+      "role": "Spanish Classical Nylon-String Guitarist & Acoustic Ensemble Voice",
+      "mic_mode": "off_mic_bandstand"
     },
     {
       "cue_id": "cue_02_bass_feature_start",
@@ -167,7 +171,11 @@
       "staged_lufs": -24.5,
       "peak_dbfs": -7.15,
       "predelay_ms": 10.5,
-      "duck_comp_db": 0.0
+      "duck_comp_db": 0.0,
+      "character_id": "clara-nylon",
+      "character_name": "Clara",
+      "role": "Spanish Classical Nylon-String Guitarist & Acoustic Ensemble Voice",
+      "mic_mode": "off_mic_bandstand"
     },
     {
       "cue_id": "cue_03_head_out_start",
@@ -186,7 +194,11 @@
       "staged_lufs": -24.5,
       "peak_dbfs": -8.23,
       "predelay_ms": 10.5,
-      "duck_comp_db": 0.0
+      "duck_comp_db": 0.0,
+      "character_id": "clara-nylon",
+      "character_name": "Clara",
+      "role": "Spanish Classical Nylon-String Guitarist & Acoustic Ensemble Voice",
+      "mic_mode": "off_mic_bandstand"
     }
   ],
   "audio_master_studio": {

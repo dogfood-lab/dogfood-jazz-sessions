@@ -5,8 +5,12 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Node / JS
+# Node / JS / Astro Site
 node_modules/
+site/.astro/
+site/dist/
+site/node_modules/
+.polyglot-cache.json
 
 # Scratch / temporary audio renders & local sample cache
 *.tmp.wav

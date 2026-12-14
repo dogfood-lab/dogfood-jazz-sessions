@@ -1,0 +1,157 @@
+name: Release
+
+# Publishes @dogfood-lab/dogfood-jazz-sessions via npm OIDC Trusted Publishing
+# with Sigstore provenance, SLSA build attestations, and an atomic draft-publish
+# GitHub Immutable Release whenever a v*.*.* tag is pushed or manually dispatched.
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to publish (e.g. v0.1.0). Required for manual runs.'
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      PUBLISH_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out release tag
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && ! [[ "${PUBLISH_TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid tag '${PUBLISH_TAG}' — expected vX.Y.Z (e.g. v0.1.0)."
+            exit 1
+          fi
+          git fetch --tags --force
+          git checkout "$PUBLISH_TAG"
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+          cache: npm
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+
+      - name: Install exact-pinned npm@11.5.1 in isolated OIDC sandbox
+        run: |
+          SANDBOX="$HOME/.npm-cli-sandbox"
+          mkdir -p "$SANDBOX"
+          pushd "$SANDBOX" >/dev/null
+          echo '{"name":"npm-cli-sandbox","version":"0.0.0","private":true}' > package.json
+          ok=0
+          for attempt in 1 2 3; do
+            if npm install --no-save --no-audit --no-fund --silent --ignore-scripts npm@11.5.1; then
+              ok=1
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 10)); fi
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::Failed to install npm@11.5.1 into OIDC sandbox."
+            exit 1
+          fi
+          popd >/dev/null
+          echo "$SANDBOX/node_modules/.bin" >> "$GITHUB_PATH"
+          "$SANDBOX/node_modules/.bin/npm" --version
+
+      - name: Verify tag matches package.json & pyproject.toml versions
+        run: |
+          TAG_VERSION="${PUBLISH_TAG#v}"
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          PY_VERSION=$(grep -E '^version\s*=' pyproject.toml | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
+          if [ "$PKG_VERSION" != "$TAG_VERSION" ] || [ "$PY_VERSION" != "$TAG_VERSION" ]; then
+            echo "::error::Version mismatch: tag=${TAG_VERSION}, package.json=${PKG_VERSION}, pyproject.toml=${PY_VERSION}"
+            exit 1
+          fi
+
+      - name: Run full Node & Python pre-publish verification
+        run: |
+          npm ci
+          npm run verify
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python numpy scipy pytest
+          PYTHONPATH=src .venv/bin/python -m pytest -q
+
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          TAG_VERSION="${PUBLISH_TAG#v}"
+          awk -v ver="${TAG_VERSION}" '
+            BEGIN { prefix = "## [" ver "]" }
+            index($0, prefix) == 1 { capture=1; print; next }
+            capture && index($0, "## [") == 1 { exit }
+            capture { print }
+          ' CHANGELOG.md > /tmp/release-notes.md
+          if [ ! -s /tmp/release-notes.md ]; then
+            echo "::error::No CHANGELOG.md section found for [${TAG_VERSION}]."
+            exit 1
+          fi
+
+      - name: Publish @dogfood-lab/dogfood-jazz-sessions to npm via OIDC
+        env:
+          NPM_CONFIG_PROVENANCE: true
+        run: |
+          PKG_NAME=$(node -p "require('./package.json').name")
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          if npm view "${PKG_NAME}@${PKG_VERSION}" version >/dev/null 2>&1; then
+            echo "::notice::${PKG_NAME}@${PKG_VERSION} already live on npm — skipping."
+          else
+            npm publish --access public --provenance
+          fi
+
+      - name: Pack tarball & compute SHA256SUMS
+        run: |
+          rm -rf /tmp/release-assets
+          mkdir -p /tmp/release-assets
+          npm pack --pack-destination /tmp/release-assets
+          (cd /tmp/release-assets && sha256sum *.tgz > SHA256SUMS)
+          cat /tmp/release-assets/SHA256SUMS
+
+      - name: Attest build provenance (Sigstore SLSA bundle)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.1.0
+        with:
+          subject-path: |
+            /tmp/release-assets/*.tgz
+            /tmp/release-assets/SHA256SUMS
+
+      - name: Create atomic GitHub Immutable Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IS_DRAFT="$(gh release view "${PUBLISH_TAG}" --json isDraft --jq .isDraft 2>/dev/null || echo "missing")"
+          if [ "${IS_DRAFT}" = "false" ]; then
+            echo "Published GitHub Release ${PUBLISH_TAG} already exists — skipping."
+            exit 0
+          fi
+          if [ "${IS_DRAFT}" = "missing" ]; then
+            gh release create "${PUBLISH_TAG}" \
+              --draft \
+              --title "dogfood-jazz-sessions ${PUBLISH_TAG}" \
+              --notes-file /tmp/release-notes.md \
+              --verify-tag
+          fi
+          gh release upload "${PUBLISH_TAG}" /tmp/release-assets/*.tgz /tmp/release-assets/SHA256SUMS --clobber
+          gh release edit "${PUBLISH_TAG}" --draft=false

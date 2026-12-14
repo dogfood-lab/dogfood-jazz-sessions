@@ -10,6 +10,12 @@ from .brushed_drums import (
     GM_RIDE_PING,
     render_brushed_drums,
 )
+from .characters import (
+    CharacterVoiceRecipe,
+    default_roster_path,
+    load_character_roster,
+    resolve_character_voice,
+)
 from .mixer import (
     AudioReport,
     StereoStem,
@@ -26,6 +32,7 @@ from .vocal_prosody import JazzVocalSynthesizer, VocalCueReceipt, VocalCueSpec
 __all__ = [
     "AudioReport",
     "BassNote",
+    "CharacterVoiceRecipe",
     "DrumHit",
     "GM_BRUSH_SWISH",
     "GM_BRUSH_TAP",
@@ -42,10 +49,13 @@ __all__ = [
     "VocalCueSpec",
     "analyze_stereo",
     "apply_vocal_midrange_duck",
+    "default_roster_path",
+    "load_character_roster",
     "mix_quartet",
     "render_brushed_drums",
     "render_nylon_guitar",
     "render_upright_bass",
     "render_warm_pad",
+    "resolve_character_voice",
     "write_wav_stereo",
 ]

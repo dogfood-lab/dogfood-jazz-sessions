@@ -1,0 +1,89 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { dirname, join, resolve } from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+import {
+  getCharacter,
+  getPackageVersion,
+  getSession,
+  listSessions,
+  loadCharacterRoster,
+  toMusicalVoiceDirective,
+} from "../src/index.mjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const CLI = join(ROOT, "bin", "dogfood-jazz.mjs");
+
+function runCli(args) {
+  return spawnSync(process.execPath, [CLI, ...args], {
+    cwd: ROOT,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+}
+
+test("character roster persists off-mic bandstand and deliberate in-the-mic vocalist recipes", () => {
+  const roster = loadCharacterRoster();
+  assert.equal(roster.schema_version, "dogfood-jazz-character-roster/v1");
+  assert.ok(roster.characters.length >= 6);
+
+  const carbon = getCharacter("carbon-keys");
+  assert.equal(carbon.mic_mode, "off_mic_bandstand");
+  assert.ok(carbon.acoustics.mic_distance_cm >= 45);
+  assert.equal(carbon.acoustics.duck_comp_db, 0);
+
+  const celeste = getCharacter("celeste-ribbon");
+  assert.equal(celeste.mic_mode, "in_the_mic_lead_vocalist");
+  assert.ok(celeste.acoustics.mic_distance_cm <= 22);
+  assert.ok(celeste.acoustics.duck_comp_db < 0);
+
+  // Legacy archetype alias backward compatibility
+  assert.equal(getCharacter("bandstand_affirm").id, "ray-wood");
+  assert.equal(getCharacter("midnight_aside_alto").id, "clara-nylon");
+
+  const directive = toMusicalVoiceDirective("celeste-ribbon", { bpm: 82, chord: "Dm9" });
+  assert.equal(directive.schemaVersion, "musical-voice-directive/v1");
+  assert.equal(directive.characterId, "celeste-ribbon");
+  assert.equal(directive.micMode, "in_the_mic_lead_vocalist");
+});
+
+test("published sessions expose all three 4+ minute studio masters with zero clipped samples", () => {
+  const sessions = listSessions();
+  assert.equal(sessions.length, 3);
+  for (const s of sessions) {
+    assert.ok(s.durationSec >= 240, `${s.slug} duration < 240s`);
+    assert.equal(s.clippedSamples, 0);
+    assert.ok(s.urls.masterStudioMp3.endsWith("/master_studio.mp3"));
+  }
+  assert.equal(getSession("001").title, "Sodium Rain on Fifth");
+  assert.equal(getSession("002").title, "Fifty-Second Street Checkout");
+  assert.equal(getSession("003").title, "Salt Air & Nylon");
+});
+
+test("shipped CLI binary satisfies --version, --help, JSON commands, and structured exit code 2 on bad args", () => {
+  const ver = runCli(["--version"]);
+  assert.equal(ver.status, 0);
+  assert.equal(ver.stdout.trim(), getPackageVersion());
+
+  const chars = runCli(["characters", "--json"]);
+  assert.equal(chars.status, 0);
+  const parsedChars = JSON.parse(chars.stdout);
+  assert.ok(parsedChars.characters.some((c) => c.id === "celeste-ribbon"));
+
+  const sess = runCli(["sessions", "--json"]);
+  assert.equal(sess.status, 0);
+  assert.equal(JSON.parse(sess.stdout).length, 3);
+
+  const showChar = runCli(["show", "ray-wood", "--json"]);
+  assert.equal(showChar.status, 0);
+  assert.equal(JSON.parse(showChar.stdout).name, "Ray");
+
+  const bad = runCli(["unknown-subcommand", "--json"]);
+  assert.equal(bad.status, 2);
+  const errObj = JSON.parse(bad.stderr);
+  assert.equal(errObj.code, "UNKNOWN_COMMAND");
+  assert.equal(typeof errObj.hint, "string");
+  assert.equal(errObj.retryable, false);
+});

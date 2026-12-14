@@ -1,0 +1,68 @@
+{
+  "name": "@dogfood-lab/dogfood-jazz-sessions",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Full-length algorithmic jazz compositions, acoustic rhythm-section DSP, and pocket-locked vocal character prosody.",
+  "license": "MIT",
+  "author": "mcp-tool-shop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dogfood-lab/dogfood-jazz-sessions.git"
+  },
+  "homepage": "https://dogfood-lab.github.io/dogfood-jazz-sessions/",
+  "bugs": {
+    "url": "https://github.com/dogfood-lab/dogfood-jazz-sessions/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "dogfood-jazz": "bin/dogfood-jazz.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "files": [
+    "bin/dogfood-jazz.mjs",
+    "src/index.mjs",
+    "src/index.d.ts",
+    "roster/characters.json",
+    "sessions/001-sodium-rain-on-fifth/manifest.json",
+    "sessions/001-sodium-rain-on-fifth/README.md",
+    "sessions/001-sodium-rain-on-fifth/001-sodium-rain-on-fifth_piano.mid",
+    "sessions/001-sodium-rain-on-fifth/001-sodium-rain-on-fifth_quartet.mid",
+    "sessions/002-fifty-second-street-checkout/manifest.json",
+    "sessions/002-fifty-second-street-checkout/README.md",
+    "sessions/002-fifty-second-street-checkout/002-fifty-second-street-checkout_piano.mid",
+    "sessions/002-fifty-second-street-checkout/002-fifty-second-street-checkout_quartet.mid",
+    "sessions/003-salt-air-and-nylon/manifest.json",
+    "sessions/003-salt-air-and-nylon/README.md",
+    "sessions/003-salt-air-and-nylon/003-salt-air-and-nylon_piano.mid",
+    "sessions/003-salt-air-and-nylon/003-salt-air-and-nylon_quartet.mid",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "test": "node --test tests/node-cli.test.mjs",
+    "pack:check": "npm pack --dry-run",
+    "verify": "node --test tests/node-cli.test.mjs"
+  },
+  "keywords": [
+    "jazz",
+    "algorithmic-composition",
+    "music-dsp",
+    "midi",
+    "prosody",
+    "ai-jam-sessions",
+    "voice-soundboard"
+  ]
+}

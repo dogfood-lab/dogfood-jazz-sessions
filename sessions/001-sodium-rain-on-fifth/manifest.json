@@ -10,22 +10,22 @@
     "vocal_script": [
       [
         "intro",
-        "midnight_aside_alto",
+        "clara-nylon",
         "Easy now, take your time."
       ],
       [
         "piano_solo_1_end",
-        "bandstand_affirm",
+        "ray-wood",
         "Yeah."
       ],
       [
         "bass_feature_start",
-        "midnight_aside",
+        "carbon-keys",
         "Let that bass walk."
       ],
       [
         "head_out_start",
-        "midnight_aside_alto",
+        "clara-nylon",
         "Right there, bring it home."
       ]
     ]
@@ -153,7 +153,11 @@
       "staged_lufs": -24.5,
       "peak_dbfs": -9.42,
       "predelay_ms": 10.5,
-      "duck_comp_db": 0.0
+      "duck_comp_db": 0.0,
+      "character_id": "clara-nylon",
+      "character_name": "Clara",
+      "role": "Spanish Classical Nylon-String Guitarist & Acoustic Ensemble Voice",
+      "mic_mode": "off_mic_bandstand"
     },
     {
       "cue_id": "cue_02_piano_solo_1_end",
@@ -172,7 +176,11 @@
       "staged_lufs": -25.5,
       "peak_dbfs": -11.65,
       "predelay_ms": 9.2,
-      "duck_comp_db": 0.0
+      "duck_comp_db": 0.0,
+      "character_id": "ray-wood",
+      "character_name": "Ray",
+      "role": "Upright Double Bassist",
+      "mic_mode": "off_mic_bandstand"
     },
     {
       "cue_id": "cue_03_bass_feature_start",
@@ -191,7 +199,11 @@
       "staged_lufs": -24.5,
       "peak_dbfs": -5.65,
       "predelay_ms": 10.5,
-      "duck_comp_db": 0.0
+      "duck_comp_db": 0.0,
+      "character_id": "carbon-keys",
+      "character_name": "Carbon",
+      "role": "Bandleader \u00b7 Concert Grand Piano & Midnight Synth Halo",
+      "mic_mode": "off_mic_bandstand"
     }
   ],
   "audio_master_studio": {
