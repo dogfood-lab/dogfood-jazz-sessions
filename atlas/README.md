@@ -1,14 +1,14 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2026-12-14 from commit 1afccf7 by Atlas 1.29.0.
+Mapped at 2026-12-14 from commit 075a76e by Atlas 1.29.0.
 
 ## What this is
 
 9 parts, mostly Python (22 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-14 (213e060)
+## What changed since 2026-12-14 (1afccf7)
 
-Nothing structural changed since 2026-12-14; 2 files changed content.
+Nothing structural changed since 2026-12-14; 1 file changed content.
 
 ## What comes in
 
