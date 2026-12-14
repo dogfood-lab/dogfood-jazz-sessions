@@ -16,6 +16,7 @@ from .characters import (
     load_character_roster,
     resolve_character_voice,
 )
+from .hammond_b3 import apply_leslie_122_chorale, render_hammond_b3
 from .mixer import (
     AudioReport,
     StereoStem,
@@ -48,11 +49,13 @@ __all__ = [
     "VocalCueReceipt",
     "VocalCueSpec",
     "analyze_stereo",
+    "apply_leslie_122_chorale",
     "apply_vocal_midrange_duck",
     "default_roster_path",
     "load_character_roster",
     "mix_quartet",
     "render_brushed_drums",
+    "render_hammond_b3",
     "render_nylon_guitar",
     "render_upright_bass",
     "render_warm_pad",

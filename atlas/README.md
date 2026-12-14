@@ -1,14 +1,18 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2026-12-14 from commit 075a76e by Atlas 1.29.0.
+Mapped at 2026-12-14 from commit e5c76b2 by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly Python (22 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
+9 parts, mostly Python (23 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-14 (1afccf7)
+## What changed since 2026-12-14 (075a76e)
 
-Nothing structural changed since 2026-12-14; 1 file changed content.
+- sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_piano.mid is now read by sessions/004-old-soul-new-orleans/manifest.json.
+- sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_quartet.mid is now read by sessions/004-old-soul-new-orleans/manifest.json.
+- sessions/004-old-soul-new-orleans/master_instrumental.mp3 is now read by sessions/004-old-soul-new-orleans/manifest.json.
+- And 2 more new writers and readers of places.
+- 10 files added and 25 changed content, across 7 parts.
 
 ## What comes in
 
@@ -21,7 +25,7 @@ Nothing structural changed since 2026-12-14; 1 file changed content.
 ## What happens through CI
 
 1. The workflow runs tests/node-cli.test.mjs and tests/ in tests.
-2. That reaches src (21 files).
+2. That reaches src (22 files).
 
 ## Who reads the results
 
@@ -79,7 +83,7 @@ Read those in order to follow one run of dogfood-jazz end to end. This path foll
 ## What this map cannot see
 
 - 1 read uses a path built at run time and is not named here.
-- 7 writes and 6 reads go to a path their caller passes, not to this repository.
+- 7 writes and 7 reads go to a path their caller passes, not to this repository.
 - 1 command is built at run time and not followed.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 

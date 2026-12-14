@@ -11,7 +11,7 @@ class JazzPreset:
 
     preset_id: str
     title: str
-    style: str  # 'modal_ballad' | 'bebop_swing' | 'euclidean_bossa'
+    style: str  # 'modal_ballad' | 'bebop_swing' | 'euclidean_bossa' | 'gospel_ballad'
     key_label: str
     progression: tuple[str, ...]  # Bar-by-bar chord symbols for ONE chorus
     choruses: int
@@ -77,5 +77,21 @@ PRESETS: dict[str, JazzPreset] = {
         motif_recall_prob=0.45,
         rest_density=0.35,
         seed=20261214,
+    ),
+    "gospel_ballad": JazzPreset(
+        preset_id="gospel_ballad",
+        title="Crescent City After-Hours Gospel-Blues Ballad",
+        style="gospel_ballad",
+        key_label="F Major / D Minor",
+        progression=("Fmaj9", "A7alt", "Dm9", "F13", "Bb13", "Bbm6", "Fmaj9", "C13"),
+        choruses=2,
+        bpm=72.0,
+        swing_scale=0.86,
+        solo_delay_ms=26.0,
+        tau=0.74,
+        enclosure_prob=0.28,
+        motif_recall_prob=0.52,
+        rest_density=0.43,
+        seed=19580218,
     ),
 }

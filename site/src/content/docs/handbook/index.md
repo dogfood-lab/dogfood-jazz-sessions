@@ -21,15 +21,15 @@ Random chord-scale walks and raw, onset-aligned TTS interjections break the jazz
 
 | Pillar | Implementation | Verified Guarantee |
 | :--- | :--- | :--- |
-| **5-Layer Improv & Arrangement Engine** | `src/jazz_improv/` (zero external runtime deps) | Bit-exact `mulberry32` parity between Python & Node; `100%` strong-beat consonance (`0` sustained avoid notes across `810` solo notes); `27/27` `pytest` checks in `~1.05 s` |
-| **Acoustic Quartet & Nylon DSP** | `src/rhythm_dsp/` (`44.1 kHz` stereo, 16-bit TPDF dither) | 16-layer Yamaha C5 Salamander Concert Grand + Velvet Midnight Pad, Karplus-Strong upright bass, Fletcher-Rossing bridge-force Spanish nylon guitar, FM-bronze ribbon brushes, `336 m³` geometric pre-delay room (`0` clipped samples) |
-| **Bandstand & Vocalist Character Roster** | `roster/characters.json` + `characters.py` + `vocal_prosody.py` | Six persistent named characters (**Carbon**, **Ray**, **Clara**, **Celeste**, **Julian**, **Keith**) with saved Kokoro blends, P-center/TD-PSOLA harmonic centering, off-mic vs. deliberate in-the-mic ribbon recipes, and `MusicalVoiceDirective` v1 export |
+| **5-Layer Improv & Arrangement Engine** | `src/jazz_improv/` (zero external runtime deps) | Bit-exact `mulberry32` parity between Python & Node; `100%` strong-beat consonance (`0` sustained avoid notes across `969` solo notes); `34/34` `pytest` checks |
+| **Acoustic Quartet, B3 Chorale & Nylon DSP** | `src/rhythm_dsp/` (`44.1 kHz` stereo, 16-bit TPDF dither) | 16-layer Yamaha C5 Salamander Concert Grand + Velvet Midnight Pad, legato tonewheel Hammond B3 + Leslie 122 Chorale, Karplus-Strong upright bass, Fletcher-Rossing bridge-force Spanish nylon guitar, FM-bronze ribbon brushes, `336 m³` geometric pre-delay room (`0` clipped samples) |
+| **Bandstand & Vocalist Character Roster** | `roster/characters.json` + `characters.py` + `vocal_prosody.py` | Seven persistent named characters (**Carbon**, **Ray**, **Clara**, **Celeste**, **Julian**, **Otis**, **Keith**) with saved Kokoro blends, P-center/TD-PSOLA harmonic centering, off-mic vs. deliberate in-the-mic ribbon recipes, and `MusicalVoiceDirective` v1 export |
 | **Node `>= 22` CLI & ESM Package** | `bin/dogfood-jazz.mjs` + `src/index.mjs` (`@dogfood-lab/dogfood-jazz-sessions`) | Zero-dependency inspection of sessions, character voice recipes, `MusicalVoiceDirective` v1 payloads, and structured Python renderer orchestration |
 
 ## Where to go next
 
 - **[Getting Started](../getting-started/):** Inspect the sessions and saved voice characters with the Node CLI, or set up the Python 3.12 DSP environment to render `44.1 kHz` WAV/MP3 studio masters locally.
-- **[The Inaugural Studio Slate (`001`–`003`)](../album-sessions/):** Movement-by-movement liner notes, harmonic forms, seeds, and audio telemetry for *"Sodium Rain on Fifth"*, *"Fifty-Second Street Checkout"*, and *"Salt Air & Nylon"*.
+- **[The Studio Slate (`001`–`004`)](../album-sessions/):** Movement-by-movement liner notes, harmonic forms, seeds, and audio telemetry for *"Sodium Rain on Fifth"*, *"Fifty-Second Street Checkout"*, *"Salt Air & Nylon"*, and *"Old Soul, New Orleans"*.
 - **[Bandstand & Vocalist Character Roster](../character-voices/):** Saved settings recipes for off-mic bandstand musicians versus deliberate in-the-mic Featured Vocalists—and how to bend or invent new characters in future sessions.
 - **[5-Layer Mathematical Improv & Acoustic DSP](../architecture/):** Deep dive into the music theory, dynamic programming, string acoustics, and 4-pillar `MusicalVoiceDirective` v1 math.
 - **[CLI & Programmatic Reference](../reference/):** Exact flags, exit codes, ESM TypeScript signatures, and JSON manifest schemas.

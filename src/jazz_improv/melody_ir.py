@@ -209,7 +209,7 @@ def _build_phrase_rhythm_grid(
         rem = end - cur
         in_bar = cur % 4.0
         # Final sustained note of the phrase (>= 1.0 beat on ballad for longmod_abs swell!)
-        if rem <= (1.75 if style == "modal_ballad" else 1.25):
+        if rem <= (1.75 if style in ("modal_ballad", "gospel_ballad") else 1.25):
             slots.append((cur, rem))
             break
 
@@ -222,6 +222,14 @@ def _build_phrase_rhythm_grid(
                 dur = 1.0
             else:
                 dur = rng.weighted_choice((0.5, 1.0, 1.5), (0.52, 0.32, 0.16))
+        elif style == "gospel_ballad":
+            # 72 BPM Crescent City gospel-blues phrasing: singing sustained tones + 12/8 swung pickups
+            if in_bar in (0.0, 2.0) and rem >= 2.0 and rng.random() < 0.48:
+                dur = rng.choice((1.0, 1.5, 2.0)) if rem >= 2.5 else rng.choice((1.0, 1.5))
+            elif in_bar in (0.5, 1.5, 2.5, 3.5) and rem >= 1.5 and rng.random() < 0.38:
+                dur = 1.0
+            else:
+                dur = rng.weighted_choice((0.5, 1.0, 1.5), (0.46, 0.34, 0.20))
         elif style == "euclidean_bossa":
             if in_bar in (0.5, 1.5, 2.5, 3.5) and rem >= 1.5 and rng.random() < 0.42:
                 dur = 1.0
@@ -256,6 +264,8 @@ def generate_solo_melody(
     if p_min is None or p_max is None:
         if style == "euclidean_bossa":
             p_min, p_max = 57, 79   # A3..G5 nylon-guitar sweet spot
+        elif style == "gospel_ballad":
+            p_min, p_max = 60, 84   # C4..C6 warm Crescent City gospel piano register
         elif style == "modal_ballad":
             p_min, p_max = 62, 84   # D4..C6 singing ballad piano register
         else:
@@ -270,7 +280,12 @@ def generate_solo_melody(
     p_prev2: int | None = None
     p_prev1: int = cursor
 
-    fo_cont_prob = {"modal_ballad": 0.60, "bebop_swing": 0.65, "euclidean_bossa": 0.62}.get(style, 0.62)
+    fo_cont_prob = {
+        "modal_ballad": 0.60,
+        "gospel_ballad": 0.64,
+        "bebop_swing": 0.65,
+        "euclidean_bossa": 0.62,
+    }.get(style, 0.62)
 
     for phrase in phrases:
         slots = _build_phrase_rhythm_grid(phrase, style, rng)

@@ -24,6 +24,7 @@ Each piece is named and scored around a narrative theme prior to composition, st
 | [`001`](sessions/001-sodium-rain-on-fifth/) | ***Sodium Rain on Fifth*** | Carbon (Antigravity) · `mcp-tool-shop` | D Dorian (`Dm9 -> Em7 -> Fmaj7#11 -> G13`) | `82 BPM` | `4m 37s` | `-17.10 LUFS` · `18.08 dB` crest · `0` clips |
 | [`002`](sessions/002-fifty-second-street-checkout/) | ***Fifty-Second Street Checkout*** | Carbon (Antigravity) · `mcp-tool-shop` | F Major (`Gm7 -> C13 -> Fmaj7 -> D7alt`) | `132 BPM` | `4m 06s` | `-16.00 LUFS` · `17.06 dB` crest · `0` clips |
 | [`003`](sessions/003-salt-air-and-nylon/) | ***Salt Air &amp; Nylon*** | Carbon (Antigravity) · `mcp-tool-shop` | A Minor (`Am9 -> Dm9 -> G13 -> Cmaj7 -> Fmaj7 -> Bm7b5 -> E7alt -> Am9`) | `108 BPM` | `4m 07s` | `-17.38 LUFS` · `18.34 dB` crest · `0` clips |
+| [`004`](sessions/004-old-soul-new-orleans/) | ***Old Soul, New Orleans*** | Carbon (Antigravity) · `mcp-tool-shop` | F Major / D Minor Gospel-Soul (`Fmaj9 -> A7alt -> Dm9 -> F13 -> Bb13 -> Bbm6 -> Fmaj9 -> C13`) | `72 BPM` | `4m 46s` | `-17.55 LUFS` · `18.35 dB` crest · `0` clips |
 
 *(Early 75-second prototype A/B study archived in [`sessions/001-late-night-modal-ballad/`](sessions/001-late-night-modal-ballad/).)*
 
@@ -38,21 +39,22 @@ Instrumentalists murmur **off-mic from their chairs across the room** by default
 | `clara-nylon` | **Clara** · Spanish Classical Nylon Guitarist | `off_mic_bandstand` | `50 cm @ -16°` · `-12.2 dB` direct · `0.62` room | `68% af_nicole + 32% af_heart` |
 | `celeste-ribbon` | **Celeste** · Featured Jazz Alto Vocalist | `in_the_mic_lead_vocalist` | `16.5 cm @ 0°` · `-1.8 dB` direct · `-1.8 dB` duck | `58% af_heart + 42% af_nicole` |
 | `julian-poet` | **Julian** · Featured Spoken-Word / Beat Poet | `in_the_mic_lead_vocalist` | `20.0 cm @ -3°` · `-2.0 dB` direct · `-2.0 dB` duck | `60% am_michael + 40% bm_george` |
+| `otis-crescent` | **Otis** · Featured Crescent City Soul Baritone | `in_the_mic_lead_vocalist` | `22.0 cm @ -4°` · `-5.6 dB` direct · `0.44` room · `-1.3 dB` duck | `78% am_onyx + 22% bm_fable` |
 | `keith-breath` | **Keith** · Pianist Root/Fifth Tonal Breath | `off_mic_bandstand` | `42 cm @ -22°` · `-13.5 dB` direct · strict `1/5` | `100% am_onyx` |
 
 ## Architecture
 
 1. **Zero-Dependency 5-Layer Improv &amp; 7-Section Arrangement Engine (`src/jazz_improv/`):**
-   - **Layer 1 — Harmonic Geometry &amp; Viterbi Voice-Leading:** Mark Levine $\mathbb{Z}_{12}$ chord-scales, crossing-free $L_1$ Viterbi solver (*So What* / Tyner quartals, Bill Evans Type A/B rootless glides, `100%` $\le 4$-fret playable monotonic 6-string guitar grips), and metric-hierarchy walking/ballad bass.
-   - **Layer 2 — Melodic Syntax:** Strong-beat target lookahead (`100%` strong-beat consonance, `0` sustained avoid notes), scale-aware Parker enclosures, and Schellenberg two-factor Implication-Realization contour with Frieler-Zaddach `30%` tessitura boundaries.
+   - **Layer 1 — Harmonic Geometry &amp; Viterbi Voice-Leading:** Mark Levine $\mathbb{Z}_{12}$ chord-scales (including minor-plagal `m6` Melodic Minor and `maj9`), crossing-free $L_1$ Viterbi solver (*So What* / Tyner quartals, Bill Evans Type A/B rootless glides, Crescent City `Bb13 -> Bbm6 -> Fmaj9` chromatic inner-voice church glides, `100%` $\le 4$-fret playable monotonic 6-string guitar grips), and metric-hierarchy walking/ballad/slow-drag `12/8` bass.
+   - **Layer 2 — Melodic Syntax:** Strong-beat target lookahead (`100%` strong-beat consonance, `0` sustained avoid notes), scale-aware Parker enclosures, Allen Toussaint / Ellis Marsalis `52 ms` chromatic gospel slip-note &amp; upper-sixth bell ornamentation, and Schellenberg two-factor Implication-Realization contour with Frieler-Zaddach `30%` tessitura boundaries.
    - **Layer 3 — Motif Memory:** Chord-scale-relative linear $O(N)$ Factor Oracle (IRCAM OMax / Somax2) seeded by the song's thematic Head so solos recall and develop recognizable hooks across choruses.
    - **Layer 4 — Rhythm Geometry &amp; Breathing:** Rotated Björklund Euclidean claves ($E(3,8)$ tresillo, 3rd-onset rotated $E(5,16)$ `(3,3,4,3,3)` bossa clave) and WJD phrase/rest envelopes.
    - **Layer 5 — Expressive Microtiming &amp; Dynamics:** KTH tempo-dependent swing grid, laid-back soloist downbeat delay, and Abeßer/Frieler Bayesian dynamic accents.
    - Bit-exact `mulberry32` PRNG parity with `@mcptoolshop/ai-jam-sessions` + zero-dependency 480 PPQN SMF Format-1 `.mid` encoder.
 2. **Acoustic Ensemble &amp; 3D Club Stage Renderer (`src/rhythm_dsp/`):**
-   - **16-Velocity-Layer Salamander Concert Grand, Spanish Cedar Nylon Guitar &amp; Velvet Midnight Pad:** Local Yamaha C5 SFZ sampler (CC-BY 3.0) paired with our warm stereo `piano+synth` midnight pad halo, plus a physical Fletcher-Rossing bridge-force plucked Spanish classical nylon-string guitar (`nylon_guitar.py`).
+   - **16-Velocity-Layer Salamander Concert Grand, Tonewheel Hammond B3 Chorale, Spanish Cedar Nylon Guitar &amp; Velvet Midnight Pad:** Local Yamaha C5 SFZ sampler (CC-BY 3.0) paired with our warm stereo `piano+synth` midnight pad halo, a legato tonewheel Hammond B3 (`88 8310 000`) through an `800 Hz` Dual-Rotor Leslie 122 on *Chorale* (`hammond_b3.py`), and a physical Fletcher-Rossing bridge-force plucked Spanish classical nylon-string guitar (`nylon_guitar.py`).
    - **Pizzicato Upright Double Bass:** Fractional-delay Karplus-Strong waveguide string + Helmholtz/spruce body resonances (`68 Hz` / `195 Hz`), featured both in walking accompaniment and a dedicated 16–24 bar thumb-position **Upright Bass Feature Solo**.
-   - **Brushed Jazz Drum Kit:** Vintage ribbon-mic circular brushed snare stir + taps, dark FM-bronze ride cymbal *spang-a-lang*, 2 &amp; 4 hi-hat chick, feathered 18" bop kick.
+   - **Brushed Jazz Drum Kit:** Vintage ribbon-mic circular brushed snare stir + taps, dark FM-bronze ride cymbal *spang-a-lang*, Crescent City **Big-Four** (`1, 2&, 4`) second-line ballad heartbeat, 2 &amp; 4 hi-hat chick, feathered 18" bop kick.
    - **Kokoro-82M Vocal Character Prosody Lane (`characters.py`, `vocal_prosody.py`):** CPU-only local Kokoro-82M synthesis conditioned through **4-step Acoustic P-Center Pre-Roll**, **Void-MLU Zero-Collision Scheduling**, **YIN + TD-PSOLA Formant-Preserving Harmonic Pitch Centering**, **3-Biquad Figure-8 Ribbon-Mic &amp; Off-Mic Room EQ**, and **Sub-400 ms Active-Speech VAD LUFS Staging**.
    - **3D Geometric Pre-Delay Club Mixer (`mixer.py`):** 336 m³ wood-paneled room (`RT60 = 0.78 s`, `180 Hz` return HPF) with stage-depth pre-delays (`16.1 ms` front ribbon vocalist, `12.6 ms` bass, `10.5 ms` / `9.2 ms` off-mic bandstand chairs, `9.1 ms` piano/guitar/pad, `7.8 ms` drums).
 

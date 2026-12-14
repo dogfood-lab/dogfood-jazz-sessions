@@ -107,7 +107,7 @@
               "line": 215
             }
           ],
-          "hash": "c921799e114e956b2298c653c31d4fe7d3a66761f331f9761a4d066f47e36cea",
+          "hash": "3ce4d106aa29a5fee5bfc7932ba82af08ef2eb389eb13d2f414f65284bd28460",
           "importsFiles": [
             "src/index.mjs"
           ],
@@ -215,7 +215,7 @@
           "path": "AGENTS.md"
         },
         {
-          "hash": "4a24573e9fe087827263964df120048de026830b994bedb9e6c45263b2ae4eb6",
+          "hash": "e8fc22d9e7ba15a9907bda9acb5308a280ce50cbdbd6460c9dd32f1936769284",
           "path": "CHANGELOG.md"
         },
         {
@@ -223,7 +223,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "63117329d0bf1834e4c80482e82cdc8ce44d25fca2e00c0f3450010f7fcb425a",
+          "hash": "71462a922466c5dbda596526d7329b42aeee4bf61d4aca42b8861bede279092d",
           "path": "README.md"
         },
         {
@@ -243,7 +243,7 @@
           "path": "package-lock.json"
         },
         {
-          "hash": "592fa11866c2daff9c02c42a7a92be175a88f2129ab8f19462e486898c7b156c",
+          "hash": "f5c2fc83fec77e40fbeda796dee8637e0dc720151d91c24def1069a2d9e47003",
           "path": "package.json"
         },
         {
@@ -270,7 +270,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "b8caabb51934eba641d2bc028b008fd0eae1f177877bbd09b16dd5244cc52395",
+          "hash": "f39816ded65857b22662661bc746094b423cff5488ac2c1514ee5ce0ddce75fd",
           "path": "roster/characters.json"
         }
       ],
@@ -443,6 +443,42 @@
         {
           "hash": "768f6a8ebd68729b0cae614e284fbdb637a0d1c4c4786854aaa2df1279bd12e9",
           "path": "sessions/003-salt-air-and-nylon/spectrogram.png"
+        },
+        {
+          "hash": "9fc1e8b1431978274b1b1fc1d970edb7ca8800f0dffd564e6afa952ffe829d26",
+          "path": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_piano.mid"
+        },
+        {
+          "hash": "7b5ce26b7c3ce3b75d0170654c061f4cd1f04c31cb649344e87f2b2ea545c4f4",
+          "path": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_quartet.mid"
+        },
+        {
+          "hash": "eaabebbe9911b199ad2108e9ff5db897983a03786e252162e3470b0586491f53",
+          "path": "sessions/004-old-soul-new-orleans/README.md"
+        },
+        {
+          "hash": "b57faa278f322a6f016982cb89761832881c7c1bf3a0a9fbc6b7d22d5d69e113",
+          "path": "sessions/004-old-soul-new-orleans/manifest.json"
+        },
+        {
+          "hash": "a8589861028ac41e2af74f763828586380df9636866a2ab5dc0953f215dcf3eb",
+          "path": "sessions/004-old-soul-new-orleans/master_instrumental.mp3"
+        },
+        {
+          "hash": "ab840eb31c3eb00af32e4018eae8fc80c2a9d5c6c32a488fb1847eb0bb7be8c3",
+          "path": "sessions/004-old-soul-new-orleans/master_studio.mp3"
+        },
+        {
+          "hash": "05daf85f1e25f386c0f937bad98b167d8d7eca9e93a02ffce1649b518feece6f",
+          "path": "sessions/004-old-soul-new-orleans/master_unplugged_trio.mp3"
+        },
+        {
+          "hash": "534c6dffb1fbb2c42c8117b86e6e2c591fb389d6a739d178cd28a3330c108ddf",
+          "path": "sessions/004-old-soul-new-orleans/piano_roll.svg"
+        },
+        {
+          "hash": "41f241f1c27ca13d74c8367a455aa2fa2c23fad15a9c84498ed1016ea9817f4c",
+          "path": "sessions/004-old-soul-new-orleans/spectrogram.png"
         }
       ],
       "globs": [
@@ -573,27 +609,27 @@
           "path": "site/src/content.config.ts"
         },
         {
-          "hash": "8a95f60fa0e6f05f211366448d8c9f8c644834630ef8891301d09a6e976c10cf",
+          "hash": "0033c2511b28b749023d270cedbbb11268ad6ec263cdf1e8fdf6a8f84f71a911",
           "path": "site/src/content/docs/handbook/album-sessions.md"
         },
         {
-          "hash": "b823f2e5a22785489090046a7e0d971cc89ead732b9887c5e3e2cdb9198e2516",
+          "hash": "56e98f09bdf0ae44ed5599055cbe15eda1323d87417f544407db6f76bc8f9ae8",
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
-          "hash": "bfc8deca7c7f5b674198530f6fe816bc676511257f72337683bb1103ec64c036",
+          "hash": "366557f046e5a659ed7c991fa5ebe8dd29b06da6c013ed0157896c4184accb8d",
           "path": "site/src/content/docs/handbook/character-voices.md"
         },
         {
-          "hash": "a9e4e7205573210b268f7cdc26c94d4fb1f220ec8e8f1dbca6619d53a2eec7aa",
+          "hash": "8835a0d14262205cb9845d3c3277866245b216e21cf98c2ee29f111975e8d476",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "976d47e7a15ac8aaeaa76b199475f6792cff10d866b139e04eea1ee74adbd736",
+          "hash": "9f50b865cfd6fa2f9ccb3314f7df1870a0b251a20c923b4474565216e1230536",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
-          "hash": "27cdbf6986e181b1d447943efb8ccfe36b76680f9266a6417fffe576fd92f531",
+          "hash": "04ef9a664fb5852214969212e10542c0b2a31b59fbca2bcca08f6b23dec96a91",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
@@ -706,7 +742,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "fd70d959a7100c79f0e0836300faa2b17db6e2eb1dab4f02bd08b7574935bc9c",
+          "hash": "14848c33620391c6223dd2e97e27e1da39ca63885a8b03b5cffd5751097f1091",
           "importNames": [
             {
               "form": "import",
@@ -773,14 +809,14 @@
             {
               "in": "main",
               "kind": "except",
-              "line": 474
+              "line": 496
             },
             {
               "kind": "raise",
-              "line": 490
+              "line": 512
             }
           ],
-          "hash": "8dc3a9005da5e91b940aa4fa17c005c369c56c0bb3a285501f7ed5f83b8783a5",
+          "hash": "4d096d2a4b253a44ce8c2e573c11d3ef6d7e1ffea7ae85fdb33ff6a90e78328e",
           "importsFiles": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/__init__.py"
@@ -819,15 +855,15 @@
             {
               "in": "getSession",
               "kind": "throw",
-              "line": 181
+              "line": 186
             },
             {
               "in": "getSession",
               "kind": "throw",
-              "line": 198
+              "line": 203
             }
           ],
-          "hash": "03fac92176b43d0ecd1eb0b0b5eb3fdc2fb02c24a22cb728adbfc84922cf419e",
+          "hash": "0c028c16723f3eba05f59b2f79ec08abc67c7d91bcdd81f99eb7c6b98d174b17",
           "path": "src/index.mjs"
         },
         {
@@ -851,7 +887,7 @@
           "exports": [
             "compose_full_arrangement"
           ],
-          "hash": "bc5ced4234064bd473887d43dcf5012a6636e2b7b25f8621d59ae45e48dd9bcd",
+          "hash": "edf94f00e07017e44e34fc93e52fbe3677a984bb0176c374c236bb3258b88f26",
           "importsFiles": [
             "src/jazz_improv/factor_oracle.py",
             "src/jazz_improv/harmony_viterbi.py",
@@ -898,6 +934,7 @@
             "generate_bass_line",
             "generate_bebop_rootless_candidates",
             "generate_bossa_guitar_candidates",
+            "generate_gospel_soul_candidates",
             "generate_modal_quartal_candidates",
             "is_playable_guitar_voicing",
             "l1_voice_leading",
@@ -908,20 +945,20 @@
             {
               "in": "parse_chord",
               "kind": "raise",
-              "line": 184
+              "line": 202
             },
             {
               "in": "l1_voice_leading",
               "kind": "raise",
-              "line": 400
+              "line": 486
             },
             {
               "in": "solve_viterbi_voicings",
               "kind": "raise",
-              "line": 438
+              "line": 529
             }
           ],
-          "hash": "d660f8c23300136bd10bb8e150d89627131215de4cf9349d0423b19c8deb8969",
+          "hash": "fd0b84308c2b633d8a0b4b2a9da6898727d77041ff42156cc9d66c9b4ed680c5",
           "importsFiles": [
             "src/jazz_improv/prng.py"
           ],
@@ -934,7 +971,7 @@
             "schellenberg_reversal",
             "tessitura_boundary_penalty"
           ],
-          "hash": "1c0270eda427eb541f29f68e795a8404aba11d8d05cd26ce30228d052c9125c2",
+          "hash": "95055bc7065ae2f39252bc277b8ba5010ae69372961b77ce9331dbca732fd9bf",
           "importsFiles": [
             "src/jazz_improv/factor_oracle.py",
             "src/jazz_improv/harmony_viterbi.py",
@@ -976,7 +1013,7 @@
           "path": "src/jazz_improv/microtiming.py"
         },
         {
-          "hash": "df21d98055d41c59cb0a7484b207f9f17aa572258871c2e37f68b7687687b4d3",
+          "hash": "877bcc3fda3edd948f6d24cf165264b977653f1af417990797478fe7f2308be8",
           "path": "src/jazz_improv/presets.py"
         },
         {
@@ -1010,7 +1047,7 @@
               "line": 33
             }
           ],
-          "hash": "7b3796686c82505dac96e85bf0df75d955ad4b9635b4b82d6da612cf0ad6075e",
+          "hash": "660829cc1d38e4dfed3ddce53b6701b14cc1471aed3c3bed40a34d8b6e6d9c07",
           "importsFiles": [
             "src/jazz_improv/harmony_viterbi.py",
             "src/jazz_improv/prng.py"
@@ -1059,10 +1096,11 @@
           "path": "src/jazz_improv/smf1.py"
         },
         {
-          "hash": "e48597cd0ae35ae8bba28b9bea5642bde9426f026818089d6b3f029ecc0ff926",
+          "hash": "84f52759dcb52a874ab6574a6394aa382f59ef9554d6c92d031efeefecd787b4",
           "importsFiles": [
             "src/rhythm_dsp/brushed_drums.py",
             "src/rhythm_dsp/characters.py",
+            "src/rhythm_dsp/hammond_b3.py",
             "src/rhythm_dsp/mixer.py",
             "src/rhythm_dsp/nylon_guitar.py",
             "src/rhythm_dsp/salamander_piano.py",
@@ -1088,11 +1126,22 @@
             {
               "in": "resolve_character_voice",
               "kind": "raise",
-              "line": 148
+              "line": 147
             }
           ],
-          "hash": "aac900de9a20434a370019192533921e72ebc3e058582206bc6124fce5be6bb4",
+          "hash": "8cb9a5f614d53fdc8239f046188fc99190fc1aeceaaf6955fadf40f855c30df5",
           "path": "src/rhythm_dsp/characters.py"
+        },
+        {
+          "exports": [
+            "apply_leslie_122_chorale",
+            "render_hammond_b3"
+          ],
+          "hash": "c16f6912585613ac107e328f3cce581b8fd0002acb931e9de4a2c3e985f52cce",
+          "importsFiles": [
+            "src/rhythm_dsp/salamander_piano.py"
+          ],
+          "path": "src/rhythm_dsp/hammond_b3.py"
         },
         {
           "exports": [
@@ -1119,22 +1168,27 @@
           ],
           "failurePaths": [
             {
+              "in": "default_salamander_dir",
+              "kind": "except",
+              "line": 72
+            },
+            {
               "in": "_read_wav_stereo_float64",
               "kind": "raise",
-              "line": 77
+              "line": 96
             },
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 118
+              "line": 137
             },
             {
               "in": "_load_wav",
               "kind": "raise",
-              "line": 175
+              "line": 194
             }
           ],
-          "hash": "9cac80b33ffe78c57bda17f0ac7bb07113aed4532ad6a3e3584c2427b58c9ea7",
+          "hash": "f54f65d5894c3dcffffb1b061baaa4ad46ec7f778f7e470f4b637f37a805c8de",
           "path": "src/rhythm_dsp/salamander_piano.py"
         },
         {
@@ -1155,7 +1209,7 @@
             "td_psola_pitch_shift",
             "yin_pitch_track"
           ],
-          "hash": "f4708a4b86c6f0046c26991e56ec11e93feec1dc49e424ac530fcbf3029de031",
+          "hash": "223803fc36ba50ca9d2ce6baa39e33b38e4f907fa4fd1fa05179bb5c817e87ec",
           "importsFiles": [
             "src/rhythm_dsp/characters.py"
           ],
@@ -1170,14 +1224,14 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 6,
+          "reads": 7,
           "where": [
             "caller"
           ],
           "writes": 7
         }
       ],
-      "outsideReads": 6,
+      "outsideReads": 7,
       "outsideWrites": 7,
       "role": "code",
       "testRunners": [
@@ -1198,7 +1252,7 @@
         {
           "entry": "runCli",
           "entryRule": 1,
-          "hash": "801a133090daef85947c933486c7ad6188a780b4e57c2c95ac164402fd3dd771",
+          "hash": "2d2e709abc639979477d37a266db8ef1c2d905aaa449cadde8eabb237bf0ac0c",
           "importsFiles": [
             "src/index.mjs"
           ],
@@ -1212,6 +1266,7 @@
         {
           "exports": [
             "test_character_roster_off_mic_vs_lead_vocalist_recipes",
+            "test_crescent_city_minor_plagal_and_hammond_b3_chorale",
             "test_factor_oracle_anti_loop_and_recall",
             "test_five_seed_invariants_across_all_presets",
             "test_full_7_section_themed_arrangements",
@@ -1223,7 +1278,7 @@
             "test_schellenberg_reversal_bounds",
             "test_viterbi_modal_quartals_and_bebop_rootless"
           ],
-          "hash": "11db0618b100eb0172726eb3c890bb72ffba50f87831dd99c6ab813f47a9cb57",
+          "hash": "5c8ff331576ff87846da493e366e6b54e01556a45f1be2b0c23cd3271ef1ea23",
           "importOrder": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/vocal_prosody.py",
@@ -1373,7 +1428,7 @@
             "file": "src/index.mjs",
             "from": "tests/node-cli.test.mjs"
           },
-          "files": 21
+          "files": 22
         }
       ],
       "readers": [],
@@ -1808,7 +1863,7 @@
             "file": "src/index.mjs",
             "from": "tests/node-cli.test.mjs"
           },
-          "files": 21
+          "files": 22
         }
       ],
       "readers": [],
@@ -2017,8 +2072,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "075a76e76902c056535d4b3caf832216c9dc29cd",
-    "tracked": 99
+    "commit": "e5c76b2f9e75952666f9eb63f63f1f1d69d1e8a1",
+    "tracked": 109
   },
   "landings": [
     {
@@ -2360,6 +2415,61 @@
         }
       ],
       "target": "sessions/003-salt-air-and-nylon/master_unplugged_trio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/004-old-soul-new-orleans/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_piano.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/004-old-soul-new-orleans/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_quartet.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/004-old-soul-new-orleans/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/004-old-soul-new-orleans/master_instrumental.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/004-old-soul-new-orleans/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/004-old-soul-new-orleans/master_studio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/004-old-soul-new-orleans/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/004-old-soul-new-orleans/master_unplugged_trio.mp3",
       "writers": []
     },
     {

@@ -323,13 +323,16 @@ def yin_pitch_track(
 # Allowed chord-scale centering targets (offset_from_root, degree_penalty_st) — excludes b9 avoid notes!
 _CHORD_PITCH_TARGETS: dict[str, tuple[tuple[int, float], ...]] = {
     "maj7": ((0, 0.00), (7, 0.15), (4, 0.25), (11, 0.30), (2, 0.45)),
+    "maj9": ((0, 0.00), (7, 0.15), (4, 0.22), (11, 0.30), (2, 0.38)),
     "maj7#11": ((0, 0.00), (7, 0.15), (4, 0.20), (11, 0.25), (6, 0.40), (2, 0.45)),
     "m7": ((0, 0.00), (7, 0.15), (3, 0.25), (10, 0.30), (2, 0.45)),
     "m9": ((0, 0.00), (7, 0.15), (3, 0.25), (10, 0.30), (2, 0.40)),
+    "m6": ((0, 0.00), (7, 0.15), (3, 0.22), (9, 0.28), (2, 0.40)),
     "m7phryg": ((0, 0.00), (7, 0.15), (3, 0.25), (10, 0.30), (5, 0.45)),
     "7": ((0, 0.00), (7, 0.15), (4, 0.20), (10, 0.25), (2, 0.45)),
     "13": ((0, 0.00), (7, 0.15), (4, 0.20), (10, 0.25), (9, 0.40)),
     "7alt": ((0, 0.00), (4, 0.20), (10, 0.20), (3, 0.40), (8, 0.45)),
+    "7b9": ((0, 0.00), (7, 0.15), (4, 0.20), (10, 0.25), (9, 0.40)),
     "m7b5": ((0, 0.00), (6, 0.15), (3, 0.25), (10, 0.30)),
 }
 
@@ -463,15 +466,20 @@ def apply_ribbon_mic_eq(
     mono: np.ndarray,
     mic_distance_cm: float = 18.0,
     sr: int = SAMPLE_RATE,
+    hpf_hz: float | None = None,
+    lpf_hz: float | None = None,
 ) -> np.ndarray:
     """Physics-Derived 3-Biquad Figure-8 Ribbon-Mic EQ Chain (RCA 44-BX / Coles 4038).
 
-    Stage 1: 110 Hz 2nd-order Butterworth HPF (Q = 0.7071, clears upright-bass pocket)
+    Stage 1: Butterworth HPF (110 Hz default, 165 Hz off-mic, or character override)
     Stage 2: 190 Hz spherical-wave virtual-distance proximity peaking lift (Q = 0.68)
-    Stage 3: 7350 Hz 2nd-order Bessel-damped LPF (Q = 0.5774 -> -3.65 dB @ 6.5 kHz, zero ringing)
+    Stage 3: Bessel-damped LPF (Q = 0.5774, zero ringing; 7350 Hz close, 4350 Hz off-mic, or character override)
     """
-    # Stage 1: 110 Hz Butterworth HPF
-    w1 = 2.0 * np.pi * 110.0 / sr
+    eff_hpf = hpf_hz if hpf_hz is not None else (165.0 if mic_distance_cm >= 38.0 else 110.0)
+    eff_lpf = lpf_hz if lpf_hz is not None else (4350.0 if mic_distance_cm >= 38.0 else 7350.0)
+
+    # Stage 1: Butterworth HPF
+    w1 = 2.0 * np.pi * eff_hpf / sr
     c1, s1 = np.cos(w1), np.sin(w1)
     al1 = s1 / (2.0 * 0.70710678)
     a0_1 = 1.0 + al1
@@ -493,25 +501,14 @@ def apply_ribbon_mic_eq(
         [[(1 + al2 * a_lin) / a0_2, (-2 * c2) / a0_2, (1 - al2 * a_lin) / a0_2, 1.0, (-2 * c2) / a0_2, (1 - al2 / a_lin) / a0_2]]
     )
 
-    # Stage 3: Off-axis ribbon high-frequency air absorption when speaking away from the mic (>35 cm)
-    cutoff_hz = 4350.0 if mic_distance_cm >= 38.0 else 7350.0
-    w3 = 2.0 * np.pi * cutoff_hz / sr
+    # Stage 3: Bessel-damped high-frequency ribbon / air-absorption rolloff
+    w3 = 2.0 * np.pi * eff_lpf / sr
     c3, s3 = np.cos(w3), np.sin(w3)
     al3 = s3 / (2.0 * 0.57735027)
     a0_3 = 1.0 + al3
     sos3 = np.array(
         [[(1 - c3) / 2 / a0_3, (1 - c3) / a0_3, (1 - c3) / 2 / a0_3, 1.0, (-2 * c3) / a0_3, (1 - al3) / a0_3]]
     )
-
-    # Also raise HPF gently to 165 Hz when off-mic (>=38 cm) so chest boom drops away naturally over distance
-    if mic_distance_cm >= 38.0:
-        w1b = 2.0 * np.pi * 165.0 / sr
-        cb, sb = np.cos(w1b), np.sin(w1b)
-        alb = sb / (2.0 * 0.70710678)
-        a0_b = 1.0 + alb
-        sos1 = np.array(
-            [[(1 + cb) / 2 / a0_b, -(1 + cb) / a0_b, (1 + cb) / 2 / a0_b, 1.0, (-2 * cb) / a0_b, (1 - alb) / a0_b]]
-        )
 
     return sosfilt(np.vstack([sos1, sos2, sos3]), mono)
 
@@ -614,10 +611,12 @@ class JazzVocalSynthesizer:
         return (acc / max(1e-6, w_sum)).astype(np.float32)
 
     def _sanitize_for_kokoro(self, text: str) -> str:
-        """Normalize colloquial interjections & ellipses that trip espeak-ng G2P."""
+        """Normalize colloquial interjections, local Crescent City toponyms, & ellipses for espeak-ng G2P."""
         import re
-        cleaned = re.sub(r"\b[Mm]m-hmm\b", "Mmm, yeah", text)
+        cleaned = re.sub(r"\b[Mm]m-hmm\b", "Yeah", text)
+        cleaned = re.sub(r"\b[Mm]{2,}\b", "Oh", cleaned)
         cleaned = re.sub(r"\b[Uu]h-huh\b", "Yeah", cleaned)
+        cleaned = re.sub(r"\bNew Orleans\b", "New Orlins", cleaned, flags=re.IGNORECASE)
         cleaned = cleaned.replace("...", ", ")
         cleaned = re.sub(r"\s+", " ", cleaned).strip()
         return cleaned
@@ -670,7 +669,13 @@ class JazzVocalSynthesizer:
         centered = td_psola_pitch_shift(trimmed, frame_t, f0_track, shift_st, sr=sr)
 
         # Pillar 4: 3-Biquad Figure-8 Ribbon-Mic EQ + Sub-400 ms Active-Speech VAD LUFS
-        ribbon = apply_ribbon_mic_eq(centered, mic_distance_cm=char_rec.mic_distance_cm, sr=sr)
+        ribbon = apply_ribbon_mic_eq(
+            centered,
+            mic_distance_cm=char_rec.mic_distance_cm,
+            sr=sr,
+            hpf_hz=char_rec.hpf_hz,
+            lpf_hz=char_rec.lpf_hz,
+        )
         staged, staged_lufs, peak_db = stage_active_speech_lufs(
             ribbon, target_lufs=char_rec.target_lufs, ceiling_dbfs=-1.2, sr=sr
         )

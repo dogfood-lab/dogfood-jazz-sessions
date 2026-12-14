@@ -1,11 +1,11 @@
 ---
-title: The Inaugural Studio Slate (001–003)
-description: Liner notes, 7-movement narrative arcs, harmonic progressions, and studio telemetry for Sessions 001, 002, and 003.
+title: The Studio Slate (001–004)
+description: Liner notes, 7-movement narrative arcs, harmonic progressions, and studio telemetry for Sessions 001, 002, 003, and 004.
 sidebar:
   order: 2
 ---
 
-Every track in `dogfood-jazz-sessions` is **named and scored around a scene prior to composition**, credited to **`Carbon (Antigravity) · mcp-tool-shop`**, and structured across a **7-movement flow-state jazz architecture** (`4m 06s` to `4m 37s`) so listeners can settle into the room rather than hearing a short loop.
+Every track in `dogfood-jazz-sessions` is **named and scored around a scene prior to composition**, credited to **`Carbon (Antigravity) · mcp-tool-shop`**, and structured across a **7-movement flow-state jazz architecture** (`4m 06s` to `4m 46s`) so listeners can settle into the room rather than hearing a short loop.
 
 ## Shared 7-Movement Form
 
@@ -58,3 +58,17 @@ Every track in `dogfood-jazz-sessions` is **named and scored around a scene prio
 - **Repository Files:** [`sessions/003-salt-air-and-nylon/`](https://github.com/dogfood-lab/dogfood-jazz-sessions/tree/main/sessions/003-salt-air-and-nylon)
 
 > *Warm ocean breeze at dusk — hypnotic 3rd-onset rotated $E(5,16)$ `(3,3,4,3,3)` Euclidean bossa nova clave plucked on playable $\le 4$-fret classical nylon-string guitar grips, lyrical Concert Grand lines, alternating thumb bass, and unhurried coastal air.*
+
+---
+
+## Session `004` — *"Old Soul, New Orleans"*
+
+- **Key & Progression:** `F Major / D Minor` Crescent City Gospel-Soul Cycle (`Fmaj9 → A7alt → Dm9 → F13 → Bb13 → Bbm6 → Fmaj9 → C13`, 1 bar per chord, `84` bars ending in a 4-bar Minor-Plagal `Fmaj9 → Bb13 → Bbm6 → Fmaj9` Amen Coda)
+- **Tempo & Microtiming:** `72 BPM` · Deep `12/8` slow-drag gospel pocket $k_{\text{swing}} = 0.86$ (`2.756` grid BUR → `2.362` unhurried `+26.0 ms` soloist BUR)
+- **Deterministic Seed:** `19580218`
+- **Runtime & Master Telemetry:** **`4m 46.2s` (`286.187 s`)** · `-17.55 LUFS` · `-1.26 dBFS` peak · `18.35 dB` crest · **`0` clipped samples**
+- **Ensemble & Voices:** 16-layer Yamaha C5 Salamander Grand (with Allen Toussaint & Ellis Marsalis `52 ms` chromatic lower slip-notes & `18 ms` pinky-rolled upper-sixth gospel bell double-stops) + Legato Tonewheel Hammond B3 (`88 8310 000`) through an `800 Hz` Dual-Rotor Leslie 122 on *Chorale* (`0.80 Hz` horn / `0.69 Hz` wooden drum, `+2.4 dB`) + Slow-Drag `12/8` Pizzicato Upright Bass (`18`-note bass prayer) + Brushed Jazz Kit with Crescent City **Big-Four** (`1, 2&, 4`) lift + Featured Crescent City Soul Baritone **Otis** (`otis-crescent`, `22 cm` room-blended RCA 44-BX ribbon closing on `F2 = 87.31 Hz`) alongside off-mic bandstand cues from **Carbon** (`carbon-keys`) and **Ray** (`ray-wood`)
+- **Harmony & Motif Audit:** `159` core solo notes (+ Toussaint grace slips & sixth bells) · `100.0%` strong-beat consonance (`78.1%` core guide/chord tones, `0` sustained avoid notes) · `66` Factor Oracle motif-recall notes · `408 st` total Viterbi $L_1$ cost (featuring `L1 = 2–3 st` chromatic `D4 → Db4 → C4` inner-voice descent across `Bb13 → Bbm6 → Fmaj9`)
+- **Repository Files:** [`sessions/004-old-soul-new-orleans/`](https://github.com/dogfood-lab/dogfood-jazz-sessions/tree/main/sessions/004-old-soul-new-orleans)
+
+> *1:45 AM in Faubourg Treme after a warm Gulf rain — cast-iron gallery dripping onto wet flagstones while a Yamaha C5 Concert Grand trades Allen Toussaint and Ellis Marsalis gospel slip-note double-stops over a breathing Hammond B3 Chorale and Leslie 122, minor-plagal `Bb13 → Bbm6 → Fmaj9` church harmony, a subtle Crescent City Big-Four brushed heartbeat, and Otis stepping softly to the vintage RCA 44-BX ribbon mic.*

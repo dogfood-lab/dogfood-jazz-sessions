@@ -27,7 +27,7 @@ function runCli(args) {
 test("character roster persists off-mic bandstand and deliberate in-the-mic vocalist recipes", () => {
   const roster = loadCharacterRoster();
   assert.equal(roster.schema_version, "dogfood-jazz-character-roster/v1");
-  assert.ok(roster.characters.length >= 6);
+  assert.ok(roster.characters.length >= 7);
 
   const carbon = getCharacter("carbon-keys");
   assert.equal(carbon.mic_mode, "off_mic_bandstand");
@@ -39,6 +39,14 @@ test("character roster persists off-mic bandstand and deliberate in-the-mic voca
   assert.ok(celeste.acoustics.mic_distance_cm <= 22);
   assert.ok(celeste.acoustics.duck_comp_db < 0);
 
+  const otis = getCharacter("otis-crescent");
+  assert.equal(otis.mic_mode, "in_the_mic_lead_vocalist");
+  assert.equal(otis.acoustics.mic_distance_cm, 22);
+  assert.ok(otis.acoustics.reverb_send >= 0.4);
+  const otisDirective = toMusicalVoiceDirective("otis-crescent", { bpm: 72, chord: "Bbm6", swingScale: 0.86 });
+  assert.equal(otisDirective.archetype, "beat_poet");
+  assert.equal(otisDirective.characterId, "otis-crescent");
+
   // Legacy archetype alias backward compatibility
   assert.equal(getCharacter("bandstand_affirm").id, "ray-wood");
   assert.equal(getCharacter("midnight_aside_alto").id, "clara-nylon");
@@ -49,9 +57,9 @@ test("character roster persists off-mic bandstand and deliberate in-the-mic voca
   assert.equal(directive.micMode, "in_the_mic_lead_vocalist");
 });
 
-test("published sessions expose all three 4+ minute studio masters with zero clipped samples", () => {
+test("published sessions expose all four 4+ minute studio masters with zero clipped samples", () => {
   const sessions = listSessions();
-  assert.equal(sessions.length, 3);
+  assert.equal(sessions.length, 4);
   for (const s of sessions) {
     assert.ok(s.durationSec >= 240, `${s.slug} duration < 240s`);
     assert.equal(s.clippedSamples, 0);
@@ -60,6 +68,7 @@ test("published sessions expose all three 4+ minute studio masters with zero cli
   assert.equal(getSession("001").title, "Sodium Rain on Fifth");
   assert.equal(getSession("002").title, "Fifty-Second Street Checkout");
   assert.equal(getSession("003").title, "Salt Air & Nylon");
+  assert.equal(getSession("004").title, "Old Soul, New Orleans");
 });
 
 test("shipped CLI binary satisfies --version, --help, JSON commands, and structured exit code 2 on bad args", () => {
@@ -74,7 +83,7 @@ test("shipped CLI binary satisfies --version, --help, JSON commands, and structu
 
   const sess = runCli(["sessions", "--json"]);
   assert.equal(sess.status, 0);
-  assert.equal(JSON.parse(sess.stdout).length, 3);
+  assert.equal(JSON.parse(sess.stdout).length, 4);
 
   const showChar = runCli(["show", "ray-wood", "--json"]);
   assert.equal(showChar.status, 0);

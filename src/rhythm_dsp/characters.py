@@ -49,10 +49,9 @@ class CharacterVoiceRecipe:
 
     def to_musical_voice_directive(self, bpm: float, chord_symbol: str, swing_scale: float = 0.75) -> dict[str, Any]:
         """Export a `@mcptoolshop/voice-soundboard-core@1.3.0` MusicalVoiceDirective v1 payload."""
-        archetype = self.legacy_archetypes[0] if self.legacy_archetypes else (
-            "beat_poet" if self.mic_mode == "in_the_mic_lead_vocalist" else "midnight_aside"
-        )
-        if archetype in ("midnight_aside_alto", "lead_vocal_alto"):
+        valid_core_archetypes = {"midnight_aside", "bandstand_affirm", "bandstand_breath", "beat_poet"}
+        archetype = self.legacy_archetypes[0] if self.legacy_archetypes else ""
+        if archetype not in valid_core_archetypes:
             archetype = "beat_poet" if self.mic_mode == "in_the_mic_lead_vocalist" else "midnight_aside"
         return {
             "schemaVersion": "musical-voice-directive/v1",

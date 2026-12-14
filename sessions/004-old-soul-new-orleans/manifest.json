@@ -1,0 +1,297 @@
+{
+  "theme": {
+    "session_number": "004",
+    "slug": "004-old-soul-new-orleans",
+    "title": "Old Soul, New Orleans",
+    "composer": "Carbon (Antigravity) \u00b7 mcp-tool-shop",
+    "preset_id": "gospel_ballad",
+    "seed": 19580218,
+    "story": "1:45 AM in Faubourg Treme after a warm Gulf rain \u2014 cast-iron gallery dripping onto wet flagstones while a Yamaha C5 Concert Grand trades Allen Toussaint and Ellis Marsalis gospel slip-note double-stops over a breathing Hammond B3 Chorale and Leslie 122, minor-plagal Bb13 -> Bbm6 -> Fmaj9 church harmony, a subtle Crescent City Big-Four brushed heartbeat, and Otis stepping softly to the vintage RCA 44-BX ribbon mic.",
+    "vocal_script": [
+      [
+        "intro",
+        "otis-crescent",
+        "Rain ease off on Basin Street, take your sweet time."
+      ],
+      [
+        "piano_solo_1_end",
+        "otis-crescent",
+        "Easy now, play it pretty."
+      ],
+      [
+        "bass_feature_start",
+        "carbon-keys",
+        "Walk that wood, Ray."
+      ],
+      [
+        "head_out_start",
+        "ray-wood",
+        "Yeah, bring it on home."
+      ],
+      [
+        "coda",
+        "otis-crescent",
+        "Old soul, New Orleans."
+      ]
+    ]
+  },
+  "preset": {
+    "preset_id": "gospel_ballad",
+    "title": "Crescent City After-Hours Gospel-Blues Ballad",
+    "style": "gospel_ballad",
+    "key_label": "F Major / D Minor",
+    "progression": [
+      "Fmaj9",
+      "A7alt",
+      "Dm9",
+      "F13",
+      "Bb13",
+      "Bbm6",
+      "Fmaj9",
+      "C13"
+    ],
+    "choruses": 2,
+    "bpm": 72.0,
+    "swing_scale": 0.86,
+    "solo_delay_ms": 26.0,
+    "tau": 0.74,
+    "enclosure_prob": 0.28,
+    "motif_recall_prob": 0.52,
+    "rest_density": 0.43,
+    "seed": 19580218,
+    "ppqn": 480
+  },
+  "sections": [
+    {
+      "name": "intro",
+      "label": "I. Basin Street Rain & B3 Chorale Prelude",
+      "start_bar": 0,
+      "end_bar": 8,
+      "start_sec": 0.0,
+      "end_sec": 26.67
+    },
+    {
+      "name": "head_in",
+      "label": "II. Crescent City Hymn (A / A')",
+      "start_bar": 8,
+      "end_bar": 24,
+      "start_sec": 26.67,
+      "end_sec": 80.0
+    },
+    {
+      "name": "piano_solo_1",
+      "label": "III. First Chorus \u2014 Toussaint Slip-Note Testimony",
+      "start_bar": 24,
+      "end_bar": 40,
+      "start_sec": 80.0,
+      "end_sec": 133.33
+    },
+    {
+      "name": "piano_solo_2",
+      "label": "IV. Second Chorus \u2014 Big-Four Swell & Leslie Crest",
+      "start_bar": 40,
+      "end_bar": 56,
+      "start_sec": 133.33,
+      "end_sec": 186.67
+    },
+    {
+      "name": "bass_feature",
+      "label": "V. Slow-Drag Upright Double-Bass Prayer",
+      "start_bar": 56,
+      "end_bar": 64,
+      "start_sec": 186.67,
+      "end_sec": 213.33
+    },
+    {
+      "name": "head_out",
+      "label": "VI. Head Out \u2014 Porch Light Return",
+      "start_bar": 64,
+      "end_bar": 80,
+      "start_sec": 213.33,
+      "end_sec": 266.67
+    },
+    {
+      "name": "coda",
+      "label": "VII. Minor-Plagal (Bbm6 -> Fmaj9) Amen Coda",
+      "start_bar": 80,
+      "end_bar": 84,
+      "start_sec": 266.67,
+      "end_sec": 280.0
+    }
+  ],
+  "metrics": {
+    "seed": 19580218,
+    "style": "gospel_ballad",
+    "bpm": 72.0,
+    "total_bars": 84,
+    "solo_note_count": 159,
+    "phrase_count": 159,
+    "realized_rest_density": 0.529,
+    "strong_beat_guide_or_chord_rate": 0.781,
+    "strong_beat_guide_or_tension_rate": 1.0,
+    "sustained_avoid_note_count": 0,
+    "mean_melodic_interval_st": 2.53,
+    "pitch_class_entropy_bits": 2.95,
+    "motif_recall_notes": 66,
+    "enclosure_approach_notes": 4,
+    "viterbi_total_l1": 408,
+    "grid_bur": 2.756,
+    "solo_effective_bur": 2.362,
+    "bossa_playable_voicing_rate": null
+  },
+  "bass_feature_solo_notes": 18,
+  "vocal_cues": [
+    {
+      "cue_id": "cue_01_intro",
+      "archetype": "otis-crescent",
+      "text": "Rain ease off on Basin Street, take your sweet time.",
+      "anchor_sec": 7.53,
+      "wav_start_sec": 7.388,
+      "wav_end_sec": 10.963,
+      "duration_sec": 3.575,
+      "onset_ms": 12.97,
+      "pcenter_ms": 142.72,
+      "preroll_ms": 142.72,
+      "voiced_median_hz_before": 92.76,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": 0.533,
+      "staged_lufs": -21.0,
+      "peak_dbfs": -3.77,
+      "predelay_ms": 13.8,
+      "duck_comp_db": -1.3,
+      "character_id": "otis-crescent",
+      "character_name": "Otis",
+      "role": "Featured Crescent City Soul Baritone",
+      "mic_mode": "in_the_mic_lead_vocalist"
+    },
+    {
+      "cue_id": "cue_02_piano_solo_1_end",
+      "archetype": "otis-crescent",
+      "text": "Easy now, play it pretty.",
+      "anchor_sec": 125.864,
+      "wav_start_sec": 125.679,
+      "wav_end_sec": 128.121,
+      "duration_sec": 2.443,
+      "onset_ms": 29.93,
+      "pcenter_ms": 185.0,
+      "preroll_ms": 185.0,
+      "voiced_median_hz_before": 94.77,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": 0.325,
+      "staged_lufs": -21.0,
+      "peak_dbfs": -4.34,
+      "predelay_ms": 13.8,
+      "duck_comp_db": -1.3,
+      "character_id": "otis-crescent",
+      "character_name": "Otis",
+      "role": "Featured Crescent City Soul Baritone",
+      "mic_mode": "in_the_mic_lead_vocalist"
+    },
+    {
+      "cue_id": "cue_03_bass_feature_start",
+      "archetype": "carbon-keys",
+      "text": "Walk that wood, Ray.",
+      "anchor_sec": 184.195,
+      "wav_start_sec": 184.043,
+      "wav_end_sec": 185.575,
+      "duration_sec": 1.533,
+      "onset_ms": 53.88,
+      "pcenter_ms": 152.7,
+      "preroll_ms": 152.7,
+      "voiced_median_hz_before": 90.58,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": 0.613,
+      "staged_lufs": -24.5,
+      "peak_dbfs": -4.42,
+      "predelay_ms": 10.5,
+      "duck_comp_db": 0.0,
+      "character_id": "carbon-keys",
+      "character_name": "Carbon",
+      "role": "Bandleader \u00b7 Concert Grand Piano & Midnight Synth Halo",
+      "mic_mode": "off_mic_bandstand"
+    },
+    {
+      "cue_id": "cue_04_head_out_start",
+      "archetype": "ray-wood",
+      "text": "Yeah, bring it on home.",
+      "anchor_sec": 219.778,
+      "wav_start_sec": 219.661,
+      "wav_end_sec": 221.151,
+      "duration_sec": 1.49,
+      "onset_ms": 0.0,
+      "pcenter_ms": 116.78,
+      "preroll_ms": 116.78,
+      "voiced_median_hz_before": 96.98,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": 0.069,
+      "staged_lufs": -25.5,
+      "peak_dbfs": -6.42,
+      "predelay_ms": 9.2,
+      "duck_comp_db": 0.0,
+      "character_id": "ray-wood",
+      "character_name": "Ray",
+      "role": "Upright Double Bassist",
+      "mic_mode": "off_mic_bandstand"
+    },
+    {
+      "cue_id": "cue_05_coda",
+      "archetype": "otis-crescent",
+      "text": "Old soul, New Orleans.",
+      "anchor_sec": 277.53,
+      "wav_start_sec": 277.423,
+      "wav_end_sec": 279.19,
+      "duration_sec": 1.767,
+      "onset_ms": 81.81,
+      "pcenter_ms": 107.8,
+      "preroll_ms": 107.8,
+      "voiced_median_hz_before": 88.48,
+      "target_pitch_hz": 87.31,
+      "applied_shift_st": -0.129,
+      "staged_lufs": -21.0,
+      "peak_dbfs": -5.06,
+      "predelay_ms": 13.8,
+      "duck_comp_db": -1.3,
+      "character_id": "otis-crescent",
+      "character_name": "Otis",
+      "role": "Featured Crescent City Soul Baritone",
+      "mic_mode": "in_the_mic_lead_vocalist"
+    }
+  ],
+  "audio_master_studio": {
+    "duration_sec": 286.187,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -19.6,
+    "lufs_integrated": -17.55,
+    "crest_db": 18.35,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_instrumental": {
+    "duration_sec": 286.187,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -19.62,
+    "lufs_integrated": -17.57,
+    "crest_db": 18.37,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_unplugged": {
+    "duration_sec": 286.187,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -20.21,
+    "lufs_integrated": -17.62,
+    "crest_db": 18.96,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "artifacts": {
+    "piano_midi": "004-old-soul-new-orleans_piano.mid",
+    "quartet_midi": "004-old-soul-new-orleans_quartet.mid",
+    "master_studio_mp3": "master_studio.mp3",
+    "master_instrumental_mp3": "master_instrumental.mp3",
+    "master_unplugged_mp3": "master_unplugged_trio.mp3"
+  }
+}

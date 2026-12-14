@@ -26,12 +26,13 @@ Every spoken or sung cue in `dogfood-jazz-sessions` belongs to a **named musicia
 
 ### 2. Billed Front-of-Stage Vocalists (`in_the_mic_lead_vocalist`)
 
-When a future track bills a vocalist at the front microphone, `dogfood_jazz_cli.py` automatically routes their cues to the `vocal_lead_ribbon` bus (`16.1 ms` front-stage pre-delay, `110 Hz` Butterworth HPF, `190 Hz` spherical-wave Figure-8 proximity warmth, `7.35 kHz` Bessel velvet roll-off) and gently ducks `250–2,500 Hz` comping midrange by `-1.8` to `-2.0 dB` while they sing or speak:
+When a track bills a vocalist at the front microphone, `dogfood_jazz_cli.py` honors each character's exact saved `direct_gain_db`, `reverb_send`, `predelay_ms`, `hpf_hz`, and `lpf_hz` from `roster/characters.json` and gently ducks `250–2,500 Hz` comping midrange by `duck_comp_db` while they sing or speak—letting **Otis** (`otis-crescent` on Session `004`) lean into a warm `22 cm` RCA 44-BX (`5.1 kHz` dark Bessel rolloff, `-5.6 dB` direct, `0.44` wood-room send) so he lives right inside the humid Treme club alongside off-mic bandstand murmurs from **Carbon** and **Ray**:
 
 | Character | ID | Stage Position | Kokoro-82M Blend (`Piper Fallback`) | Prosody (`speed` / `layback` / `η`) | In-The-Mic Ribbon Recipe |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Celeste** *(Featured Jazz Alto Vocalist)* | `celeste-ribbon` | Front RCA 44-BX (`0°`) | `58% af_heart + 42% af_nicole` (`en_US-lessac-high`) | `0.84x` · `1.35×` lag · `η = 0.68` (`±2.6 st`) | `16.5 cm` · `-18.5 LUFS` · `-1.8 dB` direct · `0.24` room · `-1.8 dB` duck |
 | **Julian** *(Featured Spoken-Word / Beat Poet)* | `julian-poet` | Front ribbon (`-3°`) | `60% am_michael + 40% bm_george` (`en_GB-alan-medium`) | `0.91x` · `0.95×` lag · `η = 0.60` (`±2.5 st`) | `20.0 cm` · `-18.5 LUFS` · `-2.0 dB` direct · `0.20` room · `-2.0 dB` duck |
+| **Otis** *(Featured Crescent City Soul Baritone)* | `otis-crescent` | Room-blended RCA 44-BX (`-4°`) | `78% am_onyx + 22% bm_fable` (`en_US-joe-medium`) | `0.83x` · `1.56×` lag · `η = 0.56` (`±2.2 st`) | `22.0 cm` · `5.1 kHz` LPF · `-21.0 LUFS` · `-5.6 dB` direct · `0.44` room · `-1.3 dB` duck |
 
 ## Inspecting & Exporting Recipes via CLI
 

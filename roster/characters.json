@@ -225,6 +225,44 @@
       "signature_lines": [
         "Mmm."
       ]
+    },
+    {
+      "id": "otis-crescent",
+      "name": "Otis",
+      "role": "Featured Crescent City Soul Baritone",
+      "chair": "Vintage RCA 44-BX ribbon mic in the center of the wood-paneled room (-4°)",
+      "mic_mode": "in_the_mic_lead_vocalist",
+      "legacy_archetypes": ["crescent_soul_baritone"],
+      "kokoro_blend": [
+        { "voice": "am_onyx", "weight": 0.78 },
+        { "voice": "bm_fable", "weight": 0.22 }
+      ],
+      "piper_fallback_voice": "en_US-joe-medium",
+      "prosody": {
+        "speed": 0.83,
+        "layback_mult": 1.56,
+        "eta": 0.56,
+        "max_shift_st": 2.2,
+        "strict_root_fifth": false,
+        "min_gap_ms": 1000.0
+      },
+      "acoustics": {
+        "mic_distance_cm": 22.0,
+        "hpf_hz": 118.0,
+        "lpf_hz": 5100.0,
+        "target_lufs": -21.0,
+        "pan_deg": -4.0,
+        "predelay_ms": 13.8,
+        "direct_gain_db": -5.6,
+        "reverb_send": 0.44,
+        "duck_comp_db": -1.3
+      },
+      "personality": "Unhurried after-hours New Orleans gospel-blues soul baritone inspired by Johnny Adams and Cosimo Matassa ribbon sessions; leans softly into a warm 22 cm RCA 44-BX with generous wood-room bloom so his voice lives right inside the humid Treme club.",
+      "signature_lines": [
+        "Rain ease off on Basin Street, take your sweet time.",
+        "Easy now, play it pretty.",
+        "Old soul, New Orleans."
+      ]
     }
   ]
 }
