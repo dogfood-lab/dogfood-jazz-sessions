@@ -1,0 +1,320 @@
+"""Intimate vintage ribbon-mic brushed acoustic jazz drum kit (44.1 kHz stereo).
+
+Tuned specifically for late-night acoustic jazz (Bill Evans / Miles Davis trio):
+- Silky dark bronze ride cymbal (FM-modulated high-band metallic texture > 3.2 kHz
+  + delicate hickory stick-tip ping, zero harsh low-mid sine ringing!)
+- Warm coated-head wire brushes: soft velvet-filtered sweeping stir (1.1-5.6 kHz,
+  warmly rolled off above 6 kHz so it never sounds like white-noise static) +
+  gentle coated-head brush taps & accented swishes
+- Tight intimate hi-hat foot chick on Beats 2 and 4
+- Feather-soft 18" bop kick drum
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Iterable
+
+import numpy as np
+from scipy.signal import butter, sosfilt
+
+
+SAMPLE_RATE = 44_100
+
+GM_KICK = 36
+GM_BRUSH_TAP = 38
+GM_BRUSH_SWISH = 40
+GM_HIHAT_PEDAL = 44
+GM_RIDE_PING = 51
+GM_RIDE_BELL = 53
+
+
+@dataclass(frozen=True)
+class DrumHit:
+    """Single percussion event in seconds."""
+
+    start_sec: float
+    midi: int
+    velocity: int  # 1..127
+    duration_sec: float = 0.25
+
+
+def _pan_stereo(mono: np.ndarray, pan: float) -> np.ndarray:
+    theta = (np.clip(pan, -1.0, 1.0) + 1.0) * (np.pi / 4.0)
+    out = np.empty((len(mono), 2), dtype=np.float64)
+    out[:, 0] = mono * float(np.cos(theta))
+    out[:, 1] = mono * float(np.sin(theta))
+    return out
+
+
+def _pinkish_noise(n: int, rng: np.random.Generator) -> np.ndarray:
+    """Smooth 1/f-tilted velvet noise via FFT spectral shaping (warm, non-hissy)."""
+    white = rng.standard_normal(n)
+    spec = np.fft.rfft(white)
+    freqs = np.fft.rfftfreq(n, d=1.0 / SAMPLE_RATE)
+    # 1 / f^0.55 tilt (~ -3.3 dB/oct) for natural acoustic brush/cymbal silkiness
+    tilt = 1.0 / np.maximum(freqs, 40.0) ** 0.55
+    tilt[0] = 0.0
+    shaped = np.fft.irfft(spec * tilt, n=n)
+    std = float(np.std(shaped))
+    return shaped / std if std > 1e-9 else shaped
+
+
+def _synth_feathered_kick(velocity: int, sr: int, rng: np.random.Generator) -> np.ndarray:
+    """Feather-soft 18-inch acoustic jazz bop kick (felt beater, warm pillow thump)."""
+    vel = float(np.clip(velocity / 127.0, 0.12, 1.0))
+    n = int(0.28 * sr)
+    t = np.arange(n, dtype=np.float64) / sr
+
+    f_start = 94.0 + 14.0 * vel
+    f_end = 52.0
+    freq = f_end + (f_start - f_end) * np.exp(-t / 0.028)
+    phase = 2.0 * np.pi * np.cumsum(freq) / sr
+
+    body = np.sin(phase) * np.exp(-t / (0.105 + 0.035 * vel))
+    raw = rng.standard_normal(n)
+    beater_bp = butter(2, [110.0, 340.0], btype="bandpass", fs=sr, output="sos")
+    beater = sosfilt(beater_bp, raw) * np.exp(-t / 0.015) * 0.22
+
+    sig = (body + beater) * (0.24 + 0.76 * (vel ** 1.35))
+    atk = max(6, int(0.003 * sr))
+    sig[:atk] *= 0.5 * (1.0 - np.cos(np.pi * np.arange(atk) / atk))
+    return sig * 0.34
+
+
+def _synth_hihat_chick(velocity: int, sr: int, rng: np.random.Generator) -> np.ndarray:
+    """Intimate, dry vintage hi-hat foot chick on Beats 2 and 4."""
+    vel = float(np.clip(velocity / 127.0, 0.14, 1.0))
+    n = int(0.068 * sr)
+    t = np.arange(n, dtype=np.float64) / sr
+
+    # Velvety pink-tilted noise bandpassed to crisp bronze chick range (no piercing >10k fizz)
+    pink = _pinkish_noise(n, rng)
+    hh_bp = butter(3, [3400.0, 8200.0], btype="bandpass", fs=sr, output="sos")
+    chick = sosfilt(hh_bp, pink)
+
+    # Subtle high-band metallic modulation for genuine brass cymbal bite
+    fm_mod = np.sin(2.0 * np.pi * 5180.0 * t + 2.4 * np.sin(2.0 * np.pi * 3690.0 * t))
+    fm_bp = butter(2, [4200.0, 8500.0], btype="bandpass", fs=sr, output="sos")
+    metal = sosfilt(fm_bp, fm_mod)
+
+    env = np.exp(-t / (0.013 + 0.007 * vel))
+    atk = max(5, int(0.002 * sr))
+    env[:atk] *= np.linspace(0.0, 1.0, atk)
+    sig = (0.82 * chick + 0.18 * metal) * env * (0.20 + 0.80 * vel)
+    return sig * 0.22
+
+
+def _synth_brush_tap(velocity: int, sr: int, rng: np.random.Generator) -> np.ndarray:
+    """Warm coated-snare wire-brush tap (ribbon-mic smoky whisper-tap)."""
+    vel = float(np.clip(velocity / 127.0, 0.12, 1.0))
+    n = int(0.15 * sr)
+    t = np.arange(n, dtype=np.float64) / sr
+
+    # Subtle coated drumhead skin tone (warm ~175 Hz, fast natural damp)
+    f_head = 172.0 + 26.0 * np.exp(-t / 0.011)
+    head_phase = 2.0 * np.pi * np.cumsum(f_head) / sr
+    head = np.sin(head_phase) * np.exp(-t / 0.042)
+
+    # Warm pink-tilted wire-bristle slap rolled off smoothly above 5.8 kHz
+    pink = _pinkish_noise(n, rng)
+    bristle_bp = butter(2, [1100.0, 5600.0], btype="bandpass", fs=sr, output="sos")
+    bristles = sosfilt(bristle_bp, pink)
+
+    b_env = np.exp(-t / (0.032 + 0.020 * vel))
+    atk = max(8, int(0.006 * sr))
+    b_env[:atk] *= 0.5 * (1.0 - np.cos(np.pi * np.arange(atk) / atk))
+
+    sig = (0.26 * head + 0.88 * bristles * b_env) * (0.18 + 0.82 * vel)
+    sig[:atk] *= 0.5 * (1.0 - np.cos(np.pi * np.arange(atk) / atk))
+    return sig * 0.20
+
+
+def _synth_brush_swish(
+    velocity: int,
+    duration_sec: float,
+    sr: int,
+    rng: np.random.Generator,
+) -> np.ndarray:
+    """Silky rhythmic wire-brush sweep across a coated snare head (shhh-ka)."""
+    vel = float(np.clip(velocity / 127.0, 0.14, 1.0))
+    dur = float(np.clip(duration_sec, 0.18, 0.62))
+    n = int(round(dur * sr))
+    t = np.arange(n, dtype=np.float64) / sr
+
+    pink = _pinkish_noise(n, rng)
+    warm_bp = butter(2, [1100.0, 3400.0], btype="bandpass", fs=sr, output="sos")
+    silk_bp = butter(2, [3000.0, 5800.0], btype="bandpass", fs=sr, output="sos")
+    warm = sosfilt(warm_bp, pink)
+    silk = sosfilt(silk_bp, pink)
+
+    u = t / dur
+    # Smooth breath-like arch peaking gently near 32% of the stroke
+    env = (np.sin(np.pi * np.clip(u, 0.0, 1.0)) ** 1.45) * (
+        0.75 + 0.45 * np.exp(-((u - 0.30) / 0.16) ** 2)
+    )
+    sig = ((0.92 - 0.40 * u) * warm + (0.28 + 0.55 * u) * silk) * env
+    return sig * (0.18 + 0.62 * vel) * 0.17
+
+
+def _synth_ride_cymbal(
+    velocity: int,
+    sr: int,
+    rng: np.random.Generator,
+    bell: bool = False,
+) -> np.ndarray:
+    """Dark hand-hammered jazz ride cymbal (silky bronze wash + wood-tip ping).
+
+    Avoids artificial low-mid sine ringing by generating dense inharmonic FM
+    bronze clusters strictly above 3.2 kHz blended with velvety dark shimmer noise.
+    """
+    vel = float(np.clip(velocity / 127.0, 0.12, 1.0))
+    dur = 1.25 if not bell else 1.05
+    n = int(round(dur * sr))
+    t = np.arange(n, dtype=np.float64) / sr
+
+    # 1. Crisp hickory wood-tip stick ping (focused high-mid transient, 22-40 ms)
+    pink = _pinkish_noise(n, rng)
+    wood_bp = butter(3, [2300.0, 4600.0], btype="bandpass", fs=sr, output="sos")
+    wood_click = sosfilt(wood_bp, pink) * np.exp(-t / 0.0075)
+
+    # Tiny focused metallic ping sheen (Strictly high-frequency, short decay!)
+    ping_f1 = (3820.0 if not bell else 2440.0) + float(rng.uniform(-18.0, 18.0))
+    ping_f2 = (5470.0 if not bell else 3710.0) + float(rng.uniform(-22.0, 22.0))
+    ping_tone = (
+        0.55 * np.sin(2.0 * np.pi * ping_f1 * t + float(rng.uniform(0, 6.28)))
+        + 0.45 * np.sin(2.0 * np.pi * ping_f2 * t + float(rng.uniform(0, 6.28)))
+    ) * np.exp(-t / (0.048 if not bell else 0.11))
+
+    # 2. Dense inharmonic bronze wash via coupled FM oscillators (high-passed > 3.2 kHz!)
+    #    Coupled irrational FM ratios produce hundreds of dense cymbal sidebands naturally.
+    c1 = 4120.0 + float(rng.uniform(-15.0, 15.0))
+    m1 = 2917.0 + float(rng.uniform(-12.0, 12.0))
+    c2 = 6380.0 + float(rng.uniform(-20.0, 20.0))
+    m2 = 4513.0 + float(rng.uniform(-15.0, 15.0))
+    mod_idx = 3.2 * np.exp(-t / 0.45) + 1.1
+    bronze_fm = (
+        np.sin(2.0 * np.pi * c1 * t + mod_idx * np.sin(2.0 * np.pi * m1 * t))
+        + 0.72 * np.sin(2.0 * np.pi * c2 * t + mod_idx * np.sin(2.0 * np.pi * m2 * t))
+    )
+    bronze_bp = butter(3, [3200.0, 9200.0], btype="bandpass", fs=sr, output="sos")
+    bronze = sosfilt(bronze_bp, bronze_fm)
+
+    # 3. Silky ribbon-mic bronze air shimmer (warmly rolled off above 8.2 kHz)
+    air_bp = butter(3, [3600.0, 8200.0], btype="bandpass", fs=sr, output="sos")
+    shimmer = sosfilt(air_bp, _pinkish_noise(n, rng))
+
+    wash_tau = (0.20 + 0.18 * vel) if not bell else 0.22
+    wash_env = (1.0 - np.exp(-t / 0.014)) * np.exp(-t / wash_tau)
+    wash = (0.48 * bronze + 0.52 * shimmer) * wash_env
+
+    # Focused dark-bronze jazz stick-tip ping sitting cleanly above a restrained shimmer wash
+    sig = (0.58 * wood_click + 0.36 * ping_tone) + 0.40 * wash
+    atk = max(5, int(0.0018 * sr))
+    sig[:atk] *= np.linspace(0.0, 1.0, atk)
+    return sig * (0.18 + 0.82 * (vel ** 1.15)) * 0.20
+
+
+def _synth_continuous_brush_stir(
+    total_duration_sec: float,
+    bpm: float,
+    sr: int,
+    rng: np.random.Generator,
+    level: float = 0.045,
+) -> np.ndarray:
+    """Whisper-soft figure-8 circular brush stir synced to the beat.
+
+    Filtered like a warm vintage Coles 4038 ribbon overhead (1.0-5.4 kHz),
+    providing intimate room motion underneath ballad piano without ever hissing.
+    """
+    n = max(1, int(round(total_duration_sec * sr)))
+    if level <= 0.0:
+        return np.zeros((n, 2), dtype=np.float64)
+
+    t = np.arange(n, dtype=np.float64) / sr
+    beat_hz = bpm / 60.0
+
+    pink_l = _pinkish_noise(n, rng)
+    pink_r = 0.72 * pink_l + 0.69 * _pinkish_noise(n, rng)
+
+    dark_bp = butter(2, [950.0, 2900.0], btype="bandpass", fs=sr, output="sos")
+    silk_bp = butter(2, [2400.0, 5400.0], btype="bandpass", fs=sr, output="sos")
+    dark_l, silk_l = sosfilt(dark_bp, pink_l), sosfilt(silk_bp, pink_l)
+    dark_r, silk_r = sosfilt(dark_bp, pink_r), sosfilt(silk_bp, pink_r)
+
+    # Smooth 2-beat figure-8 motion, brightening subtly toward Beats 2 and 4
+    phase_2b = 2.0 * np.pi * (beat_hz * 0.5) * t
+    silk_mix = 0.36 - 0.24 * np.cos(phase_2b)
+    pulse = 0.70 + 0.30 * np.sin(np.pi * beat_hz * t - np.pi / 2.0) ** 2
+    amp = level * pulse
+
+    fade_in = min(n, int(0.45 * sr))
+    fade_out = min(n, int(1.30 * sr))
+    env = np.ones(n, dtype=np.float64)
+    if fade_in > 1:
+        env[:fade_in] = 0.5 * (1.0 - np.cos(np.pi * np.arange(fade_in) / fade_in))
+    if fade_out > 1:
+        env[-fade_out:] *= 0.5 * (1.0 + np.cos(np.pi * np.arange(fade_out) / fade_out))
+
+    out = np.empty((n, 2), dtype=np.float64)
+    out[:, 0] = ((1.0 - 0.45 * silk_mix) * dark_l + silk_mix * silk_l) * amp * env
+    out[:, 1] = ((1.0 - 0.45 * silk_mix) * dark_r + silk_mix * silk_r) * amp * env
+    return out
+
+
+def render_brushed_drums(
+    hits: Iterable[DrumHit],
+    total_duration_sec: float,
+    bpm: float = 82.0,
+    sr: int = SAMPLE_RATE,
+    seed: int = 20261214,
+    continuous_stir_level: float = 0.042,
+) -> np.ndarray:
+    """Render DrumHit events + whisper-soft ballad brush stir to stereo [N, 2]."""
+    n_total = max(1, int(round(total_duration_sec * sr)))
+    rng = np.random.default_rng(seed + 7919)
+
+    stereo = _synth_continuous_brush_stir(
+        total_duration_sec=total_duration_sec,
+        bpm=bpm,
+        sr=sr,
+        rng=rng,
+        level=continuous_stir_level,
+    )
+
+    for hit in sorted(hits, key=lambda h: h.start_sec):
+        start_idx = max(0, int(round(hit.start_sec * sr)))
+        if start_idx >= n_total:
+            continue
+
+        if hit.midi == GM_KICK:
+            mono = _synth_feathered_kick(hit.velocity, sr, rng)
+            pan = 0.0
+        elif hit.midi == GM_HIHAT_PEDAL:
+            mono = _synth_hihat_chick(hit.velocity, sr, rng)
+            pan = -0.24
+        elif hit.midi == GM_BRUSH_TAP:
+            mono = _synth_brush_tap(hit.velocity, sr, rng)
+            pan = -0.10
+        elif hit.midi == GM_BRUSH_SWISH:
+            mono = _synth_brush_swish(hit.velocity, hit.duration_sec, sr, rng)
+            pan = -0.08
+        elif hit.midi == GM_RIDE_PING:
+            mono = _synth_ride_cymbal(hit.velocity, sr, rng, bell=False)
+            pan = 0.28
+        elif hit.midi == GM_RIDE_BELL:
+            mono = _synth_ride_cymbal(hit.velocity, sr, rng, bell=True)
+            pan = 0.26
+        else:
+            continue
+
+        end_idx = min(n_total, start_idx + len(mono))
+        stereo[start_idx:end_idx] += _pan_stereo(mono[: end_idx - start_idx], pan)
+
+    # Warm vintage ribbon overhead rolloff (42 Hz HPF, silky 9.2 kHz LPF)
+    hpf = butter(2, 42.0, btype="highpass", fs=sr, output="sos")
+    lpf = butter(2, 9_200.0, btype="lowpass", fs=sr, output="sos")
+    kit_sos = np.vstack([hpf, lpf])
+    stereo[:, 0] = sosfilt(kit_sos, stereo[:, 0])
+    stereo[:, 1] = sosfilt(kit_sos, stereo[:, 1])
+    return stereo

@@ -8,11 +8,13 @@ __pycache__/
 # Node / JS
 node_modules/
 
-# Scratch / temporary audio renders
+# Scratch / temporary audio renders & local sample cache
 *.tmp.wav
 *.tmp.mid
 scratch/
 dist/
+.cache/
+sessions/**/*.wav
 
 # Environment / OS
 .env

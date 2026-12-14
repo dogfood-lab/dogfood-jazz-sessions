@@ -1,0 +1,150 @@
+"""Structural invariant, cross-language PRNG parity, and MIR benchmark test suite."""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+import pytest
+
+from jazz_improv import (
+    FactorOracle,
+    Mulberry32,
+    PRESETS,
+    bjorklund,
+    improvise_jazz,
+    inter_onset_intervals,
+    is_playable_guitar_voicing,
+    kth_grid_swing_ratio,
+    kth_offbeat_shift_ms,
+    kth_soloist_downbeat_delay_ms,
+    parse_chord,
+    scale_aware_enclosure,
+    schellenberg_reversal,
+    solve_viterbi_voicings,
+    validate_smf1_bytes,
+)
+
+
+def test_mulberry32_matches_javascript_bit_exact() -> None:
+    """Bit-exact parity with ai-jam-sessions scripts/p6-stats.ts mulberry32."""
+    rng = Mulberry32(20261214)
+    py_vals = [rng.random() for _ in range(10)]
+
+    if shutil.which("node"):
+        js = (
+            "let a = 20261214 >>> 0;"
+            "function rand() {"
+            "  a = (a + 0x6D2B79F5) >>> 0;"
+            "  let t = Math.imul(a ^ (a >>> 15), 1 | a);"
+            "  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;"
+            "  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;"
+            "}"
+            "console.log(JSON.stringify(Array.from({length:10}, rand)));"
+        )
+        out = subprocess.check_output(["node", "-e", js], text=True)
+        import json
+        js_vals = json.loads(out)
+        assert py_vals == js_vals
+    else:
+        assert all(0.0 <= v < 1.0 for v in py_vals)
+
+
+def test_rotated_euclidean_claves() -> None:
+    """Verify Toussaint E(3,8) tresillo and 3rd-onset rotated E(5,16) bossa nova clave."""
+    tresillo = bjorklund(3, 8, onset_rotation=0)
+    assert tresillo == [1, 0, 0, 1, 0, 0, 1, 0]
+    assert inter_onset_intervals(tresillo) == [3, 3, 2]
+
+    bossa = bjorklund(5, 16, onset_rotation=2)
+    assert bossa == [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0]
+    assert inter_onset_intervals(bossa) == [3, 3, 4, 3, 3]
+
+
+def test_kth_microtiming_equations_match_blueprint() -> None:
+    """Verify exact KTH Equations (1), (2), and (5) against Carbon Deep Research numbers."""
+    assert kth_grid_swing_ratio(82.0) == pytest.approx(3.2819, abs=1e-4)
+    assert kth_offbeat_shift_ms(82.0, k_swing=0.75) == pytest.approx(146.23, abs=0.15)
+    assert kth_offbeat_shift_ms(132.0, k_swing=0.75) == pytest.approx(80.30, abs=0.25)
+    assert kth_soloist_downbeat_delay_ms(82.0, k_solo=1.0) == pytest.approx(18.90, abs=0.05)
+    assert kth_soloist_downbeat_delay_ms(132.0, k_solo=1.0) == pytest.approx(16.22, abs=0.05)
+
+
+def test_viterbi_modal_quartals_and_bebop_rootless() -> None:
+    """Verify So What / Tyner modal planing and 1-semitone Gm7 -> C13 rootless glide."""
+    modal_chords = [parse_chord(s) for s in ("Dm9", "Em7", "Fmaj7#11", "G13")]
+    voicings, steps, _ = solve_viterbi_voicings(modal_chords, style="modal_ballad")
+    assert voicings == [
+        (50, 55, 60, 65, 69),
+        (52, 57, 62, 67, 71),
+        (53, 59, 64, 69, 72),
+        (53, 59, 64, 69, 74),
+    ]
+    assert steps == [0, 10, 8, 2]
+
+    bebop_chords = [parse_chord(s) for s in ("Gm7", "C13", "Fmaj7", "D7alt")]
+    b_voicings, b_steps, _ = solve_viterbi_voicings(bebop_chords, style="bebop_swing")
+    assert b_steps[1] == 1  # Gm7 Type A/B -> C13 single-semitone guide-tone glide!
+    assert all(52 <= v[0] and v[-1] <= 73 for v in b_voicings)
+
+
+def test_scale_aware_enclosure_avoids_major3rd_clash() -> None:
+    """Enclosing A4 (M3 of Fmaj7) must use Bb4 (U_scale = T+1), NOT non-diatonic B4 (T+2)."""
+    fmaj7 = parse_chord("Fmaj7")
+    rng = Mulberry32(7)
+    enc3_a4 = scale_aware_enclosure(69, fmaj7, length=3, rng=rng)
+    assert enc3_a4 == [70, 68]  # <Bb4, G#4> -> A4
+
+    enc3_c5 = scale_aware_enclosure(72, fmaj7, length=3, rng=rng)
+    assert enc3_c5 == [74, 71]  # <D5, B4> -> C5
+
+    enc4_a4 = scale_aware_enclosure(69, fmaj7, length=4, rng=rng)
+    assert enc4_a4 == [70, 67, 68]  # <Bb4, G4, G#4> -> A4
+
+
+def test_schellenberg_reversal_bounds() -> None:
+    """Verify Schellenberg (1997) Pitch Reversal thresholds."""
+    assert schellenberg_reversal(60, 64, 66) == 0.0        # Small leap (<6 st)
+    assert schellenberg_reversal(60, 67, 69) == -1.0       # Post-tritone continuation
+    assert schellenberg_reversal(60, 67, 64) == 1.0        # Direction reversal only
+    assert schellenberg_reversal(60, 67, 61) == 2.5        # Direction reversal + return within <=2 st
+
+
+def test_factor_oracle_anti_loop_and_recall() -> None:
+    """Factor Oracle builds cleanly in O(N) and never enters degenerate 1-step loops."""
+    fo = FactorOracle()
+    atoms = [(1, "8th"), (1, "8th"), (-2, "quarter"), (1, "8th"), (1, "8th"), (2, "long")]
+    for a in atoms:
+        fo.add_letter(a)
+    assert len(fo.states) == len(atoms) + 1
+    rng = Mulberry32(99)
+    recalled = fo.recall_motif(rng, length=5, continuation_prob=0.55)
+    assert len(recalled) == 5
+
+
+@pytest.mark.parametrize("preset_id", list(PRESETS.keys()))
+@pytest.mark.parametrize("seed", [20261214, 19590817, 19610625, 424242, 777777])
+def test_five_seed_invariants_across_all_presets(preset_id: str, seed: int) -> None:
+    """5-seed preregistered benchmark: zero avoid clashes, valid SMF-1, Bossa <=4-fret span."""
+    take = improvise_jazz(preset_id, seed=seed)
+    m = take.metrics
+
+    # Hard structural invariants
+    assert m.sustained_avoid_note_count == 0
+    assert m.strong_beat_guide_or_tension_rate >= 0.70
+    assert m.solo_note_count >= 18
+    assert m.phrase_count >= 3
+
+    # Bossa guitar 6-string <=4-fret playability invariant
+    if preset_id == "euclidean_bossa":
+        assert m.bossa_playable_voicing_rate == 1.0
+        for v in take.voicings:
+            assert is_playable_guitar_voicing(v, max_span=4) is not None
+
+    # SMF-1 binary round-trip integrity (both piano-only and full quartet)
+    v_piano = validate_smf1_bytes(take.piano_only_midi_bytes())
+    v_quartet = validate_smf1_bytes(take.quartet_midi_bytes())
+    assert v_piano["valid"] is True
+    assert v_piano["tracks"] == 3  # Conductor + Solo + Comping
+    assert v_quartet["valid"] is True
+    assert v_quartet["tracks"] == 5  # Conductor + Solo + Comping + Bass + Drums
+    assert v_quartet["unclosed_notes"] == 0

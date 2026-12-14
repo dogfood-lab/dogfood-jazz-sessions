@@ -1,0 +1,147 @@
+{
+  "preset": {
+    "preset_id": "modal_ballad",
+    "title": "Late-Night Modal Jazz Ballad",
+    "style": "modal_ballad",
+    "key_label": "D Dorian",
+    "progression": [
+      "Dm9",
+      "Dm9",
+      "Em7phryg",
+      "Em7phryg",
+      "Fmaj7#11",
+      "Fmaj7#11",
+      "G13",
+      "G13"
+    ],
+    "choruses": 3,
+    "bpm": 82.0,
+    "swing_scale": 0.75,
+    "solo_delay_ms": 24.0,
+    "tau": 0.75,
+    "enclosure_prob": 0.22,
+    "motif_recall_prob": 0.5,
+    "rest_density": 0.42,
+    "seed": 19590817,
+    "ppqn": 480
+  },
+  "viterbi_voicings_first_chorus": [
+    [
+      50,
+      55,
+      60,
+      65,
+      69
+    ],
+    [
+      50,
+      55,
+      60,
+      65,
+      69
+    ],
+    [
+      52,
+      57,
+      62,
+      67,
+      71
+    ],
+    [
+      52,
+      57,
+      62,
+      67,
+      71
+    ],
+    [
+      53,
+      59,
+      64,
+      69,
+      72
+    ],
+    [
+      53,
+      59,
+      64,
+      69,
+      72
+    ],
+    [
+      53,
+      59,
+      64,
+      69,
+      74
+    ],
+    [
+      53,
+      59,
+      64,
+      69,
+      74
+    ]
+  ],
+  "viterbi_step_l1_first_chorus": [
+    0,
+    0,
+    10,
+    0,
+    8,
+    0,
+    2,
+    0
+  ],
+  "viterbi_total_cost": 82.336,
+  "oracle_states": 57,
+  "metrics": {
+    "seed": 19590817,
+    "style": "modal_ballad",
+    "bpm": 82.0,
+    "total_bars": 24,
+    "solo_note_count": 57,
+    "phrase_count": 8,
+    "realized_rest_density": 0.43,
+    "strong_beat_guide_or_chord_rate": 0.429,
+    "strong_beat_guide_or_tension_rate": 1.0,
+    "sustained_avoid_note_count": 0,
+    "mean_melodic_interval_st": 2.77,
+    "pitch_class_entropy_bits": 2.541,
+    "motif_recall_notes": 10,
+    "enclosure_approach_notes": 0,
+    "viterbi_total_l1": 76,
+    "grid_bur": 2.332,
+    "solo_effective_bur": 2.003,
+    "bossa_playable_voicing_rate": null
+  },
+  "audio_trio": {
+    "duration_sec": 75.059,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -20.06,
+    "lufs_integrated": -17.85,
+    "crest_db": 18.81,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_trio_pad": {
+    "duration_sec": 75.059,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -19.93,
+    "lufs_integrated": -17.75,
+    "crest_db": 18.67,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "artifacts": {
+    "piano_midi": "modal_ballad_piano.mid",
+    "piano_bass_midi": "modal_ballad_piano_bass.mid",
+    "quartet_midi": "modal_ballad_quartet.mid",
+    "trio_wav": "mix_trio.wav",
+    "trio_mp3": "mix_trio.mp3",
+    "trio_pad_wav": "mix_trio_pad.wav",
+    "trio_pad_mp3": "mix_trio_pad.mp3"
+  }
+}

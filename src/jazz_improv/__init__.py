@@ -1,0 +1,54 @@
+"""Zero-dependency 5-layer mathematical jazz improvisation engine."""
+
+from .engine import JazzTake, improvise_jazz
+from .factor_oracle import FactorOracle
+from .harmony_viterbi import (
+    CHORD_SCALE_TABLE,
+    ChordSymbol,
+    is_playable_guitar_voicing,
+    l1_voice_leading,
+    parse_chord,
+    solve_viterbi_voicings,
+)
+from .melody_ir import scale_aware_enclosure, schellenberg_reversal, tessitura_boundary_penalty
+from .metrics import ImprovMetrics
+from .microtiming import (
+    effective_grid_bur,
+    kth_grid_swing_ratio,
+    kth_offbeat_shift_ms,
+    kth_soloist_downbeat_delay_ms,
+)
+from .presets import PRESETS, JazzPreset
+from .prng import Mulberry32
+from .rhythm_euclid import bjorklund, inter_onset_intervals
+from .smf1 import MidiNote, MidiTrack, encode_smf1_midi, validate_smf1_bytes, write_smf1_midi
+
+__all__ = [
+    "CHORD_SCALE_TABLE",
+    "ChordSymbol",
+    "FactorOracle",
+    "ImprovMetrics",
+    "JazzPreset",
+    "JazzTake",
+    "MidiNote",
+    "MidiTrack",
+    "Mulberry32",
+    "PRESETS",
+    "bjorklund",
+    "effective_grid_bur",
+    "encode_smf1_midi",
+    "improvise_jazz",
+    "inter_onset_intervals",
+    "is_playable_guitar_voicing",
+    "kth_grid_swing_ratio",
+    "kth_offbeat_shift_ms",
+    "kth_soloist_downbeat_delay_ms",
+    "l1_voice_leading",
+    "parse_chord",
+    "scale_aware_enclosure",
+    "schellenberg_reversal",
+    "solve_viterbi_voicings",
+    "tessitura_boundary_penalty",
+    "validate_smf1_bytes",
+    "write_smf1_midi",
+]
