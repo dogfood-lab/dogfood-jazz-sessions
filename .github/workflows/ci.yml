@@ -43,10 +43,11 @@ jobs:
         if: matrix.node-version == 22
         run: |
           npm run pack:check
-          npx --yes @mcptoolshop/shipcheck@1.3.0 pack
-          npx --yes @mcptoolshop/shipcheck@1.3.0 security-docs
-          npx --yes @mcptoolshop/shipcheck@1.3.0 manifest
-          npx --yes @mcptoolshop/shipcheck@1.3.0 audit
+          npx --yes @mcptoolshop/shipcheck@1.0.10 pack
+          npx --yes @mcptoolshop/shipcheck@1.0.10 security-docs
+          npx --yes @mcptoolshop/shipcheck@1.0.10 manifest
+          npx --yes @mcptoolshop/shipcheck@1.0.10 audit
+          npx --yes @mcptoolshop/site-theme@2.3.0 front-door verify
           npx --yes @dogfood-lab/atlas@1.29.0 check
 
   python:

@@ -156,9 +156,39 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 2,
-        "lines": 25,
+        "commits": 1,
+        "lines": 20,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 73,
+        "path": ".github/workflows/ci.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 141,
+        "path": ".github/workflows/pages.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 157,
+        "path": ".github/workflows/release.yml"
+      },
+      {
+        "commits": 3,
+        "lines": 31,
         "path": ".gitignore"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "AGENTS.md"
+      },
+      {
+        "commits": 1,
+        "lines": 27,
+        "path": "CHANGELOG.md"
       },
       {
         "commits": 1,
@@ -166,9 +196,24 @@
         "path": "LICENSE"
       },
       {
-        "commits": 4,
-        "lines": 152,
+        "commits": 5,
+        "lines": 252,
         "path": "README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 33,
+        "path": "SCORECARD.md"
+      },
+      {
+        "commits": 1,
+        "lines": 45,
+        "path": "SECURITY.md"
+      },
+      {
+        "commits": 1,
+        "lines": 63,
+        "path": "SHIP_GATE.md"
       },
       {
         "commits": 1,
@@ -177,8 +222,53 @@
       },
       {
         "commits": 1,
+        "lines": 86,
+        "path": "atlas/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": "atlas/boundaries.yaml"
+      },
+      {
+        "commits": 1,
+        "lines": 268,
+        "path": "atlas/page.json"
+      },
+      {
+        "commits": 1,
+        "lines": 537,
+        "path": "atlas/statistics.json"
+      },
+      {
+        "commits": 1,
+        "lines": 2487,
+        "path": "atlas/structure.json"
+      },
+      {
+        "commits": 1,
+        "lines": 217,
+        "path": "bin/dogfood-jazz.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "package-lock.json"
+      },
+      {
+        "commits": 1,
+        "lines": 68,
+        "path": "package.json"
+      },
+      {
+        "commits": 1,
         "lines": 23,
         "path": "pyproject.toml"
+      },
+      {
+        "commits": 1,
+        "lines": 230,
+        "path": "roster/characters.json"
       },
       {
         "commits": 1,
@@ -251,8 +341,8 @@
         "path": "sessions/001-sodium-rain-on-fifth/README.md"
       },
       {
-        "commits": 2,
-        "lines": 262,
+        "commits": 3,
+        "lines": 288,
         "path": "sessions/001-sodium-rain-on-fifth/manifest.json"
       },
       {
@@ -296,8 +386,8 @@
         "path": "sessions/002-fifty-second-street-checkout/README.md"
       },
       {
-        "commits": 1,
-        "lines": 230,
+        "commits": 2,
+        "lines": 256,
         "path": "sessions/002-fifty-second-street-checkout/manifest.json"
       },
       {
@@ -341,8 +431,8 @@
         "path": "sessions/003-salt-air-and-nylon/README.md"
       },
       {
-        "commits": 1,
-        "lines": 229,
+        "commits": 2,
+        "lines": 253,
         "path": "sessions/003-salt-air-and-nylon/manifest.json"
       },
       {
@@ -371,9 +461,109 @@
         "path": "sessions/003-salt-air-and-nylon/spectrogram.png"
       },
       {
-        "commits": 4,
-        "lines": 635,
+        "commits": 1,
+        "lines": 36,
+        "path": "site/astro.config.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 6267,
+        "path": "site/package-lock.json"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "site/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "site/public/favicon.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "site/src/assets/logo.png"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "site/src/content.config.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 60,
+        "path": "site/src/content/docs/handbook/album-sessions.md"
+      },
+      {
+        "commits": 1,
+        "lines": 54,
+        "path": "site/src/content/docs/handbook/architecture.md"
+      },
+      {
+        "commits": 1,
+        "lines": 101,
+        "path": "site/src/content/docs/handbook/character-voices.md"
+      },
+      {
+        "commits": 1,
+        "lines": 95,
+        "path": "site/src/content/docs/handbook/getting-started.md"
+      },
+      {
+        "commits": 1,
+        "lines": 36,
+        "path": "site/src/content/docs/handbook/index.md"
+      },
+      {
+        "commits": 1,
+        "lines": 99,
+        "path": "site/src/content/docs/handbook/reference.md"
+      },
+      {
+        "commits": 1,
+        "lines": 36,
+        "path": "site/src/content/docs/handbook/security.md"
+      },
+      {
+        "commits": 1,
+        "lines": 35,
+        "path": "site/src/pages/index.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 189,
+        "path": "site/src/site-config.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "site/src/styles/global.css"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "site/src/styles/starlight-custom.css"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "site/tsconfig.json"
+      },
+      {
+        "commits": 5,
+        "lines": 790,
         "path": "src/dogfood_jazz_cli.py"
+      },
+      {
+        "commits": 1,
+        "lines": 91,
+        "path": "src/index.d.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 207,
+        "path": "src/index.mjs"
       },
       {
         "commits": 2,
@@ -381,8 +571,8 @@
         "path": "src/jazz_improv/__init__.py"
       },
       {
-        "commits": 1,
-        "lines": 722,
+        "commits": 2,
+        "lines": 744,
         "path": "src/jazz_improv/arrangement.py"
       },
       {
@@ -436,14 +626,19 @@
         "path": "src/jazz_improv/smf1.py"
       },
       {
-        "commits": 3,
-        "lines": 53,
+        "commits": 4,
+        "lines": 63,
         "path": "src/rhythm_dsp/__init__.py"
       },
       {
         "commits": 1,
         "lines": 320,
         "path": "src/rhythm_dsp/brushed_drums.py"
+      },
+      {
+        "commits": 1,
+        "lines": 148,
+        "path": "src/rhythm_dsp/characters.py"
       },
       {
         "commits": 2,
@@ -466,24 +661,29 @@
         "path": "src/rhythm_dsp/upright_bass.py"
       },
       {
-        "commits": 2,
-        "lines": 803,
+        "commits": 3,
+        "lines": 849,
         "path": "src/rhythm_dsp/vocal_prosody.py"
       },
       {
-        "commits": 2,
-        "lines": 189,
+        "commits": 1,
+        "lines": 89,
+        "path": "tests/node-cli.test.mjs"
+      },
+      {
+        "commits": 3,
+        "lines": 215,
         "path": "tests/test_improv_invariants.py"
       }
     ]
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions"
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-14T19:06:14.924Z",
+  "generatedAt": "2026-12-14T19:14:15.626Z",
   "generatedFrom": {
-    "commit": "213e060d1f848dddd65692093f8eca4e6dfce484"
+    "commit": "1afccf799ad311d8611958372ff319679bcb571a"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -495,7 +695,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 25,
+    "appliedChangesetLimit": 26,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -504,16 +704,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-14T13:32:57-05:00",
-    "inScopeFiles": 100,
+    "headDate": "2026-12-14T14:07:56-05:00",
+    "inScopeFiles": 104,
     "pinnedStart": null,
-    "priorFloor": null,
+    "priorFloor": "fallen",
     "qualifyingCommits": 3,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-17T18:32:57.000Z",
+    "since": "2026-06-17T19:07:56.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

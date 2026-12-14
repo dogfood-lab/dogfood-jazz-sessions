@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "3bcee8e731a6922834697fc16f80cbbc53916fee7847d75cd5e5791bb907ff0c",
+          "hash": "6cdb9aad3dd2da6a71dc49445af8033f4f4ac4e350f1f0d80400c18b7ed3980a",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -735,7 +735,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "2a311a0a90b692f20eb2577cd9d486b807b87c41b6ee478dd3341f94f43028da",
+          "hash": "25392204c3274d56025641bd30e9f60709b5acc3d78a6e6c0962142230d7acf2",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -2017,7 +2017,7 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "213e060d1f848dddd65692093f8eca4e6dfce484",
+    "commit": "1afccf799ad311d8611958372ff319679bcb571a",
     "tracked": 99
   },
   "landings": [
