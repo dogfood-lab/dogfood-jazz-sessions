@@ -74,10 +74,10 @@ THEMED_SESSIONS: dict[str, SongThemeSpec] = {
             "feature before drifting back into quiet rain."
         ),
         vocal_script=(
-            ("intro", "midnight_aside_alto", "Easy now, take your time."),
-            ("piano_solo_1_end", "bandstand_affirm", "Yeah."),
-            ("bass_feature_start", "midnight_aside", "Let that bass walk."),
-            ("head_out_start", "midnight_aside_alto", "Right there, bring it home."),
+            ("intro", "clara-nylon", "Easy now, take your time."),
+            ("piano_solo_1_end", "ray-wood", "Yeah."),
+            ("bass_feature_start", "carbon-keys", "Let that bass walk."),
+            ("head_out_start", "clara-nylon", "Right there, bring it home."),
         ),
     ),
     "002": SongThemeSpec(
@@ -93,10 +93,10 @@ THEMED_SESSIONS: dict[str, SongThemeSpec] = {
             "bandstand encouragement across chorus turns."
         ),
         vocal_script=(
-            ("intro", "midnight_aside", "One, two, you know what to do."),
-            ("piano_solo_1_end", "bandstand_affirm", "Yeah, cookin now."),
-            ("bass_feature_start", "bandstand_affirm", "Walk it."),
-            ("head_out_start", "midnight_aside", "Take it on home."),
+            ("intro", "carbon-keys", "One, two, you know what to do."),
+            ("piano_solo_1_end", "ray-wood", "Yeah, cookin now."),
+            ("bass_feature_start", "ray-wood", "Walk it."),
+            ("head_out_start", "carbon-keys", "Take it on home."),
         ),
     ),
     "003": SongThemeSpec(
@@ -112,9 +112,9 @@ THEMED_SESSIONS: dict[str, SongThemeSpec] = {
             "coastal lyricism."
         ),
         vocal_script=(
-            ("intro", "midnight_aside_alto", "Salt air, and warm nylon."),
-            ("bass_feature_start", "midnight_aside_alto", "Softly on the low strings."),
-            ("head_out_start", "midnight_aside_alto", "Back to the shore."),
+            ("intro", "clara-nylon", "Salt air, and warm nylon."),
+            ("bass_feature_start", "clara-nylon", "Softly on the low strings."),
+            ("head_out_start", "clara-nylon", "Back to the shore."),
         ),
     ),
 }

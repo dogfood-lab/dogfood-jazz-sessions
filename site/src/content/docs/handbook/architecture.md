@@ -1,0 +1,54 @@
+---
+title: 5-Layer Mathematical Improv & Acoustic DSP
+description: Inside the Tymoczko/Viterbi voice-leading solver, Factor Oracle motif memory, waveguide/bridge-force string acoustics, and 4-pillar vocal prosody DSP.
+sidebar:
+  order: 4
+---
+
+`dogfood-jazz-sessions` splits improvisation and sound production into two clean, deterministic layers: a zero-dependency symbolic composition engine (`src/jazz_improv/`) and a `44.1 kHz` physical/sample-hybrid studio DSP engine (`src/rhythm_dsp/`).
+
+## Part I — Five-Layer Symbolic Improvisation (`src/jazz_improv/`)
+
+### Layer 1: $\mathbb{Z}_{12}$ Harmonic Geometry & Crossing-Free $L_1$ Viterbi Voice-Leading (`harmony_viterbi.py`)
+
+Every chord symbol maps onto a Mark Levine $\mathbb{Z}_{12}$ pitch-class set partitioned into **core chord tones**, **available tensions**, and **avoid notes** (for example, `m7phryg` over D Dorian's `Em7` excludes `C#` and `F#` so *So What* modal planing never leaks into `E Dorian`).
+
+Given a bar-by-bar chord chart $C_1, \dots, C_T$, the comping solver constructs strictly ordered, crossing-free candidate voicings $v = (p_1 < p_2 < \dots < p_m)$ per chord—5-voice Bill Evans *So What* / McCoy Tyner quartals for modal ballads, 4-voice Bill Evans Type A/B rootless grips for bebop, and $\le 4$-fret monotonic 6-string grips (`E2 A2 D3 G3 B3 E4`) for Bossa Nova—and minimizes global Tymoczko $L_1$ voice-leading work via dynamic programming:
+
+$$
+\min_{v_1, \dots, v_T} \sum_{t=2}^{T} \left( \sum_{i=1}^{m} |v_{t,i} - v_{t-1,i}| + \lambda_{\text{center}} |\bar{v}_t - \mu_{\text{reg}}| \right)
+$$
+
+Across `Gm7 → C13` in Session `002`, the solver finds the classic 1-semitone Type A → Type B guide-tone glide (`[Bb3, D4, F4, A4] → [Bb3, D4, E4, A4]`, `F4 → E4`).
+
+### Layer 2: Strong-Beat Target Lookahead, Scale-Aware Enclosures & Schellenberg I-R (`melody_ir.py`)
+
+Rather than rolling pitches forward blindly, the soloist anchors strong metrical beats (`Beats 1 & 3`) to guide tones (`3rd`, `7th`) or rich upper tensions (`9th`, `11th`/`#11`, `13th`) first, achieving **`100.0%` strong-beat consonance and `0` sustained avoid notes** across all `810` solo notes in Sessions `001`–`003`.
+
+- **Scale-Aware Parker Enclosures:** Before landing on target $T$, the soloist optionally inserts 3-note (`<U_scale, L_chrom> → T`) or 4-note (`<U_scale, L_diat, L_chrom> → T`) bebop enclosures, using the chord-scale upper neighbor $U_{\text{scale}}$ (`Bb4` above `A4` on `Fmaj7`) rather than a blind whole-step (`B4`) that would clash against the key.
+- **Schellenberg Two-Factor Implication-Realization:** Interior notes are scored via Softmax temperature $\tau$ combining pitch proximity, post-leap direction reversal ($\ge 6$ semitones), and Frieler-Zaddach `30%` upper/lower tessitura boundary restoration (`mean interval 2.25–2.48 st`).
+
+### Layer 3: Head-Seeded Chord-Relative $O(N)$ Factor Oracle (`factor_oracle.py`)
+
+To make solos tell a coherent story rather than noodling endlessly, each song's 16-bar `A/A'` thematic Head feeds an IRCAM OMax / Somax2 linear-time **Factor Oracle** over chord-scale-relative `(degree_offset, duration_class)` tuples. During Solo Choruses 1 and 2, suffix-link jumps (`lrs >= 2` with non-immediate suffix anti-loop guards) recall and transpose recognizable melodic shapes from the Head onto new harmony (`49–94` motif-recall notes per track).
+
+### Layer 4: Rotated Björklund Euclidean Claves & WJD Breathing (`rhythm_euclid.py`)
+
+Comping rhythms and Bossa percussion derive from Toussaint's rotated Björklund Euclidean patterns—including $E(3,8) = [1,0,0,1,0,0,1,0]$ (`(3,3,2)` tresillo) and the **3rd-onset rotated $E(5,16)$** yielding the authentic Brazilian Bossa Nova clave `(3, 3, 4, 3, 3)`—paired with Weimar Jazz Database (WJD) phrase/rest breathing (`47.9%–58.3%` realized rest density).
+
+### Layer 5: KTH Swing Grid, Laid-Back Soloist Pocket & Bayesian Accents (`microtiming.py`)
+
+Following Friberg & Sundström's KTH empirical measurements, the rhythm-section eighth-note swing ratio decreases linearly with tempo ($SR_{\text{grid}}(\text{BPM}) = -0.01 \cdot \text{BPM} + 4.1019$), while the soloist delays downbeats by `+10` to `+24 ms` while locking offbeats closer to the ride cymbal—compressing the soloist's effective Beat-Upbeat Ratio (`2.003` vs. `2.332` grid BUR at `82 BPM`) for a relaxed, laid-back pocket.
+
+---
+
+## Part II — Acoustic Ensemble & 4-Pillar Vocal Prosody DSP (`src/rhythm_dsp/`)
+
+- **Salamander Concert Grand & Velvet Midnight Pad (`salamander_piano.py`):** 16-velocity-layer Yamaha C5 SFZ sampler with damper-release resonance paired with a low-passed stereo detuned sawtooth/triangle midnight pad halo.
+- **Karplus-Strong Spruce Upright Bass (`upright_bass.py`):** Fractional-delay damped waveguide string coupled into `68 Hz` Helmholtz air and `195 Hz` carved-spruce top-plate formants.
+- **Fletcher-Rossing Bridge-Force Spanish Nylon Guitar (`nylon_guitar.py`):** Plucked string modes released from static triangular rest ($\cos \omega_k t$ phase alignment) weighted by **bridge driving force** ($F_k = -T \partial_x y|_{x=0} \propto \sin(k\pi\beta)/k^{0.76}$ rather than organ-like $1/k^{1.5}$ displacement), nylon stiffness inharmonicity $\sqrt{1 + B k^2}$, dual-polarization bridge beating, and `5.5–8.5 ms` `p-i-m-a` Bossa *batida* finger rolls (`18.34 dB` master crest).
+- **4-Pillar `MusicalVoiceDirective` v1 Vocal Conditioner (`vocal_prosody.py`):**
+  1. **4-Step Vowel-Band P-Center Pre-Roll (`35–185 ms`):** `-32 dB` silence trim + `300–1200 Hz` zero-phase vowel bandpass + `1 ms`-hop ZCR fricative masking + **Void-MLU rest-gap scheduling** (`>= 150 ms` pre-guard, `>= 250 ms` post-guard, `0` note collisions).
+  2. **YIN CMNDF + Formant-Preserving TD-PSOLA Harmonic Centering:** Shifts voiced `2 T_0` Hann glottal grains toward non-avoid chord tones (`-0.72` to `+0.44 st`) without altering vocal-tract formants or speaking duration.
+  3. **3-Biquad Spherical-Wave Figure-8 Ribbon-Mic & Off-Mic Room EQ:** Models RCA 44-BX proximity lift at `190 Hz` for close front-mic vocalists (`16.5–20 cm`) and engages `165 Hz` proximity roll-off + `4,350 Hz` air absorption for off-mic bandstand chairs (`42–56 cm`).
+  4. **Sub-400 ms Active-Speech K-Weighted VAD LUFS Staging:** Switches from `400 ms` BS.1770-4 blocks to `20 ms` (`-25 dB` relative peak) active-speech VAD sub-blocks on `< 500 ms` interjections (`"Yeah."`, `"Walk it."`) so brief affirms never over-boost.

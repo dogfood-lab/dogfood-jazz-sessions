@@ -19,6 +19,8 @@ from typing import Sequence
 import numpy as np
 from scipy.signal import butter, resample_poly, sosfilt, sosfiltfilt
 
+from .characters import resolve_character_voice
+
 
 SAMPLE_RATE = 44_100
 KOKORO_SR = 24_000
@@ -135,7 +137,7 @@ class VocalCueSpec:
 
 @dataclass(frozen=True)
 class VocalCueReceipt:
-    """Auditable DSP placement, P-center, F0 shift, and loudness telemetry receipt."""
+    """Auditable DSP placement, character attribution, P-center, F0 shift, and LUFS receipt."""
 
     cue_id: str
     archetype: str
@@ -154,6 +156,10 @@ class VocalCueReceipt:
     peak_dbfs: float
     predelay_ms: float
     duck_comp_db: float
+    character_id: str = "carbon-keys"
+    character_name: str = "Carbon"
+    role: str = "Bandleader · Concert Grand Piano & Midnight Synth Halo"
+    mic_mode: str = "off_mic_bandstand"
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
@@ -629,14 +635,14 @@ class JazzVocalSynthesizer:
         Returns `(stereo_clip_44k, receipt)` if a collision-free Void-MLU slot exists in
         `[cue.target_window_start_sec, cue.target_window_end_sec]`, or `None` if crowded.
         """
-        prof = ARCHETYPE_PROFILES[cue.archetype]
-        voice_arg = self._blended_voice_style(prof.voices)
+        char_rec = resolve_character_voice(cue.archetype)
+        voice_arg = self._blended_voice_style(char_rec.voices)
 
         safe_text = self._sanitize_for_kokoro(cue.text)
         raw_24k, raw_sr = self.kokoro.create(
             safe_text,
             voice=voice_arg,
-            speed=prof.speed,
+            speed=char_rec.speed,
             lang="en-us",
         )
         mono_24k = np.asarray(raw_24k, dtype=np.float64)
@@ -657,18 +663,18 @@ class JazzVocalSynthesizer:
             median_hz=med_hz,
             chord_root_pc=cue.chord_root_pc,
             chord_quality=cue.chord_quality,
-            eta=prof.eta,
-            max_shift_st=prof.max_shift_st,
-            strict_root_fifth=(prof.archetype == "bandstand_breath"),
+            eta=char_rec.eta,
+            max_shift_st=char_rec.max_shift_st,
+            strict_root_fifth=char_rec.strict_root_fifth,
         )
         centered = td_psola_pitch_shift(trimmed, frame_t, f0_track, shift_st, sr=sr)
 
         # Pillar 4: 3-Biquad Figure-8 Ribbon-Mic EQ + Sub-400 ms Active-Speech VAD LUFS
-        ribbon = apply_ribbon_mic_eq(centered, mic_distance_cm=prof.mic_distance_cm, sr=sr)
+        ribbon = apply_ribbon_mic_eq(centered, mic_distance_cm=char_rec.mic_distance_cm, sr=sr)
         staged, staged_lufs, peak_db = stage_active_speech_lufs(
-            ribbon, target_lufs=prof.target_lufs, ceiling_dbfs=-1.2, sr=sr
+            ribbon, target_lufs=char_rec.target_lufs, ceiling_dbfs=-1.2, sr=sr
         )
-        stereo_clip = equal_power_pan(staged, pan_deg=prof.pan_deg)
+        stereo_clip = equal_power_pan(staged, pan_deg=char_rec.pan_deg)
         clip_dur = len(staged) / sr
 
         # Pillar 1B: Find optimal Void-MLU Rest-Gap slot inside requested target window
@@ -701,7 +707,7 @@ class JazzVocalSynthesizer:
         beat_sec = 60.0 / bpm
         sr_grid = max(1.0, -0.01 * bpm + 4.1019)
         dt_off = k_swing * (0.5 * beat_sec) * ((sr_grid - 1.0) / (sr_grid + 1.0))
-        base_lag = max(0.0, (-0.0536 * bpm + 23.3) / 1000.0) * prof.layback_mult
+        base_lag = max(0.0, (-0.0536 * bpm + 23.3) / 1000.0) * char_rec.layback_mult
         preroll_sec = preroll_ms / 1000.0
 
         best_anchor: float | None = None
@@ -725,13 +731,13 @@ class JazzVocalSynthesizer:
                 if wav_start < safe_lo or wav_end > safe_hi:
                     continue
 
-                # Archetype metrical subdivision preference
-                if prof.archetype.startswith("midnight_aside"):
-                    m_score = {2: 1.0, 4: 0.95, 0: 0.85, 3: 0.80}.get(in_bar_8, 0.5)
-                elif prof.archetype == "bandstand_affirm":
+                # Character/role metrical subdivision preference
+                if char_rec.id in ("ray-wood",):
                     m_score = {6: 1.0, 7: 0.98, 3: 0.85}.get(in_bar_8, 0.45)
-                else:
+                elif char_rec.id in ("keith-breath",):
                     m_score = {7: 1.0, 3: 0.92, 0: 0.85, 4: 0.85}.get(in_bar_8, 0.55)
+                else:
+                    m_score = {2: 1.0, 4: 0.95, 0: 0.85, 3: 0.80}.get(in_bar_8, 0.5)
                 # Prefer comfortable clearance inside the gap
                 clearance = min(wav_start - safe_lo, safe_hi - wav_end)
                 score = m_score + 0.25 * min(1.5, clearance)
@@ -759,7 +765,11 @@ class JazzVocalSynthesizer:
             applied_shift_st=shift_st,
             staged_lufs=staged_lufs,
             peak_dbfs=peak_db,
-            predelay_ms=prof.predelay_ms,
-            duck_comp_db=prof.duck_comp_db,
+            predelay_ms=char_rec.predelay_ms,
+            duck_comp_db=char_rec.duck_comp_db,
+            character_id=char_rec.id,
+            character_name=char_rec.name,
+            role=char_rec.role,
+            mic_mode=char_rec.mic_mode,
         )
         return stereo_clip, receipt

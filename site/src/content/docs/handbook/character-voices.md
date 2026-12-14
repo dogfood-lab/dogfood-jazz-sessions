@@ -1,0 +1,101 @@
+---
+title: Bandstand & Vocalist Character Roster
+description: Saved voice recipes, 3D stage chairs, and off-mic vs. deliberate in-the-mic ribbon placement for future jazz performances.
+sidebar:
+  order: 3
+---
+
+Every spoken or sung cue in `dogfood-jazz-sessions` belongs to a **named musician or billed guest vocalist** stored in [`roster/characters.json`](https://github.com/dogfood-lab/dogfood-jazz-sessions/blob/main/roster/characters.json)—never an anonymous random TTS preset.
+
+> [!IMPORTANT]
+> **The Bandstand vs. Lead Vocalist Guideline (and the Jazz Escape Hatch):**  
+> By default, **instrumentalists speak off-mic from their chairs across the room** (`mic_mode: "off_mic_bandstand"`, `42–56 cm` virtual ribbon distance, `165 Hz` proximity roll-off, `4.35 kHz` air absorption, `-12.2` to `-13.5 dB` direct stem, `0.55–0.68` room reverb send, `0.0 dB` piano ducking).  
+> Deliberate **close-miked vocals** (`mic_mode: "in_the_mic_lead_vocalist"`, `16.5–20 cm` RCA 44-BX Figure-8 ribbon proximity bloom, `-1.8` to `-2.0 dB` direct stem, `-1.8` to `-2.0 dB` midrange comping ducking) are reserved for sessions that explicitly bill a **Featured Vocalist** or **Spoken-Word Guest**.  
+> *At the same time, this is Jazz:* every chair, blend, and mic distance in `roster/characters.json` is an expressive starting point meant to be bent whenever a song calls for it.
+
+## Saved Character Recipes (`roster/characters.json`)
+
+### 1. Instrumental Bandstand Ensemble (`off_mic_bandstand`)
+
+| Character | ID | Stage Chair & Pan | Kokoro-82M Blend (`Piper Fallback`) | Prosody (`speed` / `layback` / `η`) | Off-Mic Room Recipe |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Carbon** *(Bandleader · Piano & Synth Halo)* | `carbon-keys` | Piano bench (`-18°`) | `72% am_onyx + 28% am_michael` (`en_US-norman-medium`) | `0.86x` · `1.48×` lag · `η = 0.45` (`±1.8 st`) | `52 cm` · `-24.5 LUFS` · `-12.2 dB` direct · `0.62` room · `0 dB` duck |
+| **Ray** *(Upright Double Bassist)* | `ray-wood` | Spruce bass riser (`+18°`) | `65% am_onyx + 35% am_adam` (`en_US-ryan-high`) | `0.96x` · `0.42×` lag · `η = 0.38` (`±1.4 st`) | `56 cm` · `-25.5 LUFS` · `-13.0 dB` direct · `0.68` room · `0 dB` duck |
+| **Clara** *(Spanish Nylon-String Guitarist)* | `clara-nylon` | Cedar guitar chair (`-16°`) | `68% af_nicole + 32% af_heart` (`en_US-kristin-medium`) | `0.86x` · `1.48×` lag · `η = 0.45` (`±1.8 st`) | `50 cm` · `-24.5 LUFS` · `-12.2 dB` direct · `0.62` room · `0 dB` duck |
+| **Keith** *(Pianist Tonal Breath Double)* | `keith-breath` | Piano overhang (`-22°`) | `100% am_onyx` (`en_US-norman-medium`) | `0.90x` · `1.16×` lag · `η = 1.00` *(strict root/5th)* | `42 cm` · `-26.0 LUFS` · `-13.5 dB` direct · `0.55` room · `0 dB` duck |
+
+### 2. Billed Front-of-Stage Vocalists (`in_the_mic_lead_vocalist`)
+
+When a future track bills a vocalist at the front microphone, `dogfood_jazz_cli.py` automatically routes their cues to the `vocal_lead_ribbon` bus (`16.1 ms` front-stage pre-delay, `110 Hz` Butterworth HPF, `190 Hz` spherical-wave Figure-8 proximity warmth, `7.35 kHz` Bessel velvet roll-off) and gently ducks `250–2,500 Hz` comping midrange by `-1.8` to `-2.0 dB` while they sing or speak:
+
+| Character | ID | Stage Position | Kokoro-82M Blend (`Piper Fallback`) | Prosody (`speed` / `layback` / `η`) | In-The-Mic Ribbon Recipe |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Celeste** *(Featured Jazz Alto Vocalist)* | `celeste-ribbon` | Front RCA 44-BX (`0°`) | `58% af_heart + 42% af_nicole` (`en_US-lessac-high`) | `0.84x` · `1.35×` lag · `η = 0.68` (`±2.6 st`) | `16.5 cm` · `-18.5 LUFS` · `-1.8 dB` direct · `0.24` room · `-1.8 dB` duck |
+| **Julian** *(Featured Spoken-Word / Beat Poet)* | `julian-poet` | Front ribbon (`-3°`) | `60% am_michael + 40% bm_george` (`en_GB-alan-medium`) | `0.91x` · `0.95×` lag · `η = 0.60` (`±2.5 st`) | `20.0 cm` · `-18.5 LUFS` · `-2.0 dB` direct · `0.20` room · `-2.0 dB` duck |
+
+## Inspecting & Exporting Recipes via CLI
+
+List the full roster or inspect any individual character:
+
+```bash
+dogfood-jazz characters
+dogfood-jazz show celeste-ribbon
+dogfood-jazz show ray-wood --json
+```
+
+Compile any character recipe directly into a [`@mcptoolshop/voice-soundboard-core@^1.3.0`](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard) **`MusicalVoiceDirective` v1** JSON payload for live MCP sessions:
+
+```bash
+dogfood-jazz directive celeste-ribbon --bpm 82 --chord Dm9 --swing 0.75
+```
+
+```json
+{
+  "schemaVersion": "musical-voice-directive/v1",
+  "characterId": "celeste-ribbon",
+  "characterName": "Celeste",
+  "role": "Featured Jazz Alto Vocalist",
+  "micMode": "in_the_mic_lead_vocalist",
+  "archetype": "beat_poet",
+  "kokoroBlend": [
+    { "voice": "af_heart", "weight": 0.58 },
+    { "voice": "af_nicole", "weight": 0.42 }
+  ],
+  "piperVoice": "en_US-lessac-high",
+  "bpm": 82,
+  "swingScale": 0.75,
+  "laybackMult": 1.35,
+  "harmonicCenter": {
+    "chord": "Dm9",
+    "dampingEta": 0.68,
+    "maxShiftSemitones": 2.6,
+    "strictRootFifth": false
+  },
+  "stageAcoustics": {
+    "micDistanceCm": 16.5,
+    "hpfHz": 110,
+    "lpfHz": 7350,
+    "targetLufs": -18.5,
+    "panDeg": 0,
+    "predelayMs": 16.1,
+    "directGainDb": -1.8,
+    "reverbSend": 0.24,
+    "duckCompDb": -1.8
+  }
+}
+```
+
+## Casting Characters in a New Session
+
+In `src/jazz_improv/arrangement.py`, each `SongThemeSpec` takes a `vocal_script` tuple of `(section_anchor, character_id, spoken_line)` entries:
+
+```python
+vocal_script=(
+    ("intro", "celeste-ribbon", "Midnight rain on warm stone."),
+    ("piano_solo_1_end", "ray-wood", "Yeah."),
+    ("bass_feature_start", "carbon-keys", "Let that bass walk."),
+    ("head_out_start", "celeste-ribbon", "Hold the twilight one bar longer."),
+)
+```
+
+Notice you can freely mix **deliberate front-mic lead vocals** (`celeste-ribbon`) with **off-mic bandstand murmurs** (`ray-wood`, `carbon-keys`) inside the same performance—the Void-MLU scheduler guarantees zero collisions with solo notes and consecutive vocal lines, while the 3D stage mixer places each person at their exact chair and microphone distance in the `336 m³` club.

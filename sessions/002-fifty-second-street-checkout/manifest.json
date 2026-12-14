@@ -10,22 +10,22 @@
     "vocal_script": [
       [
         "intro",
-        "midnight_aside",
+        "carbon-keys",
         "One, two, you know what to do."
       ],
       [
         "piano_solo_1_end",
-        "bandstand_affirm",
+        "ray-wood",
         "Yeah, cookin now."
       ],
       [
         "bass_feature_start",
-        "bandstand_affirm",
+        "ray-wood",
         "Walk it."
       ],
       [
         "head_out_start",
-        "midnight_aside",
+        "carbon-keys",
         "Take it on home."
       ]
     ]
@@ -149,7 +149,11 @@
       "staged_lufs": -24.5,
       "peak_dbfs": -4.93,
       "predelay_ms": 10.5,
-      "duck_comp_db": 0.0
+      "duck_comp_db": 0.0,
+      "character_id": "carbon-keys",
+      "character_name": "Carbon",
+      "role": "Bandleader \u00b7 Concert Grand Piano & Midnight Synth Halo",
+      "mic_mode": "off_mic_bandstand"
     },
     {
       "cue_id": "cue_02_piano_solo_1_end",
@@ -168,7 +172,11 @@
       "staged_lufs": -25.5,
       "peak_dbfs": -6.95,
       "predelay_ms": 9.2,
-      "duck_comp_db": 0.0
+      "duck_comp_db": 0.0,
+      "character_id": "ray-wood",
+      "character_name": "Ray",
+      "role": "Upright Double Bassist",
+      "mic_mode": "off_mic_bandstand"
     },
     {
       "cue_id": "cue_03_bass_feature_start",
@@ -187,7 +195,11 @@
       "staged_lufs": -25.5,
       "peak_dbfs": -9.27,
       "predelay_ms": 9.2,
-      "duck_comp_db": 0.0
+      "duck_comp_db": 0.0,
+      "character_id": "ray-wood",
+      "character_name": "Ray",
+      "role": "Upright Double Bassist",
+      "mic_mode": "off_mic_bandstand"
     }
   ],
   "audio_master_studio": {

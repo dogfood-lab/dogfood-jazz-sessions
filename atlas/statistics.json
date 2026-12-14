@@ -1,0 +1,537 @@
+{
+  "authorship": {
+    "parts": [],
+    "places": []
+  },
+  "boundaries": [
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": ".github",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "assets",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "bin",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "root",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "roster",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "sessions",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "site",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "bin",
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "src",
+      "qualifyingSourceCommits": 2,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "tests",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    }
+  ],
+  "churn": {
+    "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
+    "files": [
+      {
+        "commits": 2,
+        "lines": 25,
+        "path": ".gitignore"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "LICENSE"
+      },
+      {
+        "commits": 4,
+        "lines": 152,
+        "path": "README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "assets/logo.jpg"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": "pyproject.toml"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/.gitkeep"
+      },
+      {
+        "commits": 2,
+        "lines": 52,
+        "path": "sessions/001-late-night-modal-ballad/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/001-late-night-modal-ballad/ab_trio_vs_pad.mp3"
+      },
+      {
+        "commits": 2,
+        "lines": 153,
+        "path": "sessions/001-late-night-modal-ballad/manifest.json"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/001-late-night-modal-ballad/mix_trio.mp3"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "sessions/001-late-night-modal-ballad/mix_trio_pad.mp3"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/001-late-night-modal-ballad/modal_ballad_piano.mid"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/001-late-night-modal-ballad/modal_ballad_piano_bass.mid"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/001-late-night-modal-ballad/modal_ballad_quartet.mid"
+      },
+      {
+        "commits": 1,
+        "lines": 1055,
+        "path": "sessions/001-late-night-modal-ballad/piano_roll.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/001-late-night-modal-ballad/spectrogram.png"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/001-sodium-rain-on-fifth/001-sodium-rain-on-fifth_piano.mid"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/001-sodium-rain-on-fifth/001-sodium-rain-on-fifth_quartet.mid"
+      },
+      {
+        "commits": 2,
+        "lines": 57,
+        "path": "sessions/001-sodium-rain-on-fifth/README.md"
+      },
+      {
+        "commits": 2,
+        "lines": 262,
+        "path": "sessions/001-sodium-rain-on-fifth/manifest.json"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/001-sodium-rain-on-fifth/master_instrumental.mp3"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "sessions/001-sodium-rain-on-fifth/master_studio.mp3"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/001-sodium-rain-on-fifth/master_unplugged_trio.mp3"
+      },
+      {
+        "commits": 2,
+        "lines": 6081,
+        "path": "sessions/001-sodium-rain-on-fifth/piano_roll.svg"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "sessions/001-sodium-rain-on-fifth/spectrogram.png"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/002-fifty-second-street-checkout/002-fifty-second-street-checkout_piano.mid"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/002-fifty-second-street-checkout/002-fifty-second-street-checkout_quartet.mid"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "sessions/002-fifty-second-street-checkout/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 230,
+        "path": "sessions/002-fifty-second-street-checkout/manifest.json"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/002-fifty-second-street-checkout/master_instrumental.mp3"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/002-fifty-second-street-checkout/master_studio.mp3"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/002-fifty-second-street-checkout/master_unplugged_trio.mp3"
+      },
+      {
+        "commits": 1,
+        "lines": 6305,
+        "path": "sessions/002-fifty-second-street-checkout/piano_roll.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/002-fifty-second-street-checkout/spectrogram.png"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/003-salt-air-and-nylon/003-salt-air-and-nylon_piano.mid"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/003-salt-air-and-nylon/003-salt-air-and-nylon_quartet.mid"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "sessions/003-salt-air-and-nylon/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 229,
+        "path": "sessions/003-salt-air-and-nylon/manifest.json"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/003-salt-air-and-nylon/master_instrumental.mp3"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/003-salt-air-and-nylon/master_studio.mp3"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/003-salt-air-and-nylon/master_unplugged_trio.mp3"
+      },
+      {
+        "commits": 1,
+        "lines": 8300,
+        "path": "sessions/003-salt-air-and-nylon/piano_roll.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/003-salt-air-and-nylon/spectrogram.png"
+      },
+      {
+        "commits": 4,
+        "lines": 635,
+        "path": "src/dogfood_jazz_cli.py"
+      },
+      {
+        "commits": 2,
+        "lines": 62,
+        "path": "src/jazz_improv/__init__.py"
+      },
+      {
+        "commits": 1,
+        "lines": 722,
+        "path": "src/jazz_improv/arrangement.py"
+      },
+      {
+        "commits": 1,
+        "lines": 191,
+        "path": "src/jazz_improv/engine.py"
+      },
+      {
+        "commits": 1,
+        "lines": 176,
+        "path": "src/jazz_improv/factor_oracle.py"
+      },
+      {
+        "commits": 1,
+        "lines": 614,
+        "path": "src/jazz_improv/harmony_viterbi.py"
+      },
+      {
+        "commits": 1,
+        "lines": 448,
+        "path": "src/jazz_improv/melody_ir.py"
+      },
+      {
+        "commits": 1,
+        "lines": 136,
+        "path": "src/jazz_improv/metrics.py"
+      },
+      {
+        "commits": 1,
+        "lines": 231,
+        "path": "src/jazz_improv/microtiming.py"
+      },
+      {
+        "commits": 1,
+        "lines": 81,
+        "path": "src/jazz_improv/presets.py"
+      },
+      {
+        "commits": 1,
+        "lines": 59,
+        "path": "src/jazz_improv/prng.py"
+      },
+      {
+        "commits": 1,
+        "lines": 366,
+        "path": "src/jazz_improv/rhythm_euclid.py"
+      },
+      {
+        "commits": 1,
+        "lines": 187,
+        "path": "src/jazz_improv/smf1.py"
+      },
+      {
+        "commits": 3,
+        "lines": 53,
+        "path": "src/rhythm_dsp/__init__.py"
+      },
+      {
+        "commits": 1,
+        "lines": 320,
+        "path": "src/rhythm_dsp/brushed_drums.py"
+      },
+      {
+        "commits": 2,
+        "lines": 391,
+        "path": "src/rhythm_dsp/mixer.py"
+      },
+      {
+        "commits": 1,
+        "lines": 269,
+        "path": "src/rhythm_dsp/nylon_guitar.py"
+      },
+      {
+        "commits": 2,
+        "lines": 328,
+        "path": "src/rhythm_dsp/salamander_piano.py"
+      },
+      {
+        "commits": 1,
+        "lines": 253,
+        "path": "src/rhythm_dsp/upright_bass.py"
+      },
+      {
+        "commits": 2,
+        "lines": 803,
+        "path": "src/rhythm_dsp/vocal_prosody.py"
+      },
+      {
+        "commits": 2,
+        "lines": 189,
+        "path": "tests/test_improv_invariants.py"
+      }
+    ]
+  },
+  "confidence": {
+    "level": "low",
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions"
+  },
+  "generatedAt": "2026-12-14T19:06:14.924Z",
+  "generatedFrom": {
+    "commit": "213e060d1f848dddd65692093f8eca4e6dfce484"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
+  },
+  "pairs": [],
+  "parameters": {
+    "appliedChangesetLimit": 25,
+    "changeset": 50,
+    "changesetFraction": 0.25,
+    "cohesionDrop": 0.2,
+    "couplingPopulation": "source",
+    "fallenShared": 3,
+    "floor": "fallen",
+    "floorHeld": false,
+    "floorTrigger": "both",
+    "headDate": "2026-12-14T13:32:57-05:00",
+    "inScopeFiles": 100,
+    "pinnedStart": null,
+    "priorFloor": null,
+    "qualifyingCommits": 3,
+    "qualifyingMinimum": 30,
+    "revisions": 5,
+    "shared": 10,
+    "sharedFloorUsed": 3,
+    "since": "2026-06-17T18:32:57.000Z",
+    "sourceExtensions": [
+      ".js",
+      ".mjs",
+      ".cjs",
+      ".jsx",
+      ".ts",
+      ".tsx",
+      ".mts",
+      ".cts",
+      ".py",
+      ".rs",
+      ".gd"
+    ],
+    "sourceFileReach": 20,
+    "sourceFileRise": 25,
+    "sourceFilesReachingStrongFloor": 0,
+    "strength": 0.5,
+    "windowDays": 180
+  },
+  "strengthDefinition": "strength is the shared qualifying commits divided by either. either is the number of qualifying commits that touch either file."
+}

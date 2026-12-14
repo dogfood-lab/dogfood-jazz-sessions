@@ -29,11 +29,13 @@ from rhythm_dsp import (
     VocalCueReceipt,
     VocalCueSpec,
     apply_vocal_midrange_duck,
+    load_character_roster,
     mix_quartet,
     render_brushed_drums,
     render_nylon_guitar,
     render_upright_bass,
     render_warm_pad,
+    resolve_character_voice,
     write_wav_stereo,
 )
 
@@ -157,10 +159,16 @@ def render_themed_session(
         continuous_stir_level=stir,
     )
 
-    # 4. Synthesize & P-Center / Void-MLU schedule Kokoro-82M jazz-club vocal cues
-    vocal_front_bus = np.zeros((n_total, 2), dtype=np.float64)
-    vocal_band_bus = np.zeros((n_total, 2), dtype=np.float64)
+    # 4. Synthesize & P-Center / Void-MLU schedule Kokoro-82M character vocal cues
+    #    - Off-mic bandstand musicians (`carbon-keys`, `ray-wood`, `clara-nylon`, `keith-breath`)
+    #      route to their saved room stems with zero piano ducking.
+    #    - Deliberate in-the-mic Featured Vocalists (`celeste-ribbon`, `julian-poet`)
+    #      route to the front RCA 44-BX ribbon bus with gentle -1.8 dB midrange comping ducking!
+    vocal_lead_mic_bus = np.zeros((n_total, 2), dtype=np.float64)
+    vocal_offmic_front_bus = np.zeros((n_total, 2), dtype=np.float64)
+    vocal_offmic_band_bus = np.zeros((n_total, 2), dtype=np.float64)
     vocal_receipts: list[VocalCueReceipt] = []
+    max_lead_duck_db = 0.0
 
     if with_vocals and arr.vocal_windows:
         # Build union of active lead solo intervals (Piano RH + Upright Bass Solo) so voice NEVER steps on a lead note!
@@ -189,18 +197,27 @@ def render_themed_session(
             if res is None:
                 continue
             clip, rec = res
+            char_cfg = resolve_character_voice(spec.archetype)
             vocal_receipts.append(rec)
             # Also register this cue's span so consecutive cues never overlap
             lead_intervals.append((rec.wav_start_sec, rec.wav_end_sec))
             s_idx = max(0, int(round(rec.wav_start_sec * sr)))
             e_idx = min(n_total, s_idx + len(clip))
-            target_bus = vocal_band_bus if spec.archetype == "bandstand_affirm" else vocal_front_bus
-            target_bus[s_idx:e_idx] += clip[: e_idx - s_idx]
+            if char_cfg.mic_mode == "in_the_mic_lead_vocalist":
+                vocal_lead_mic_bus[s_idx:e_idx] += clip[: e_idx - s_idx]
+                max_lead_duck_db = min(max_lead_duck_db, char_cfg.duck_comp_db)
+            elif char_cfg.id == "ray-wood":
+                vocal_offmic_band_bus[s_idx:e_idx] += clip[: e_idx - s_idx]
+            else:
+                vocal_offmic_front_bus[s_idx:e_idx] += clip[: e_idx - s_idx]
 
-    # Off-mic room perspective: no comping ducking so remarks float naturally behind the instruments!
     piano_combined_inst = piano_solo_audio * (10.0 ** (1.6 / 20.0)) + piano_comp_audio * (10.0 ** (-1.8 / 20.0))
-    piano_combined_ducked = piano_combined_inst
-    ducked_pad = pad_audio
+    if max_lead_duck_db < 0.0 and float(np.max(np.abs(vocal_lead_mic_bus))) > 1e-6:
+        piano_combined_ducked = apply_vocal_midrange_duck(piano_combined_inst, vocal_lead_mic_bus, duck_db=max_lead_duck_db, sr=sr)
+        ducked_pad = apply_vocal_midrange_duck(pad_audio, vocal_lead_mic_bus, duck_db=max_lead_duck_db, sr=sr)
+    else:
+        piano_combined_ducked = piano_combined_inst
+        ducked_pad = pad_audio
 
     if write_stems:
         stems_dir = out_dir / "stems"
@@ -210,13 +227,13 @@ def render_themed_session(
             ("pad", pad_audio, 0.36, 9.1),
             ("bass", bass_full_audio, 0.08, 12.6),
             ("drums", drums_audio, 0.17, 7.8),
-            ("vocals", vocal_front_bus + vocal_band_bus, 0.52, 10.5),
+            ("vocals", vocal_lead_mic_bus + vocal_offmic_front_bus + vocal_offmic_band_bus, 0.52, 10.5),
         ):
             if float(np.max(np.abs(s_aud))) > 1e-7:
                 sm, _ = mix_quartet([StereoStem(s_name, s_aud, 0.0, s_rev, s_pd)], target_lufs=-19.0)
                 write_wav_stereo(stems_dir / f"{s_name}.wav", sm)
 
-    # 5. Master Primary Flagship Cut (B: Acoustic Trio + Velvet Midnight Pad + Off-Mic Bandstand Vocals!)
+    # 5. Master Primary Flagship Cut (B: Acoustic Trio + Velvet Midnight Pad + Character Vocals!)
     flagship_stems = [
         StereoStem("piano", piano_combined_ducked, gain_db=0.0, reverb_send=0.21, predelay_ms=9.1),
         StereoStem("pad", ducked_pad, gain_db=pad_gain_db, reverb_send=0.36, predelay_ms=9.1),
@@ -224,13 +241,18 @@ def render_themed_session(
         StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.17, predelay_ms=7.8),
     ]
     if with_vocals and vocal_receipts:
-        # Spoken away from the mic across the room: -12.2 dB / -13.0 dB direct + 0.62 / 0.68 club room reverb send!
-        flagship_stems.append(
-            StereoStem("vocal_front", vocal_front_bus, gain_db=-12.2, reverb_send=0.62, predelay_ms=10.5)
-        )
-        flagship_stems.append(
-            StereoStem("vocal_band", vocal_band_bus, gain_db=-13.0, reverb_send=0.68, predelay_ms=9.2)
-        )
+        if float(np.max(np.abs(vocal_lead_mic_bus))) > 1e-7:
+            flagship_stems.append(
+                StereoStem("vocal_lead_ribbon", vocal_lead_mic_bus, gain_db=-1.8, reverb_send=0.24, predelay_ms=16.1)
+            )
+        if float(np.max(np.abs(vocal_offmic_front_bus))) > 1e-7:
+            flagship_stems.append(
+                StereoStem("vocal_offmic_front", vocal_offmic_front_bus, gain_db=-12.2, reverb_send=0.62, predelay_ms=10.5)
+            )
+        if float(np.max(np.abs(vocal_offmic_band_bus))) > 1e-7:
+            flagship_stems.append(
+                StereoStem("vocal_offmic_band", vocal_offmic_band_bus, gain_db=-13.0, reverb_send=0.68, predelay_ms=9.2)
+            )
 
     master_mix, master_report = mix_quartet(
         flagship_stems,
@@ -370,53 +392,98 @@ def render_session(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Render a dogfood-jazz-sessions showcase composition.")
+    parser = argparse.ArgumentParser(description="Render or inspect dogfood-jazz-sessions compositions and vocal characters.")
+    parser.add_argument("--list-characters", action="store_true",
+                        help="Print the saved bandstand & featured vocalist character roster as JSON and exit.")
     parser.add_argument("--session", choices=sorted(THEMED_SESSIONS.keys()), default=None,
                         help="Render a full 3.5-4.5 min 7-section themed composition (001, 002, 003).")
     parser.add_argument("--preset", choices=sorted(PRESETS.keys()), default="modal_ballad")
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--choruses", type=int, default=None)
     parser.add_argument("--bpm", type=float, default=None)
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", type=Path, default=None,
+                        help="Output directory for rendered MIDI, audio masters, and manifest.json.")
     parser.add_argument("--no-vocals", action="store_true")
     parser.add_argument("--no-pad", action="store_true")
     parser.add_argument("--no-stems", action="store_true")
     args = parser.parse_args(argv)
 
-    if args.session is not None:
-        manifest = render_themed_session(
-            session_key=args.session,
-            out_dir=args.out,
-            seed=args.seed,
-            with_vocals=not args.no_vocals,
-            write_stems=not args.no_stems,
-        )
+    if args.list_characters:
+        by_id, _, ethos = load_character_roster()
         print(
             json.dumps(
                 {
-                    "title": manifest["theme"]["title"],
-                    "composer": manifest["theme"]["composer"],
-                    "duration_sec": manifest["audio_master_studio"]["duration_sec"],
-                    "vocal_cues": len(manifest["vocal_cues"]),
-                    "bass_feature_solo_notes": manifest["bass_feature_solo_notes"],
-                    "audio_master_studio": manifest["audio_master_studio"],
+                    "schema_version": "dogfood-jazz-character-roster/v1",
+                    "jazz_ethos": ethos,
+                    "characters": [c.to_dict() for c in by_id.values()],
                 },
                 indent=2,
             )
         )
         return 0
 
-    manifest = render_session(
-        preset_id=args.preset,
-        out_dir=args.out,
-        seed=args.seed,
-        choruses=args.choruses,
-        bpm=args.bpm,
-        include_pad_ab=not args.no_pad,
-        write_stems=not args.no_stems,
-    )
-    print(json.dumps(manifest, indent=2))
-    return 0
+    if args.out is None:
+        sys.stderr.write(
+            json.dumps(
+                {
+                    "code": "MISSING_OUT_DIR",
+                    "message": "The --out <directory> argument is required when rendering a session or preset.",
+                    "hint": "Pass --out sessions/001-sodium-rain-on-fifth, or pass --list-characters to inspect the voice roster.",
+                    "retryable": False,
+                }
+            )
+            + "\n"
+        )
+        return 2
+
+    try:
+        if args.session is not None:
+            manifest = render_themed_session(
+                session_key=args.session,
+                out_dir=args.out,
+                seed=args.seed,
+                with_vocals=not args.no_vocals,
+                write_stems=not args.no_stems,
+            )
+            print(
+                json.dumps(
+                    {
+                        "title": manifest["theme"]["title"],
+                        "composer": manifest["theme"]["composer"],
+                        "duration_sec": manifest["audio_master_studio"]["duration_sec"],
+                        "vocal_cues": len(manifest["vocal_cues"]),
+                        "bass_feature_solo_notes": manifest["bass_feature_solo_notes"],
+                        "audio_master_studio": manifest["audio_master_studio"],
+                    },
+                    indent=2,
+                )
+            )
+            return 0
+
+        manifest = render_session(
+            preset_id=args.preset,
+            out_dir=args.out,
+            seed=args.seed,
+            choruses=args.choruses,
+            bpm=args.bpm,
+            include_pad_ab=not args.no_pad,
+            write_stems=not args.no_stems,
+        )
+        print(json.dumps(manifest, indent=2))
+        return 0
+    except Exception as exc:
+        sys.stderr.write(
+            json.dumps(
+                {
+                    "code": "RENDER_FAILED",
+                    "message": str(exc),
+                    "hint": "Verify Salamander Grand V3 (.cache/salamander) and Kokoro-82M (KOKORO_MODEL_DIR) paths, or pass --no-vocals.",
+                    "retryable": False,
+                }
+            )
+            + "\n"
+        )
+        return 1
 
 
 if __name__ == "__main__":

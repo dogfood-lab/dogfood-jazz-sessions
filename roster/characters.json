@@ -1,0 +1,230 @@
+{
+  "schema_version": "dogfood-jazz-character-roster/v1",
+  "jazz_ethos": "Instrumentalists murmur off-mic from their chairs across the room by default; deliberate close-ribbon in-the-mic placement is reserved for billed Featured Vocalists — though this is Jazz, so any chair, distance, or blend can bend whenever a composition calls for it.",
+  "characters": [
+    {
+      "id": "carbon-keys",
+      "name": "Carbon",
+      "role": "Bandleader · Concert Grand Piano & Midnight Synth Halo",
+      "chair": "Yamaha C5 piano bench (stage left-center, -18°)",
+      "mic_mode": "off_mic_bandstand",
+      "legacy_archetypes": ["midnight_aside"],
+      "kokoro_blend": [
+        { "voice": "am_onyx", "weight": 0.72 },
+        { "voice": "am_michael", "weight": 0.28 }
+      ],
+      "piper_fallback_voice": "en_US-norman-medium",
+      "prosody": {
+        "speed": 0.86,
+        "layback_mult": 1.48,
+        "eta": 0.45,
+        "max_shift_st": 1.8,
+        "strict_root_fifth": false,
+        "min_gap_ms": 900.0
+      },
+      "acoustics": {
+        "mic_distance_cm": 52.0,
+        "hpf_hz": 165.0,
+        "lpf_hz": 4350.0,
+        "target_lufs": -24.5,
+        "pan_deg": -18.0,
+        "predelay_ms": 10.5,
+        "direct_gain_db": -12.2,
+        "reverb_send": 0.62,
+        "duck_comp_db": 0.0
+      },
+      "personality": "Unhurried midnight bandleader who counts the room in under his breath, calls bass solos from the piano bench, and cues the final head home without ever crowding a phrase.",
+      "signature_lines": [
+        "One, two, you know what to do.",
+        "Let that bass walk.",
+        "Take it on home."
+      ]
+    },
+    {
+      "id": "ray-wood",
+      "name": "Ray",
+      "role": "Upright Double Bassist",
+      "chair": "Spruce double-bass riser (stage right-center, +18°)",
+      "mic_mode": "off_mic_bandstand",
+      "legacy_archetypes": ["bandstand_affirm"],
+      "kokoro_blend": [
+        { "voice": "am_onyx", "weight": 0.65 },
+        { "voice": "am_adam", "weight": 0.35 }
+      ],
+      "piper_fallback_voice": "en_US-ryan-high",
+      "prosody": {
+        "speed": 0.96,
+        "layback_mult": 0.42,
+        "eta": 0.38,
+        "max_shift_st": 1.4,
+        "strict_root_fifth": false,
+        "min_gap_ms": 450.0
+      },
+      "acoustics": {
+        "mic_distance_cm": 56.0,
+        "hpf_hz": 165.0,
+        "lpf_hz": 4350.0,
+        "target_lufs": -25.5,
+        "pan_deg": 18.0,
+        "predelay_ms": 9.2,
+        "direct_gain_db": -13.0,
+        "reverb_send": 0.68,
+        "duck_comp_db": 0.0
+      },
+      "personality": "Warm, Mingus-spirited timekeeper leaning over carved spruce; drops crisp pocket affirmations right on turnaround pickups when a chorus starts cooking.",
+      "signature_lines": [
+        "Yeah.",
+        "Yeah, cookin now.",
+        "Walk it."
+      ]
+    },
+    {
+      "id": "clara-nylon",
+      "name": "Clara",
+      "role": "Spanish Classical Nylon-String Guitarist & Acoustic Ensemble Voice",
+      "chair": "Cedar classical guitar chair (stage left-center, -16°)",
+      "mic_mode": "off_mic_bandstand",
+      "legacy_archetypes": ["midnight_aside_alto"],
+      "kokoro_blend": [
+        { "voice": "af_nicole", "weight": 0.68 },
+        { "voice": "af_heart", "weight": 0.32 }
+      ],
+      "piper_fallback_voice": "en_US-kristin-medium",
+      "prosody": {
+        "speed": 0.86,
+        "layback_mult": 1.48,
+        "eta": 0.45,
+        "max_shift_st": 1.8,
+        "strict_root_fifth": false,
+        "min_gap_ms": 900.0
+      },
+      "acoustics": {
+        "mic_distance_cm": 50.0,
+        "hpf_hz": 165.0,
+        "lpf_hz": 4350.0,
+        "target_lufs": -24.5,
+        "pan_deg": -16.0,
+        "predelay_ms": 10.5,
+        "direct_gain_db": -12.2,
+        "reverb_send": 0.62,
+        "duck_comp_db": 0.0
+      },
+      "personality": "Breathy, intimate acoustic guitarist whose quiet off-mic remarks drift across coastal Bossa claves and late-night modal intros like sea air.",
+      "signature_lines": [
+        "Easy now, take your time.",
+        "Salt air, and warm nylon.",
+        "Softly on the low strings.",
+        "Back to the shore."
+      ]
+    },
+    {
+      "id": "celeste-ribbon",
+      "name": "Celeste",
+      "role": "Featured Jazz Alto Vocalist",
+      "chair": "Front-center RCA 44-BX Figure-8 ribbon stand (0°)",
+      "mic_mode": "in_the_mic_lead_vocalist",
+      "legacy_archetypes": ["lead_vocal_alto"],
+      "kokoro_blend": [
+        { "voice": "af_heart", "weight": 0.58 },
+        { "voice": "af_nicole", "weight": 0.42 }
+      ],
+      "piper_fallback_voice": "en_US-lessac-high",
+      "prosody": {
+        "speed": 0.84,
+        "layback_mult": 1.35,
+        "eta": 0.68,
+        "max_shift_st": 2.6,
+        "strict_root_fifth": false,
+        "min_gap_ms": 1100.0
+      },
+      "acoustics": {
+        "mic_distance_cm": 16.5,
+        "hpf_hz": 110.0,
+        "lpf_hz": 7350.0,
+        "target_lufs": -18.5,
+        "pan_deg": 0.0,
+        "predelay_ms": 16.1,
+        "direct_gain_db": -1.8,
+        "reverb_send": 0.24,
+        "duck_comp_db": -1.8
+      },
+      "personality": "Deliberate front-of-stage alto vocalist billed on vocal-led ballads and bossa standards; steps right into the 16.5 cm RCA 44-BX ribbon proximity sweet spot while the piano gently ducks -1.8 dB to clear the vocal pocket.",
+      "signature_lines": [
+        "Midnight rain on warm stone.",
+        "Hold the twilight one bar longer."
+      ]
+    },
+    {
+      "id": "julian-poet",
+      "name": "Julian",
+      "role": "Featured Spoken-Word / Beat Poet Guest",
+      "chair": "Front-center ribbon mic (-3°)",
+      "mic_mode": "in_the_mic_lead_vocalist",
+      "legacy_archetypes": ["beat_poet"],
+      "kokoro_blend": [
+        { "voice": "am_michael", "weight": 0.60 },
+        { "voice": "bm_george", "weight": 0.40 }
+      ],
+      "piper_fallback_voice": "en_GB-alan-medium",
+      "prosody": {
+        "speed": 0.91,
+        "layback_mult": 0.95,
+        "eta": 0.60,
+        "max_shift_st": 2.5,
+        "strict_root_fifth": false,
+        "min_gap_ms": 1400.0
+      },
+      "acoustics": {
+        "mic_distance_cm": 20.0,
+        "hpf_hz": 110.0,
+        "lpf_hz": 7350.0,
+        "target_lufs": -18.5,
+        "pan_deg": -3.0,
+        "predelay_ms": 16.1,
+        "direct_gain_db": -2.0,
+        "reverb_send": 0.20,
+        "duck_comp_db": -2.0
+      },
+      "personality": "Deliberate in-the-mic spoken-word guest for narrative jazz preludes and beat-poetry interludes, leaning into warm 190 Hz spherical-wave ribbon chest resonance.",
+      "signature_lines": [
+        "Two A.M. on Fifty-Second, brass cooling in the rain.",
+        "Listen to the wood between the notes."
+      ]
+    },
+    {
+      "id": "keith-breath",
+      "name": "Keith",
+      "role": "Pianist Vocal-Humming / Phrasing Breath Double",
+      "chair": "Close piano-bench overhang (-22°)",
+      "mic_mode": "off_mic_bandstand",
+      "legacy_archetypes": ["bandstand_breath"],
+      "kokoro_blend": [
+        { "voice": "am_onyx", "weight": 1.0 }
+      ],
+      "piper_fallback_voice": "en_US-norman-medium",
+      "prosody": {
+        "speed": 0.90,
+        "layback_mult": 1.16,
+        "eta": 1.0,
+        "max_shift_st": 3.5,
+        "strict_root_fifth": true,
+        "min_gap_ms": 420.0
+      },
+      "acoustics": {
+        "mic_distance_cm": 42.0,
+        "hpf_hz": 165.0,
+        "lpf_hz": 4350.0,
+        "target_lufs": -26.0,
+        "pan_deg": -22.0,
+        "predelay_ms": 9.1,
+        "direct_gain_db": -13.5,
+        "reverb_send": 0.55,
+        "duck_comp_db": 0.0
+      },
+      "personality": "Subtle Jarrett/Gould-inspired root-and-fifth tonal breath murmur strictly locked to chord roots and fifths far behind the acoustic piano hammers.",
+      "signature_lines": [
+        "Mmm."
+      ]
+    }
+  ]
+}
