@@ -7,7 +7,7 @@
   "author": "mcp-tool-shop",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dogfood-lab/dogfood-jazz-sessions.git"
+    "url": "git+https://github.com/dogfood-lab/dogfood-jazz-sessions.git"
   },
   "homepage": "https://dogfood-lab.github.io/dogfood-jazz-sessions/",
   "bugs": {
