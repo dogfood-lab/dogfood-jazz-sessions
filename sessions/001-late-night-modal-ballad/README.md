@@ -11,8 +11,9 @@
 
 | File | Description |
 | :--- | :--- |
-| `mix_trio.wav` / `mix_trio.mp3` | Primary acoustic jazz trio master (Concert Grand + Upright Bass + Brushed Drums) |
-| `mix_trio_pad.wav` / `mix_trio_pad.mp3` | Alternate A/B master blending a subtle velvet pad underneath the *So What* comping voicings |
+| `mix_trio.wav` / `mix_trio.mp3` | **A — Pure Acoustic Trio** (Concert Grand + Upright Bass + Brushed Drums) |
+| `mix_trio_pad.wav` / `mix_trio_pad.mp3` | **B — Trio + Velvet Pad** (Concert Grand + warm stereo midnight pad + Upright Bass + Brushed Drums) |
+| `ab_trio_vs_pad.wav` / `ab_trio_vs_pad.mp3` | **Direct 24 s A → B Switch** (Bars 1–4 Pure Trio → Bars 5–8 Trio + Velvet Pad) |
 | `stems/piano.wav`, `stems/bass.wav`, `stems/drums.wav` | Isolated stereo instrument stems |
 | `modal_ballad_piano.mid` | 2-track Solo + Comping SMF-1 (480 PPQN) for native `ai-jam-sessions` playback & inspection |
 | `modal_ballad_quartet.mid` | Full 4-track Trio/Quartet SMF-1 (Solo, Comping, Upright Bass ch 2, Brushed Drums ch 9) |

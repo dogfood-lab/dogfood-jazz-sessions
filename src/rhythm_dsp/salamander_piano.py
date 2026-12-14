@@ -313,9 +313,9 @@ def render_warm_pad(
         out[start_idx : start_idx + n, 0] += wave_l * env * vel_gain
         out[start_idx : start_idx + n, 1] += wave_r * env * vel_gain
 
-    # Dark velvet lowpass at 1250 Hz so the pad sits seamlessly behind the Concert Grand
-    lp = butter(2, 1250.0, btype="lowpass", fs=sr, output="sos")
-    hp = butter(2, 110.0, btype="highpass", fs=sr, output="sos")
+    # Velvet midnight lowpass at 1950 Hz so the pad halo blooms clearly behind the Concert Grand
+    lp = butter(2, 1950.0, btype="lowpass", fs=sr, output="sos")
+    hp = butter(2, 130.0, btype="highpass", fs=sr, output="sos")
     sos = np.vstack([hp, lp])
     out[:, 0] = sosfilt(sos, out[:, 0])
     out[:, 1] = sosfilt(sos, out[:, 1])

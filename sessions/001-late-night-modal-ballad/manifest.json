@@ -129,9 +129,9 @@
     "duration_sec": 75.059,
     "sample_rate": 44100,
     "peak_dbfs": -1.26,
-    "rms_dbfs": -19.93,
-    "lufs_integrated": -17.75,
-    "crest_db": 18.67,
+    "rms_dbfs": -19.49,
+    "lufs_integrated": -17.41,
+    "crest_db": 18.23,
     "clipped_samples": 0,
     "dc_offset": 0.0
   },

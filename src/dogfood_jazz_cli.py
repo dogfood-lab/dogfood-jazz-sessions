@@ -158,7 +158,7 @@ def render_session(
         pad_mix, pad_report = mix_quartet(
             [
                 StereoStem("piano", piano_audio, gain_db=0.0, reverb_send=0.22),
-                StereoStem("pad", pad_audio, gain_db=-2.5, reverb_send=0.30),
+                StereoStem("pad", pad_audio, gain_db=4.0, reverb_send=0.38),
                 StereoStem("bass", bass_audio, gain_db=-3.2, reverb_send=0.08),
                 StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.16),
             ],
