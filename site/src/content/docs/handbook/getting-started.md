@@ -21,7 +21,7 @@ cd dogfood-jazz-sessions
 # Run the Node CLI verification suite
 npm test
 
-# List the inaugural 3-session studio slate
+# List the 4-session studio slate
 node bin/dogfood-jazz.mjs sessions
 
 # Inspect the saved Bandstand & Featured Vocalist character roster
@@ -37,6 +37,7 @@ Example output from `node bin/dogfood-jazz.mjs sessions`:
 001  Sodium Rain on Fifth (D Dorian, 82 BPM, 4:37) — -17.1 LUFS, 0 clips
 002  Fifty-Second Street Checkout (F Major, 132 BPM, 4:06) — -16 LUFS, 0 clips
 003  Salt Air & Nylon (A Minor, 108 BPM, 4:07) — -17.38 LUFS, 0 clips
+004  Old Soul, New Orleans (F Major / D Minor, 72 BPM, 4:46) — -17.55 LUFS, 0 clips
 ```
 
 ## 2. Set Up the Local Python 3.12 DSP Studio
@@ -53,7 +54,7 @@ uv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx
 uv pip install --python .venv/bin/python numpy scipy pytest kokoro-onnx
 ```
 
-Run the 27-test music-theory, PRNG parity, SMF-1 MIDI, character-roster, and ribbon-EQ invariant suite (`~1.05 s`, no sample packs required):
+Run the 34-test music-theory, PRNG parity, SMF-1 MIDI, Hammond B3 Chorale, character-roster, and ribbon-EQ invariant suite (`~1.2 s`, no sample packs required):
 
 ```bash
 .venv/Scripts/python.exe -m pytest -v
@@ -65,7 +66,7 @@ Full audio rendering uses two open-licensed local asset directories (both exclud
 
 | Asset | License | Expected Local Path | Fallback Behavior |
 | :--- | :--- | :--- | :--- |
-| **Salamander Grand Piano V3** (`44.1 kHz` 16-bit WAV, 16 velocity layers, Alexander Holm) | `CC-BY 3.0` | `.cache/salamander/SalamanderGrandPianoV3_44.1khz16bit/` (or `SALAMANDER_ROOT` env var) | Automatic physical harmonic grand piano synthesizer if local WAVs are absent |
+| **Salamander Grand Piano V3** (`44.1 kHz` 16-bit WAV, 16 velocity layers, Alexander Holm) | `CC-BY 3.0` | `.cache/salamander/SalamanderGrandPianoV3_44.1khz16bit/` (or `SALAMANDER_SFZ_DIR` env var; auto-resolved across git worktrees) | Required for acoustic grand renders (raise structured `RENDER_FAILED` hint if absent) |
 | **Kokoro-82M v1.0 ONNX** (`kokoro-v1.0.onnx` + `voices-v1.0.bin`) | `Apache-2.0` | `KOKORO_MODEL_DIR` (defaults to local model cache) | Pass `--no-vocals` to render instrumental & unplugged trio masters without ONNX weights |
 
 > [!TIP]

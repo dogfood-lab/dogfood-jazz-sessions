@@ -23,7 +23,7 @@ Usage:
   dogfood-jazz characters [--json]
   dogfood-jazz show <session-or-character> [--json]
   dogfood-jazz directive <character-id> [--bpm <n>] [--chord <sym>] [--swing <0..1>]
-  dogfood-jazz render --session <001|002|003> --out <dir> [--no-vocals] [--no-stems]
+  dogfood-jazz render --session <001|002|003|004> --out <dir> [--no-vocals] [--no-stems]
   dogfood-jazz --version
   dogfood-jazz --help
 

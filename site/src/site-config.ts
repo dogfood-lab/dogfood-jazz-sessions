@@ -65,21 +65,29 @@ export const config: SiteConfig = {
           '4m 07s (108 bars)',
           '-17.38 LUFS · 18.34 dB crest · 0 clips',
         ],
+        [
+          '004',
+          'Old Soul, New Orleans',
+          'F Major / D Minor Gospel-Soul (Bb13 → Bbm6 → Fmaj9 Amen)',
+          '72 BPM · seed 19580218',
+          '4m 46s (84 bars)',
+          '-17.55 LUFS · 18.35 dB crest · 0 clips',
+        ],
       ],
     },
     {
       kind: 'features',
       id: 'architecture',
       title: 'Five-Layer Mathematical Improv & Acoustic DSP',
-      subtitle: 'Deterministic mulberry32 PRNG parity between Python 3.12 and TypeScript — zero sustained avoid clashes across 810 solo notes.',
+      subtitle: 'Deterministic mulberry32 PRNG parity between Python 3.12 and TypeScript — zero sustained avoid clashes across 969 solo notes.',
       features: [
         {
           title: 'Z₁₂ Viterbi Voice-Leading',
-          desc: 'Crossing-free L₁ Viterbi comping across Bill Evans So What quartals, 1-semitone Type A/B rootless glides, and 100% ≤ 4-fret playable classical nylon guitar grips.',
+          desc: 'Crossing-free L₁ Viterbi comping across Bill Evans So What quartals, 1-semitone Type A/B rootless glides, Bb13 → Bbm6 → Fmaj9 plagal church glides, and ≤ 4-fret nylon guitar grips.',
         },
         {
-          title: 'Enclosures & Schellenberg I-R',
-          desc: '100% strong-beat guide/chord/tension anchoring, scale-aware Parker 3- and 4-note enclosures, and two-factor Implication-Realization contour.',
+          title: 'Enclosures, Slip-Notes & I-R',
+          desc: '100% strong-beat guide/chord/tension anchoring, scale-aware Parker enclosures, Allen Toussaint 52 ms chromatic gospel slip-notes, and Schellenberg I-R contour.',
         },
         {
           title: 'Head-Seeded Factor Oracle',
@@ -90,8 +98,8 @@ export const config: SiteConfig = {
           desc: 'Rotated Björklund E(3,8) and E(5,16) (3,3,4,3,3) bossa claves paired with KTH tempo-dependent swing and +10–24 ms laid-back soloist downbeat delay.',
         },
         {
-          title: 'Waveguide & Bridge-Force DSP',
-          desc: '16-layer Salamander Concert Grand + Velvet Midnight Pad, Karplus-Strong spruce upright bass, Fletcher-Rossing bridge-force nylon guitar, and FM-bronze ribbon brushes.',
+          title: 'B3 Chorale, Nylon & Waveguide DSP',
+          desc: '16-layer Salamander Concert Grand + Velvet Midnight Pad, legato tonewheel Hammond B3 + Leslie 122 Chorale, Karplus-Strong spruce upright bass, Fletcher-Rossing nylon guitar, and FM-bronze brushes.',
         },
         {
           title: '4-Pillar Vocal Prosody Lane',
@@ -143,6 +151,13 @@ export const config: SiteConfig = {
           '60% am_michael + 40% bm_george',
         ],
         [
+          'otis-crescent',
+          'Otis · Featured Crescent City Soul Baritone',
+          'in_the_mic_lead_vocalist',
+          '22.0 cm @ -4° · -5.6 dB direct · 0.44 room · -1.3 dB duck',
+          '78% am_onyx + 22% bm_fable',
+        ],
+        [
           'keith-breath',
           'Keith · Pianist Root/Fifth Tonal Breath',
           'off_mic_bandstand',
@@ -158,11 +173,11 @@ export const config: SiteConfig = {
       cards: [
         {
           title: 'Inspect Sessions & Character Recipes (Node >= 22)',
-          code: `# List the 3 full-length studio masters & telemetry\ndogfood-jazz sessions\n\n# Inspect saved off-mic & featured-vocalist character recipes\ndogfood-jazz characters\n\n# Export a voice-soundboard MusicalVoiceDirective v1 payload\ndogfood-jazz directive celeste-ribbon --bpm 82 --chord Dm9`,
+          code: `# List all 4 full-length studio masters & telemetry\ndogfood-jazz sessions\n\n# Inspect saved off-mic & featured-vocalist character recipes\ndogfood-jazz characters\n\n# Export a voice-soundboard MusicalVoiceDirective v1 payload\ndogfood-jazz directive otis-crescent --bpm 72 --chord Bbm6`,
         },
         {
           title: 'Reproduce Full 44.1 kHz Studio Masters Locally (Python 3.12)',
-          code: `uv venv --python 3.12 .venv\nuv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx\n\n# Run all 27 theory, PRNG, SMF-1, and prosody invariant checks\n.venv/Scripts/python.exe -m pytest -v\n\n# Render Session 001 ("Sodium Rain on Fifth", 4m 37s)\nPYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py \\\n  --session 001 --out sessions/001-sodium-rain-on-fifth`,
+          code: `uv venv --python 3.12 .venv\nuv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx\n\n# Run all 34 theory, PRNG, SMF-1, B3 Chorale, and prosody invariant checks\n.venv/Scripts/python.exe -m pytest -v\n\n# Render Session 004 ("Old Soul, New Orleans", 4m 46s)\nPYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py \\\n  --session 004 --out sessions/004-old-soul-new-orleans`,
         },
       ],
     },

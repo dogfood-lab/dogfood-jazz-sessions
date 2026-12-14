@@ -102,6 +102,10 @@ def plan_phrase_structure(
         # Slow 82 BPM ballad: lyrical 5-10 beat phrases + generous 3.5-6.5 beat breaths
         min_len, max_len = 5.0, 9.5
         base_rest_lo, base_rest_hi = 3.5, 6.5
+    elif style == "gospel_ballad":
+        # 72 BPM New Orleans gospel-soul call-and-response: singing phrases + church breaths
+        min_len, max_len = 4.5, 8.5
+        base_rest_lo, base_rest_hi = 3.0, 5.5
     elif style == "euclidean_bossa":
         min_len, max_len = 5.5, 10.0
         base_rest_lo, base_rest_hi = 2.5, 5.0
@@ -112,7 +116,7 @@ def plan_phrase_structure(
     # Scale rest window smoothly around target rest_density
     rest_scale = max(0.45, min(1.85, rest_density / 0.36))
     # First phrase enters gracefully after Beat 1 or on Beat 1& / 2 (gives the trio 1-2 beats to establish the room)
-    cursor = 0.5 if style == "modal_ballad" else (0.0 if rng.random() < 0.4 else 1.5)
+    cursor = 0.5 if style in ("modal_ballad", "gospel_ballad") else (0.0 if rng.random() < 0.4 else 1.5)
     p_idx = 0
 
     while cursor < total_beats - 2.5:
@@ -208,6 +212,38 @@ def schedule_comping_rhythm(
                             duration_beat=0.65,
                             midi=pitch,
                             velocity=54 + top_boost,
+                            role="comp_jab",
+                            chord_idx=bar_idx,
+                        )
+                    )
+
+        elif style == "gospel_ballad":
+            # Crescent City church-piano comping: warm downbeat chord hold + 12/8 gospel response swell
+            hold = 2.85 if prev_diff else 2.25
+            for vi, pitch in enumerate(voicing):
+                top_boost = 7 if vi == len(voicing) - 1 else 0
+                notes.append(
+                    SymbolicNote(
+                        start_beat=bar_beat,
+                        duration_beat=hold,
+                        midi=pitch,
+                        velocity=60 + top_boost,
+                        role="comp_hold",
+                        chord_idx=bar_idx,
+                    )
+                )
+            ans_beat = bar_beat + rng.choice((2.5, 3.0, 3.5))
+            if (_is_soloist_resting(ans_beat, phrases) or (bar_idx % 4 == 3)) and rng.random() < 0.78:
+                upper = voicing[1:] if len(voicing) > 3 else voicing
+                dur = 0.85 if (ans_beat - bar_beat) <= 3.0 else 0.48
+                for vi, pitch in enumerate(upper):
+                    top_boost = 6 if vi == len(upper) - 1 else 0
+                    notes.append(
+                        SymbolicNote(
+                            start_beat=ans_beat,
+                            duration_beat=dur,
+                            midi=pitch,
+                            velocity=55 + top_boost,
                             role="comp_jab",
                             chord_idx=bar_idx,
                         )
@@ -329,6 +365,26 @@ def generate_drum_track(
                     hits.append(SymbolicNote(b0 + tap_off, 0.25, GM_BRUSH_TAP, 44, "drum_comp", bar))
             if is_turnaround:
                 hits.append(SymbolicNote(b0 + 3.5, 0.25, GM_BRUSH_TAP, 48, "drum_turn", bar))
+
+        elif style == "gospel_ballad":
+            # Slow-drag New Orleans brushed snare + subtle Crescent City "Big Four" (1, 2&, 4) lift
+            hits.append(SymbolicNote(b0 + 0.0, 0.28, GM_KICK, 46, "drum_kick", bar))
+            if bar % 2 == 1 or is_turnaround:
+                hits.append(SymbolicNote(b0 + 1.5, 0.24, GM_KICK, 38, "drum_big4", bar))
+                hits.append(SymbolicNote(b0 + 3.0, 0.26, GM_KICK, 44, "drum_big4", bar))
+                hits.append(SymbolicNote(b0 + 3.0, 0.26, GM_BRUSH_TAP, 48, "drum_big4_snare", bar))
+            hits.append(SymbolicNote(b0 + 1.0, 0.20, GM_HIHAT_PEDAL, 46, "drum_hh", bar))
+            hits.append(SymbolicNote(b0 + 3.0, 0.20, GM_HIHAT_PEDAL, 50, "drum_hh", bar))
+            hits.append(SymbolicNote(b0 + 1.0, 0.72, GM_BRUSH_SWISH, 50, "drum_brush", bar))
+            hits.append(SymbolicNote(b0 + 3.0, 0.72, GM_BRUSH_SWISH, 54, "drum_brush", bar))
+            if chorus == 0:
+                hits.append(SymbolicNote(b0 + 0.0, 0.55, GM_RIDE_PING, 48, "drum_ride", bar))
+                hits.append(SymbolicNote(b0 + 2.0, 0.50, GM_RIDE_PING, 44, "drum_ride", bar))
+                if rng.random() < 0.70:
+                    hits.append(SymbolicNote(b0 + 3.5, 0.40, GM_RIDE_PING, 42, "drum_ride_skip", bar))
+            else:
+                for r_off, r_vel in ((0.0, 54), (1.0, 46), (1.5, 43), (2.0, 52), (3.0, 46), (3.5, 45)):
+                    hits.append(SymbolicNote(b0 + r_off, 0.48, GM_RIDE_PING, r_vel, "drum_ride", bar))
 
         elif style == "euclidean_bossa":
             # Soft straight-16th bossa bass drum (1, 2&, 3, 4&) + rim/brush clave

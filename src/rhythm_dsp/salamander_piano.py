@@ -47,12 +47,31 @@ class _SfzRegion:
 
 
 def default_salamander_dir() -> Path:
-    """Resolve the local Salamander Grand V3 directory."""
+    """Resolve the local Salamander Grand V3 directory (including from linked git worktrees)."""
     env = os.environ.get("SALAMANDER_SFZ_DIR")
     if env:
         return Path(env)
     repo_root = Path(__file__).resolve().parents[2]
-    return repo_root / ".cache" / "salamander" / "SalamanderGrandPianoV3_44.1khz16bit"
+    local_cache = repo_root / ".cache" / "salamander" / "SalamanderGrandPianoV3_44.1khz16bit"
+    if local_cache.exists():
+        return local_cache
+    # Linked git worktree fallback: check the main repository's .cache/salamander/
+    dot_git = repo_root / ".git"
+    if dot_git.is_file():
+        try:
+            first = dot_git.read_text(encoding="utf-8").strip()
+            if first.startswith("gitdir:"):
+                gitdir_path = Path(first.split("gitdir:", 1)[1].strip())
+                if not gitdir_path.is_absolute():
+                    gitdir_path = (repo_root / gitdir_path).resolve()
+                # gitdir points to <main-repo>/.git/worktrees/<name>
+                main_repo = gitdir_path.parents[2]
+                shared_cache = main_repo / ".cache" / "salamander" / "SalamanderGrandPianoV3_44.1khz16bit"
+                if shared_cache.exists():
+                    return shared_cache
+        except OSError:
+            pass
+    return local_cache
 
 
 def _read_wav_stereo_float64(path: Path) -> tuple[np.ndarray, int]:

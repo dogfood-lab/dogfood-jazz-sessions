@@ -150,7 +150,7 @@ def test_five_seed_invariants_across_all_presets(preset_id: str, seed: int) -> N
     assert v_quartet["unclosed_notes"] == 0
 
 
-@pytest.mark.parametrize("session_key", ["001", "002", "003"])
+@pytest.mark.parametrize("session_key", ["001", "002", "003", "004"])
 def test_full_7_section_themed_arrangements(session_key: str) -> None:
     """Every themed composition spans 3.5-4.8 minutes, 7 sections, bass feature, and 0 avoid clashes."""
     from jazz_improv import COMPOSER_CREDIT, compose_full_arrangement
@@ -195,7 +195,7 @@ def test_character_roster_off_mic_vs_lead_vocalist_recipes() -> None:
 
     by_id, _, ethos = load_character_roster()
     assert "Jazz" in ethos
-    assert {"carbon-keys", "ray-wood", "clara-nylon", "celeste-ribbon", "julian-poet", "keith-breath"} <= set(by_id)
+    assert {"carbon-keys", "ray-wood", "clara-nylon", "celeste-ribbon", "julian-poet", "keith-breath", "otis-crescent"} <= set(by_id)
 
     # Instrumental bandstand voices default to off-mic room perspective (>= 42 cm, 0 dB ducking)
     for cid in ("carbon-keys", "ray-wood", "clara-nylon"):
@@ -205,11 +205,43 @@ def test_character_roster_off_mic_vs_lead_vocalist_recipes() -> None:
         assert rec.duck_comp_db == 0.0
 
     # Billed Featured Vocalists use deliberate close-ribbon in-the-mic recipes (<= 22 cm, gentle ducking)
-    for vid in ("celeste-ribbon", "julian-poet"):
+    for vid in ("celeste-ribbon", "julian-poet", "otis-crescent"):
         vrec = resolve_character_voice(vid)
         assert vrec.mic_mode == "in_the_mic_lead_vocalist"
         assert vrec.mic_distance_cm <= 22.0
         assert vrec.duck_comp_db < 0.0
-        mvd = vrec.to_musical_voice_directive(bpm=82.0, chord_symbol="Dm9")
+        mvd = vrec.to_musical_voice_directive(bpm=72.0, chord_symbol="Bbm6")
         assert mvd["schemaVersion"] == "musical-voice-directive/v1"
         assert mvd["characterId"] == vid
+
+
+def test_crescent_city_minor_plagal_and_hammond_b3_chorale() -> None:
+    """Verify Bb13 -> Bbm6 -> Fmaj9 minor-plagal chromatic glide, legato Hammond B3 Chorale, and NOLA G2P."""
+    import numpy as np
+    from rhythm_dsp import PianoNote, render_hammond_b3
+    from rhythm_dsp.vocal_prosody import JazzVocalSynthesizer
+
+    plagal = [parse_chord(s) for s in ("Bb13", "Bbm6", "Fmaj9")]
+    voicings, steps, _ = solve_viterbi_voicings(plagal, style="gospel_ballad")
+    # Bb13 (53,56,62,67) -> Bbm6 (53,58,61,67) -> Fmaj9 (53,57,60,67): D4 -> Db4 -> C4 while F3 & G4 hold!
+    assert steps[1] <= 3
+    assert steps[2] <= 2
+    assert voicings[0][0] == voicings[1][0] == voicings[2][0] == 53
+    assert voicings[0][-1] == voicings[1][-1] == voicings[2][-1] == 67
+
+    notes = [
+        PianoNote(0.0, 1.1, p, 64, 0.9) for p in voicings[0]
+    ] + [
+        PianoNote(1.2, 1.1, p, 64, 0.9) for p in voicings[1]
+    ]
+    b3 = render_hammond_b3(notes, total_duration_sec=2.8, seed=19580218)
+    assert b3.shape == (int(round(2.8 * 44_100)), 2)
+    assert not np.isnan(b3).any()
+    assert float(np.max(np.abs(b3))) > 0.01
+    # Asynchronous dual-rotor Leslie 122 Chorale creates genuine stereo separation
+    assert float(np.mean(np.abs(b3[:, 0] - b3[:, 1]))) > 1e-4
+
+    # Verify New Orleans & interjection G2P sanitizer without requiring ONNX weights
+    sanitized = JazzVocalSynthesizer._sanitize_for_kokoro(None, "Mmm, Old soul, New Orleans...")  # type: ignore[arg-type]
+    assert "Mmm" not in sanitized
+    assert "New Orlins" in sanitized

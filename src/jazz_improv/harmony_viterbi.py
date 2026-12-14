@@ -57,6 +57,15 @@ CHORD_SCALE_TABLE: dict[str, ChordScaleSpec] = {
         tensions=(2, 9),
         avoid_notes=(5,),
     ),
+    "maj9": ChordScaleSpec(
+        quality="maj9",
+        mode_name="Ionian",
+        scale=(0, 2, 4, 5, 7, 9, 11),
+        guide_tones=(4, 11),
+        chord_tones=(0, 4, 7, 11),
+        tensions=(2, 9),
+        avoid_notes=(5,),
+    ),
     "maj7#11": ChordScaleSpec(
         quality="maj7#11",
         mode_name="Lydian",
@@ -82,6 +91,15 @@ CHORD_SCALE_TABLE: dict[str, ChordScaleSpec] = {
         guide_tones=(3, 10),
         chord_tones=(0, 3, 7, 10),
         tensions=(2, 5, 9),
+        avoid_notes=(),
+    ),
+    "m6": ChordScaleSpec(
+        quality="m6",
+        mode_name="Melodic Minor",
+        scale=(0, 2, 3, 5, 7, 9, 11),
+        guide_tones=(3, 9),
+        chord_tones=(0, 3, 7, 9),
+        tensions=(2, 5, 11),
         avoid_notes=(),
     ),
     "m7phryg": ChordScaleSpec(
@@ -140,7 +158,7 @@ CHORD_SCALE_TABLE: dict[str, ChordScaleSpec] = {
     ),
 }
 
-_CHORD_RE = re.compile(r"^([A-G][#b]?)(maj7#11|maj7|m7phryg|m7b5|m9|m7|7alt|7b9|13|7)$")
+_CHORD_RE = re.compile(r"^([A-G][#b]?)(maj7#11|maj9|maj7|m7phryg|m7b5|m9|m7|m6|7alt|7b9|13|7)$")
 
 
 @dataclass(frozen=True)
@@ -276,12 +294,18 @@ def generate_bebop_rootless_candidates(
             (4, 7, 10, 14),       # Type A C9
             (-2, 2, 4, 7),        # Type B C9
         )
-    elif q in ("maj7", "maj7#11"):
+    elif q in ("maj7", "maj9", "maj7#11"):
         templates = (
             (4, 7, 11, 14),       # Type A: 3-5-7-9 (Fmaj7: A3-C4-E4-G4)
             (-1, 2, 4, 7),        # Type B: 7-9-3-5 (Fmaj7: E3-G3-A3-C4)
             (4, 7, 9, 14),        # Type A 6/9: 3-5-6-9
             (-3, 2, 4, 7),        # Type B 6/9
+        )
+    elif q == "m6":
+        templates = (
+            (3, 7, 9, 14),        # Type A m6/9: b3-5-6-9
+            (-3, 2, 3, 7),        # Type B m6/9: 6-9-b3-5
+            (-5, 0, 3, 9),        # Second-inversion plagal m6 (F3-Bb3-Db4-G4)
         )
     elif q == "7alt":
         templates = (
@@ -394,6 +418,68 @@ def generate_bossa_guitar_candidates(
     return playable if playable else raw[:4]
 
 
+def generate_gospel_soul_candidates(
+    chord: ChordSymbol,
+    lo: int = 50,
+    hi: int = 74,
+) -> list[tuple[int, ...]]:
+    """4-voice Crescent City gospel-soul church voicings with chromatic plagal voice-leading.
+
+    Designed so IV13 -> ivm6 -> Imaj9 (e.g. Bb13 -> Bbm6 -> Fmaj9) realizes the iconic
+    inner-voice chromatic descent D4 -> Db4 -> C4 while outer 5th/9th bells hold steady.
+    """
+    q = chord.quality
+    if q in ("maj7", "maj9", "maj7#11"):
+        templates = (
+            (0, 4, 7, 14),        # Gospel add9 bell chord (F3-A3-C4-G4)
+            (4, 7, 9, 14),        # Warm 6/9 church voicing (A3-C4-D4-G4)
+            (4, 7, 11, 14),       # Lush maj9 Type A (A3-C4-E4-G4)
+            (-1, 2, 4, 9),        # Warm maj13/6-9 Type B (E3-G3-A3-D4)
+            (-3, 2, 4, 7),        # Type B 6/9 (D3-G3-A3-C4)
+        )
+    elif q == "m6":
+        templates = (
+            (-5, 0, 3, 9),        # Minor-plagal church pedal (Bbm6/F: F3-Bb3-Db4-G4 -> 2 st to Fadd9!)
+            (-3, 2, 3, 7),        # Type B m6/9 (G3-C4-Db4-F4)
+            (0, 3, 9, 14),        # Root-position m6/9 (Bb3-Db4-G4-C5)
+            (3, 7, 9, 14),        # Upper m6/9 (Db4-F4-G4-C5)
+        )
+    elif q in ("m7", "m9", "m7phryg"):
+        templates = (
+            (3, 7, 10, 14),       # Type A m9 (Dm9: F3-A3-C4-E4)
+            (0, 3, 7, 14),        # Gospel m(add9) (D3-F3-A3-E4)
+            (-2, 2, 3, 7),        # Type B m9 (C3-E3-F3-A3 / C4-E4-F4-A4)
+            (3, 5, 10, 14),       # So-What-inflected 4-voice m11
+        )
+    elif q in ("13", "7"):
+        templates = (
+            (-5, -2, 4, 9),       # Gospel 13 over 5th (Bb13: F3-Ab3-D4-G4 -> 3 st to Bbm6/F!)
+            (-2, 2, 4, 9),        # Type B 13 (Bb3-D4-E4-A4 / Eb3-G3-A3-D4)
+            (4, 9, 10, 14),       # Type A 13 (A3-D4-Eb4-G4)
+            (-2, 4, 9, 14),       # Open gospel 13 (Eb3-A3-D4-G4)
+            (0, 4, 10, 14),       # Warm 9th shell (F3-A3-Eb4-G4)
+        )
+    elif q == "7alt":
+        templates = (
+            (-2, 1, 4, 8),        # Type B 7alt (A7alt: G3-Bb3-C#4-F4 -> glides straight into Dm9!)
+            (-2, 3, 4, 8),        # Type B #9b13 (G3-C4-C#4-F4)
+            (4, 8, 10, 13),       # Type A b9b13
+            (4, 8, 10, 15),       # Type A #9b13
+        )
+    elif q == "m7b5":
+        templates = (
+            (0, 3, 6, 10),
+            (3, 6, 10, 14),
+            (-2, 2, 3, 6),
+        )
+    else:
+        templates = (
+            (4, 7, 10, 13),
+            (-2, 1, 4, 7),
+        )
+    return _realize_ascending_templates(chord.root_pc, templates, lo=lo, hi=hi)
+
+
 def l1_voice_leading(u: tuple[int, ...], v: tuple[int, ...]) -> int:
     """Crossing-free bijective L1 voice-leading distance between sorted ascending voicings."""
     if len(u) != len(v):
@@ -420,16 +506,21 @@ def solve_viterbi_voicings(
         return [], [], 0.0
 
     if center_pitch is None:
-        center_pitch = {"modal_ballad": 61.0, "bebop_swing": 62.5, "euclidean_bossa": 55.0}.get(
-            style, 62.0
-        )
+        center_pitch = {
+            "modal_ballad": 61.0,
+            "gospel_ballad": 61.0,
+            "bebop_swing": 62.5,
+            "euclidean_bossa": 55.0,
+        }.get(style, 62.0)
     if stasis_penalty is None:
-        stasis_penalty = 8.0 if style == "modal_ballad" else 0.0
+        stasis_penalty = 8.0 if style == "modal_ballad" else (4.0 if style == "gospel_ballad" else 0.0)
 
     cand_lists: list[list[tuple[int, ...]]] = []
     for ch in chords:
         if style == "modal_ballad":
             cands = generate_modal_quartal_candidates(ch)
+        elif style == "gospel_ballad":
+            cands = generate_gospel_soul_candidates(ch)
         elif style == "euclidean_bossa":
             cands = generate_bossa_guitar_candidates(ch)
         else:
@@ -513,7 +604,7 @@ def generate_bass_line(
     """Generate idiomatic jazz bass line in beat coordinates across all bars."""
     notes: list[SymbolicNote] = []
     n_bars = len(bar_chords)
-    lo, hi = (36, 53) if style == "modal_ballad" else (36, 55)
+    lo, hi = (36, 53) if style in ("modal_ballad", "gospel_ballad") else (36, 55)
     prev_pitch = _nearest_midi_for_pc(bar_chords[0].root_pc, 40, lo, hi)
 
     for bar_idx, ch in enumerate(bar_chords):
@@ -521,13 +612,15 @@ def generate_bass_line(
         next_ch = bar_chords[(bar_idx + 1) % n_bars]
         chorus_idx = bar_idx // max(1, bars_per_chorus)
 
-        root = _nearest_midi_for_pc(ch.root_pc, prev_pitch if bar_idx > 0 else 38, lo, hi)
+        root = _nearest_midi_for_pc(ch.root_pc, prev_pitch if bar_idx > 0 else 41, lo, hi)
         if style == "modal_ballad" and ch.root_pc == 2:  # Keep D2 modal pedal grounded & deep
             root = 38
+        elif style == "gospel_ballad" and ch.root_pc == 5 and root > 46:
+            root = 41  # Warm low F2 church foundation
         next_root = _nearest_midi_for_pc(next_ch.root_pc, root, lo, hi)
 
         fifth_pc = (ch.root_pc + (6 if ch.quality == "m7b5" else 7)) % 12
-        third_pc = (ch.root_pc + (3 if ch.quality in ("m7", "m9", "m7b5", "m7phryg") else 4)) % 12
+        third_pc = (ch.root_pc + (3 if ch.quality in ("m7", "m9", "m6", "m7b5", "m7phryg") else 4)) % 12
         fifth = _nearest_midi_for_pc(fifth_pc, root + 5, lo, hi)
         third = _nearest_midi_for_pc(third_pc, root + 3, lo, hi)
 
@@ -575,6 +668,42 @@ def generate_bass_line(
                     (3.0, b4, 72, "bass_approach"),
                 ):
                     notes.append(SymbolicNote(bar_beat + off, 0.92, p, vel, role, bar_idx))
+                prev_pitch = b4
+
+        elif style == "gospel_ballad":
+            # Crescent City slow-drag 12/8 gospel pocket:
+            # Chorus 1: deep Beat-1 root + Beat-3 fifth/third + swung Beat-4& triplet pickup into next bar
+            # Chorus 2+: soulful 4-beat slow-drag walk with chromatic gospel approach tones
+            approach = (
+                next_root - 1
+                if next_root > root and next_root - 1 >= lo
+                else (next_root + 1 if next_root + 1 <= hi else next_root)
+            )
+            if chorus_idx == 0:
+                notes.append(SymbolicNote(bar_beat + 0.0, 1.88, root, 86, "bass_root", bar_idx))
+                mid = fifth if ch.quality != "7alt" else third
+                notes.append(SymbolicNote(bar_beat + 2.0, 1.38, mid, 74, "bass_fifth", bar_idx))
+                if next_ch.root_pc != ch.root_pc or rng.random() < 0.65:
+                    notes.append(SymbolicNote(bar_beat + 3.5, 0.46, approach, 70, "bass_pickup", bar_idx))
+                    prev_pitch = approach
+                else:
+                    prev_pitch = mid
+            else:
+                b3 = fifth if rng.random() < 0.55 else third
+                sc = ch.scale_pitches_in_range(lo, hi, exclude_avoid=True)
+                mid_target = 0.5 * (root + b3)
+                b2 = min([p for p in sc if p not in (root, b3)] or [third], key=lambda p: abs(p - mid_target))
+                b4 = approach if rng.random() < 0.65 else min(
+                    [p for p in sc if p != next_root] or [approach],
+                    key=lambda p: abs(p - next_root),
+                )
+                for off, p, vel, role in (
+                    (0.0, root, 86, "bass_root"),
+                    (1.0, b2, 70, "bass_walk"),
+                    (2.0, b3, 76, "bass_chord"),
+                    (3.0, b4, 73, "bass_approach"),
+                ):
+                    notes.append(SymbolicNote(bar_beat + off, 0.93, p, vel, role, bar_idx))
                 prev_pitch = b4
 
         elif style == "euclidean_bossa":

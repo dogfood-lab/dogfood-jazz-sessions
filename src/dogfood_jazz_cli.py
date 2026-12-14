@@ -32,6 +32,7 @@ from rhythm_dsp import (
     load_character_roster,
     mix_quartet,
     render_brushed_drums,
+    render_hammond_b3,
     render_nylon_guitar,
     render_upright_bass,
     render_warm_pad,
@@ -89,7 +90,7 @@ def render_themed_session(
             duration_sec=e.duration_sec,
             midi=e.midi,
             velocity=e.velocity,
-            sustain_tail_sec=0.72 if style == "modal_ballad" else 0.38,
+            sustain_tail_sec=0.80 if style == "gospel_ballad" else (0.72 if style == "modal_ballad" else 0.38),
         )
         for e in arr.piano_solo_timed
     ]
@@ -99,7 +100,7 @@ def render_themed_session(
             duration_sec=e.duration_sec,
             midi=e.midi,
             velocity=e.velocity,
-            sustain_tail_sec=0.92 if style == "modal_ballad" else 0.42,
+            sustain_tail_sec=0.98 if style == "gospel_ballad" else (0.92 if style == "modal_ballad" else 0.42),
         )
         for e in arr.comp_timed
     ]
@@ -138,19 +139,39 @@ def render_themed_session(
             + render_nylon_guitar(solo_g_notes, dur, seed=arr.theme.seed, pan=0.14) * (10.0 ** (-6.5 / 20.0))
         )
         piano_comp_audio = render_nylon_guitar(comp_g_notes, dur, seed=arr.theme.seed + 7, pan=-0.22) * (10.0 ** (-0.6 / 20.0))
+        pad_audio = render_warm_pad(comp_piano_notes, dur)
         pad_gain_db = 0.6
+        pad_stem_label = "pad"
+    elif style == "gospel_ballad":
+        piano_solo_audio = sampler.render(solo_piano_notes, dur, warmth_tilt_hz=8100.0)
+        piano_comp_audio = sampler.render(comp_piano_notes, dur, warmth_tilt_hz=6600.0)
+        # Gentle analog tape saturation on gospel piano bus prevents rare polyphonic grace+bell hammer
+        # coincidences from spiking peak headroom by +4 dB over the rest of the ballad
+        for p_arr in (piano_solo_audio, piano_comp_audio):
+            pk = float(np.max(np.abs(p_arr)))
+            if pk > 0.85:
+                p_arr[:] = 0.85 * np.tanh(p_arr / 0.85)
+        # Authentic Crescent City Hammond B3 tonewheel organ + dual-rotor Leslie 122 Chorale!
+        pad_audio = render_hammond_b3(comp_piano_notes, dur, seed=arr.theme.seed)
+        pad_gain_db = 2.4
+        pad_stem_label = "hammond_b3_chorale"
     else:
         piano_solo_audio = sampler.render(solo_piano_notes, dur, warmth_tilt_hz=8400.0)
         piano_comp_audio = sampler.render(comp_piano_notes, dur, warmth_tilt_hz=6800.0)
+        pad_audio = render_warm_pad(comp_piano_notes, dur)
         pad_gain_db = 4.0 if style == "modal_ballad" else 1.6
-    pad_audio = render_warm_pad(comp_piano_notes, dur)
+        pad_stem_label = "pad"
 
     bass_acc_audio = render_upright_bass(bass_acc_notes, dur, seed=arr.theme.seed, pan=-0.12)
     bass_solo_audio = render_upright_bass(bass_solo_notes, dur, seed=arr.theme.seed + 101, pan=-0.04)
     # Spotlight the Upright Bass Feature Solo (+3.2 dB warm presence over standard walking accompaniment)
     bass_full_audio = bass_acc_audio + bass_solo_audio * (10.0 ** (3.2 / 20.0))
 
-    stir = 0.028 if style == "modal_ballad" else (0.012 if style == "bebop_swing" else 0.010)
+    stir = (
+        0.013
+        if style == "gospel_ballad"
+        else (0.028 if style == "modal_ballad" else (0.012 if style == "bebop_swing" else 0.010))
+    )
     drums_audio = render_brushed_drums(
         drum_hits,
         dur,
@@ -164,11 +185,10 @@ def render_themed_session(
     #      route to their saved room stems with zero piano ducking.
     #    - Deliberate in-the-mic Featured Vocalists (`celeste-ribbon`, `julian-poet`)
     #      route to the front RCA 44-BX ribbon bus with gentle -1.8 dB midrange comping ducking!
-    vocal_lead_mic_bus = np.zeros((n_total, 2), dtype=np.float64)
-    vocal_offmic_front_bus = np.zeros((n_total, 2), dtype=np.float64)
-    vocal_offmic_band_bus = np.zeros((n_total, 2), dtype=np.float64)
+    vocal_buses_by_char: dict[str, tuple[np.ndarray, object]] = {}
     vocal_receipts: list[VocalCueReceipt] = []
     max_lead_duck_db = 0.0
+    vocal_lead_mic_bus = np.zeros((n_total, 2), dtype=np.float64)
 
     if with_vocals and arr.vocal_windows:
         # Build union of active lead solo intervals (Piano RH + Upright Bass Solo) so voice NEVER steps on a lead note!
@@ -203,13 +223,13 @@ def render_themed_session(
             lead_intervals.append((rec.wav_start_sec, rec.wav_end_sec))
             s_idx = max(0, int(round(rec.wav_start_sec * sr)))
             e_idx = min(n_total, s_idx + len(clip))
+            if char_cfg.id not in vocal_buses_by_char:
+                vocal_buses_by_char[char_cfg.id] = (np.zeros((n_total, 2), dtype=np.float64), char_cfg)
+            char_bus, _ = vocal_buses_by_char[char_cfg.id]
+            char_bus[s_idx:e_idx] += clip[: e_idx - s_idx]
             if char_cfg.mic_mode == "in_the_mic_lead_vocalist":
                 vocal_lead_mic_bus[s_idx:e_idx] += clip[: e_idx - s_idx]
                 max_lead_duck_db = min(max_lead_duck_db, char_cfg.duck_comp_db)
-            elif char_cfg.id == "ray-wood":
-                vocal_offmic_band_bus[s_idx:e_idx] += clip[: e_idx - s_idx]
-            else:
-                vocal_offmic_front_bus[s_idx:e_idx] += clip[: e_idx - s_idx]
 
     piano_combined_inst = piano_solo_audio * (10.0 ** (1.6 / 20.0)) + piano_comp_audio * (10.0 ** (-1.8 / 20.0))
     if max_lead_duck_db < 0.0 and float(np.max(np.abs(vocal_lead_mic_bus))) > 1e-6:
@@ -222,37 +242,39 @@ def render_themed_session(
     if write_stems:
         stems_dir = out_dir / "stems"
         stems_dir.mkdir(exist_ok=True)
+        vocal_sum = np.zeros((n_total, 2), dtype=np.float64)
+        for c_bus, _ in vocal_buses_by_char.values():
+            vocal_sum += c_bus
         for s_name, s_aud, s_rev, s_pd in (
             ("piano", piano_combined_inst, 0.21, 9.1),
-            ("pad", pad_audio, 0.36, 9.1),
+            (pad_stem_label, pad_audio, 0.36, 9.1),
             ("bass", bass_full_audio, 0.08, 12.6),
             ("drums", drums_audio, 0.17, 7.8),
-            ("vocals", vocal_lead_mic_bus + vocal_offmic_front_bus + vocal_offmic_band_bus, 0.52, 10.5),
+            ("vocals", vocal_sum, 0.52, 10.5),
         ):
             if float(np.max(np.abs(s_aud))) > 1e-7:
                 sm, _ = mix_quartet([StereoStem(s_name, s_aud, 0.0, s_rev, s_pd)], target_lufs=-19.0)
                 write_wav_stereo(stems_dir / f"{s_name}.wav", sm)
 
-    # 5. Master Primary Flagship Cut (B: Acoustic Trio + Velvet Midnight Pad + Character Vocals!)
+    # 5. Master Primary Flagship Cut (B: Acoustic Trio + Velvet Pad / Hammond B3 Chorale + Character Vocals!)
     flagship_stems = [
         StereoStem("piano", piano_combined_ducked, gain_db=0.0, reverb_send=0.21, predelay_ms=9.1),
-        StereoStem("pad", ducked_pad, gain_db=pad_gain_db, reverb_send=0.36, predelay_ms=9.1),
+        StereoStem(pad_stem_label, ducked_pad, gain_db=pad_gain_db, reverb_send=0.36, predelay_ms=9.5),
         StereoStem("bass", bass_full_audio, gain_db=-3.0, reverb_send=0.08, predelay_ms=12.6),
         StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.17, predelay_ms=7.8),
     ]
     if with_vocals and vocal_receipts:
-        if float(np.max(np.abs(vocal_lead_mic_bus))) > 1e-7:
-            flagship_stems.append(
-                StereoStem("vocal_lead_ribbon", vocal_lead_mic_bus, gain_db=-1.8, reverb_send=0.24, predelay_ms=16.1)
-            )
-        if float(np.max(np.abs(vocal_offmic_front_bus))) > 1e-7:
-            flagship_stems.append(
-                StereoStem("vocal_offmic_front", vocal_offmic_front_bus, gain_db=-12.2, reverb_send=0.62, predelay_ms=10.5)
-            )
-        if float(np.max(np.abs(vocal_offmic_band_bus))) > 1e-7:
-            flagship_stems.append(
-                StereoStem("vocal_offmic_band", vocal_offmic_band_bus, gain_db=-13.0, reverb_send=0.68, predelay_ms=9.2)
-            )
+        for char_id, (char_bus, char_cfg) in vocal_buses_by_char.items():
+            if float(np.max(np.abs(char_bus))) > 1e-7:
+                flagship_stems.append(
+                    StereoStem(
+                        f"vocal_{char_id}",
+                        char_bus,
+                        gain_db=float(char_cfg.direct_gain_db),
+                        reverb_send=float(char_cfg.reverb_send),
+                        predelay_ms=float(char_cfg.predelay_ms),
+                    )
+                )
 
     master_mix, master_report = mix_quartet(
         flagship_stems,
@@ -269,11 +291,11 @@ def render_themed_session(
     master_wav = write_wav_stereo(out_dir / "master_studio.wav", master_mix)
     master_mp3_ok = _encode_mp3(master_wav, out_dir / "master_studio.mp3")
 
-    # Also write Instrumental Studio Master (Trio + Velvet Pad, no vocals) & Pure Unplugged Trio B-Side!
+    # Also write Instrumental Studio Master (Trio + Velvet Pad / Hammond B3 Chorale, no vocals) & Pure Unplugged Trio B-Side!
     inst_mix, inst_report = mix_quartet(
         [
             StereoStem("piano", piano_combined_inst, gain_db=0.0, reverb_send=0.21, predelay_ms=9.1),
-            StereoStem("pad", pad_audio, gain_db=pad_gain_db, reverb_send=0.36, predelay_ms=9.1),
+            StereoStem(pad_stem_label, pad_audio, gain_db=pad_gain_db, reverb_send=0.36, predelay_ms=9.5),
             StereoStem("bass", bass_full_audio, gain_db=-3.0, reverb_send=0.08, predelay_ms=12.6),
             StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.17, predelay_ms=7.8),
         ],

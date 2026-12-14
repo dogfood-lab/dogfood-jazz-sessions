@@ -92,13 +92,18 @@ export function toMusicalVoiceDirective(idOrAlias, options = {}) {
   const bpm = Number.isFinite(options.bpm) ? Number(options.bpm) : 82;
   const chord = options.chord ? String(options.chord) : "Dm9";
   const swingScale = Number.isFinite(options.swingScale) ? Number(options.swingScale) : 0.75;
-  const rawArch = ch.legacy_archetypes?.[0] ?? "midnight_aside";
-  const archetype =
-    rawArch === "midnight_aside_alto" || rawArch === "lead_vocal_alto"
-      ? ch.mic_mode === "in_the_mic_lead_vocalist"
-        ? "beat_poet"
-        : "midnight_aside"
-      : rawArch;
+  const validArchetypes = new Set([
+    "midnight_aside",
+    "bandstand_affirm",
+    "bandstand_breath",
+    "beat_poet",
+  ]);
+  const rawArch = ch.legacy_archetypes?.[0] ?? "";
+  const archetype = validArchetypes.has(rawArch)
+    ? rawArch
+    : ch.mic_mode === "in_the_mic_lead_vocalist"
+      ? "beat_poet"
+      : "midnight_aside";
 
   return {
     schemaVersion: "musical-voice-directive/v1",

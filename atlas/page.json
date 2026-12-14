@@ -31,35 +31,64 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 10,
       "assigned": 0,
-      "changed": 1,
+      "changed": 25,
       "moved": 0,
-      "parts": 1,
+      "parts": 7,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "landing",
+        "sentence": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_piano.mid is now read by sessions/004-old-soul-new-orleans/manifest.json.",
+        "subjects": [
+          "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_piano.mid",
+          "sessions/004-old-soul-new-orleans/manifest.json"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_quartet.mid is now read by sessions/004-old-soul-new-orleans/manifest.json.",
+        "subjects": [
+          "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_quartet.mid",
+          "sessions/004-old-soul-new-orleans/manifest.json"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "sessions/004-old-soul-new-orleans/master_instrumental.mp3 is now read by sessions/004-old-soul-new-orleans/manifest.json.",
+        "subjects": [
+          "sessions/004-old-soul-new-orleans/master_instrumental.mp3",
+          "sessions/004-old-soul-new-orleans/manifest.json"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 2 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-14; 1 file changed content.",
+        "sentence": "10 files added and 25 changed content, across 7 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "1afccf799ad311d8611958372ff319679bcb571a",
-      "generatedAt": "2026-12-14T19:14:15.626Z"
+      "commit": "075a76e76902c056535d4b3caf832216c9dc29cd",
+      "generatedAt": "2026-12-14T19:20:51.834Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "075a76e76902c056535d4b3caf832216c9dc29cd",
+  "commit": "e5c76b2f9e75952666f9eb63f63f1f1d69d1e8a1",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (22 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.",
+  "derived": "9 parts, mostly Python (23 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
     {
       "checks": [],
@@ -79,7 +108,7 @@
         {
           "boundary": "src",
           "depth": 1,
-          "files": 21
+          "files": 22
         }
       ],
       "runs": [
@@ -114,7 +143,7 @@
         {
           "boundary": "src",
           "depth": 1,
-          "files": 21
+          "files": 22
         }
       ],
       "runs": [
@@ -236,10 +265,10 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-14T19:20:51.834Z",
+  "generatedAt": "2026-12-14T19:58:42.110Z",
   "limits": [
     "1 read uses a path built at run time and is not named here.",
-    "7 writes and 6 reads go to a path their caller passes, not to this repository.",
+    "7 writes and 7 reads go to a path their caller passes, not to this repository.",
     "1 command is built at run time and not followed.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],

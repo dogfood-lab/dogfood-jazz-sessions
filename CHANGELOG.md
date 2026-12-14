@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Session `004` — *"Old Soul, New Orleans"* (`sessions/004-old-soul-new-orleans/`):**
+  - 84-bar (`4m 46s`, `72 BPM`, `seed=19580218`) Crescent City after-hours gospel-blues soul ballad (`Fmaj9 -> A7alt -> Dm9 -> F13 -> Bb13 -> Bbm6 -> Fmaj9 -> C13`) culminating in a 4-bar Minor-Plagal (`Bb13 -> Bbm6 -> Fmaj9`) Amen Coda (`-17.55 LUFS`, `18.35 dB` crest, `0` clipped samples).
+  - Added minor-plagal `m6` (Melodic Minor) and `maj9` chord-scale specs, `generate_gospel_soul_candidates` Viterbi church voicings (`D4 -> Db4 -> C4` chromatic descent across `Bb13 -> Bbm6 -> Fmaj9`), `12/8` slow-drag gospel upright bass, New Orleans **Big-Four** (`1, 2&, 4`) brushed drum pocket, and Allen Toussaint / Ellis Marsalis `52 ms` chromatic blue-note slip & upper-sixth bell piano ornamentation.
+- **Legato Tonewheel Hammond B3 & Dual-Rotor Leslie 122 Chorale (`src/rhythm_dsp/hammond_b3.py`):**
+  - Free-running equal-tempered tonewheel organ (`88 8310 000`), expression swell-pedal breathing, 9-contact key click, AO-28/6550 soft tube saturation, and `800 Hz` passive-crossover asynchronous dual-rotor Leslie 122 Chorale (`0.80 Hz` upper horn / `0.69 Hz` wooden bass rotor).
+- **Saved Vocal Character `otis-crescent` (*Otis* · Featured Crescent City Soul Baritone, `roster/characters.json`):**
+  - Room-blended `22.0 cm` vintage RCA 44-BX ribbon recipe (`5,100 Hz` dark Bessel rolloff, `-5.6 dB` direct stem, `0.44` wood-room send, `-1.3 dB` midrange comping ducking) with local Crescent City `"New Orlins"` G2P normalization and per-character saved stem acoustic routing in `dogfood_jazz_cli.py`.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added
