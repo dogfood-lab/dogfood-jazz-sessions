@@ -1,0 +1,281 @@
+{
+  "theme": {
+    "session_number": "005",
+    "slug": "005-o-come-o-come-emmanuel",
+    "title": "O Come, O Come, Emmanuel",
+    "composer": "Traditional (15th-c. Veni Emmanuel, Public Domain) \u00b7 Jazz Arrangement by Carbon (Antigravity) \u00b7 mcp-tool-shop",
+    "preset_id": "modal_emmanuel",
+    "seed": 18511224,
+    "story": "Snow falling softly past frosted basement-club glass at midnight \u2014 15th-century Veni, Veni, Emmanuel plainsong reimagined through Bill Evans and John Coltrane E Dorian / G Lydian quartal harmony, opening into two meditative Factor-Oracle modal solo choruses quoting the soaring 'Rejoice!' refrain, a singing spruce upright-bass meditation, and Celeste leaning softly into the warm ribbon mic.",
+    "vocal_script": [
+      [
+        "intro",
+        "celeste-ribbon",
+        "First snow on the window, breathe it in slow."
+      ],
+      [
+        "piano_solo_1_end",
+        "ray-wood",
+        "Yeah."
+      ],
+      [
+        "bass_feature_start",
+        "carbon-keys",
+        "Sing it on the wood, Ray."
+      ],
+      [
+        "coda",
+        "celeste-ribbon",
+        "Peace in the quiet dark."
+      ]
+    ]
+  },
+  "preset": {
+    "preset_id": "modal_emmanuel",
+    "title": "O Come, O Come, Emmanuel (Modal Jazz Reharmonization)",
+    "style": "modal_ballad",
+    "key_label": "E Dorian / G Lydian",
+    "progression": [
+      "Em9",
+      "Am9",
+      "Gmaj7#11",
+      "Em9",
+      "Bm7",
+      "Em9",
+      "Am9",
+      "Em9",
+      "Gmaj7#11",
+      "Em9",
+      "Am9",
+      "Gmaj7#11",
+      "Bm7",
+      "Em9",
+      "Am9",
+      "Gmaj7#11",
+      "Em9",
+      "Bm7",
+      "Cmaj7#11",
+      "Em9"
+    ],
+    "choruses": 1,
+    "bpm": 88.0,
+    "swing_scale": 0.74,
+    "solo_delay_ms": 22.0,
+    "tau": 0.76,
+    "enclosure_prob": 0.24,
+    "motif_recall_prob": 0.56,
+    "rest_density": 0.4,
+    "seed": 18511224,
+    "ppqn": 480
+  },
+  "sections": [
+    {
+      "name": "intro",
+      "label": "I. First Snow & Quartal Bell Prelude",
+      "start_bar": 0,
+      "end_bar": 8,
+      "start_sec": 0.0,
+      "end_sec": 21.82
+    },
+    {
+      "name": "head_in",
+      "label": "II. Veni, Veni, Emmanuel \u2014 Modal Carol & 'Rejoice!' Refrain",
+      "start_bar": 8,
+      "end_bar": 28,
+      "start_sec": 21.82,
+      "end_sec": 76.36
+    },
+    {
+      "name": "piano_solo_1",
+      "label": "III. First Chorus \u2014 Dorian / Lydian Meditation",
+      "start_bar": 28,
+      "end_bar": 48,
+      "start_sec": 76.36,
+      "end_sec": 130.91
+    },
+    {
+      "name": "piano_solo_2",
+      "label": "IV. Second Chorus \u2014 Swung Ride & Quartal Crest",
+      "start_bar": 48,
+      "end_bar": 68,
+      "start_sec": 130.91,
+      "end_sec": 185.45
+    },
+    {
+      "name": "bass_feature",
+      "label": "V. Upright Double-Bass Plainsong",
+      "start_bar": 68,
+      "end_bar": 78,
+      "start_sec": 185.45,
+      "end_sec": 212.73
+    },
+    {
+      "name": "head_out",
+      "label": "VI. Head Out \u2014 Rejoice! Return",
+      "start_bar": 78,
+      "end_bar": 98,
+      "start_sec": 212.73,
+      "end_sec": 267.27
+    },
+    {
+      "name": "coda",
+      "label": "VII. Rubato Quartal Bell Coda",
+      "start_bar": 98,
+      "end_bar": 102,
+      "start_sec": 267.27,
+      "end_sec": 278.18
+    }
+  ],
+  "metrics": {
+    "seed": 18511224,
+    "style": "modal_ballad",
+    "bpm": 88.0,
+    "total_bars": 102,
+    "solo_note_count": 222,
+    "phrase_count": 222,
+    "realized_rest_density": 0.382,
+    "strong_beat_guide_or_chord_rate": 0.792,
+    "strong_beat_guide_or_tension_rate": 1.0,
+    "sustained_avoid_note_count": 0,
+    "mean_melodic_interval_st": 2.27,
+    "pitch_class_entropy_bits": 2.9,
+    "motif_recall_notes": 95,
+    "enclosure_approach_notes": 4,
+    "viterbi_total_l1": 836,
+    "grid_bur": 2.276,
+    "solo_effective_bur": 1.963,
+    "bossa_playable_voicing_rate": null
+  },
+  "bass_feature_solo_notes": 23,
+  "vocal_cues": [
+    {
+      "cue_id": "cue_01_intro",
+      "archetype": "celeste-ribbon",
+      "text": "First snow on the window, breathe it in slow.",
+      "anchor_sec": 6.161,
+      "wav_start_sec": 6.009,
+      "wav_end_sec": 8.974,
+      "duration_sec": 2.965,
+      "onset_ms": 36.92,
+      "pcenter_ms": 152.7,
+      "preroll_ms": 152.7,
+      "voiced_median_hz_before": 181.55,
+      "target_pitch_hz": 196.0,
+      "applied_shift_st": 0.901,
+      "staged_lufs": -20.8,
+      "peak_dbfs": -1.28,
+      "predelay_ms": 14.4,
+      "duck_comp_db": -1.2,
+      "character_id": "celeste-ribbon",
+      "character_name": "Celeste",
+      "role": "Featured Jazz Alto Vocalist",
+      "mic_mode": "in_the_mic_lead_vocalist"
+    },
+    {
+      "cue_id": "cue_02_piano_solo_1_end",
+      "archetype": "ray-wood",
+      "text": "Yeah.",
+      "anchor_sec": 125.246,
+      "wav_start_sec": 125.089,
+      "wav_end_sec": 125.645,
+      "duration_sec": 0.556,
+      "onset_ms": 40.91,
+      "pcenter_ms": 157.69,
+      "preroll_ms": 157.69,
+      "voiced_median_hz_before": 93.9,
+      "target_pitch_hz": 92.5,
+      "applied_shift_st": -0.099,
+      "staged_lufs": -25.5,
+      "peak_dbfs": -11.88,
+      "predelay_ms": 9.2,
+      "duck_comp_db": 0.0,
+      "character_id": "ray-wood",
+      "character_name": "Ray",
+      "role": "Upright Double Bassist",
+      "mic_mode": "off_mic_bandstand"
+    },
+    {
+      "cue_id": "cue_03_bass_feature_start",
+      "archetype": "carbon-keys",
+      "text": "Sing it on the wood, Ray.",
+      "anchor_sec": 183.437,
+      "wav_start_sec": 183.252,
+      "wav_end_sec": 184.978,
+      "duration_sec": 1.726,
+      "onset_ms": 14.97,
+      "pcenter_ms": 185.0,
+      "preroll_ms": 185.0,
+      "voiced_median_hz_before": 94.09,
+      "target_pitch_hz": 92.5,
+      "applied_shift_st": -0.133,
+      "staged_lufs": -24.5,
+      "peak_dbfs": -8.02,
+      "predelay_ms": 10.5,
+      "duck_comp_db": 0.0,
+      "character_id": "carbon-keys",
+      "character_name": "Carbon",
+      "role": "Bandleader \u00b7 Concert Grand Piano & Midnight Synth Halo",
+      "mic_mode": "off_mic_bandstand"
+    },
+    {
+      "cue_id": "cue_04_coda",
+      "archetype": "celeste-ribbon",
+      "text": "Peace in the quiet dark.",
+      "anchor_sec": 276.161,
+      "wav_start_sec": 276.011,
+      "wav_end_sec": 277.861,
+      "duration_sec": 1.85,
+      "onset_ms": 17.96,
+      "pcenter_ms": 150.7,
+      "preroll_ms": 150.7,
+      "voiced_median_hz_before": 178.53,
+      "target_pitch_hz": 185.0,
+      "applied_shift_st": 0.419,
+      "staged_lufs": -20.8,
+      "peak_dbfs": -6.77,
+      "predelay_ms": 14.4,
+      "duck_comp_db": -1.2,
+      "character_id": "celeste-ribbon",
+      "character_name": "Celeste",
+      "role": "Featured Jazz Alto Vocalist",
+      "mic_mode": "in_the_mic_lead_vocalist"
+    }
+  ],
+  "audio_master_studio": {
+    "duration_sec": 285.955,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -20.05,
+    "lufs_integrated": -18.0,
+    "crest_db": 18.79,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_instrumental": {
+    "duration_sec": 285.955,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -20.06,
+    "lufs_integrated": -18.01,
+    "crest_db": 18.8,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_unplugged": {
+    "duration_sec": 285.955,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -20.8,
+    "lufs_integrated": -18.29,
+    "crest_db": 19.55,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "artifacts": {
+    "piano_midi": "005-o-come-o-come-emmanuel_piano.mid",
+    "quartet_midi": "005-o-come-o-come-emmanuel_quartet.mid",
+    "master_studio_mp3": "master_studio.mp3",
+    "master_instrumental_mp3": "master_instrumental.mp3",
+    "master_unplugged_mp3": "master_unplugged_trio.mp3"
+  }
+}

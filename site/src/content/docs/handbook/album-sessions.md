@@ -1,6 +1,6 @@
 ---
-title: The Studio Slate (001–004)
-description: Liner notes, 7-movement narrative arcs, harmonic progressions, and studio telemetry for Sessions 001, 002, 003, and 004.
+title: The Studio Slate (001–007)
+description: Liner notes, 7-movement narrative arcs, harmonic progressions, and studio telemetry for Sessions 001 through 007.
 sidebar:
   order: 2
 ---
@@ -72,3 +72,48 @@ Every track in `dogfood-jazz-sessions` is **named and scored around a scene prio
 - **Repository Files:** [`sessions/004-old-soul-new-orleans/`](https://github.com/dogfood-lab/dogfood-jazz-sessions/tree/main/sessions/004-old-soul-new-orleans)
 
 > *1:45 AM in Faubourg Treme after a warm Gulf rain — cast-iron gallery dripping onto wet flagstones while a Yamaha C5 Concert Grand trades Allen Toussaint and Ellis Marsalis gospel slip-note double-stops over a breathing Hammond B3 Chorale and Leslie 122, minor-plagal `Bb13 → Bbm6 → Fmaj9` church harmony, a subtle Crescent City Big-Four brushed heartbeat, and Otis stepping softly to the vintage RCA 44-BX ribbon mic.*
+
+---
+
+## Session `005` — *"O Come, O Come, Emmanuel"* *(Holiday Trilogy I · Modal Jazz)*
+
+- **Traditional Melody:** *Veni, Veni, Emmanuel* (15th-century French plainsong, Public Domain) · Jazz Arrangement by `Carbon (Antigravity) · mcp-tool-shop`
+- **Mode & Progression:** `E Dorian / G Lydian` Modal Carol (`Em9 → Am9 → Gmaj7#11 → Em9 → Bm7 ... → Cmaj7#11 → Em9`, 20-bar Verse + *"Rejoice! Rejoice!"* Refrain across `102` bars)
+- **Tempo & Microtiming:** `88 BPM` · Late-night modal swing $k_{\text{swing}} = 0.74$ (`2.276` grid BUR → `1.963` laid-back `+22.0 ms` soloist BUR)
+- **Deterministic Seed:** `18511224`
+- **Runtime & Master Telemetry:** **`4m 46.0s` (`285.955 s`)** · `-18.00 LUFS` · `-1.26 dBFS` peak · `18.79 dB` crest · **`0` clipped samples**
+- **Ensemble & Voices:** 16-layer Yamaha C5 Salamander Grand (*So What* / McCoy Tyner quartals) + Velvet Midnight Pad (`+4.0 dB`) + Upright Double Bass (`23`-note bass plainsong) + Wire Brushes & Dark Ride + Featured Jazz Alto Vocalist **Celeste** (`celeste-ribbon`, `19.5 cm` room-blended RCA 44-BX ribbon centered on `G3 = 196.0 Hz` and `F#3 = 185.0 Hz`) alongside off-mic bandstand cues from **Carbon** and **Ray**
+- **Harmony & Motif Audit:** `222` solo notes · `100.0%` strong-beat consonance (`79.2%` core guide/chord tones, `0` sustained avoid notes) · `95` Factor Oracle motif-recall notes quoting the carol & *"Rejoice!"* refrain · `836 st` Viterbi $L_1$ cost
+- **Repository Files:** [`sessions/005-o-come-o-come-emmanuel/`](https://github.com/dogfood-lab/dogfood-jazz-sessions/tree/main/sessions/005-o-come-o-come-emmanuel)
+
+> *Snow falling softly past frosted basement-club glass at midnight — 15th-century Veni, Veni, Emmanuel plainsong reimagined through Bill Evans and John Coltrane E Dorian / G Lydian quartal harmony, opening into two meditative Factor-Oracle modal solo choruses quoting the soaring "Rejoice!" refrain, a singing spruce upright-bass meditation, and Celeste leaning softly into the warm ribbon mic.*
+
+---
+
+## Session `006` — *"God Rest Ye Merry, Gentlemen"* *(Holiday Trilogy II · Guaraldi / Hard-Bop Swing)*
+
+- **Traditional Melody:** *God Rest Ye Merry, Gentlemen* (16th-century English carol, Public Domain) · Jazz Arrangement by `Carbon (Antigravity) · mcp-tool-shop`
+- **Key & Progression:** `F Minor / Ab Major` Guaraldi & Fifty-Second Street Hard-Bop (`Fm9 → Bbm9 → Dbmaj7#11 → C7b9 ... → Gm7b5 → C7b9 → Fm9 → C7alt`, 20-bar Verse + *"O tidings of comfort and joy!"* Refrain across `152` bars)
+- **Tempo & Microtiming:** `136 BPM` · Brisk club swing $k_{\text{swing}} = 0.75$ (`2.073` grid BUR → `1.748` laid-back `+17.0 ms` soloist BUR)
+- **Deterministic Seed:** `19651209`
+- **Runtime & Master Telemetry:** **`4m 34.4s` (`274.398 s`)** · `-16.63 LUFS` · `-1.26 dBFS` peak · `17.59 dB` crest · **`0` clipped samples**
+- **Ensemble & Voices:** 16-layer Salamander Grand (1-semitone Type A/B rootless glides + `40` scale-aware Parker enclosures) + Vintage Club Synth Halo (`+1.6 dB`) + 4/4 Walking Pizzicato Upright Bass (`73`-note full-chorus bass solo) + Swung Dark Ride *Spang-a-Lang* & Brushes + Off-Mic Turnaround Dialogue (**Carbon** `carbon-keys`, **Ray** `ray-wood`)
+- **Harmony & Motif Audit:** `445` solo notes · `97.9%` strong-beat consonance (`75.0%` core guide/chord tones, `0` sustained avoid notes) · `104` Factor Oracle motif-recall notes · `860 st` Viterbi $L_1$ cost
+- **Repository Files:** [`sessions/006-god-rest-ye-merry-gentlemen/`](https://github.com/dogfood-lab/dogfood-jazz-sessions/tree/main/sessions/006-god-rest-ye-merry-gentlemen)
+
+> *Joyful December club swing inspired by Vince Guaraldi and Fifty-Second Street hard-bop — 16th-century F Minor carol propelled by 1-semitone Type A/B rootless glides, brisk 4/4 walking upright double bass, dark ride spang-a-lang, and scale-aware Parker enclosures built directly out of "O tidings of comfort and joy."*
+
+---
+
+## Session `007` — *"Silent Night"* *(Holiday Trilogy III · Crescent City `12/8` Gospel-Soul)*
+
+- **Traditional Melody:** *Stille Nacht, heilige Nacht* — Franz Xaver Gruber (1818, Public Domain) · Crescent City Arrangement by `Carbon (Antigravity) · mcp-tool-shop`
+- **Key & Progression:** `Eb Major / C Minor` Crescent City `12/8` Gospel-Soul Hymn (`Ebmaj9 → Fm9 → Abmaj7#11 → Cm9 → Fm9 → Ebmaj9 → Abm6 → Bb13`, `64` bars ending in a 4-bar Minor-Plagal `Ebmaj9 → Ab13 → Abm6 → Ebmaj9` Church Amen Coda)
+- **Tempo & Microtiming:** `58 BPM` · Compound `12/8` slow-drag pocket $k_{\text{swing}} = 0.62$ (`2.057` exact triplet grid BUR → `1.855` unhurried `+24.0 ms` soloist BUR)
+- **Deterministic Seed:** `18181224`
+- **Runtime & Master Telemetry:** **`4m 31.7s` (`271.733 s`)** · `-19.96 LUFS` · `-1.26 dBFS` peak · `20.73 dB` crest · **`0` clipped samples**
+- **Ensemble & Voices:** 16-layer Salamander Grand (with Allen Toussaint `52 ms` chromatic slip-notes & `18 ms` pinky-rolled upper-sixth gospel bell double-stops) + Legato Tonewheel Hammond B3 (`88 8310 000`) through an `800 Hz` Dual-Rotor Leslie 122 on *Chorale* (`+2.4 dB`) + Slow-Drag Pizzicato Upright Bass (`15`-note bass prayer) + Brushed Jazz Kit with Crescent City **Big-Four** (`1, 2&, 4`) pulse + Featured Crescent City Soul Baritone **Otis** (`otis-crescent`, `22 cm` room-blended RCA 44-BX ribbon closing on `G2 = 98.0 Hz`) alongside **Carbon** (`carbon-keys`)
+- **Harmony & Motif Audit:** `193` core solo notes (+ Toussaint grace slips & sixth bells) · `100.0%` strong-beat consonance (`86.7%` core guide/chord tones, `0` sustained avoid notes) · `108` Factor Oracle motif-recall notes · `369 st` Viterbi $L_1$ cost (featuring `C5 → B4 → Bb4` minor-plagal Amen bells over `Ab13 → Abm6 → Ebmaj9`)
+- **Repository Files:** [`sessions/007-silent-night/`](https://github.com/dogfood-lab/dogfood-jazz-sessions/tree/main/sessions/007-silent-night)
+
+> *Christmas Eve after midnight in Faubourg Treme — Franz Gruber's 1818 Stille Nacht reharmonized as an unhurried 12/8 Crescent City gospel-soul hymn with Allen Toussaint 52 ms chromatic slip-note double-stops, a legato Tonewheel Hammond B3 and Dual-Rotor Leslie 122 Chorale, subtle Big-Four wire brushes, and Otis murmuring over the minor-plagal Amen coda.*

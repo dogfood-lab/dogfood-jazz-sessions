@@ -259,6 +259,7 @@ def generate_solo_melody(
     rng: Mulberry32,
     p_min: int | None = None,
     p_max: int | None = None,
+    seed_oracle: FactorOracle | None = None,
 ) -> tuple[list[SoloNoteEvent], FactorOracle]:
     """Run Layer 2 + Layer 3 to generate an expressive multi-chorus solo line."""
     if p_min is None or p_max is None:
@@ -272,6 +273,8 @@ def generate_solo_melody(
             p_min, p_max = 60, 84   # C4..C6 bebop piano/horn register
 
     oracle = FactorOracle()
+    if seed_oracle is not None and len(seed_oracle.symbols) > 0:
+        oracle.add_external_influence(seed_oracle.symbols)
     all_events: list[SoloNoteEvent] = []
     n_bars = len(bar_chords)
 

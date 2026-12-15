@@ -138,20 +138,21 @@
         "min_gap_ms": 1100.0
       },
       "acoustics": {
-        "mic_distance_cm": 16.5,
-        "hpf_hz": 110.0,
-        "lpf_hz": 7350.0,
-        "target_lufs": -18.5,
+        "mic_distance_cm": 19.5,
+        "hpf_hz": 120.0,
+        "lpf_hz": 5400.0,
+        "target_lufs": -20.8,
         "pan_deg": 0.0,
-        "predelay_ms": 16.1,
-        "direct_gain_db": -1.8,
-        "reverb_send": 0.24,
-        "duck_comp_db": -1.8
+        "predelay_ms": 14.4,
+        "direct_gain_db": -5.5,
+        "reverb_send": 0.43,
+        "duck_comp_db": -1.2
       },
-      "personality": "Deliberate front-of-stage alto vocalist billed on vocal-led ballads and bossa standards; steps right into the 16.5 cm RCA 44-BX ribbon proximity sweet spot while the piano gently ducks -1.8 dB to clear the vocal pocket.",
+      "personality": "Deliberate front-of-stage alto vocalist billed on snowlit modal ballads and lyrical standards; leans softly into a warm 19.5 cm RCA 44-BX ribbon with generous wood-room bloom while the piano gently ducks -1.2 dB to clear the vocal pocket.",
       "signature_lines": [
         "Midnight rain on warm stone.",
-        "Hold the twilight one bar longer."
+        "First snow on the window, breathe it in slow.",
+        "Peace in the quiet dark."
       ]
     },
     {

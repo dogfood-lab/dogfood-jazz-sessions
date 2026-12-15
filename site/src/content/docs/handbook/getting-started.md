@@ -21,7 +21,7 @@ cd dogfood-jazz-sessions
 # Run the Node CLI verification suite
 npm test
 
-# List the 4-session studio slate
+# List the 7-session studio slate
 node bin/dogfood-jazz.mjs sessions
 
 # Inspect the saved Bandstand & Featured Vocalist character roster
@@ -38,6 +38,9 @@ Example output from `node bin/dogfood-jazz.mjs sessions`:
 002  Fifty-Second Street Checkout (F Major, 132 BPM, 4:06) — -16 LUFS, 0 clips
 003  Salt Air & Nylon (A Minor, 108 BPM, 4:07) — -17.38 LUFS, 0 clips
 004  Old Soul, New Orleans (F Major / D Minor, 72 BPM, 4:46) — -17.55 LUFS, 0 clips
+005  O Come, O Come, Emmanuel (E Dorian / G Lydian, 88 BPM, 4:46) — -18 LUFS, 0 clips
+006  God Rest Ye Merry, Gentlemen (F Minor / Ab Major, 136 BPM, 4:34) — -16.63 LUFS, 0 clips
+007  Silent Night (Eb Major / C Minor, 58 BPM, 4:32) — -19.96 LUFS, 0 clips
 ```
 
 ## 2. Set Up the Local Python 3.12 DSP Studio
@@ -54,7 +57,7 @@ uv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx
 uv pip install --python .venv/bin/python numpy scipy pytest kokoro-onnx
 ```
 
-Run the 34-test music-theory, PRNG parity, SMF-1 MIDI, Hammond B3 Chorale, character-roster, and ribbon-EQ invariant suite (`~1.2 s`, no sample packs required):
+Run the 53-test music-theory, PRNG parity, SMF-1 MIDI, Public-Domain carol head, Hammond B3 Chorale, character-roster, and ribbon-EQ invariant suite (`~1.8 s`, no sample packs required):
 
 ```bash
 .venv/Scripts/python.exe -m pytest -v

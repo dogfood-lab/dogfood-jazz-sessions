@@ -31,9 +31,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 10,
+      "added": 28,
       "assigned": 0,
-      "changed": 25,
+      "changed": 20,
       "moved": 0,
       "parts": 7,
       "removed": 0,
@@ -42,42 +42,42 @@
     "items": [
       {
         "kind": "landing",
-        "sentence": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_piano.mid is now read by sessions/004-old-soul-new-orleans/manifest.json.",
+        "sentence": "sessions/005-o-come-o-come-emmanuel/005-o-come-o-come-emmanuel_piano.mid is now read by sessions/005-o-come-o-come-emmanuel/manifest.json.",
         "subjects": [
-          "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_piano.mid",
-          "sessions/004-old-soul-new-orleans/manifest.json"
+          "sessions/005-o-come-o-come-emmanuel/005-o-come-o-come-emmanuel_piano.mid",
+          "sessions/005-o-come-o-come-emmanuel/manifest.json"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_quartet.mid is now read by sessions/004-old-soul-new-orleans/manifest.json.",
+        "sentence": "sessions/005-o-come-o-come-emmanuel/005-o-come-o-come-emmanuel_quartet.mid is now read by sessions/005-o-come-o-come-emmanuel/manifest.json.",
         "subjects": [
-          "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_quartet.mid",
-          "sessions/004-old-soul-new-orleans/manifest.json"
+          "sessions/005-o-come-o-come-emmanuel/005-o-come-o-come-emmanuel_quartet.mid",
+          "sessions/005-o-come-o-come-emmanuel/manifest.json"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "sessions/004-old-soul-new-orleans/master_instrumental.mp3 is now read by sessions/004-old-soul-new-orleans/manifest.json.",
+        "sentence": "sessions/005-o-come-o-come-emmanuel/master_instrumental.mp3 is now read by sessions/005-o-come-o-come-emmanuel/manifest.json.",
         "subjects": [
-          "sessions/004-old-soul-new-orleans/master_instrumental.mp3",
-          "sessions/004-old-soul-new-orleans/manifest.json"
+          "sessions/005-o-come-o-come-emmanuel/master_instrumental.mp3",
+          "sessions/005-o-come-o-come-emmanuel/manifest.json"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "And 2 more new writers and readers of places.",
+        "sentence": "And 12 more new writers and readers of places.",
         "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "10 files added and 25 changed content, across 7 parts.",
+        "sentence": "28 files added and 20 changed content, across 7 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "075a76e76902c056535d4b3caf832216c9dc29cd",
-      "generatedAt": "2026-12-14T19:20:51.834Z"
+      "commit": "e5c76b2f9e75952666f9eb63f63f1f1d69d1e8a1",
+      "generatedAt": "2026-12-14T19:58:42.110Z"
     },
     "unchanged": false
   },
@@ -86,9 +86,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "e5c76b2f9e75952666f9eb63f63f1f1d69d1e8a1",
+  "commit": "fd7d45d964d28069d7b19b852075389aed45d396",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (23 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.",
+  "derived": "9 parts, mostly Python (24 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
     {
       "checks": [],
@@ -108,7 +108,7 @@
         {
           "boundary": "src",
           "depth": 1,
-          "files": 22
+          "files": 23
         }
       ],
       "runs": [
@@ -143,7 +143,7 @@
         {
           "boundary": "src",
           "depth": 1,
-          "files": 22
+          "files": 23
         }
       ],
       "runs": [
@@ -265,7 +265,7 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-14T19:58:42.110Z",
+  "generatedAt": "2026-12-15T01:11:04.120Z",
   "limits": [
     "1 read uses a path built at run time and is not named here.",
     "7 writes and 7 reads go to a path their caller passes, not to this repository.",

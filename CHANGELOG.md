@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Holiday Jazz Trilogy (`Sessions 005–007`, `src/jazz_improv/carols.py`, `presets.py`, `arrangement.py`):**
+  - Note-accurate pre-1900 Public-Domain Christmas carol Head scorers (`build_carol_head_events`) that seed the chord-relative $O(N)$ Factor Oracle (`seed_oracle`) so Solo Choruses 1 & 2 improvise authentic thematic variations across three distinct jazz traditions:
+    - `005` — *"O Come, O Come, Emmanuel"* (*Veni, Veni, Emmanuel*, 15th-c. Public Domain): Coltrane / Bill Evans `E Dorian / G Lydian` modal ballad (`88 BPM`, `102` bars, `4m 46s`, `-18.00 LUFS`, `0` clips) featuring **Celeste** (`celeste-ribbon`), **Carbon**, and **Ray**.
+    - `006` — *"God Rest Ye Merry, Gentlemen"* (16th-c. English carol, Public Domain): Vince Guaraldi / Fifty-Second Street `F Minor / Ab Major` hard-bop club swing (`136 BPM`, `152` bars, `4m 34s`, `-16.63 LUFS`, `0` clips) with natural `ii-V` turnaround breaths and **Carbon** + **Ray** bandstand dialogue.
+    - `007` — *"Silent Night"* (*Stille Nacht*, Franz Xaver Gruber 1818, Public Domain): Crescent City `Eb Major / C Minor` `12/8` gospel-soul hymn (`58 BPM`, `64` bars, `4m 32s`, `-19.96 LUFS`, `0` clips) with Allen Toussaint `52 ms` chromatic slip-notes, Tonewheel Hammond B3 + Dual-Rotor Leslie 122 Chorale, key-generalized `Ebmaj9 -> Ab13 -> Abm6 -> Ebmaj9` Minor-Plagal Amen Coda (`C5 -> B4 -> Bb4`), and **Otis** (`otis-crescent`) + **Carbon**.
+- **Room-Blended Vintage RCA 44-BX Alto Recipe for Celeste (`roster/characters.json`):**
+  - Tuned `celeste-ribbon` (`19.5 cm`, `5,400 Hz` Bessel LPF, `-20.8 LUFS`, `-5.5 dB` direct, `0.43` room send, `14.4 ms` pre-delay, `-1.2 dB` duck) so her snowlit modal alto blends naturally inside the `336 m³` wood-paneled club.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added

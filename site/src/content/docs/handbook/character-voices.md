@@ -26,11 +26,11 @@ Every spoken or sung cue in `dogfood-jazz-sessions` belongs to a **named musicia
 
 ### 2. Billed Front-of-Stage Vocalists (`in_the_mic_lead_vocalist`)
 
-When a track bills a vocalist at the front microphone, `dogfood_jazz_cli.py` honors each character's exact saved `direct_gain_db`, `reverb_send`, `predelay_ms`, `hpf_hz`, and `lpf_hz` from `roster/characters.json` and gently ducks `250–2,500 Hz` comping midrange by `duck_comp_db` while they sing or speak—letting **Otis** (`otis-crescent` on Session `004`) lean into a warm `22 cm` RCA 44-BX (`5.1 kHz` dark Bessel rolloff, `-5.6 dB` direct, `0.44` wood-room send) so he lives right inside the humid Treme club alongside off-mic bandstand murmurs from **Carbon** and **Ray**:
+When a track bills a vocalist at the front microphone, `dogfood_jazz_cli.py` honors each character's exact saved `direct_gain_db`, `reverb_send`, `predelay_ms`, `hpf_hz`, and `lpf_hz` from `roster/characters.json` and gently ducks `250–2,500 Hz` comping midrange by `duck_comp_db` while they sing or speak—letting **Celeste** (`celeste-ribbon` on Session `005`) and **Otis** (`otis-crescent` on Sessions `004` & `007`) lean into warm `19.5–22 cm` RCA 44-BX ribbons (`5.1–5.4 kHz` Bessel rolloff, `-5.5` to `-5.6 dB` direct, `0.43–0.44` wood-room send) so their voices live naturally inside the wood-paneled club alongside off-mic bandstand murmurs from **Carbon** and **Ray**:
 
 | Character | ID | Stage Position | Kokoro-82M Blend (`Piper Fallback`) | Prosody (`speed` / `layback` / `η`) | In-The-Mic Ribbon Recipe |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Celeste** *(Featured Jazz Alto Vocalist)* | `celeste-ribbon` | Front RCA 44-BX (`0°`) | `58% af_heart + 42% af_nicole` (`en_US-lessac-high`) | `0.84x` · `1.35×` lag · `η = 0.68` (`±2.6 st`) | `16.5 cm` · `-18.5 LUFS` · `-1.8 dB` direct · `0.24` room · `-1.8 dB` duck |
+| **Celeste** *(Featured Jazz Alto Vocalist)* | `celeste-ribbon` | Room-blended RCA 44-BX (`0°`) | `58% af_heart + 42% af_nicole` (`en_US-lessac-high`) | `0.84x` · `1.35×` lag · `η = 0.68` (`±2.6 st`) | `19.5 cm` · `5.4 kHz` LPF · `-20.8 LUFS` · `-5.5 dB` direct · `0.43` room · `-1.2 dB` duck |
 | **Julian** *(Featured Spoken-Word / Beat Poet)* | `julian-poet` | Front ribbon (`-3°`) | `60% am_michael + 40% bm_george` (`en_GB-alan-medium`) | `0.91x` · `0.95×` lag · `η = 0.60` (`±2.5 st`) | `20.0 cm` · `-18.5 LUFS` · `-2.0 dB` direct · `0.20` room · `-2.0 dB` duck |
 | **Otis** *(Featured Crescent City Soul Baritone)* | `otis-crescent` | Room-blended RCA 44-BX (`-4°`) | `78% am_onyx + 22% bm_fable` (`en_US-joe-medium`) | `0.83x` · `1.56×` lag · `η = 0.56` (`±2.2 st`) | `22.0 cm` · `5.1 kHz` LPF · `-21.0 LUFS` · `-5.6 dB` direct · `0.44` room · `-1.3 dB` duck |
 
@@ -73,15 +73,15 @@ dogfood-jazz directive celeste-ribbon --bpm 82 --chord Dm9 --swing 0.75
     "strictRootFifth": false
   },
   "stageAcoustics": {
-    "micDistanceCm": 16.5,
-    "hpfHz": 110,
-    "lpfHz": 7350,
-    "targetLufs": -18.5,
+    "micDistanceCm": 19.5,
+    "hpfHz": 120,
+    "lpfHz": 5400,
+    "targetLufs": -20.8,
     "panDeg": 0,
-    "predelayMs": 16.1,
-    "directGainDb": -1.8,
-    "reverbSend": 0.24,
-    "duckCompDb": -1.8
+    "predelayMs": 14.4,
+    "directGainDb": -5.5,
+    "reverbSend": 0.43,
+    "duckCompDb": -1.2
   }
 }
 ```

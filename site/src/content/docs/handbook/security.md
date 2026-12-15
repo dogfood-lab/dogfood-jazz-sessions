@@ -20,7 +20,7 @@ To report a vulnerability privately, use [GitHub Private Vulnerability Reporting
 
 ## Audio Sample & Model License Boundaries
 
-Original composition code, DSP engines, MIDI scores, rendered MP3 studio cuts, and documentation in this repository are licensed under **[MIT](https://github.com/dogfood-lab/dogfood-jazz-sessions/blob/main/LICENSE)** by **Carbon (Antigravity) · `mcp-tool-shop`**.
+Original composition code, jazz arrangements, DSP engines, MIDI scores, rendered MP3 studio cuts, and documentation in this repository are licensed under **[MIT](https://github.com/dogfood-lab/dogfood-jazz-sessions/blob/main/LICENSE)** by **Carbon (Antigravity) · `mcp-tool-shop`**. Sessions `005`–`007` adapt strictly pre-1900 **Public Domain** traditional melodies (*Veni, Veni, Emmanuel* 15th-c., *God Rest Ye Merry, Gentlemen* 16th-c., and Franz Xaver Gruber's 1818 *Stille Nacht*).
 
 Upstream acoustic sample packs and TTS weights are loaded from local disk during rendering and **never redistributed** in git history or npm tarballs (enforced by `.gitignore` and `package.json` `files[]`):
 
@@ -31,6 +31,6 @@ Upstream acoustic sample packs and TTS weights are loaded from local disk during
 
 The repository ships pre-wired for zero-token OIDC releases whenever a `v*.*.*` version tag is cut:
 
-1. **Continuous Integration (`ci.yml`):** SHA-pinned GitHub Actions matrix testing Node `22` & `24` (`npm run verify`, `npm pack --dry-run`, `shipcheck` gates, `@dogfood-lab/atlas` boundary check) alongside Python `3.12` (`pytest` 27-test invariant suite).
+1. **Continuous Integration (`ci.yml`):** SHA-pinned GitHub Actions matrix testing Node `22` & `24` (`npm run verify`, `npm pack --dry-run`, `shipcheck` gates, `@dogfood-lab/atlas` boundary check) alongside Python `3.12` (`pytest` 53-test invariant suite).
 2. **GitHub Pages & Accessibility (`pages.yml`):** Builds the `@mcptoolshop/site-theme` landing page and 7-page Starlight + Pagefind handbook on `main`, verifies `HTTP 200` deployment, and runs permissionless `pa11y` `WCAG2AA` audits across key handbook pages.
 3. **OIDC Trusted Publishing & Immutable Releases (`release.yml`):** Uses an isolated exact-pinned `npm@11.5.1` (`--ignore-scripts`) OIDC sandbox (`NPM_CONFIG_PROVENANCE=true`), verifies lockstep `package.json` / `pyproject.toml` / `CHANGELOG.md` versions, attests tarballs and `SHA256SUMS` via `actions/attest-build-provenance`, and performs an atomic `--draft` → upload → `--draft=false` seal compatible with GitHub Immutable Releases.

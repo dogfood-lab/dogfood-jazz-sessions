@@ -150,13 +150,15 @@ def test_five_seed_invariants_across_all_presets(preset_id: str, seed: int) -> N
     assert v_quartet["unclosed_notes"] == 0
 
 
-@pytest.mark.parametrize("session_key", ["001", "002", "003", "004"])
+@pytest.mark.parametrize("session_key", ["001", "002", "003", "004", "005", "006", "007"])
 def test_full_7_section_themed_arrangements(session_key: str) -> None:
     """Every themed composition spans 3.5-4.8 minutes, 7 sections, bass feature, and 0 avoid clashes."""
     from jazz_improv import COMPOSER_CREDIT, compose_full_arrangement
 
     arr = compose_full_arrangement(session_key)
-    assert arr.theme.composer == COMPOSER_CREDIT
+    assert COMPOSER_CREDIT in arr.theme.composer
+    if session_key in ("005", "006", "007"):
+        assert "Public Domain" in arr.theme.composer
     assert len(arr.sections) == 7
     assert 210.0 <= arr.total_duration_sec <= 290.0  # 3m30s .. 4m50s flow-state window!
     assert arr.metrics.sustained_avoid_note_count == 0
@@ -245,3 +247,31 @@ def test_crescent_city_minor_plagal_and_hammond_b3_chorale() -> None:
     sanitized = JazzVocalSynthesizer._sanitize_for_kokoro(None, "Mmm, Old soul, New Orleans...")  # type: ignore[arg-type]
     assert "Mmm" not in sanitized
     assert "New Orlins" in sanitized
+
+
+def test_public_domain_christmas_carol_heads_and_seeded_factor_oracle() -> None:
+    """Verify note-accurate Public-Domain carol melodies (005-007) and Factor Oracle seeding."""
+    from jazz_improv import CAROL_BUILDERS, PRESETS, Mulberry32, build_carol_head_events, compose_full_arrangement, parse_chord
+
+    assert set(CAROL_BUILDERS) == {"modal_emmanuel", "guaraldi_bop_merry", "crescent_silent_night"}
+
+    # 005 Veni, Veni, Emmanuel opens E4 -> G4 -> B4 -> B4 -> B4 ("O come, O come, Em-")
+    em_chords = [parse_chord(s) for s in PRESETS["modal_emmanuel"].progression]
+    em_events, em_oracle = build_carol_head_events("modal_emmanuel", em_chords, Mulberry32(18511224), variation="A")
+    assert [e.midi for e in em_events[:5]] == [64, 67, 71, 71, 71]
+    assert len(em_oracle.states) == len(em_events) + 1
+
+    # 006 God Rest Ye Merry, Gentlemen opens F4 -> F4 -> C5 -> C5 -> Bb4 -> Ab4 ("God rest ye mer-ry")
+    gm_chords = [parse_chord(s) for s in PRESETS["guaraldi_bop_merry"].progression]
+    gm_events, _ = build_carol_head_events("guaraldi_bop_merry", gm_chords, Mulberry32(19651209), variation="A")
+    assert [e.midi for e in gm_events[:6]] == [65, 65, 72, 72, 70, 68]
+
+    # 007 Silent Night opens Bb4 -> C5 -> Bb4 -> G4 ("Si-lent night") in Eb Major
+    sn_chords = [parse_chord(s) for s in PRESETS["crescent_silent_night"].progression]
+    sn_events, _ = build_carol_head_events("crescent_silent_night", sn_chords, Mulberry32(18181224), variation="A")
+    assert [e.midi for e in sn_events[:4]] == [70, 72, 70, 67]
+
+    for sk in ("005", "006", "007"):
+        arr = compose_full_arrangement(sk)
+        assert arr.metrics.motif_recall_notes >= 80
+        assert len(arr.vocal_windows) == 4

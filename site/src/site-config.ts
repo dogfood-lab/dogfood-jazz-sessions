@@ -36,7 +36,7 @@ export const config: SiteConfig = {
     {
       kind: 'data-table',
       id: 'sessions',
-      title: 'Inaugural Full-Length Studio Slate',
+      title: 'Full-Length Studio Slate (001–007)',
       subtitle:
         'Every performance is named around a narrative theme before composition, arranged across 7 movements (Intro → Head In → Solo 1 → Solo 2 → Upright Bass Feature → Head Out → Coda), and mastered with 0 clipped samples.',
       columns: ['Session', 'Title', 'Form / Mode', 'Tempo & Seed', 'Runtime', 'Master Telemetry'],
@@ -73,13 +73,37 @@ export const config: SiteConfig = {
           '4m 46s (84 bars)',
           '-17.55 LUFS · 18.35 dB crest · 0 clips',
         ],
+        [
+          '005',
+          'O Come, O Come, Emmanuel',
+          'E Dorian / G Lydian Modal Carol (Em9 → Am9 → Gmaj7#11 → Bm7)',
+          '88 BPM · seed 18511224',
+          '4m 46s (102 bars)',
+          '-18.00 LUFS · 18.79 dB crest · 0 clips',
+        ],
+        [
+          '006',
+          'God Rest Ye Merry, Gentlemen',
+          'F Minor / Ab Major Guaraldi Hard-Bop (Fm9 → Bbm9 → Dbmaj7#11 → C7b9)',
+          '136 BPM · seed 19651209',
+          '4m 34s (152 bars)',
+          '-16.63 LUFS · 17.59 dB crest · 0 clips',
+        ],
+        [
+          '007',
+          'Silent Night',
+          'Eb Major / C Minor 12/8 Crescent City Hymn (Abm6 → Ebmaj9 Amen)',
+          '58 BPM · seed 18181224',
+          '4m 32s (64 bars)',
+          '-19.96 LUFS · 20.73 dB crest · 0 clips',
+        ],
       ],
     },
     {
       kind: 'features',
       id: 'architecture',
       title: 'Five-Layer Mathematical Improv & Acoustic DSP',
-      subtitle: 'Deterministic mulberry32 PRNG parity between Python 3.12 and TypeScript — zero sustained avoid clashes across 969 solo notes.',
+      subtitle: 'Deterministic mulberry32 PRNG parity between Python 3.12 and TypeScript — zero sustained avoid clashes across 1,829 solo notes.',
       features: [
         {
           title: 'Z₁₂ Viterbi Voice-Leading',
@@ -140,7 +164,7 @@ export const config: SiteConfig = {
           'celeste-ribbon',
           'Celeste · Featured Jazz Alto Vocalist',
           'in_the_mic_lead_vocalist',
-          '16.5 cm @ 0° · -1.8 dB direct · -1.8 dB duck',
+          '19.5 cm @ 0° · -5.5 dB direct · 0.43 room · -1.2 dB duck',
           '58% af_heart + 42% af_nicole',
         ],
         [
@@ -173,11 +197,11 @@ export const config: SiteConfig = {
       cards: [
         {
           title: 'Inspect Sessions & Character Recipes (Node >= 22)',
-          code: `# List all 4 full-length studio masters & telemetry\ndogfood-jazz sessions\n\n# Inspect saved off-mic & featured-vocalist character recipes\ndogfood-jazz characters\n\n# Export a voice-soundboard MusicalVoiceDirective v1 payload\ndogfood-jazz directive otis-crescent --bpm 72 --chord Bbm6`,
+          code: `# List all 7 full-length studio masters & telemetry\ndogfood-jazz sessions\n\n# Inspect saved off-mic & featured-vocalist character recipes\ndogfood-jazz characters\n\n# Export a voice-soundboard MusicalVoiceDirective v1 payload\ndogfood-jazz directive otis-crescent --bpm 58 --chord Abm6`,
         },
         {
           title: 'Reproduce Full 44.1 kHz Studio Masters Locally (Python 3.12)',
-          code: `uv venv --python 3.12 .venv\nuv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx\n\n# Run all 34 theory, PRNG, SMF-1, B3 Chorale, and prosody invariant checks\n.venv/Scripts/python.exe -m pytest -v\n\n# Render Session 004 ("Old Soul, New Orleans", 4m 46s)\nPYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py \\\n  --session 004 --out sessions/004-old-soul-new-orleans`,
+          code: `uv venv --python 3.12 .venv\nuv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx\n\n# Run all 53 theory, PRNG, SMF-1, carol head, B3 Chorale, and prosody invariant checks\n.venv/Scripts/python.exe -m pytest -v\n\n# Render Session 007 ("Silent Night", 4m 32s)\nPYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py \\\n  --session 007 --out sessions/007-silent-night`,
         },
       ],
     },
