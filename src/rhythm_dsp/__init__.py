@@ -8,6 +8,8 @@ from .brushed_drums import (
     GM_KICK,
     GM_RIDE_BELL,
     GM_RIDE_PING,
+    GM_SIDE_STICK,
+    GM_SNARE_STICK,
     render_brushed_drums,
 )
 from .characters import (
@@ -17,6 +19,13 @@ from .characters import (
     resolve_character_voice,
 )
 from .hammond_b3 import apply_leslie_122_chorale, render_hammond_b3
+from .horns import (
+    HornNote,
+    HornSectionSampler,
+    default_horns_cache_dir,
+    render_jazz_trumpet,
+    render_tenor_sax,
+)
 from .mixer import (
     AudioReport,
     StereoStem,
@@ -41,7 +50,11 @@ __all__ = [
     "GM_KICK",
     "GM_RIDE_BELL",
     "GM_RIDE_PING",
+    "GM_SIDE_STICK",
+    "GM_SNARE_STICK",
     "GuitarNote",
+    "HornNote",
+    "HornSectionSampler",
     "JazzVocalSynthesizer",
     "PianoNote",
     "SalamanderGrandSampler",
@@ -51,12 +64,15 @@ __all__ = [
     "analyze_stereo",
     "apply_leslie_122_chorale",
     "apply_vocal_midrange_duck",
+    "default_horns_cache_dir",
     "default_roster_path",
     "load_character_roster",
     "mix_quartet",
     "render_brushed_drums",
     "render_hammond_b3",
+    "render_jazz_trumpet",
     "render_nylon_guitar",
+    "render_tenor_sax",
     "render_upright_bass",
     "render_warm_pad",
     "resolve_character_voice",

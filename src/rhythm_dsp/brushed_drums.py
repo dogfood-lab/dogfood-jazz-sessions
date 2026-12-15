@@ -22,7 +22,9 @@ from scipy.signal import butter, sosfilt
 SAMPLE_RATE = 44_100
 
 GM_KICK = 36
+GM_SIDE_STICK = 37
 GM_BRUSH_TAP = 38
+GM_SNARE_STICK = 39
 GM_BRUSH_SWISH = 40
 GM_HIHAT_PEDAL = 44
 GM_RIDE_PING = 51
@@ -103,6 +105,53 @@ def _synth_hihat_chick(velocity: int, sr: int, rng: np.random.Generator) -> np.n
     env[:atk] *= np.linspace(0.0, 1.0, atk)
     sig = (0.82 * chick + 0.18 * metal) * env * (0.20 + 0.80 * vel)
     return sig * 0.22
+
+
+def _synth_side_stick(velocity: int, sr: int, rng: np.random.Generator) -> np.ndarray:
+    """Crisp hickory cross-stick maple-rim click (Horace Silver / Roy Hargrove soul-jazz pocket)."""
+    vel = float(np.clip(velocity / 127.0, 0.14, 1.0))
+    n = int(0.095 * sr)
+    t = np.arange(n, dtype=np.float64) / sr
+
+    # Coupled maple rim + hickory shoulder modal resonances (~790 Hz, 1680 Hz, 2940 Hz)
+    modes = (
+        0.52 * np.sin(2.0 * np.pi * 792.0 * t) * np.exp(-t / 0.014)
+        + 0.64 * np.sin(2.0 * np.pi * 1685.0 * t + 0.4) * np.exp(-t / 0.0095)
+        + 0.36 * np.sin(2.0 * np.pi * 2940.0 * t + 1.1) * np.exp(-t / 0.0055)
+    )
+    pink = _pinkish_noise(n, rng)
+    wood_bp = butter(2, [950.0, 4200.0], btype="bandpass", fs=sr, output="sos")
+    snap = sosfilt(wood_bp, pink) * np.exp(-t / 0.0065)
+
+    sig = (0.72 * modes + 0.48 * snap) * (0.22 + 0.78 * (vel ** 1.15))
+    atk = max(4, int(0.0012 * sr))
+    sig[:atk] *= np.linspace(0.0, 1.0, atk)
+    return sig * 0.24
+
+
+def _synth_snare_stick(velocity: int, sr: int, rng: np.random.Generator) -> np.ndarray:
+    """Articulate Blue Note hickory-stick jazz snare hit & ghost-comping pop."""
+    vel = float(np.clip(velocity / 127.0, 0.12, 1.0))
+    n = int(0.20 * sr)
+    t = np.arange(n, dtype=np.float64) / sr
+
+    # Coated 14" jazz snare fundamental (~188 Hz) + 1st drumhead overtone (~302 Hz)
+    f_head = 186.0 + 32.0 * vel * np.exp(-t / 0.012)
+    ph1 = 2.0 * np.pi * np.cumsum(f_head) / sr
+    body = (
+        0.68 * np.sin(ph1) * np.exp(-t / 0.052)
+        + 0.32 * np.sin(1.61 * ph1 + 0.5) * np.exp(-t / 0.031)
+    )
+
+    # Crisp snare-wire rattle under the bottom head (1.3 - 6.2 kHz)
+    pink = _pinkish_noise(n, rng)
+    wire_bp = butter(2, [1300.0, 6200.0], btype="bandpass", fs=sr, output="sos")
+    wires = sosfilt(wire_bp, pink) * np.exp(-t / (0.042 + 0.036 * vel))
+
+    sig = (0.46 * body + (0.48 + 0.36 * vel) * wires) * (0.16 + 0.84 * (vel ** 1.25))
+    atk = max(4, int(0.0015 * sr))
+    sig[:atk] *= np.linspace(0.0, 1.0, atk)
+    return sig * 0.25
 
 
 def _synth_brush_tap(velocity: int, sr: int, rng: np.random.Generator) -> np.ndarray:
@@ -293,9 +342,15 @@ def render_brushed_drums(
         elif hit.midi == GM_HIHAT_PEDAL:
             mono = _synth_hihat_chick(hit.velocity, sr, rng)
             pan = -0.24
+        elif hit.midi == GM_SIDE_STICK:
+            mono = _synth_side_stick(hit.velocity, sr, rng)
+            pan = -0.10
         elif hit.midi == GM_BRUSH_TAP:
             mono = _synth_brush_tap(hit.velocity, sr, rng)
             pan = -0.10
+        elif hit.midi == GM_SNARE_STICK:
+            mono = _synth_snare_stick(hit.velocity, sr, rng)
+            pan = -0.11
         elif hit.midi == GM_BRUSH_SWISH:
             mono = _synth_brush_swish(hit.velocity, hit.duration_sec, sr, rng)
             pan = -0.08

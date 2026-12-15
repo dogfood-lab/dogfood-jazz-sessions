@@ -150,7 +150,7 @@ def test_five_seed_invariants_across_all_presets(preset_id: str, seed: int) -> N
     assert v_quartet["unclosed_notes"] == 0
 
 
-@pytest.mark.parametrize("session_key", ["001", "002", "003", "004", "005", "006", "007"])
+@pytest.mark.parametrize("session_key", ["001", "002", "003", "004", "005", "006", "007", "008"])
 def test_full_7_section_themed_arrangements(session_key: str) -> None:
     """Every themed composition spans 3.5-4.8 minutes, 7 sections, bass feature, and 0 avoid clashes."""
     from jazz_improv import COMPOSER_CREDIT, compose_full_arrangement
@@ -164,10 +164,11 @@ def test_full_7_section_themed_arrangements(session_key: str) -> None:
     assert arr.metrics.sustained_avoid_note_count == 0
     assert len(arr.bass_solo_timed) >= 12  # Dedicated Upright Bass Feature Solo!
 
-    # Ensure piano RH stays silent during the Upright Bass Feature Solo so bass owns spotlight
+    # Ensure piano RH & horns stay silent during the Upright Bass Feature Solo so bass owns spotlight
     bf = next(s for s in arr.sections if s.name == "bass_feature")
     piano_during_bass = [
-        e for e in arr.piano_solo_timed if (bf.start_sec + 0.5) < e.start_sec < (bf.end_sec - 0.5)
+        e for e in (*arr.piano_solo_timed, *arr.trumpet_timed, *arr.tenor_sax_timed)
+        if (bf.start_sec + 0.5) < e.start_sec < (bf.end_sec - 0.5)
     ]
     assert len(piano_during_bass) == 0
     assert validate_smf1_bytes(arr.quartet_midi_bytes())["valid"] is True
@@ -197,10 +198,20 @@ def test_character_roster_off_mic_vs_lead_vocalist_recipes() -> None:
 
     by_id, _, ethos = load_character_roster()
     assert "Jazz" in ethos
-    assert {"carbon-keys", "ray-wood", "clara-nylon", "celeste-ribbon", "julian-poet", "keith-breath", "otis-crescent"} <= set(by_id)
+    assert {
+        "carbon-keys",
+        "ray-wood",
+        "clara-nylon",
+        "celeste-ribbon",
+        "julian-poet",
+        "keith-breath",
+        "otis-crescent",
+        "marcus-brass",
+        "coleman-reed",
+    } <= set(by_id)
 
     # Instrumental bandstand voices default to off-mic room perspective (>= 42 cm, 0 dB ducking)
-    for cid in ("carbon-keys", "ray-wood", "clara-nylon"):
+    for cid in ("carbon-keys", "ray-wood", "clara-nylon", "marcus-brass", "coleman-reed"):
         rec = resolve_character_voice(cid)
         assert rec.mic_mode == "off_mic_bandstand"
         assert rec.mic_distance_cm >= 45.0
@@ -275,3 +286,63 @@ def test_public_domain_christmas_carol_heads_and_seeded_factor_oracle() -> None:
         arr = compose_full_arrangement(sk)
         assert arr.metrics.motif_recall_notes >= 80
         assert len(arr.vocal_windows) == 4
+
+
+def test_wake_up_two_horn_quintet_harmony_and_ci_fallback_dsp(tmp_path) -> None:
+    """Verify crossing-free 2-horn frontline harmony ('Wake Up', 008), stick drums, and headless horn DSP."""
+    import numpy as np
+    from jazz_improv import PRESETS, Mulberry32, build_wake_up_head, compose_full_arrangement, parse_chord, validate_smf1_bytes
+    from rhythm_dsp import (
+        DrumHit,
+        GM_RIDE_BELL,
+        GM_SIDE_STICK,
+        GM_SNARE_STICK,
+        HornNote,
+        HornSectionSampler,
+        render_brushed_drums,
+        render_jazz_trumpet,
+        render_tenor_sax,
+    )
+
+    chords = [parse_chord(s) for s in PRESETS["wake_up_quintet"].progression]
+    trp, ten, kicks, oracle = build_wake_up_head(chords, Mulberry32(19640410))
+    assert len(trp) == len(ten)
+    assert len(kicks) == 6
+    assert len(oracle.states) == len(trp) + 1
+
+    # Tenor Saxophone must never cross above Trumpet and never hit a sustained avoid pitch!
+    for t_ev, s_ev in zip(trp, ten):
+        assert s_ev.midi <= t_ev.midi - 3
+        ch = chords[s_ev.chord_idx]
+        if s_ev.duration_beat >= 0.45:
+            assert (s_ev.midi % 12) not in ch.avoid_pcs
+            assert (t_ev.midi % 12) not in ch.avoid_pcs
+
+    arr = compose_full_arrangement("008")
+    assert len(arr.trumpet_timed) >= 150
+    assert len(arr.tenor_sax_timed) >= 200
+    assert validate_smf1_bytes(arr.quartet_midi_bytes())["tracks"] == 7
+
+    # Headless pure-DSP fallback verification (runs in CI with empty cache_dir)
+    empty_sampler = HornSectionSampler(cache_dir=tmp_path)
+    assert empty_sampler.has_acoustic_samples is False
+    trp_aud = render_jazz_trumpet(
+        [HornNote(0.0, 0.25, 67, 92, "staccato"), HornNote(0.35, 0.90, 69, 88, "scoop")],
+        total_duration_sec=1.6,
+        sampler=empty_sampler,
+    )
+    sax_aud = render_tenor_sax(
+        [HornNote(0.0, 0.25, 55, 90, "staccato"), HornNote(0.35, 0.90, 60, 86, "vibrato")],
+        total_duration_sec=1.6,
+        sampler=empty_sampler,
+    )
+    drum_aud = render_brushed_drums(
+        [DrumHit(0.0, GM_SIDE_STICK, 62), DrumHit(0.4, GM_SNARE_STICK, 68), DrumHit(0.8, GM_RIDE_BELL, 64)],
+        total_duration_sec=1.6,
+        bpm=124.0,
+        continuous_stir_level=0.006,
+    )
+    for stem in (trp_aud, sax_aud, drum_aud):
+        assert stem.shape == (int(round(1.6 * 44_100)), 2)
+        assert not np.isnan(stem).any()
+        assert float(np.max(np.abs(stem))) > 0.01

@@ -13,6 +13,12 @@ from typing import Sequence
 
 from .carols import CAROL_BUILDERS, build_carol_head_events
 from .factor_oracle import FactorOracle, classify_duration_beats
+from .quintet_horns import (
+    build_quintet_shout_chorus,
+    build_trumpet_background_pads,
+    build_wake_up_head,
+    harmonize_tenor_frontline,
+)
 from .harmony_viterbi import (
     PC_NAMES,
     ChordSymbol,
@@ -36,7 +42,10 @@ from .rhythm_euclid import (
     GM_BRUSH_TAP,
     GM_HIHAT_PEDAL,
     GM_KICK,
+    GM_RIDE_BELL,
     GM_RIDE_PING,
+    GM_SIDE_STICK,
+    GM_SNARE_STICK,
     PhraseSpan,
     plan_phrase_structure,
     schedule_comping_rhythm,
@@ -204,6 +213,29 @@ THEMED_SESSIONS: dict[str, SongThemeSpec] = {
             ("coda", "otis-crescent", "Silent night, heavenly peace."),
         ),
     ),
+    "008": SongThemeSpec(
+        session_number="008",
+        slug="008-wake-up",
+        title="Wake Up",
+        composer=COMPOSER_CREDIT,
+        preset_id="wake_up_quintet",
+        seed=19640410,
+        story=(
+            "First golden light cutting across shutters at 6:45 AM — a five-piece Blue Note "
+            "soul-jazz and hard-bop quintet kicks awake with a syncopated hickory cross-stick "
+            "and upright-bass pulse before Marcus (Trumpet) and Coleman (Tenor Saxophone) fire "
+            "the two-horn 'Wake Up!' call in octave punches and sixths, trading blazing morning "
+            "choruses with Carbon's Concert Grand and Ray's spruce double bass into a full "
+            "two-horn shout chorus."
+        ),
+        vocal_script=(
+            ("intro", "carbon-keys", "Sun is up, wake the room."),
+            ("piano_solo_1_end", "marcus-brass", "Take it, Coleman."),
+            ("bass_feature_start", "coleman-reed", "Walk that morning line, Ray."),
+            ("head_out_start", "ray-wood", "Horns, bring it home."),
+            ("coda", "marcus-brass", "Wide awake now."),
+        ),
+    ),
 }
 
 
@@ -238,6 +270,8 @@ class FullArrangementTake:
     total_duration_sec: float
     metrics: ImprovMetrics
     oracle_states: int
+    trumpet_timed: tuple[TimedEvent, ...] = ()
+    tenor_sax_timed: tuple[TimedEvent, ...] = ()
 
     def piano_only_midi_bytes(self) -> bytes:
         prog = 24 if self.preset.style == "euclidean_bossa" else 0
@@ -245,6 +279,10 @@ class FullArrangementTake:
             MidiTrack("Lead Solo", channel=0, program=prog, notes=to_midi_notes(self.piano_solo_timed)),
             MidiTrack("Comping", channel=1, program=prog, notes=to_midi_notes(self.comp_timed)),
         ]
+        if self.trumpet_timed:
+            tracks.append(MidiTrack("Jazz Trumpet", channel=3, program=56, notes=to_midi_notes(self.trumpet_timed)))
+        if self.tenor_sax_timed:
+            tracks.append(MidiTrack("Tenor Saxophone", channel=4, program=66, notes=to_midi_notes(self.tenor_sax_timed)))
         return encode_smf1_midi(tracks, bpm=self.preset.bpm, ppqn=self.preset.ppqn)
 
     def quartet_midi_bytes(self) -> bytes:
@@ -257,8 +295,12 @@ class FullArrangementTake:
             MidiTrack("Lead Solo", channel=0, program=prog, notes=to_midi_notes(self.piano_solo_timed)),
             MidiTrack("Comping", channel=1, program=prog, notes=to_midi_notes(self.comp_timed)),
             MidiTrack("Upright Bass", channel=2, program=32, notes=to_midi_notes(all_bass)),
-            MidiTrack("Brushed Jazz Drums", channel=9, program=0, notes=to_midi_notes(self.drums_timed)),
         ]
+        if self.trumpet_timed:
+            tracks.append(MidiTrack("Jazz Trumpet", channel=3, program=56, notes=to_midi_notes(self.trumpet_timed)))
+        if self.tenor_sax_timed:
+            tracks.append(MidiTrack("Tenor Saxophone", channel=4, program=66, notes=to_midi_notes(self.tenor_sax_timed)))
+        tracks.append(MidiTrack("Brushed Jazz Drums", channel=9, program=0, notes=to_midi_notes(self.drums_timed)))
         return encode_smf1_midi(tracks, bpm=self.preset.bpm, ppqn=self.preset.ppqn)
 
 
@@ -421,6 +463,18 @@ def compose_full_arrangement(
         }
         coda_chords = [parse_chord(s) for s in ("Ebmaj9", "Ab13", "Abm6", "Ebmaj9")]
         coda_bars = 4
+    elif base_preset.preset_id == "wake_up_quintet":
+        # 124 BPM, 16-bar Soul-Jazz / Hard-Bop Quintet unit -> 132 bars = 255.5s (+3.2s = 4m 18.7s!)
+        custom_sec_chords = {
+            "intro": [parse_chord(s) for s in ("Gm9", "C13", "Gm9", "C13", "Gm9", "C13", "Ebmaj7#11", "D7alt")],
+            "head_in": list(unit_chords),               # 16 bars: 2-horn 'Wake Up!' Head
+            "piano_solo_1": list(unit_chords) * 2,      # 32 bars: Trumpet Solo (16) -> Piano Solo (16)
+            "piano_solo_2": list(unit_chords) * 2,      # 32 bars: Tenor Saxophone Solo (2 choruses + brass pads)
+            "bass_feature": list(unit_chords),          # 16 bars: Upright Double-Bass Solo
+            "head_out": list(unit_chords[:8]) + list(unit_chords),  # 24 bars: 8-bar 2-Horn Shout + 16-bar Head Out!
+        }
+        coda_chords = [parse_chord(s) for s in ("Gm9", "C13", "Ebmaj7#11", "Gm9")]
+        coda_bars = 4
     elif base_preset.style == "modal_ballad":
         # 82 BPM: 1 bar = 2.927s -> 92 bars = 269.3s = 4m 29s (+ room tail ~4m 33s!)
         sec_units = {
@@ -501,6 +555,16 @@ def compose_full_arrangement(
             "head_out": "VI. Head Out — Tidings of Comfort and Joy",
             "coda": "VII. Rubato Bell-Tone Coda",
         }
+    elif base_preset.preset_id == "wake_up_quintet":
+        section_labels = {
+            "intro": "I. Dawn Cross-Stick & Upright-Bass Wake-Up Pulse",
+            "head_in": "II. 'Wake Up!' — Two-Horn Blue Note Frontline Head",
+            "piano_solo_1": "III. Morning Brass & Ivory — Trumpet Chorus into Piano Chorus",
+            "piano_solo_2": "IV. Smoky Tenor Saxophone Chorus & Brass Background Pads",
+            "bass_feature": "V. Upright Double-Bass Morning Walk & Feature",
+            "head_out": "VI. Two-Horn Quintet Shout Chorus & 'Wake Up!' Head Out",
+            "coda": "VII. Sunrise Quintet Dawn Chord & Rim-Click Tag",
+        }
     elif base_preset.style == "gospel_ballad":
         section_labels = {
             "intro": "I. Basin Street Rain & B3 Chorale Prelude",
@@ -566,12 +630,208 @@ def compose_full_arrangement(
     # Layer 1: Globally optimal Viterbi voice-leading across the entire 92+ bar chart!
     voicings, step_l1s, _ = solve_viterbi_voicings(bar_chords, style=base_preset.style)
 
-    # ── Compose Recognizable Head Theme (exact Public-Domain Carol score OR original algorithmic Head!) ──
+    # ── Compose Recognizable Head Theme (exact Public-Domain Carol score, Quintet 2-Horn Head, OR original algorithmic Head!) ──
     is_carol = base_preset.preset_id in CAROL_BUILDERS
+    is_quintet = base_preset.preset_id == "wake_up_quintet"
     piano_solo_all: list[SoloNoteEvent] = []
+    trumpet_all: list[SoloNoteEvent] = []
+    tenor_all: list[SoloNoteEvent] = []
+    trumpet_bg_all: list[SoloNoteEvent] = []
+    primary_lead_relay: list[SoloNoteEvent] = []
+    ensemble_kick_beats: list[float] = []
     phrase_counter = 0
 
-    if is_carol:
+    if is_quintet:
+        hi = sec_map["head_in"]
+        s1 = sec_map["piano_solo_1"]
+        s2 = sec_map["piano_solo_2"]
+        bf = sec_map["bass_feature"]
+        ho = sec_map["head_out"]
+        cd = sec_map["coda"]
+
+        # 1. Head In: 16-bar Two-Horn 'Wake Up!' Frontline (Trumpet lead + Tenor Sax 6ths/4ths/octaves)
+        trp_hi, ten_hi, hi_kicks, shared_oracle = build_wake_up_head(unit_chords, rng, is_head_out=False)
+        trp_hi_global = _offset_solo_events(trp_hi, hi.start_bar, phrase_counter, trim_final_anchor=False)
+        ten_hi_global = _offset_solo_events(ten_hi, hi.start_bar, phrase_counter + 100, trim_final_anchor=False)
+        trumpet_all.extend(trp_hi_global)
+        tenor_all.extend(ten_hi_global)
+        primary_lead_relay.extend(trp_hi_global)
+        ensemble_kick_beats.extend(hi.start_bar * 4.0 + kb for kb in hi_kicks)
+        phrase_counter += 8
+
+        # 2. Movement III (32 bars): 16-bar Marcus Trumpet Solo handing off to 16-bar Carbon Piano Solo!
+        trp_s1_phrases = plan_phrase_structure(16, base_preset.style, base_preset.rest_density, rng)
+        trp_s1_local, s1_oracle = generate_solo_melody(
+            bar_chords=bar_chords[s1.start_bar : s1.start_bar + 16],
+            phrases=trp_s1_phrases,
+            style=base_preset.style,
+            tau=base_preset.tau,
+            enclosure_prob=base_preset.enclosure_prob,
+            motif_recall_prob=base_preset.motif_recall_prob,
+            rng=rng,
+            p_min=61,
+            p_max=82,
+            seed_oracle=shared_oracle,
+        )
+        trp_s1_local = _trim_turnaround_breath(trp_s1_local, 16, open_beats=3.5)
+        trp_s1_global = _offset_solo_events(trp_s1_local, s1.start_bar, phrase_counter, trim_final_anchor=True)
+        trumpet_all.extend(trp_s1_global)
+        primary_lead_relay.extend(trp_s1_global)
+        phrase_counter += len(trp_s1_phrases) + 1
+
+        pno_s1_phrases = plan_phrase_structure(16, base_preset.style, base_preset.rest_density, rng)
+        pno_s1_local, pno_oracle = generate_solo_melody(
+            bar_chords=bar_chords[s1.start_bar + 16 : s1.end_bar],
+            phrases=pno_s1_phrases,
+            style=base_preset.style,
+            tau=min(1.0, base_preset.tau + 0.05),
+            enclosure_prob=base_preset.enclosure_prob,
+            motif_recall_prob=base_preset.motif_recall_prob,
+            rng=rng,
+            p_min=62,
+            p_max=84,
+            seed_oracle=s1_oracle,
+        )
+        pno_s1_local = _trim_turnaround_breath(pno_s1_local, 16, open_beats=6.5)
+        pno_s1_global = _offset_solo_events(pno_s1_local, s1.start_bar + 16, phrase_counter, trim_final_anchor=True)
+        piano_solo_all.extend(pno_s1_global)
+        primary_lead_relay.extend(pno_s1_global)
+        phrase_counter += len(pno_s1_phrases) + 1
+
+        # 3. Movement IV (32 bars): Coleman Smoky Tenor Saxophone 2-Chorus Solo + Chorus-2 Brass Background Pads
+        s2_bars = s2.end_bar - s2.start_bar
+        ten_s2_phrases = plan_phrase_structure(
+            s2_bars,
+            base_preset.style,
+            rest_density=max(0.26, base_preset.rest_density - 0.06),
+            rng=rng,
+        )
+        ten_s2_local, _ = generate_solo_melody(
+            bar_chords=bar_chords[s2.start_bar : s2.end_bar],
+            phrases=ten_s2_phrases,
+            style=base_preset.style,
+            tau=min(1.02, base_preset.tau + 0.10),
+            enclosure_prob=min(0.64, base_preset.enclosure_prob + 0.10),
+            motif_recall_prob=min(0.60, base_preset.motif_recall_prob + 0.06),
+            rng=rng,
+            p_min=52,  # E3..F5 smoky tenor-saxophone chest-to-cry register!
+            p_max=77,
+            seed_oracle=pno_oracle,
+        )
+        ten_s2_local = _trim_turnaround_breath(ten_s2_local, s2_bars, open_beats=6.5)
+        ten_s2_global = _offset_solo_events(ten_s2_local, s2.start_bar, phrase_counter, trim_final_anchor=True)
+        tenor_all.extend(ten_s2_global)
+        primary_lead_relay.extend(ten_s2_global)
+        phrase_counter += len(ten_s2_phrases) + 1
+
+        # Soft Trumpet guide-tone background swells on Bars 8, 10, 12 of Chorus 2 (clear of turnaround vocal!)
+        bg_pads = [
+            ev
+            for ev in build_trumpet_background_pads(
+                bar_chords[s2.start_bar + 16 : s2.end_bar],
+                global_start_bar=s2.start_bar + 16,
+                phrase_offset=phrase_counter + 200,
+            )
+            if ev.chord_idx <= s2.end_bar - 4
+        ]
+        trumpet_bg_all.extend(bg_pads)
+
+        # 4. Movement V (16 bars): Ray Upright Double-Bass Feature Solo (Horns & Piano RH silent!)
+        bf_bars = bf.end_bar - bf.start_bar
+        bf_phrases = plan_phrase_structure(bf_bars, base_preset.style, rest_density=0.36, rng=rng)
+        bass_solo_events_local, _ = generate_solo_melody(
+            bar_chords=bar_chords[bf.start_bar : bf.end_bar],
+            phrases=bf_phrases,
+            style=base_preset.style,
+            tau=0.74,
+            enclosure_prob=0.28,
+            motif_recall_prob=0.52,
+            rng=rng,
+            p_min=43,
+            p_max=57,
+            seed_oracle=shared_oracle,
+        )
+        bass_solo_events_local = _trim_turnaround_breath(bass_solo_events_local, bf_bars, open_beats=6.5)
+        bass_solo_events = _offset_solo_events(bass_solo_events_local, bf.start_bar, 0, trim_final_anchor=True)
+
+        # 5. Movement VI (24 bars): 8-bar Two-Horn Shout Chorus + 16-bar 'Wake Up!' Head Out
+        trp_shout, ten_shout, shout_kicks = build_quintet_shout_chorus(bar_chords[ho.start_bar : ho.start_bar + 8])
+        trp_shout_g = _offset_solo_events(trp_shout, ho.start_bar, phrase_counter, trim_final_anchor=False)
+        ten_shout_g = _offset_solo_events(ten_shout, ho.start_bar, phrase_counter + 120, trim_final_anchor=False)
+        trumpet_all.extend(trp_shout_g)
+        tenor_all.extend(ten_shout_g)
+        primary_lead_relay.extend(trp_shout_g)
+        ensemble_kick_beats.extend(ho.start_bar * 4.0 + kb for kb in shout_kicks)
+        phrase_counter += 6
+
+        trp_out, ten_out, out_kicks, _ = build_wake_up_head(unit_chords, rng, is_head_out=True)
+        trp_out_g = _offset_solo_events(trp_out, ho.start_bar + 8, phrase_counter, trim_final_anchor=False)
+        ten_out_g = _offset_solo_events(ten_out, ho.start_bar + 8, phrase_counter + 140, trim_final_anchor=False)
+        trumpet_all.extend(trp_out_g)
+        tenor_all.extend(ten_out_g)
+        primary_lead_relay.extend(trp_out_g)
+        ensemble_kick_beats.extend((ho.start_bar + 8) * 4.0 + kb for kb in out_kicks)
+        phrase_counter += 8
+
+        # 6. Movement VII (4 bars): Sunrise Quintet Dawn Chord & Rim-Click Tag (leaves Bar 3-4 open for Marcus!)
+        # Chords: Gm9 (cd.start_bar) | C13 (+1) | Ebmaj7#11 (+2) | Gm9 (+3)
+        coda_horn_specs = (
+            # (beat_offset, dur_beats, trp_midi, ten_midi, pno_bell_midi, bar_delta)
+            (0.0, 3.1, 69, 62, 79, 0),   # Gm9: Trumpet A4 (9th), Tenor D4 (5th), Piano G5
+            (4.0, 2.2, 69, 64, 76, 1),   # C13: Trumpet A4 (13th), Tenor E4 (3rd), Piano E5
+            (6.4, 2.0, 74, 67, 81, 2),   # Ebmaj7#11 -> Gm9: Trumpet D5, Tenor G4, Piano A5 sunrise bell!
+        )
+        for bi, (b_off, b_dur, trp_m, ten_m, pno_m, b_d) in enumerate(coda_horn_specs):
+            c_idx = min(total_bars - 1, cd.start_bar + b_d)
+            st_b = cd.start_bar * 4.0 + b_off
+            trp_ev = SoloNoteEvent(
+                start_beat=st_b,
+                duration_beat=b_dur,
+                midi=trp_m,
+                chord_idx=c_idx,
+                phrase_idx=phrase_counter,
+                is_phrase_start=(bi == 0),
+                is_phrase_end=(bi == len(coda_horn_specs) - 1),
+                is_enclosure_approach=False,
+                is_strong_target=True,
+                is_syncopated_hold=False,
+                prev_leap_semitones=2,
+                is_motif_recall=True,
+            )
+            ten_ev = SoloNoteEvent(
+                start_beat=st_b,
+                duration_beat=b_dur,
+                midi=ten_m,
+                chord_idx=c_idx,
+                phrase_idx=phrase_counter + 160,
+                is_phrase_start=(bi == 0),
+                is_phrase_end=(bi == len(coda_horn_specs) - 1),
+                is_enclosure_approach=False,
+                is_strong_target=True,
+                is_syncopated_hold=False,
+                prev_leap_semitones=2,
+                is_motif_recall=True,
+            )
+            pno_ev = SoloNoteEvent(
+                start_beat=st_b + 0.25,
+                duration_beat=max(1.4, b_dur - 0.3),
+                midi=pno_m,
+                chord_idx=c_idx,
+                phrase_idx=phrase_counter + 180,
+                is_phrase_start=(bi == 0),
+                is_phrase_end=(bi == len(coda_horn_specs) - 1),
+                is_enclosure_approach=False,
+                is_strong_target=True,
+                is_syncopated_hold=False,
+                prev_leap_semitones=3,
+                is_motif_recall=True,
+            )
+            trumpet_all.append(trp_ev)
+            tenor_all.append(ten_ev)
+            piano_solo_all.append(pno_ev)
+            primary_lead_relay.append(trp_ev)
+
+    elif is_carol:
         hi = sec_map["head_in"]
         ho = sec_map["head_out"]
         hi_bars = hi.end_bar - hi.start_bar
@@ -633,149 +893,151 @@ def compose_full_arrangement(
         piano_solo_all.extend(_offset_solo_events(head_ap_body, sec_map["head_in"].start_bar + head_half_bars, phrase_counter, trim_final_anchor=False))
         phrase_counter += len(head_phrases_a) + 1
 
-    # ── Compose Piano Solo Chorus 1 (Lyric & Spacious, draws from Head's Factor Oracle!) ──
-    s1 = sec_map["piano_solo_1"]
-    s1_bars = s1.end_bar - s1.start_bar
-    s1_phrases = plan_phrase_structure(s1_bars, base_preset.style, base_preset.rest_density, rng)
-    s1_events, s1_oracle = generate_solo_melody(
-        bar_chords=bar_chords[s1.start_bar : s1.end_bar],
-        phrases=s1_phrases,
-        style=base_preset.style,
-        tau=base_preset.tau,
-        enclosure_prob=base_preset.enclosure_prob,
-        motif_recall_prob=base_preset.motif_recall_prob,
-        rng=rng,
-        p_min=62 if base_preset.style != "euclidean_bossa" else 57,
-        p_max=82 if base_preset.style != "euclidean_bossa" else 78,
-        seed_oracle=shared_oracle if is_carol else None,
-    )
-    # Feed Head motifs into Solo 2's influence pool as well
-    for sym in shared_oracle.symbols[:10]:
-        s1_oracle.add_external_influence([sym])
-    if base_preset.preset_id == "guaraldi_bop_merry":
-        s1_events = _trim_turnaround_breath(s1_events, s1_bars, open_beats=6.5)
-    piano_solo_all.extend(_offset_solo_events(s1_events, s1.start_bar, phrase_counter, trim_final_anchor=True))
-    phrase_counter += len(s1_phrases) + 1
-
-    # ── Compose Piano Solo Chorus 2 (Dynamic Crest — brighter register, higher energy!) ──
-    s2 = sec_map["piano_solo_2"]
-    s2_bars = s2.end_bar - s2.start_bar
-    s2_phrases = plan_phrase_structure(
-        s2_bars,
-        base_preset.style,
-        rest_density=max(0.26, base_preset.rest_density - 0.08),
-        rng=rng,
-    )
-    s2_events, _ = generate_solo_melody(
-        bar_chords=bar_chords[s2.start_bar : s2.end_bar],
-        phrases=s2_phrases,
-        style=base_preset.style,
-        tau=min(1.05, base_preset.tau + 0.12),
-        enclosure_prob=min(0.68, base_preset.enclosure_prob + 0.14),
-        motif_recall_prob=min(0.62, base_preset.motif_recall_prob + 0.08),
-        rng=rng,
-        p_min=65 if base_preset.style != "euclidean_bossa" else 60,
-        p_max=86 if base_preset.style != "euclidean_bossa" else 81,
-        seed_oracle=s1_oracle if is_carol else None,
-    )
-    if base_preset.preset_id == "guaraldi_bop_merry":
-        s2_events = _trim_turnaround_breath(s2_events, s2_bars, open_beats=6.5)
-    piano_solo_all.extend(_offset_solo_events(s2_events, s2.start_bar, phrase_counter, trim_final_anchor=True))
-    phrase_counter += len(s2_phrases) + 1
-
-    # ── Compose Upright Double-Bass Feature Solo (Piano RH rests!) ──
-    bf = sec_map["bass_feature"]
-    bf_bars = bf.end_bar - bf.start_bar
-    bf_phrases = plan_phrase_structure(
-        bf_bars,
-        "modal_ballad" if base_preset.style == "modal_ballad" else base_preset.style,
-        rest_density=0.28 if base_preset.style == "gospel_ballad" else 0.38,
-        rng=rng,
-    )
-    bass_solo_events_local, _ = generate_solo_melody(
-        bar_chords=bar_chords[bf.start_bar : bf.end_bar],
-        phrases=bf_phrases,
-        style=base_preset.style,
-        tau=0.72,
-        enclosure_prob=0.25,
-        motif_recall_prob=0.50,
-        rng=rng,
-        p_min=43,  # G2..A3 singing thumb-position acoustic double-bass solo register!
-        p_max=57,
-    )
-    if base_preset.preset_id == "guaraldi_bop_merry":
-        bass_solo_events_local = _trim_turnaround_breath(bass_solo_events_local, bf_bars, open_beats=6.5)
-    bass_solo_events = _offset_solo_events(bass_solo_events_local, bf.start_bar, 0, trim_final_anchor=True)
-
-    # ── Place Head Out (A + lifted A'' or single full carol return) ──
-    ho = sec_map["head_out"]
-    if is_carol:
-        piano_solo_all.extend(_offset_solo_events(carol_out, ho.start_bar, phrase_counter, trim_final_anchor=False))
-        phrase_counter += 8
-    else:
-        piano_solo_all.extend(_offset_solo_events(head_a_body, ho.start_bar, phrase_counter, trim_final_anchor=False))
-        phrase_counter += len(head_phrases_a) + 1
-        piano_solo_all.extend(_offset_solo_events(head_app_body, ho.start_bar + head_half_bars, phrase_counter, trim_final_anchor=False))
-        phrase_counter += len(head_phrases_a) + 1
-
-    # ── Compose Rubato Bell-Tone Coda (final 4 bars) ──
-    cd = sec_map["coda"]
-    if base_preset.style == "gospel_ballad":
-        # Key-generalized Minor-Plagal Gospel Amen Coda: top bell voice descends (6th of I -> b6th -> 5th)
-        # e.g. D5 -> Db5 -> C5 in F Major, or C5 -> Cb5(B4) -> Bb4 in Eb Major, leaving Bar 4 open for Otis!
-        t_pc = unit_chords[0].root_pc
-        fifth_bell = min(76, 60 + ((t_pc + 7) % 12) + (12 if ((t_pc + 7) % 12) < 5 else 0))
-        amen_bells = (
-            (0.4, 2.8, voicings[cd.start_bar][-1] + 12, cd.start_bar),
-            (4.2, 2.8, fifth_bell + 2, min(total_bars - 1, cd.start_bar + 1)),
-            (7.8, 1.6, fifth_bell + 1, min(total_bars - 1, cd.start_bar + 2)),
-            (9.8, 1.4, fifth_bell, min(total_bars - 1, cd.start_bar + 3)),
+    if not is_quintet:
+        # ── Compose Piano Solo Chorus 1 (Lyric & Spacious, draws from Head's Factor Oracle!) ──
+        s1 = sec_map["piano_solo_1"]
+        s1_bars = s1.end_bar - s1.start_bar
+        s1_phrases = plan_phrase_structure(s1_bars, base_preset.style, base_preset.rest_density, rng)
+        s1_events, s1_oracle = generate_solo_melody(
+            bar_chords=bar_chords[s1.start_bar : s1.end_bar],
+            phrases=s1_phrases,
+            style=base_preset.style,
+            tau=base_preset.tau,
+            enclosure_prob=base_preset.enclosure_prob,
+            motif_recall_prob=base_preset.motif_recall_prob,
+            rng=rng,
+            p_min=62 if base_preset.style != "euclidean_bossa" else 57,
+            p_max=82 if base_preset.style != "euclidean_bossa" else 78,
+            seed_oracle=shared_oracle if is_carol else None,
         )
-        for bi, (b_off, b_dur, b_pitch, c_i) in enumerate(amen_bells):
-            piano_solo_all.append(
-                SoloNoteEvent(
-                    start_beat=cd.start_bar * 4.0 + b_off,
-                    duration_beat=b_dur,
-                    midi=min(86, b_pitch),
-                    chord_idx=c_i,
-                    phrase_idx=phrase_counter,
-                    is_phrase_start=(bi == 0),
-                    is_phrase_end=(bi == len(amen_bells) - 1),
-                    is_enclosure_approach=False,
-                    is_strong_target=True,
-                    is_syncopated_hold=False,
-                    prev_leap_semitones=1,
-                    is_motif_recall=True,
-                )
+        # Feed Head motifs into Solo 2's influence pool as well
+        for sym in shared_oracle.symbols[:10]:
+            s1_oracle.add_external_influence([sym])
+        if base_preset.preset_id == "guaraldi_bop_merry":
+            s1_events = _trim_turnaround_breath(s1_events, s1_bars, open_beats=6.5)
+        piano_solo_all.extend(_offset_solo_events(s1_events, s1.start_bar, phrase_counter, trim_final_anchor=True))
+        phrase_counter += len(s1_phrases) + 1
+
+        # ── Compose Piano Solo Chorus 2 (Dynamic Crest — brighter register, higher energy!) ──
+        s2 = sec_map["piano_solo_2"]
+        s2_bars = s2.end_bar - s2.start_bar
+        s2_phrases = plan_phrase_structure(
+            s2_bars,
+            base_preset.style,
+            rest_density=max(0.26, base_preset.rest_density - 0.08),
+            rng=rng,
+        )
+        s2_events, _ = generate_solo_melody(
+            bar_chords=bar_chords[s2.start_bar : s2.end_bar],
+            phrases=s2_phrases,
+            style=base_preset.style,
+            tau=min(1.05, base_preset.tau + 0.12),
+            enclosure_prob=min(0.68, base_preset.enclosure_prob + 0.14),
+            motif_recall_prob=min(0.62, base_preset.motif_recall_prob + 0.08),
+            rng=rng,
+            p_min=65 if base_preset.style != "euclidean_bossa" else 60,
+            p_max=86 if base_preset.style != "euclidean_bossa" else 81,
+            seed_oracle=s1_oracle if is_carol else None,
+        )
+        if base_preset.preset_id == "guaraldi_bop_merry":
+            s2_events = _trim_turnaround_breath(s2_events, s2_bars, open_beats=6.5)
+        piano_solo_all.extend(_offset_solo_events(s2_events, s2.start_bar, phrase_counter, trim_final_anchor=True))
+        phrase_counter += len(s2_phrases) + 1
+
+        # ── Compose Upright Double-Bass Feature Solo (Piano RH rests!) ──
+        bf = sec_map["bass_feature"]
+        bf_bars = bf.end_bar - bf.start_bar
+        bf_phrases = plan_phrase_structure(
+            bf_bars,
+            "modal_ballad" if base_preset.style == "modal_ballad" else base_preset.style,
+            rest_density=0.28 if base_preset.style == "gospel_ballad" else 0.38,
+            rng=rng,
+        )
+        bass_solo_events_local, _ = generate_solo_melody(
+            bar_chords=bar_chords[bf.start_bar : bf.end_bar],
+            phrases=bf_phrases,
+            style=base_preset.style,
+            tau=0.72,
+            enclosure_prob=0.25,
+            motif_recall_prob=0.50,
+            rng=rng,
+            p_min=43,  # G2..A3 singing thumb-position acoustic double-bass solo register!
+            p_max=57,
+        )
+        if base_preset.preset_id == "guaraldi_bop_merry":
+            bass_solo_events_local = _trim_turnaround_breath(bass_solo_events_local, bf_bars, open_beats=6.5)
+        bass_solo_events = _offset_solo_events(bass_solo_events_local, bf.start_bar, 0, trim_final_anchor=True)
+
+        # ── Place Head Out (A + lifted A'' or single full carol return) ──
+        ho = sec_map["head_out"]
+        if is_carol:
+            piano_solo_all.extend(_offset_solo_events(carol_out, ho.start_bar, phrase_counter, trim_final_anchor=False))
+            phrase_counter += 8
+        else:
+            piano_solo_all.extend(_offset_solo_events(head_a_body, ho.start_bar, phrase_counter, trim_final_anchor=False))
+            phrase_counter += len(head_phrases_a) + 1
+            piano_solo_all.extend(_offset_solo_events(head_app_body, ho.start_bar + head_half_bars, phrase_counter, trim_final_anchor=False))
+            phrase_counter += len(head_phrases_a) + 1
+
+        # ── Compose Rubato Bell-Tone Coda (final 4 bars) ──
+        cd = sec_map["coda"]
+        if base_preset.style == "gospel_ballad":
+            # Key-generalized Minor-Plagal Gospel Amen Coda: top bell voice descends (6th of I -> b6th -> 5th)
+            # e.g. D5 -> Db5 -> C5 in F Major, or C5 -> Cb5(B4) -> Bb4 in Eb Major, leaving Bar 4 open for Otis!
+            t_pc = unit_chords[0].root_pc
+            fifth_bell = min(76, 60 + ((t_pc + 7) % 12) + (12 if ((t_pc + 7) % 12) < 5 else 0))
+            amen_bells = (
+                (0.4, 2.8, voicings[cd.start_bar][-1] + 12, cd.start_bar),
+                (4.2, 2.8, fifth_bell + 2, min(total_bars - 1, cd.start_bar + 1)),
+                (7.8, 1.6, fifth_bell + 1, min(total_bars - 1, cd.start_bar + 2)),
+                (9.8, 1.4, fifth_bell, min(total_bars - 1, cd.start_bar + 3)),
             )
-    else:
-        coda_v = voicings[cd.start_bar]
-        has_coda_vocal = any(tag == "coda" for tag, _, _ in theme.vocal_script)
-        # Gentle ascending bell-like So What arpeggio; leaves final 6.4 beats open when a coda vocal is billed
-        bell_pitches = [p + 12 for p in coda_v]
-        bell_beats = (0.4, 2.0, 3.8, 5.8, 8.0) if has_coda_vocal else (0.5, 2.2, 4.2, 6.5, 9.2)
-        for bi, (b_off, b_pitch) in enumerate(zip(bell_beats, bell_pitches)):
-            dur_b = (1.6 if has_coda_vocal else 2.6) if bi < len(bell_pitches) - 1 else (1.8 if has_coda_vocal else 5.8)
-            piano_solo_all.append(
-                SoloNoteEvent(
-                    start_beat=cd.start_bar * 4.0 + b_off,
-                    duration_beat=dur_b,
-                    midi=min(86, b_pitch),
-                    chord_idx=min(total_bars - 1, cd.start_bar + min(3, bi)),
-                    phrase_idx=phrase_counter,
-                    is_phrase_start=(bi == 0),
-                    is_phrase_end=(bi == len(bell_pitches) - 1),
-                    is_enclosure_approach=False,
-                    is_strong_target=True,
-                    is_syncopated_hold=False,
-                    prev_leap_semitones=5,
-                    is_motif_recall=True,
+            for bi, (b_off, b_dur, b_pitch, c_i) in enumerate(amen_bells):
+                piano_solo_all.append(
+                    SoloNoteEvent(
+                        start_beat=cd.start_bar * 4.0 + b_off,
+                        duration_beat=b_dur,
+                        midi=min(86, b_pitch),
+                        chord_idx=c_i,
+                        phrase_idx=phrase_counter,
+                        is_phrase_start=(bi == 0),
+                        is_phrase_end=(bi == len(amen_bells) - 1),
+                        is_enclosure_approach=False,
+                        is_strong_target=True,
+                        is_syncopated_hold=False,
+                        prev_leap_semitones=1,
+                        is_motif_recall=True,
+                    )
                 )
-            )
+        else:
+            coda_v = voicings[cd.start_bar]
+            has_coda_vocal = any(tag == "coda" for tag, _, _ in theme.vocal_script)
+            # Gentle ascending bell-like So What arpeggio; leaves final 6.4 beats open when a coda vocal is billed
+            bell_pitches = [p + 12 for p in coda_v]
+            bell_beats = (0.4, 2.0, 3.8, 5.8, 8.0) if has_coda_vocal else (0.5, 2.2, 4.2, 6.5, 9.2)
+            for bi, (b_off, b_pitch) in enumerate(zip(bell_beats, bell_pitches)):
+                dur_b = (1.6 if has_coda_vocal else 2.6) if bi < len(bell_pitches) - 1 else (1.8 if has_coda_vocal else 5.8)
+                piano_solo_all.append(
+                    SoloNoteEvent(
+                        start_beat=cd.start_bar * 4.0 + b_off,
+                        duration_beat=dur_b,
+                        midi=min(86, b_pitch),
+                        chord_idx=min(total_bars - 1, cd.start_bar + min(3, bi)),
+                        phrase_idx=phrase_counter,
+                        is_phrase_start=(bi == 0),
+                        is_phrase_end=(bi == len(bell_pitches) - 1),
+                        is_enclosure_approach=False,
+                        is_strong_target=True,
+                        is_syncopated_hold=False,
+                        prev_leap_semitones=5,
+                        is_motif_recall=True,
+                    )
+                )
 
     # Build global active-phrase spans for interactive comping & drummer dialogue
+    active_lead_for_dialogue = primary_lead_relay if is_quintet else piano_solo_all
     global_phrases: list[PhraseSpan] = []
-    for p_i, ev in enumerate(piano_solo_all):
+    for p_i, ev in enumerate(active_lead_for_dialogue):
         global_phrases.append(PhraseSpan(p_i, ev.start_beat, ev.start_beat + ev.duration_beat, False, False))
 
     # ── Schedule Section-Aware Comping, Accompaniment Upright Bass, and Brushed Kit ──
@@ -806,6 +1068,15 @@ def compose_full_arrangement(
         if bf.start_bar <= bar_i < bf.end_bar:
             continue  # Same single bassist is playing the melodic solo in Bars 57-72!
         if bar_i < sec_map["head_in"].start_bar:
+            if is_quintet:
+                # Groovy Horace Silver / Sidewinder syncopated morning upright-bass wake-up riff!
+                in_b = n.start_beat % 4.0
+                if in_b < 0.2:
+                    accompany_bass.append(SymbolicNote(bar_i * 4.0 + 0.0, 1.35, n.midi, 86, "bass_groove", bar_i))
+                    fifth_m = min(55, n.midi + 7)
+                    accompany_bass.append(SymbolicNote(bar_i * 4.0 + 1.5, 0.85, fifth_m, 76, "bass_groove", bar_i))
+                    accompany_bass.append(SymbolicNote(bar_i * 4.0 + 2.5, 1.25, n.midi, 82, "bass_groove", bar_i))
+                continue
             # Intro: sparse deep pedal roots on Beat 1 only
             if (n.start_beat % 4.0) > 0.2:
                 continue
@@ -820,8 +1091,16 @@ def compose_full_arrangement(
         else:
             accompany_bass.append(n)
 
-    # Section-Aware Brushed Jazz Drum Architecture
-    drums_sym = _schedule_arrangement_drums(sections, total_bars, global_phrases, base_preset.style, rng)
+    # Section-Aware Brushed / Stick Jazz Drum Architecture
+    drums_sym = _schedule_arrangement_drums(
+        sections,
+        total_bars,
+        global_phrases,
+        base_preset.style,
+        rng,
+        preset_id=base_preset.preset_id,
+        ensemble_kick_beats=ensemble_kick_beats,
+    )
 
     # Apply Layer 5 KTH/WJD Microtiming & Bayesian Dynamics
     piano_solo_timed = apply_solo_microtiming_and_dynamics(
@@ -831,6 +1110,49 @@ def compose_full_arrangement(
         solo_delay_ms=base_preset.solo_delay_ms,
         rng=rng,
         ppqn=base_preset.ppqn,
+    )
+    trumpet_lead_timed = (
+        apply_solo_microtiming_and_dynamics(
+            trumpet_all,
+            bpm=base_preset.bpm,
+            k_swing=base_preset.swing_scale,
+            solo_delay_ms=max(8.0, base_preset.solo_delay_ms * 0.78),
+            rng=rng,
+            ppqn=base_preset.ppqn,
+            base_velocity=86,
+        )
+        if trumpet_all
+        else []
+    )
+    trumpet_bg_timed = (
+        apply_solo_microtiming_and_dynamics(
+            trumpet_bg_all,
+            bpm=base_preset.bpm,
+            k_swing=base_preset.swing_scale,
+            solo_delay_ms=base_preset.solo_delay_ms,
+            rng=rng,
+            ppqn=base_preset.ppqn,
+            base_velocity=58,
+        )
+        if trumpet_bg_all
+        else []
+    )
+    trumpet_timed_all = sorted(
+        [*trumpet_lead_timed, *trumpet_bg_timed],
+        key=lambda e: (e.start_tick, e.midi),
+    )
+    tenor_sax_timed = (
+        apply_solo_microtiming_and_dynamics(
+            tenor_all,
+            bpm=base_preset.bpm,
+            k_swing=base_preset.swing_scale,
+            solo_delay_ms=base_preset.solo_delay_ms,
+            rng=rng,
+            ppqn=base_preset.ppqn,
+            base_velocity=84,
+        )
+        if tenor_all
+        else []
     )
     bass_solo_timed = apply_solo_microtiming_and_dynamics(
         bass_solo_events,
@@ -851,15 +1173,25 @@ def compose_full_arrangement(
         drums_sym, base_preset.bpm, base_preset.swing_scale, rng, ppqn=base_preset.ppqn, track_kind="drums"
     )
 
-    # Build exact Void-MLU target windows for our 3-4 declarative vocal cues!
+    # Build exact Void-MLU target windows for our 3-5 declarative vocal cues!
     vocal_windows = _resolve_vocal_windows(theme, sec_map, bar_chords, sec_per_bar)
 
     max_end = max(
         e.start_sec + e.duration_sec
-        for e in (*piano_solo_timed, *comp_timed, *bass_acc_timed, *bass_solo_timed, *drums_timed)
+        for e in (
+            *piano_solo_timed,
+            *trumpet_timed_all,
+            *tenor_sax_timed,
+            *comp_timed,
+            *bass_acc_timed,
+            *bass_solo_timed,
+            *drums_timed,
+        )
     )
     total_dur = round(max_end + 3.2, 3)
 
+    metrics_events = primary_lead_relay if is_quintet else piano_solo_all
+    metrics_timed = trumpet_lead_timed if is_quintet else piano_solo_timed
     metrics = compute_improv_metrics(
         seed=seed,
         style=base_preset.style,
@@ -870,8 +1202,8 @@ def compose_full_arrangement(
         voicings=voicings,
         step_l1s=step_l1s,
         phrases=global_phrases,
-        solo_events=piano_solo_all,
-        solo_timed=piano_solo_timed,
+        solo_events=metrics_events,
+        solo_timed=metrics_timed,
     )
 
     if base_preset.style == "gospel_ballad":
@@ -900,6 +1232,8 @@ def compose_full_arrangement(
         total_duration_sec=total_dur,
         metrics=metrics,
         oracle_states=len(shared_oracle.states) + len(s1_oracle.states),
+        trumpet_timed=tuple(trumpet_timed_all),
+        tenor_sax_timed=tuple(tenor_sax_timed),
     )
 
 
@@ -1027,6 +1361,8 @@ def _schedule_arrangement_drums(
     phrases: Sequence[PhraseSpan],
     style: str,
     rng: Mulberry32,
+    preset_id: str = "",
+    ensemble_kick_beats: Sequence[float] = (),
 ) -> list[SymbolicNote]:
     """Shape drummer texture dynamically across all 7 arrangement sections."""
     sec_by_bar: dict[int, str] = {}
@@ -1034,10 +1370,77 @@ def _schedule_arrangement_drums(
         for b in range(s.start_bar, s.end_bar):
             sec_by_bar[b] = s.name
 
+    kick_set = {round(kb, 2) for kb in ensemble_kick_beats}
     hits: list[SymbolicNote] = []
     for bar in range(total_bars):
         b0 = bar * 4.0
         sec = sec_by_bar.get(bar, "head_in")
+
+        if preset_id == "wake_up_quintet":
+            # Blue Note Soul-Jazz / Hard-Bop Quintet Stick, Cross-Stick, Snare & Ride-Bell Groove!
+            if sec == "coda":
+                if bar == sections[-1].start_bar:
+                    hits.append(SymbolicNote(b0, 0.90, GM_RIDE_PING, 56, "drum_coda", bar))
+                    hits.append(SymbolicNote(b0, 0.35, GM_KICK, 48, "drum_coda", bar))
+                if bar == sections[-1].start_bar + 1:
+                    hits.append(SymbolicNote(b0 + 2.4, 0.30, GM_SIDE_STICK, 50, "drum_coda_rim", bar))
+                    hits.append(SymbolicNote(b0 + 2.4, 0.85, GM_RIDE_BELL, 48, "drum_coda_bell", bar))
+                continue
+
+            if sec == "intro":
+                # Syncopated morning wake-up pocket: kick on 1 & 2&, crisp hickory cross-stick on 2 & 4!
+                hits.append(SymbolicNote(b0 + 0.0, 0.25, GM_KICK, 52, "drum_kick", bar))
+                hits.append(SymbolicNote(b0 + 1.5, 0.22, GM_KICK, 44, "drum_kick", bar))
+                hits.append(SymbolicNote(b0 + 1.0, 0.18, GM_HIHAT_PEDAL, 52, "drum_hh", bar))
+                hits.append(SymbolicNote(b0 + 3.0, 0.18, GM_HIHAT_PEDAL, 56, "drum_hh", bar))
+                hits.append(SymbolicNote(b0 + 1.0, 0.14, GM_SIDE_STICK, 56, "drum_rim", bar))
+                hits.append(SymbolicNote(b0 + 3.0, 0.14, GM_SIDE_STICK, 62, "drum_rim", bar))
+                for r_off, r_v in ((0.0, 48), (2.0, 46), (3.5, 42)):
+                    hits.append(SymbolicNote(b0 + r_off, 0.42, GM_RIDE_PING, r_v, "drum_ride", bar))
+                continue
+
+            if sec == "bass_feature":
+                # Clean spruce double-bass spotlight: 2 & 4 hi-hat chick + Beat-4 cross-stick click
+                hits.append(SymbolicNote(b0 + 1.0, 0.18, GM_HIHAT_PEDAL, 50, "drum_hh", bar))
+                hits.append(SymbolicNote(b0 + 3.0, 0.18, GM_HIHAT_PEDAL, 54, "drum_hh", bar))
+                hits.append(SymbolicNote(b0 + 3.0, 0.14, GM_SIDE_STICK, 48, "drum_rim", bar))
+                continue
+
+            # Full Quintet sections (head_in, piano_solo_1, piano_solo_2, head_out):
+            is_crest = sec in ("piano_solo_2", "head_out")
+            hits.append(SymbolicNote(b0 + 0.0, 0.25, GM_KICK, 52 if is_crest else 48, "drum_kick", bar))
+            if bar % 2 == 1:
+                hits.append(SymbolicNote(b0 + 2.5, 0.22, GM_KICK, 44, "drum_kick_sync", bar))
+            hits.append(SymbolicNote(b0 + 1.0, 0.18, GM_HIHAT_PEDAL, 58, "drum_hh", bar))
+            hits.append(SymbolicNote(b0 + 3.0, 0.18, GM_HIHAT_PEDAL, 62, "drum_hh", bar))
+
+            # Swinging Blue Note spang-a-lang ride (with Ride Bell accents on Chorus 2 / Shout crest!)
+            for r_off, r_v in ((0.0, 62), (1.0, 52), (1.5, 48), (2.0, 60), (3.0, 52), (3.5, 50)):
+                use_bell = is_crest and r_off in (0.0, 2.0) and (bar % 2 == 0)
+                hits.append(
+                    SymbolicNote(
+                        b0 + r_off,
+                        0.45,
+                        GM_RIDE_BELL if use_bell else GM_RIDE_PING,
+                        r_v + (3 if is_crest else 0),
+                        "drum_ride",
+                        bar,
+                    )
+                )
+
+            # Soul-jazz cross-stick backbeat on Beat 4 during A-sections, opening to stick-snare comping!
+            if (bar % 16) < 8 and sec in ("head_in", "piano_solo_1"):
+                hits.append(SymbolicNote(b0 + 3.0, 0.14, GM_SIDE_STICK, 56, "drum_rim", bar))
+            elif rng.random() < (0.58 if is_crest else 0.42):
+                comp_off = rng.choice((1.5, 2.5, 3.5))
+                hits.append(SymbolicNote(b0 + comp_off, 0.18, GM_SNARE_STICK, 52 if is_crest else 46, "drum_snare_comp", bar))
+
+            # Locked Art Blakey ensemble kicks on 'WAKE — UP!' & Shout Chorus horn hits!
+            for sub_off in (0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5):
+                if round(b0 + sub_off, 2) in kick_set:
+                    hits.append(SymbolicNote(b0 + sub_off, 0.24, GM_KICK, 66, "drum_horn_kick", bar))
+                    hits.append(SymbolicNote(b0 + sub_off, 0.20, GM_SNARE_STICK, 64, "drum_horn_snare", bar))
+            continue
 
         if sec == "coda":
             # Whisper brush sweep on bar 1 of coda + gentle final ride shimmer
@@ -1167,7 +1570,7 @@ def _resolve_vocal_windows(
             b_lo, b_hi = max(s.start_bar, s.end_bar - 3), s.end_bar + 1
         elif anchor_tag == "bass_feature_start":
             s = sec_map["bass_feature"]
-            back_bars = 2 if theme.preset_id == "guaraldi_bop_merry" else 1
+            back_bars = 2 if theme.preset_id in ("guaraldi_bop_merry", "wake_up_quintet") else 1
             b_lo, b_hi = max(0, s.start_bar - back_bars), min(len(bar_chords), s.start_bar + 3)
         elif anchor_tag == "head_out_start":
             s = sec_map["head_out"]

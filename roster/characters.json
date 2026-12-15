@@ -264,6 +264,81 @@
         "Easy now, play it pretty.",
         "Old soul, New Orleans."
       ]
+    },
+    {
+      "id": "marcus-brass",
+      "name": "Marcus",
+      "role": "Frontline Jazz Trumpeter",
+      "chair": "Frontline brass stand (stage left-center, -14°)",
+      "mic_mode": "off_mic_bandstand",
+      "legacy_archetypes": ["frontline_trumpet"],
+      "kokoro_blend": [
+        { "voice": "am_eric", "weight": 0.58 },
+        { "voice": "am_onyx", "weight": 0.42 }
+      ],
+      "piper_fallback_voice": "en_US-bryce-medium",
+      "prosody": {
+        "speed": 0.94,
+        "layback_mult": 0.55,
+        "eta": 0.42,
+        "max_shift_st": 1.6,
+        "strict_root_fifth": false,
+        "min_gap_ms": 500.0
+      },
+      "acoustics": {
+        "mic_distance_cm": 48.0,
+        "hpf_hz": 165.0,
+        "lpf_hz": 4450.0,
+        "target_lufs": -24.8,
+        "pan_deg": -14.0,
+        "predelay_ms": 11.4,
+        "direct_gain_db": -12.0,
+        "reverb_send": 0.60,
+        "duck_comp_db": 0.0
+      },
+      "personality": "Crisp, Lee Morgan and Roy Hargrove-inspired frontline trumpeter who fires off bright morning brass calls, locks tight sixths with the tenor sax, and hands solos across the horn line.",
+      "signature_lines": [
+        "Take it, Coleman.",
+        "Horns up.",
+        "Wide awake now."
+      ]
+    },
+    {
+      "id": "coleman-reed",
+      "name": "Coleman",
+      "role": "Frontline Tenor Saxophonist",
+      "chair": "Frontline reed stand (stage right-center, +14°)",
+      "mic_mode": "off_mic_bandstand",
+      "legacy_archetypes": ["frontline_tenor"],
+      "kokoro_blend": [
+        { "voice": "am_michael", "weight": 0.62 },
+        { "voice": "bm_lewis", "weight": 0.38 }
+      ],
+      "piper_fallback_voice": "en_GB-northern_english_male-medium",
+      "prosody": {
+        "speed": 0.88,
+        "layback_mult": 1.24,
+        "eta": 0.46,
+        "max_shift_st": 1.8,
+        "strict_root_fifth": false,
+        "min_gap_ms": 650.0
+      },
+      "acoustics": {
+        "mic_distance_cm": 49.0,
+        "hpf_hz": 160.0,
+        "lpf_hz": 4400.0,
+        "target_lufs": -24.8,
+        "pan_deg": 14.0,
+        "predelay_ms": 11.4,
+        "direct_gain_db": -12.2,
+        "reverb_send": 0.62,
+        "duck_comp_db": 0.0
+      },
+      "personality": "Smoky, Wayne Shorter and Hank Mobley-spirited tenor saxophonist whose low-register cane-reed warmth anchors two-horn Blue Note harmony before climbing into soulful morning cries.",
+      "signature_lines": [
+        "Right there in the pocket.",
+        "Wide awake now."
+      ]
     }
   ]
 }

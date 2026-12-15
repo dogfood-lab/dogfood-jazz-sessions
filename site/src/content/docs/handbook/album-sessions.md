@@ -1,6 +1,6 @@
 ---
-title: The Studio Slate (001–007)
-description: Liner notes, 7-movement narrative arcs, harmonic progressions, and studio telemetry for Sessions 001 through 007.
+title: The Studio Slate (001–008)
+description: Liner notes, 7-movement narrative arcs, harmonic progressions, and studio telemetry for Sessions 001 through 008.
 sidebar:
   order: 2
 ---
@@ -117,3 +117,17 @@ Every track in `dogfood-jazz-sessions` is **named and scored around a scene prio
 - **Repository Files:** [`sessions/007-silent-night/`](https://github.com/dogfood-lab/dogfood-jazz-sessions/tree/main/sessions/007-silent-night)
 
 > *Christmas Eve after midnight in Faubourg Treme — Franz Gruber's 1818 Stille Nacht reharmonized as an unhurried 12/8 Crescent City gospel-soul hymn with Allen Toussaint 52 ms chromatic slip-note double-stops, a legato Tonewheel Hammond B3 and Dual-Rotor Leslie 122 Chorale, subtle Big-Four wire brushes, and Otis murmuring over the minor-plagal Amen coda.*
+
+---
+
+## Session `008` — *"Wake Up"* *(Five-Piece Blue Note Soul-Jazz & Hard-Bop Quintet)*
+
+- **Key & Progression:** `G Minor / Bb Major` Blue Note 16-Bar Cycle (`Gm9 → C13 → Gm9 → C13 → Ebmaj7#11 → D7alt → Gm9 → G13 → Cm9 → F13 → Bbmaj9 → Ebmaj7#11 → Am7b5 → D7b9 → Gm9 → D7alt`, `132` bars)
+- **Tempo & Microtiming:** `124 BPM` · Driving hard-bop swing $k_{\text{swing}} = 0.72$ (`2.063` grid BUR → `1.782` laid-back `+16.0 ms` soloist BUR)
+- **Deterministic Seed:** `19640410`
+- **Runtime & Master Telemetry:** **`4m 21.9s` (`261.931 s`)** · `-16.00 LUFS` · `-1.33 dBFS` peak · `16.99 dB` crest · **`0` clipped samples**
+- **Ensemble & Voices:** Frontline Jazz Trumpet **Marcus** (`marcus-brass`, `-14°`, `187` notes) + Frontline Tenor Saxophone **Coleman** (`coleman-reed`, `+14°`, `246` notes) + 16-layer Yamaha C5 Salamander Grand **Carbon** (`carbon-keys`, `-18°`) + 4/4 Walking Pizzicato Upright Bass **Ray** (`ray-wood`, `+18°`, `62`-note morning bass feature) + Hickory Cross-Stick (`GM 37`), Coated 14" Stick Snare (`GM 39`), & Swinging Ride-Bell (`GM 53`) Jazz Drum Kit
+- **Harmony & Motif Audit:** `372` primary-relay lead notes · `100.0%` strong-beat consonance (`0` sustained avoid notes across lead relay and simultaneous two-horn harmonies; `tenor <= trumpet - 3 st` voice-crossing invariant) · `100` Factor Oracle motif-recall notes · `33` Parker enclosure approach notes · `560 st` Viterbi $L_1$ cost
+- **Repository Files:** [`sessions/008-wake-up/`](https://github.com/dogfood-lab/dogfood-jazz-sessions/tree/main/sessions/008-wake-up)
+
+> *First golden light cutting across shutters at 6:45 AM — a five-piece Blue Note soul-jazz and hard-bop quintet kicks awake with a syncopated hickory cross-stick and upright-bass pulse before Marcus (Trumpet) and Coleman (Tenor Saxophone) fire the two-horn "Wake Up!" call in octave punches and crossing-free sixths, trading blazing morning choruses with Carbon's Concert Grand and Ray's spruce double bass into a full two-horn shout chorus.*

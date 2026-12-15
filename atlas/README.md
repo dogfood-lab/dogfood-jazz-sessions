@@ -1,18 +1,18 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2026-12-15 from commit fd7d45d by Atlas 1.29.0.
+Mapped at 2026-12-15 from commit 4aa7752 by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly Python (24 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
+9 parts, mostly Python (26 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-14 (e5c76b2)
+## What changed since 2026-12-15 (fd7d45d)
 
-- sessions/005-o-come-o-come-emmanuel/005-o-come-o-come-emmanuel_piano.mid is now read by sessions/005-o-come-o-come-emmanuel/manifest.json.
-- sessions/005-o-come-o-come-emmanuel/005-o-come-o-come-emmanuel_quartet.mid is now read by sessions/005-o-come-o-come-emmanuel/manifest.json.
-- sessions/005-o-come-o-come-emmanuel/master_instrumental.mp3 is now read by sessions/005-o-come-o-come-emmanuel/manifest.json.
-- And 12 more new writers and readers of places.
-- 28 files added and 20 changed content, across 7 parts.
+- sessions/008-wake-up/008-wake-up_piano.mid is now read by sessions/008-wake-up/manifest.json.
+- sessions/008-wake-up/008-wake-up_quartet.mid is now read by sessions/008-wake-up/manifest.json.
+- sessions/008-wake-up/master_instrumental.mp3 is now read by sessions/008-wake-up/manifest.json.
+- And 2 more new writers and readers of places.
+- 11 files added and 22 changed content, across 7 parts.
 
 ## What comes in
 
@@ -25,7 +25,7 @@ Mapped at 2026-12-15 from commit fd7d45d by Atlas 1.29.0.
 ## What happens through CI
 
 1. The workflow runs tests/node-cli.test.mjs and tests/ in tests.
-2. That reaches src (23 files).
+2. That reaches src (25 files).
 
 ## Who reads the results
 
@@ -82,7 +82,7 @@ Read those in order to follow one run of dogfood-jazz end to end. This path foll
 
 ## What this map cannot see
 
-- 1 read uses a path built at run time and is not named here.
+- 2 reads use paths built at run time and are not named here.
 - 7 writes and 7 reads go to a path their caller passes, not to this repository.
 - 1 command is built at run time and not followed.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.

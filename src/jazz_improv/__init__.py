@@ -10,6 +10,12 @@ from .arrangement import (
 )
 from .carols import CAROL_BUILDERS, build_carol_head_events
 from .engine import JazzTake, improvise_jazz
+from .quintet_horns import (
+    build_quintet_shout_chorus,
+    build_trumpet_background_pads,
+    build_wake_up_head,
+    harmonize_tenor_frontline,
+)
 from .factor_oracle import FactorOracle
 from .harmony_viterbi import (
     CHORD_SCALE_TABLE,
@@ -51,9 +57,13 @@ __all__ = [
     "THEMED_SESSIONS",
     "bjorklund",
     "build_carol_head_events",
+    "build_quintet_shout_chorus",
+    "build_trumpet_background_pads",
+    "build_wake_up_head",
     "compose_full_arrangement",
     "effective_grid_bur",
     "encode_smf1_midi",
+    "harmonize_tenor_frontline",
     "improvise_jazz",
     "inter_onset_intervals",
     "is_playable_guitar_voicing",

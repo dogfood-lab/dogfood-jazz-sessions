@@ -16,7 +16,7 @@ dogfood-jazz sessions [--json]
 dogfood-jazz characters [--json]
 dogfood-jazz show <session-or-character> [--json]
 dogfood-jazz directive <character-id> [--bpm <n>] [--chord <sym>] [--swing <0..1>]
-dogfood-jazz render --session <001..007> --out <dir> [--no-vocals] [--no-stems]
+dogfood-jazz render --session <001..008> --out <dir> [--no-vocals] [--no-stems]
 dogfood-jazz --version
 dogfood-jazz --help
 ```
@@ -25,11 +25,11 @@ dogfood-jazz --help
 
 | Subcommand | Arguments & Flags | Description |
 | :--- | :--- | :--- |
-| `sessions` | `[--json]` | Lists all published 7-movement studio sessions (`001`–`007`) with key, tempo, duration, integrated LUFS, crest factor, clip count, and raw MP3/MIDI URLs. |
+| `sessions` | `[--json]` | Lists all published 7-movement studio sessions (`001`–`008`) with key, tempo, duration, integrated LUFS, crest factor, clip count, and raw MP3/MIDI URLs. |
 | `characters` | `[--json]` | Lists all saved voice characters in `roster/characters.json` with their stage chair, `mic_mode`, virtual mic distance, pan angle, and Kokoro-82M blend weights. |
-| `show` | `<id-or-slug> [--json]` | Prints full liner notes, telemetry, or saved voice recipe for a session (`001`–`007` or slug) or character (`carbon-keys`, `ray-wood`, `clara-nylon`, `celeste-ribbon`, `julian-poet`, `otis-crescent`, `keith-breath`). |
+| `show` | `<id-or-slug> [--json]` | Prints full liner notes, telemetry, or saved voice recipe for a session (`001`–`008` or slug) or character (`carbon-keys`, `ray-wood`, `clara-nylon`, `celeste-ribbon`, `julian-poet`, `otis-crescent`, `keith-breath`, `marcus-brass`, `coleman-reed`). |
 | `directive` | `<character-id> [--bpm <n>] [--chord <sym>] [--swing <0..1>]` | Compiles a saved character recipe into a `@mcptoolshop/voice-soundboard-core@^1.3.0` `MusicalVoiceDirective` v1 JSON payload (defaults: `--bpm 82 --chord Dm9 --swing 0.75`). |
-| `render` | `--session <001..007> --out <dir> [--seed <int>] [--no-vocals] [--no-stems]` | Delegates to the local Python 3.12 DSP studio renderer (`src/dogfood_jazz_cli.py`) inside a repository checkout. |
+| `render` | `--session <001..008> --out <dir> [--seed <int>] [--no-vocals] [--no-stems]` | Delegates to the local Python 3.12 DSP studio renderer (`src/dogfood_jazz_cli.py`) inside a repository checkout. |
 
 ### Exit Codes & Structured Error Envelope
 
@@ -45,7 +45,7 @@ When `--json` is passed, errors write a structured JSON envelope to `stderr` wit
 {
   "code": "UNKNOWN_CHARACTER",
   "message": "No saved jazz character matched 'unknown-voice'.",
-  "hint": "Choose one of: carbon-keys, ray-wood, clara-nylon, celeste-ribbon, julian-poet, keith-breath, otis-crescent",
+  "hint": "Choose one of: carbon-keys, ray-wood, clara-nylon, celeste-ribbon, julian-poet, keith-breath, otis-crescent, marcus-brass, coleman-reed",
   "retryable": false
 }
 ```
@@ -88,8 +88,8 @@ PYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py [options]
 | Flag | Default | Description |
 | :--- | :--- | :--- |
 | `--list-characters` | `false` | Print `roster/characters.json` resolved recipes as JSON and exit `0`. |
-| `--session <001..007>` | `None` | Render one of the full-length 7-movement themed studio compositions. |
-| `--preset <modal_ballad\|bebop_swing\|euclidean_bossa\|gospel_ballad\|modal_emmanuel\|guaraldi_bop_merry\|crescent_silent_night>` | `modal_ballad` | Render a short-form prototype preset take when `--session` is omitted. |
+| `--session <001..008>` | `None` | Render one of the full-length 7-movement themed studio compositions. |
+| `--preset <modal_ballad\|bebop_swing\|euclidean_bossa\|gospel_ballad\|modal_emmanuel\|guaraldi_bop_merry\|crescent_silent_night\|wake_up_quintet>` | `modal_ballad` | Render a short-form prototype preset take when `--session` is omitted. |
 | `--out <path>` | *(required for render)* | Target directory for `.wav`, `.mp3`, `.mid`, and `manifest.json` outputs. |
 | `--seed <uint32>` | Theme/preset seed | Override deterministic `mulberry32` seed. |
 | `--choruses <int>` | Preset default | Override chorus count on short-form `--preset` renders. |

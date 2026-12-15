@@ -27,7 +27,14 @@ function runCli(args) {
 test("character roster persists off-mic bandstand and deliberate in-the-mic vocalist recipes", () => {
   const roster = loadCharacterRoster();
   assert.equal(roster.schema_version, "dogfood-jazz-character-roster/v1");
-  assert.ok(roster.characters.length >= 7);
+  assert.ok(roster.characters.length >= 9);
+
+  const marcus = getCharacter("marcus-brass");
+  assert.equal(marcus.mic_mode, "off_mic_bandstand");
+  assert.equal(marcus.name, "Marcus");
+  const coleman = getCharacter("coleman-reed");
+  assert.equal(coleman.mic_mode, "off_mic_bandstand");
+  assert.equal(coleman.name, "Coleman");
 
   const carbon = getCharacter("carbon-keys");
   assert.equal(carbon.mic_mode, "off_mic_bandstand");
@@ -57,9 +64,9 @@ test("character roster persists off-mic bandstand and deliberate in-the-mic voca
   assert.equal(directive.micMode, "in_the_mic_lead_vocalist");
 });
 
-test("published sessions expose all seven 4+ minute studio masters with zero clipped samples", () => {
+test("published sessions expose all eight 4+ minute studio masters with zero clipped samples", () => {
   const sessions = listSessions();
-  assert.equal(sessions.length, 7);
+  assert.equal(sessions.length, 8);
   for (const s of sessions) {
     assert.ok(s.durationSec >= 240, `${s.slug} duration < 240s`);
     assert.equal(s.clippedSamples, 0);
@@ -72,6 +79,7 @@ test("published sessions expose all seven 4+ minute studio masters with zero cli
   assert.equal(getSession("005").title, "O Come, O Come, Emmanuel");
   assert.equal(getSession("006").title, "God Rest Ye Merry, Gentlemen");
   assert.equal(getSession("007").title, "Silent Night");
+  assert.equal(getSession("008").title, "Wake Up");
 });
 
 test("shipped CLI binary satisfies --version, --help, JSON commands, and structured exit code 2 on bad args", () => {
@@ -86,7 +94,7 @@ test("shipped CLI binary satisfies --version, --help, JSON commands, and structu
 
   const sess = runCli(["sessions", "--json"]);
   assert.equal(sess.status, 0);
-  assert.equal(JSON.parse(sess.stdout).length, 7);
+  assert.equal(JSON.parse(sess.stdout).length, 8);
 
   const showChar = runCli(["show", "ray-wood", "--json"]);
   assert.equal(showChar.status, 0);

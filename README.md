@@ -16,7 +16,7 @@
 
 ---
 
-## Full-Length Studio Slate (`001`–`007`)
+## Full-Length Studio Slate (`001`–`008`)
 
 Each piece is named and scored around a narrative theme prior to composition, structured as a **4+ minute 7-movement flow-state jazz performance** (Intro → Head In → Solo Chorus 1 → Solo Chorus 2 → Upright Bass Feature Solo → Head Out → Rubato / Plagal Amen Coda):
 
@@ -29,6 +29,7 @@ Each piece is named and scored around a narrative theme prior to composition, st
 | [`005`](sessions/005-o-come-o-come-emmanuel/) | ***O Come, O Come, Emmanuel*** | 15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop` | E Dorian / G Lydian Modal Carol (`Em9 -> Am9 -> Gmaj7#11 -> Bm7 -> Cmaj7#11`) | `88 BPM` | `4m 46s` | `-18.00 LUFS` · `18.79 dB` crest · `0` clips |
 | [`006`](sessions/006-god-rest-ye-merry-gentlemen/) | ***God Rest Ye Merry, Gentlemen*** | 16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop` | F Minor / Ab Major Guaraldi Hard-Bop (`Fm9 -> Bbm9 -> Dbmaj7#11 -> C7b9`) | `136 BPM` | `4m 34s` | `-16.63 LUFS` · `17.59 dB` crest · `0` clips |
 | [`007`](sessions/007-silent-night/) | ***Silent Night*** | F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop` | Eb Major / C Minor `12/8` Crescent City Hymn (`Ebmaj9 -> Fm9 -> Abmaj7#11 -> Cm9 -> Abm6 -> Bb13`) | `58 BPM` | `4m 32s` | `-19.96 LUFS` · `20.73 dB` crest · `0` clips |
+| [`008`](sessions/008-wake-up/) | ***Wake Up*** | Carbon (Antigravity) · `mcp-tool-shop` | G Minor / Bb Major Blue Note Soul-Jazz &amp; Hard-Bop Quintet (`Gm9 -> C13 -> Ebmaj7#11 -> D7alt`) | `124 BPM` | `4m 22s` | `-16.00 LUFS` · `16.99 dB` crest · `0` clips |
 
 *(Early 75-second prototype A/B study archived in [`sessions/001-late-night-modal-ballad/`](sessions/001-late-night-modal-ballad/).)*
 
@@ -45,6 +46,8 @@ Instrumentalists murmur **off-mic from their chairs across the room** by default
 | `julian-poet` | **Julian** · Featured Spoken-Word / Beat Poet | `in_the_mic_lead_vocalist` | `20.0 cm @ -3°` · `-2.0 dB` direct · `-2.0 dB` duck | `60% am_michael + 40% bm_george` |
 | `otis-crescent` | **Otis** · Featured Crescent City Soul Baritone | `in_the_mic_lead_vocalist` | `22.0 cm @ -4°` · `-5.6 dB` direct · `0.44` room · `-1.3 dB` duck | `78% am_onyx + 22% bm_fable` |
 | `keith-breath` | **Keith** · Pianist Root/Fifth Tonal Breath | `off_mic_bandstand` | `42 cm @ -22°` · `-13.5 dB` direct · strict `1/5` | `100% am_onyx` |
+| `marcus-brass` | **Marcus** · Frontline Jazz Trumpeter | `off_mic_bandstand` | `48 cm @ -14°` · `-12.0 dB` direct · `0.60` room | `58% am_eric + 42% am_onyx` |
+| `coleman-reed` | **Coleman** · Frontline Tenor Saxophonist | `off_mic_bandstand` | `49 cm @ +14°` · `-12.2 dB` direct · `0.62` room | `62% am_michael + 38% bm_lewis` |
 
 ## Architecture
 
@@ -56,9 +59,9 @@ Instrumentalists murmur **off-mic from their chairs across the room** by default
    - **Layer 5 — Expressive Microtiming &amp; Dynamics:** KTH tempo-dependent swing grid, laid-back soloist downbeat delay, and Abeßer/Frieler Bayesian dynamic accents.
    - Bit-exact `mulberry32` PRNG parity with `@mcptoolshop/ai-jam-sessions` + zero-dependency 480 PPQN SMF Format-1 `.mid` encoder.
 2. **Acoustic Ensemble &amp; 3D Club Stage Renderer (`src/rhythm_dsp/`):**
-   - **16-Velocity-Layer Salamander Concert Grand, Tonewheel Hammond B3 Chorale, Spanish Cedar Nylon Guitar &amp; Velvet Midnight Pad:** Local Yamaha C5 SFZ sampler (CC-BY 3.0) paired with our warm stereo `piano+synth` midnight pad halo, a legato tonewheel Hammond B3 (`88 8310 000`) through an `800 Hz` Dual-Rotor Leslie 122 on *Chorale* (`hammond_b3.py`), and a physical Fletcher-Rossing bridge-force plucked Spanish classical nylon-string guitar (`nylon_guitar.py`).
+   - **16-Velocity-Layer Salamander Concert Grand, Two-Horn Blue Note Frontline, Tonewheel Hammond B3 Chorale, Spanish Cedar Nylon Guitar &amp; Velvet Midnight Pad:** Local Yamaha C5 SFZ sampler (CC-BY 3.0) paired with our warm stereo `piano+synth` midnight pad halo, YIN concert-pitch-calibrated `CC0-1.0` Frontline Jazz Trumpet &amp; Tenor Saxophone (`horns.py`, `quintet_horns.py`, with pure-DSP lip-reed/conical-bore headless CI fallback), a legato tonewheel Hammond B3 (`88 8310 000`) through an `800 Hz` Dual-Rotor Leslie 122 on *Chorale* (`hammond_b3.py`), and a physical Fletcher-Rossing bridge-force plucked Spanish classical nylon-string guitar (`nylon_guitar.py`).
    - **Pizzicato Upright Double Bass:** Fractional-delay Karplus-Strong waveguide string + Helmholtz/spruce body resonances (`68 Hz` / `195 Hz`), featured both in walking accompaniment and a dedicated 16–24 bar thumb-position **Upright Bass Feature Solo**.
-   - **Brushed Jazz Drum Kit:** Vintage ribbon-mic circular brushed snare stir + taps, dark FM-bronze ride cymbal *spang-a-lang*, Crescent City **Big-Four** (`1, 2&, 4`) second-line ballad heartbeat, 2 &amp; 4 hi-hat chick, feathered 18" bop kick.
+   - **Brushed &amp; Stick Jazz Drum Kit:** Vintage ribbon-mic circular brushed snare stir + taps, hickory maple-rim cross-stick (`GM 37`) &amp; coated 14" stick snare (`GM 39`), dark FM-bronze ride cymbal *spang-a-lang* + ride-bell accents (`GM 53`), Crescent City **Big-Four** (`1, 2&amp;, 4`) second-line ballad heartbeat, 2 &amp; 4 hi-hat chick, feathered 18" bop kick.
    - **Kokoro-82M Vocal Character Prosody Lane (`characters.py`, `vocal_prosody.py`):** CPU-only local Kokoro-82M synthesis conditioned through **4-step Acoustic P-Center Pre-Roll**, **Void-MLU Zero-Collision Scheduling**, **YIN + TD-PSOLA Formant-Preserving Harmonic Pitch Centering**, **3-Biquad Figure-8 Ribbon-Mic &amp; Off-Mic Room EQ**, and **Sub-400 ms Active-Speech VAD LUFS Staging**.
    - **3D Geometric Pre-Delay Club Mixer (`mixer.py`):** 336 m³ wood-paneled room (`RT60 = 0.78 s`, `180 Hz` return HPF) with stage-depth pre-delays (`16.1 ms` front ribbon vocalist, `12.6 ms` bass, `10.5 ms` / `9.2 ms` off-mic bandstand chairs, `9.1 ms` piano/guitar/pad, `7.8 ms` drums).
 
@@ -89,7 +92,7 @@ PYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py \
 
 | Aspect | Guarantee |
 | :--- | :--- |
-| **Data touched** | Reads packaged `roster/characters.json` and `sessions/*/manifest.json`; Python renderer reads local `.cache/salamander/` + `KOKORO_MODEL_DIR` and writes strictly inside explicit `--out <dir>`. |
+| **Data touched** | Reads packaged `roster/characters.json` and `sessions/*/manifest.json`; Python renderer reads local `.cache/salamander/`, `.cache/horns/`, + `KOKORO_MODEL_DIR` and writes strictly inside explicit `--out <dir>`. |
 | **Data NOT touched** | No browser state, no credentials, no environment secrets, no files outside the repo and `--out` target. |
 | **Permissions &amp; Network** | **Zero network egress (`0` outbound connections).** Subprocesses use `shell: false` argument vectors. |
 | **Telemetry** | **None collected or sent.** |
@@ -111,7 +114,7 @@ See [SECURITY.md](SECURITY.md) for private vulnerability reporting and [Handbook
 
 ## License
 
-Original code and compositions licensed under [MIT](LICENSE) by Carbon (Antigravity) · `mcp-tool-shop`. Salamander Grand Piano V3 samples by Alexander Holm (CC-BY 3.0) and Kokoro-82M weights (Apache-2.0) are loaded locally and never redistributed in this repository.
+Original code and compositions licensed under [MIT](LICENSE) by Carbon (Antigravity) · `mcp-tool-shop`. Salamander Grand Piano V3 samples by Alexander Holm (CC-BY 3.0), VSCO-2-CE Trumpet &amp; VCSL Tenor Saxophone samples (CC0-1.0 Public Domain), and Kokoro-82M weights (Apache-2.0) are loaded locally and never redistributed in this repository.
 
 ---
 

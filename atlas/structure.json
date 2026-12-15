@@ -107,7 +107,7 @@
               "line": 215
             }
           ],
-          "hash": "7822312c0f3bd276222dfe2d61faaae4d761818e141dd5cd1e2e147ea521125b",
+          "hash": "fd0ddc63ba424585bf1ca684a2fa839780fa3386bf2c5c48599c16f6c11b2ec1",
           "importsFiles": [
             "src/index.mjs"
           ],
@@ -215,7 +215,7 @@
           "path": "AGENTS.md"
         },
         {
-          "hash": "d745e1342b3848daa23156b335a7196c0ff2a635b7eebb5806c360d370263ee0",
+          "hash": "4e8704df3f237f0b701db569b273bcc1337b3206bdb3ee173ea0b16c7b93fdaf",
           "path": "CHANGELOG.md"
         },
         {
@@ -223,7 +223,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "a9c98d6edd1b074afe771c1579543d84b92c612b8fa96f638cd9932aa639c9c9",
+          "hash": "2576cd771a15fe503747bd3569c34fe7df4440b30c1526d9f3ee447a60c7db13",
           "path": "README.md"
         },
         {
@@ -243,7 +243,7 @@
           "path": "package-lock.json"
         },
         {
-          "hash": "514d3e793ffc7a3ae2c7d5d7032b89d9ec1b43c4d431cd1f21a4789817dc03eb",
+          "hash": "61f4a251c90fca75cee3c7378363c8b8475bea38e647bfbcfc9a03b0a7e876a9",
           "path": "package.json"
         },
         {
@@ -270,7 +270,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "2f2faa47a9e6eabf0ac3c5b661d252e54e32b92f9be9d4d645eccdddf4123008",
+          "hash": "0550b7973a523f363f898e8fece153eb289ddcb4eda041e60bf9e69730ad72a0",
           "path": "roster/characters.json"
         }
       ],
@@ -587,6 +587,42 @@
         {
           "hash": "c4613a609d6f553355412bfa3725069f187421b7ab0fda4b85f7d7cb44a95d1e",
           "path": "sessions/007-silent-night/spectrogram.png"
+        },
+        {
+          "hash": "89889c95e55313b1c4fdca64157fa2612473a00da9dafc5ed3d39341776c8ea2",
+          "path": "sessions/008-wake-up/008-wake-up_piano.mid"
+        },
+        {
+          "hash": "92d4fa3257119c78741c8ed99b915ead4de6143aed73dc82537ba66970ca4c06",
+          "path": "sessions/008-wake-up/008-wake-up_quartet.mid"
+        },
+        {
+          "hash": "6700381a3fe02e261ddc7c5b46a5e9eb91876834ec8a484bb8103ecd9dd17cc8",
+          "path": "sessions/008-wake-up/README.md"
+        },
+        {
+          "hash": "fd09c2e147050e5d89b4e5c2109dc3eeb6aee38ac900a2b88d92e7c0f67fd58a",
+          "path": "sessions/008-wake-up/manifest.json"
+        },
+        {
+          "hash": "8f95ccad215da7c5e3fd3e18cf60b69efe3bffd63333b5f3f9d800c11e1c771e",
+          "path": "sessions/008-wake-up/master_instrumental.mp3"
+        },
+        {
+          "hash": "460daa7993177e8c4c4eed8a1de9303d62c35fe52dfac40e9c8f9f95f5224bd3",
+          "path": "sessions/008-wake-up/master_studio.mp3"
+        },
+        {
+          "hash": "d362d24e859620da4b946d729e46b5f5f15f6c6972df109f178c51219417686e",
+          "path": "sessions/008-wake-up/master_unplugged_trio.mp3"
+        },
+        {
+          "hash": "140b27f858d38a9f3f28cc1fa3c7aa61e5aabea1291230c4379ba90a0e363428",
+          "path": "sessions/008-wake-up/piano_roll.svg"
+        },
+        {
+          "hash": "75553483ece921d8814023c4345552e852daa932b53e3295fe98183ae8c0b194",
+          "path": "sessions/008-wake-up/spectrogram.png"
         }
       ],
       "globs": [
@@ -717,31 +753,31 @@
           "path": "site/src/content.config.ts"
         },
         {
-          "hash": "60bf06f80470afb9dd752092521ba31eead95ea64f27975b945b2de6bd4ef764",
+          "hash": "92894a5676bbbe34f59c444c228fccaf013b258acc7b99b825bad784fa9e5ec5",
           "path": "site/src/content/docs/handbook/album-sessions.md"
         },
         {
-          "hash": "b4c09c6fa50410038607923ccc3a0adaf2704aa636f06f04434fa52d97ac4542",
+          "hash": "b2cade6179ad5a9637480d3530ae7db00f070e890e04d67e92013bcea92bf544",
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
-          "hash": "e7ccc2ce453fbce11af48712120d06a6ddb623a58082af281262d089fea4992a",
+          "hash": "c429b8f7a117c9c9614a7d10527943ceec37268c69ff43b15defecaab526ef73",
           "path": "site/src/content/docs/handbook/character-voices.md"
         },
         {
-          "hash": "2a46a71edb98bdfb4cdcd6955de88046a8d4a97e887e0b8681e07f2e448d75e6",
+          "hash": "fdf88883c5c764ceed1b272fd8ae120b3d5cfcf27afe68185cd9b30bfce30d89",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "bb64cb1a1cbae951fdd5b19c42e4f86e20c7a9b2b5b704c23a3aa575de0481dc",
+          "hash": "1d910813d73944f37e41288f9c3c766683bbe881f1d63a7a0993bc8fecc7e60c",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
-          "hash": "dde72811001733001942af9fc123161f45dff65f6a5fee312b92a253b00dfeb3",
+          "hash": "b8ad5ff31744a536c3dd8eb4b4a5b2272d8faa3b49a7b41c052d7654a2c8c722",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
-          "hash": "ff66db3ff646e696c08311e4018381cdbe48239c5b969f385c5f721c3ea4e998",
+          "hash": "83d6f98bfdf3ef501d4484412b77049f61404b48c62a50715de3f51a44f0e5af",
           "path": "site/src/content/docs/handbook/security.md"
         },
         {
@@ -850,7 +886,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "2752f89b4fe2217769bde2806fd869664ec2ed688fc544290a350baca39d3341",
+          "hash": "fc2f28437b096706b47900c9086c08efd316342fab00b2c4d8906b472170240e",
           "importNames": [
             {
               "form": "import",
@@ -898,7 +934,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 1,
+      "dynamicReads": 2,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
@@ -917,14 +953,14 @@
             {
               "in": "main",
               "kind": "except",
-              "line": 496
+              "line": 543
             },
             {
               "kind": "raise",
-              "line": 512
+              "line": 559
             }
           ],
-          "hash": "afd33621800138af31d8a13ef8a25086000e787bbb151675a43cbcf5d7beeb0b",
+          "hash": "2113e977de8a7c56e2ec54fd6c6e3a55f89f09bb490c1bbae5c8e246d1a1b14d",
           "importsFiles": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/__init__.py"
@@ -975,7 +1011,22 @@
           "path": "src/index.mjs"
         },
         {
-          "hash": "02268ae2bc8ad5fd4d4467754f6c280f6f1f3762c3789ef87c160c4caff443a7",
+          "hash": "5bc260ecd16a72e92c168d4a3891324f0f0c168184e7d1c9ad740e2b736747b1",
+          "importOrder": [
+            "src/jazz_improv/arrangement.py",
+            "src/jazz_improv/carols.py",
+            "src/jazz_improv/engine.py",
+            "src/jazz_improv/quintet_horns.py",
+            "src/jazz_improv/factor_oracle.py",
+            "src/jazz_improv/harmony_viterbi.py",
+            "src/jazz_improv/melody_ir.py",
+            "src/jazz_improv/metrics.py",
+            "src/jazz_improv/microtiming.py",
+            "src/jazz_improv/presets.py",
+            "src/jazz_improv/prng.py",
+            "src/jazz_improv/rhythm_euclid.py",
+            "src/jazz_improv/smf1.py"
+          ],
           "importsFiles": [
             "src/jazz_improv/arrangement.py",
             "src/jazz_improv/carols.py",
@@ -987,6 +1038,7 @@
             "src/jazz_improv/microtiming.py",
             "src/jazz_improv/presets.py",
             "src/jazz_improv/prng.py",
+            "src/jazz_improv/quintet_horns.py",
             "src/jazz_improv/rhythm_euclid.py",
             "src/jazz_improv/smf1.py"
           ],
@@ -996,7 +1048,20 @@
           "exports": [
             "compose_full_arrangement"
           ],
-          "hash": "f4ed030ae9cf0554418abd1e030ce191b960b0594b04b5e1a2d015ef82a5f689",
+          "hash": "efbdc934335c78a310799da5e423f9e6179208b3b7a7f9a39bf5868a2c9b3305",
+          "importOrder": [
+            "src/jazz_improv/carols.py",
+            "src/jazz_improv/factor_oracle.py",
+            "src/jazz_improv/quintet_horns.py",
+            "src/jazz_improv/harmony_viterbi.py",
+            "src/jazz_improv/melody_ir.py",
+            "src/jazz_improv/metrics.py",
+            "src/jazz_improv/microtiming.py",
+            "src/jazz_improv/presets.py",
+            "src/jazz_improv/prng.py",
+            "src/jazz_improv/rhythm_euclid.py",
+            "src/jazz_improv/smf1.py"
+          ],
           "importsFiles": [
             "src/jazz_improv/carols.py",
             "src/jazz_improv/factor_oracle.py",
@@ -1006,6 +1071,7 @@
             "src/jazz_improv/microtiming.py",
             "src/jazz_improv/presets.py",
             "src/jazz_improv/prng.py",
+            "src/jazz_improv/quintet_horns.py",
             "src/jazz_improv/rhythm_euclid.py",
             "src/jazz_improv/smf1.py"
           ],
@@ -1136,7 +1202,7 @@
           "path": "src/jazz_improv/microtiming.py"
         },
         {
-          "hash": "2d05cbfc362785cf2453e9974351c09c7b27a3ef515e2739c615b1783058d183",
+          "hash": "0c3e28b54a5eb3e9f20e24ea1067c507f697efc69e45d56fa8ceb7b9572784f3",
           "path": "src/jazz_improv/presets.py"
         },
         {
@@ -1157,6 +1223,22 @@
         },
         {
           "exports": [
+            "build_quintet_shout_chorus",
+            "build_trumpet_background_pads",
+            "build_wake_up_head",
+            "harmonize_tenor_frontline"
+          ],
+          "hash": "99ad054d9a7128616720be19afafa2501420023268552280f6c63c70ce90f916",
+          "importsFiles": [
+            "src/jazz_improv/factor_oracle.py",
+            "src/jazz_improv/harmony_viterbi.py",
+            "src/jazz_improv/melody_ir.py",
+            "src/jazz_improv/prng.py"
+          ],
+          "path": "src/jazz_improv/quintet_horns.py"
+        },
+        {
+          "exports": [
             "bjorklund",
             "generate_drum_track",
             "inter_onset_intervals",
@@ -1167,10 +1249,10 @@
             {
               "in": "bjorklund",
               "kind": "raise",
-              "line": 33
+              "line": 35
             }
           ],
-          "hash": "660829cc1d38e4dfed3ddce53b6701b14cc1471aed3c3bed40a34d8b6e6d9c07",
+          "hash": "d5717f1a443d3460a8aad1b6cffca9ff8b885e04dfb0aa5dcf02824daa6542c1",
           "importsFiles": [
             "src/jazz_improv/harmony_viterbi.py",
             "src/jazz_improv/prng.py"
@@ -1219,11 +1301,12 @@
           "path": "src/jazz_improv/smf1.py"
         },
         {
-          "hash": "84f52759dcb52a874ab6574a6394aa382f59ef9554d6c92d031efeefecd787b4",
+          "hash": "6a1375d3a0738de438f44376c11f179762eef223ced5a64955fd8a04c8fa5a61",
           "importsFiles": [
             "src/rhythm_dsp/brushed_drums.py",
             "src/rhythm_dsp/characters.py",
             "src/rhythm_dsp/hammond_b3.py",
+            "src/rhythm_dsp/horns.py",
             "src/rhythm_dsp/mixer.py",
             "src/rhythm_dsp/nylon_guitar.py",
             "src/rhythm_dsp/salamander_piano.py",
@@ -1236,7 +1319,7 @@
           "exports": [
             "render_brushed_drums"
           ],
-          "hash": "02f567f724312f9f3b51c116bcbca21f6379ece91d93ffcfc91799271afefde4",
+          "hash": "8dfa276bd7f8d59b090b0d9dcf6f43ab4a9e89345bb484865a45d482e69bdd03",
           "path": "src/rhythm_dsp/brushed_drums.py"
         },
         {
@@ -1265,6 +1348,27 @@
             "src/rhythm_dsp/salamander_piano.py"
           ],
           "path": "src/rhythm_dsp/hammond_b3.py"
+        },
+        {
+          "exports": [
+            "default_horns_cache_dir",
+            "render_jazz_trumpet",
+            "render_tenor_sax"
+          ],
+          "failurePaths": [
+            {
+              "in": "default_horns_cache_dir",
+              "kind": "except",
+              "line": 105
+            }
+          ],
+          "hash": "04272bf01d9ac21fc5f316a8bc47526cd0fd4245822cb100f15091546edff2d7",
+          "importsFiles": [
+            "src/rhythm_dsp/salamander_piano.py",
+            "src/rhythm_dsp/upright_bass.py",
+            "src/rhythm_dsp/vocal_prosody.py"
+          ],
+          "path": "src/rhythm_dsp/horns.py"
         },
         {
           "exports": [
@@ -1375,7 +1479,7 @@
         {
           "entry": "runCli",
           "entryRule": 1,
-          "hash": "b38a12d1b93a342378dd0befaf53dfb823a62f7e9735447f298ad3d6d0c1c5b4",
+          "hash": "9a654e853a69c1b28770839986eb65a2fb487cc6b20f8939fb182bbf82cd3ba9",
           "importsFiles": [
             "src/index.mjs"
           ],
@@ -1400,9 +1504,10 @@
             "test_rotated_euclidean_claves",
             "test_scale_aware_enclosure_avoids_major3rd_clash",
             "test_schellenberg_reversal_bounds",
-            "test_viterbi_modal_quartals_and_bebop_rootless"
+            "test_viterbi_modal_quartals_and_bebop_rootless",
+            "test_wake_up_two_horn_quintet_harmony_and_ci_fallback_dsp"
           ],
-          "hash": "4f8ef8e85253df90b3f290a7bef3b59091f239287f4afc54ec6734987b308e91",
+          "hash": "d827728dbf578e48719aaf63623fddafc63333336b09c54fd9a6ce2a58538688",
           "importOrder": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/vocal_prosody.py",
@@ -1552,7 +1657,7 @@
             "file": "src/index.mjs",
             "from": "tests/node-cli.test.mjs"
           },
-          "files": 23
+          "files": 25
         }
       ],
       "readers": [],
@@ -1987,7 +2092,7 @@
             "file": "src/index.mjs",
             "from": "tests/node-cli.test.mjs"
           },
-          "files": 23
+          "files": 25
         }
       ],
       "readers": [],
@@ -2196,8 +2301,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "fd7d45d964d28069d7b19b852075389aed45d396",
-    "tracked": 137
+    "commit": "4aa77523b06e3ab4a7d43173041b88c956915143",
+    "tracked": 148
   },
   "landings": [
     {
@@ -2759,6 +2864,61 @@
         }
       ],
       "target": "sessions/007-silent-night/master_unplugged_trio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/008-wake-up/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/008-wake-up/008-wake-up_piano.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/008-wake-up/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/008-wake-up/008-wake-up_quartet.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/008-wake-up/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/008-wake-up/master_instrumental.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/008-wake-up/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/008-wake-up/master_studio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/008-wake-up/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/008-wake-up/master_unplugged_trio.mp3",
       "writers": []
     },
     {
