@@ -22,6 +22,8 @@ from rhythm_dsp import (
     BassNote,
     DrumHit,
     GuitarNote,
+    HornNote,
+    HornSectionSampler,
     JazzVocalSynthesizer,
     PianoNote,
     SalamanderGrandSampler,
@@ -33,7 +35,9 @@ from rhythm_dsp import (
     mix_quartet,
     render_brushed_drums,
     render_hammond_b3,
+    render_jazz_trumpet,
     render_nylon_guitar,
+    render_tenor_sax,
     render_upright_bass,
     render_warm_pad,
     resolve_character_voice,
@@ -159,8 +163,31 @@ def render_themed_session(
         piano_solo_audio = sampler.render(solo_piano_notes, dur, warmth_tilt_hz=8400.0)
         piano_comp_audio = sampler.render(comp_piano_notes, dur, warmth_tilt_hz=6800.0)
         pad_audio = render_warm_pad(comp_piano_notes, dur)
-        pad_gain_db = 4.0 if style == "modal_ballad" else 1.6
+        has_horns_flag = bool(arr.trumpet_timed or arr.tenor_sax_timed)
+        pad_gain_db = -3.5 if has_horns_flag else (4.0 if style == "modal_ballad" else 1.6)
         pad_stem_label = "pad"
+
+    has_horns = bool(arr.trumpet_timed or arr.tenor_sax_timed)
+    trumpet_audio = np.zeros((n_total, 2), dtype=np.float64)
+    tenor_sax_audio = np.zeros((n_total, 2), dtype=np.float64)
+    if has_horns:
+        horn_sampler = HornSectionSampler()
+        if arr.trumpet_timed:
+            trp_notes = [
+                HornNote(e.start_sec, e.duration_sec, e.midi, e.velocity)
+                for e in arr.trumpet_timed
+            ]
+            trumpet_audio = render_jazz_trumpet(
+                trp_notes, dur, sr=sr, seed=arr.theme.seed, pan=-0.24, sampler=horn_sampler
+            )
+        if arr.tenor_sax_timed:
+            ten_notes = [
+                HornNote(e.start_sec, e.duration_sec, e.midi, e.velocity)
+                for e in arr.tenor_sax_timed
+            ]
+            tenor_sax_audio = render_tenor_sax(
+                ten_notes, dur, sr=sr, seed=arr.theme.seed + 17, pan=0.24, sampler=horn_sampler
+            )
 
     bass_acc_audio = render_upright_bass(bass_acc_notes, dur, seed=arr.theme.seed, pan=-0.12)
     bass_solo_audio = render_upright_bass(bass_solo_notes, dur, seed=arr.theme.seed + 101, pan=-0.04)
@@ -168,9 +195,13 @@ def render_themed_session(
     bass_full_audio = bass_acc_audio + bass_solo_audio * (10.0 ** (3.2 / 20.0))
 
     stir = (
-        0.013
-        if style == "gospel_ballad"
-        else (0.028 if style == "modal_ballad" else (0.012 if style == "bebop_swing" else 0.010))
+        0.006
+        if has_horns
+        else (
+            0.013
+            if style == "gospel_ballad"
+            else (0.028 if style == "modal_ballad" else (0.012 if style == "bebop_swing" else 0.010))
+        )
     )
     drums_audio = render_brushed_drums(
         drum_hits,
@@ -191,10 +222,10 @@ def render_themed_session(
     vocal_lead_mic_bus = np.zeros((n_total, 2), dtype=np.float64)
 
     if with_vocals and arr.vocal_windows:
-        # Build union of active lead solo intervals (Piano RH + Upright Bass Solo) so voice NEVER steps on a lead note!
+        # Build union of active lead solo intervals (Piano RH + Horns + Upright Bass Solo) so voice NEVER steps on a lead note!
         lead_intervals = [
             (e.start_sec, e.start_sec + e.duration_sec)
-            for e in (*arr.piano_solo_timed, *arr.bass_solo_timed)
+            for e in (*arr.piano_solo_timed, *arr.bass_solo_timed, *arr.trumpet_timed, *arr.tenor_sax_timed)
         ]
         vsynth = JazzVocalSynthesizer()
         for w in arr.vocal_windows:
@@ -247,6 +278,8 @@ def render_themed_session(
             vocal_sum += c_bus
         for s_name, s_aud, s_rev, s_pd in (
             ("piano", piano_combined_inst, 0.21, 9.1),
+            ("trumpet", trumpet_audio, 0.24, 11.4),
+            ("tenor_sax", tenor_sax_audio, 0.25, 11.4),
             (pad_stem_label, pad_audio, 0.36, 9.1),
             ("bass", bass_full_audio, 0.08, 12.6),
             ("drums", drums_audio, 0.17, 7.8),
@@ -256,12 +289,22 @@ def render_themed_session(
                 sm, _ = mix_quartet([StereoStem(s_name, s_aud, 0.0, s_rev, s_pd)], target_lufs=-19.0)
                 write_wav_stereo(stems_dir / f"{s_name}.wav", sm)
 
-    # 5. Master Primary Flagship Cut (B: Acoustic Trio + Velvet Pad / Hammond B3 Chorale + Character Vocals!)
+    # 5. Master Primary Flagship Cut (Acoustic Trio/Quintet + Velvet Pad / Hammond B3 Chorale + Character Vocals!)
+    drum_gain_db = -5.8 if has_horns else -6.8
+    bass_gain_db = -2.6 if has_horns else -3.0
+    horn_stems: list[StereoStem] = []
+    if has_horns:
+        if float(np.max(np.abs(trumpet_audio))) > 1e-7:
+            horn_stems.append(StereoStem("trumpet", trumpet_audio, gain_db=-1.2, reverb_send=0.24, predelay_ms=11.4))
+        if float(np.max(np.abs(tenor_sax_audio))) > 1e-7:
+            horn_stems.append(StereoStem("tenor_sax", tenor_sax_audio, gain_db=-1.0, reverb_send=0.25, predelay_ms=11.4))
+
     flagship_stems = [
-        StereoStem("piano", piano_combined_ducked, gain_db=0.0, reverb_send=0.21, predelay_ms=9.1),
+        StereoStem("piano", piano_combined_ducked, gain_db=-0.5 if has_horns else 0.0, reverb_send=0.21, predelay_ms=9.1),
+        *horn_stems,
         StereoStem(pad_stem_label, ducked_pad, gain_db=pad_gain_db, reverb_send=0.36, predelay_ms=9.5),
-        StereoStem("bass", bass_full_audio, gain_db=-3.0, reverb_send=0.08, predelay_ms=12.6),
-        StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.17, predelay_ms=7.8),
+        StereoStem("bass", bass_full_audio, gain_db=bass_gain_db, reverb_send=0.08, predelay_ms=12.6),
+        StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=0.17, predelay_ms=7.8),
     ]
     if with_vocals and vocal_receipts:
         for char_id, (char_bus, char_cfg) in vocal_buses_by_char.items():
@@ -291,13 +334,14 @@ def render_themed_session(
     master_wav = write_wav_stereo(out_dir / "master_studio.wav", master_mix)
     master_mp3_ok = _encode_mp3(master_wav, out_dir / "master_studio.mp3")
 
-    # Also write Instrumental Studio Master (Trio + Velvet Pad / Hammond B3 Chorale, no vocals) & Pure Unplugged Trio B-Side!
+    # Also write Instrumental Studio Master & Pure Unplugged Acoustic Trio/Quintet B-Side!
     inst_mix, inst_report = mix_quartet(
         [
-            StereoStem("piano", piano_combined_inst, gain_db=0.0, reverb_send=0.21, predelay_ms=9.1),
+            StereoStem("piano", piano_combined_inst, gain_db=-0.5 if has_horns else 0.0, reverb_send=0.21, predelay_ms=9.1),
+            *horn_stems,
             StereoStem(pad_stem_label, pad_audio, gain_db=pad_gain_db, reverb_send=0.36, predelay_ms=9.5),
-            StereoStem("bass", bass_full_audio, gain_db=-3.0, reverb_send=0.08, predelay_ms=12.6),
-            StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.17, predelay_ms=7.8),
+            StereoStem("bass", bass_full_audio, gain_db=bass_gain_db, reverb_send=0.08, predelay_ms=12.6),
+            StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=0.17, predelay_ms=7.8),
         ],
         target_lufs=-16.0,
         ceiling_dbfs=-1.2,
@@ -310,9 +354,10 @@ def render_themed_session(
 
     unplug_mix, unplug_report = mix_quartet(
         [
-            StereoStem("piano", piano_combined_inst, gain_db=0.0, reverb_send=0.21, predelay_ms=9.1),
-            StereoStem("bass", bass_full_audio, gain_db=-3.0, reverb_send=0.08, predelay_ms=12.6),
-            StereoStem("drums", drums_audio, gain_db=-6.8, reverb_send=0.17, predelay_ms=7.8),
+            StereoStem("piano", piano_combined_inst, gain_db=-0.5 if has_horns else 0.0, reverb_send=0.21, predelay_ms=9.1),
+            *horn_stems,
+            StereoStem("bass", bass_full_audio, gain_db=bass_gain_db, reverb_send=0.08, predelay_ms=12.6),
+            StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=0.17, predelay_ms=7.8),
         ],
         target_lufs=-16.0,
         ceiling_dbfs=-1.2,
@@ -329,6 +374,8 @@ def render_themed_session(
         "sections": [asdict(s) for s in arr.sections],
         "metrics": arr.metrics.to_dict(),
         "bass_feature_solo_notes": len(arr.bass_solo_timed),
+        "trumpet_notes": len(arr.trumpet_timed),
+        "tenor_sax_notes": len(arr.tenor_sax_timed),
         "vocal_cues": [r.to_dict() for r in vocal_receipts],
         "audio_master_studio": asdict(master_report),
         "audio_master_instrumental": asdict(inst_report),
@@ -418,7 +465,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--list-characters", action="store_true",
                         help="Print the saved bandstand & featured vocalist character roster as JSON and exit.")
     parser.add_argument("--session", choices=sorted(THEMED_SESSIONS.keys()), default=None,
-                        help="Render a full 3.5-4.5 min 7-section themed composition (001..007).")
+                        help="Render a full 3.5-4.5 min 7-section themed composition (001..008).")
     parser.add_argument("--preset", choices=sorted(PRESETS.keys()), default="modal_ballad")
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--choruses", type=int, default=None)

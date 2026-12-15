@@ -13,7 +13,9 @@ from .prng import Mulberry32
 
 # GM Percussion MIDI pitches (channel 9)
 GM_KICK = 36
+GM_SIDE_STICK = 37
 GM_BRUSH_TAP = 38
+GM_SNARE_STICK = 39
 GM_BRUSH_SWISH = 40
 GM_HIHAT_PEDAL = 44
 GM_RIDE_PING = 51

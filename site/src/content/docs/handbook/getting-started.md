@@ -21,7 +21,7 @@ cd dogfood-jazz-sessions
 # Run the Node CLI verification suite
 npm test
 
-# List the 7-session studio slate
+# List the 8-session studio slate
 node bin/dogfood-jazz.mjs sessions
 
 # Inspect the saved Bandstand & Featured Vocalist character roster
@@ -41,6 +41,7 @@ Example output from `node bin/dogfood-jazz.mjs sessions`:
 005  O Come, O Come, Emmanuel (E Dorian / G Lydian, 88 BPM, 4:46) — -18 LUFS, 0 clips
 006  God Rest Ye Merry, Gentlemen (F Minor / Ab Major, 136 BPM, 4:34) — -16.63 LUFS, 0 clips
 007  Silent Night (Eb Major / C Minor, 58 BPM, 4:32) — -19.96 LUFS, 0 clips
+008  Wake Up (G Minor / Bb Major, 124 BPM, 4:22) — -16 LUFS, 0 clips
 ```
 
 ## 2. Set Up the Local Python 3.12 DSP Studio
@@ -57,7 +58,7 @@ uv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx
 uv pip install --python .venv/bin/python numpy scipy pytest kokoro-onnx
 ```
 
-Run the 53-test music-theory, PRNG parity, SMF-1 MIDI, Public-Domain carol head, Hammond B3 Chorale, character-roster, and ribbon-EQ invariant suite (`~1.8 s`, no sample packs required):
+Run the 60-test music-theory, PRNG parity, SMF-1 MIDI, two-horn quintet harmony, Public-Domain carol head, Hammond B3 Chorale, character-roster, and ribbon-EQ invariant suite (`~2.1 s`, no sample packs required):
 
 ```bash
 .venv/Scripts/python.exe -m pytest -v
@@ -65,11 +66,12 @@ Run the 53-test music-theory, PRNG parity, SMF-1 MIDI, Public-Domain carol head,
 
 ## 3. Local Acoustic Assets (Never Redistributed in Git)
 
-Full audio rendering uses two open-licensed local asset directories (both excluded via `.gitignore`):
+Full audio rendering uses three open-licensed local asset directories (all excluded via `.gitignore`):
 
 | Asset | License | Expected Local Path | Fallback Behavior |
 | :--- | :--- | :--- | :--- |
 | **Salamander Grand Piano V3** (`44.1 kHz` 16-bit WAV, 16 velocity layers, Alexander Holm) | `CC-BY 3.0` | `.cache/salamander/SalamanderGrandPianoV3_44.1khz16bit/` (or `SALAMANDER_SFZ_DIR` env var; auto-resolved across git worktrees) | Required for acoustic grand renders (raise structured `RENDER_FAILED` hint if absent) |
+| **VSCO-2-CE Trumpet & VCSL Tenor Saxophone** (multi-velocity staccato, sustain & vibrato WAVs) | `CC0-1.0` | `.cache/horns/{trumpet,tenor_sax}/` (auto-resolved across git worktrees; YIN micro-tuned to `A4 = 440.0 Hz`) | Pure-DSP lip-reed brass & conical-bore reed synthesis (`horns.py`) for headless CI |
 | **Kokoro-82M v1.0 ONNX** (`kokoro-v1.0.onnx` + `voices-v1.0.bin`) | `Apache-2.0` | `KOKORO_MODEL_DIR` (defaults to local model cache) | Pass `--no-vocals` to render instrumental & unplugged trio masters without ONNX weights |
 
 > [!TIP]

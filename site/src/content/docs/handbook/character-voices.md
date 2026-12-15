@@ -23,6 +23,8 @@ Every spoken or sung cue in `dogfood-jazz-sessions` belongs to a **named musicia
 | **Ray** *(Upright Double Bassist)* | `ray-wood` | Spruce bass riser (`+18°`) | `65% am_onyx + 35% am_adam` (`en_US-ryan-high`) | `0.96x` · `0.42×` lag · `η = 0.38` (`±1.4 st`) | `56 cm` · `-25.5 LUFS` · `-13.0 dB` direct · `0.68` room · `0 dB` duck |
 | **Clara** *(Spanish Nylon-String Guitarist)* | `clara-nylon` | Cedar guitar chair (`-16°`) | `68% af_nicole + 32% af_heart` (`en_US-kristin-medium`) | `0.86x` · `1.48×` lag · `η = 0.45` (`±1.8 st`) | `50 cm` · `-24.5 LUFS` · `-12.2 dB` direct · `0.62` room · `0 dB` duck |
 | **Keith** *(Pianist Tonal Breath Double)* | `keith-breath` | Piano overhang (`-22°`) | `100% am_onyx` (`en_US-norman-medium`) | `0.90x` · `1.16×` lag · `η = 1.00` *(strict root/5th)* | `42 cm` · `-26.0 LUFS` · `-13.5 dB` direct · `0.55` room · `0 dB` duck |
+| **Marcus** *(Frontline Jazz Trumpeter)* | `marcus-brass` | Frontline brass stand (`-14°`) | `58% am_eric + 42% am_onyx` (`en_US-bryce-medium`) | `0.94x` · `0.55×` lag · `η = 0.42` (`±1.6 st`) | `48 cm` · `-24.8 LUFS` · `-12.0 dB` direct · `0.60` room · `0 dB` duck |
+| **Coleman** *(Frontline Tenor Saxophonist)* | `coleman-reed` | Frontline reed stand (`+14°`) | `62% am_michael + 38% bm_lewis` (`en_GB-northern_english_male-medium`) | `0.88x` · `1.24×` lag · `η = 0.46` (`±1.8 st`) | `49 cm` · `-24.8 LUFS` · `-12.2 dB` direct · `0.62` room · `0 dB` duck |
 
 ### 2. Billed Front-of-Stage Vocalists (`in_the_mic_lead_vocalist`)
 
