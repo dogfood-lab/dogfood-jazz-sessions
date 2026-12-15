@@ -23,14 +23,14 @@ Across `Gm7 → C13` in Session `002`, the solver finds the classic 1-semitone T
 
 ### Layer 2: Strong-Beat Target Lookahead, Enclosures, Gospel Slip-Notes & Schellenberg I-R (`melody_ir.py`, `arrangement.py`)
 
-Rather than rolling pitches forward blindly, the soloist anchors strong metrical beats (`Beats 1 & 3`) to guide tones (`3rd`, `7th`, `6th`) or rich upper tensions (`9th`, `11th`/`#11`, `13th`) first, achieving **`100.0%` strong-beat consonance and `0` sustained avoid notes** across all `969` core solo notes in Sessions `001`–`004`.
+Rather than rolling pitches forward blindly, the soloist anchors strong metrical beats (`Beats 1 & 3`) to guide tones (`3rd`, `7th`, `6th`) or rich upper tensions (`9th`, `11th`/`#11`, `13th`) first, achieving **`97.9%–100.0%` strong-beat consonance and `0` sustained avoid notes** across all `1,829` core solo notes in Sessions `001`–`007`.
 
 - **Scale-Aware Parker Enclosures & Toussaint Slip-Notes:** Before landing on target $T$, the soloist optionally inserts 3-note (`<U_scale, L_chrom> → T`) or 4-note (`<U_scale, L_diat, L_chrom> → T`) bebop enclosures, using the chord-scale upper neighbor $U_{\text{scale}}$ (`Bb4` above `A4` on `Fmaj7`) rather than a blind whole-step (`B4`). On `"gospel_ballad"` takes, `_apply_toussaint_gospel_ornaments` adds feathered `52 ms` chromatic blue-note grace slips (`Ab → A`, `B → C`) and `18 ms` pinky-rolled upper-sixth gospel bell double-stops strictly guarded against same-pitch SMF-1 collisions.
 - **Schellenberg Two-Factor Implication-Realization:** Interior notes are scored via Softmax temperature $\tau$ combining pitch proximity, post-leap direction reversal ($\ge 6$ semitones), and Frieler-Zaddach `30%` upper/lower tessitura boundary restoration (`mean interval 2.25–2.48 st`).
 
 ### Layer 3: Head-Seeded Chord-Relative $O(N)$ Factor Oracle (`factor_oracle.py`)
 
-To make solos tell a coherent story rather than noodling endlessly, each song's 16-bar `A/A'` thematic Head feeds an IRCAM OMax / Somax2 linear-time **Factor Oracle** over chord-scale-relative `(degree_offset, duration_class)` tuples. During Solo Choruses 1 and 2, suffix-link jumps (`lrs >= 2` with non-immediate suffix anti-loop guards) recall and transpose recognizable melodic shapes from the Head onto new harmony (`49–94` motif-recall notes per track).
+To make solos tell a coherent story rather than noodling endlessly, each song's thematic Head (either an original 16-bar `A/A'` theme or a note-accurate pre-1900 Public-Domain carol score in `carols.py`) feeds an IRCAM OMax / Somax2 linear-time **Factor Oracle** over chord-scale-relative `(degree_offset, duration_class)` tuples (`seed_oracle`). During Solo Choruses 1 and 2, suffix-link jumps (`lrs >= 2` with non-immediate suffix anti-loop guards) recall and transpose recognizable melodic shapes from the Head onto new harmony (`49–108` motif-recall notes per track).
 
 ### Layer 4: Rotated Björklund Euclidean Claves & WJD Breathing (`rhythm_euclid.py`)
 

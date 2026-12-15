@@ -1,18 +1,18 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2026-12-14 from commit e5c76b2 by Atlas 1.29.0.
+Mapped at 2026-12-15 from commit fd7d45d by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly Python (23 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
+9 parts, mostly Python (24 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-14 (075a76e)
+## What changed since 2026-12-14 (e5c76b2)
 
-- sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_piano.mid is now read by sessions/004-old-soul-new-orleans/manifest.json.
-- sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_quartet.mid is now read by sessions/004-old-soul-new-orleans/manifest.json.
-- sessions/004-old-soul-new-orleans/master_instrumental.mp3 is now read by sessions/004-old-soul-new-orleans/manifest.json.
-- And 2 more new writers and readers of places.
-- 10 files added and 25 changed content, across 7 parts.
+- sessions/005-o-come-o-come-emmanuel/005-o-come-o-come-emmanuel_piano.mid is now read by sessions/005-o-come-o-come-emmanuel/manifest.json.
+- sessions/005-o-come-o-come-emmanuel/005-o-come-o-come-emmanuel_quartet.mid is now read by sessions/005-o-come-o-come-emmanuel/manifest.json.
+- sessions/005-o-come-o-come-emmanuel/master_instrumental.mp3 is now read by sessions/005-o-come-o-come-emmanuel/manifest.json.
+- And 12 more new writers and readers of places.
+- 28 files added and 20 changed content, across 7 parts.
 
 ## What comes in
 
@@ -25,7 +25,7 @@ Mapped at 2026-12-14 from commit e5c76b2 by Atlas 1.29.0.
 ## What happens through CI
 
 1. The workflow runs tests/node-cli.test.mjs and tests/ in tests.
-2. That reaches src (22 files).
+2. That reaches src (23 files).
 
 ## Who reads the results
 

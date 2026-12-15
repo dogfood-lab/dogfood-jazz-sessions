@@ -132,7 +132,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 4,
       "rebaseline": null
     },
     {
@@ -148,7 +148,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     }
   ],
@@ -186,8 +186,8 @@
         "path": "AGENTS.md"
       },
       {
-        "commits": 1,
-        "lines": 27,
+        "commits": 3,
+        "lines": 60,
         "path": "CHANGELOG.md"
       },
       {
@@ -196,8 +196,8 @@
         "path": "LICENSE"
       },
       {
-        "commits": 5,
-        "lines": 252,
+        "commits": 7,
+        "lines": 263,
         "path": "README.md"
       },
       {
@@ -221,8 +221,8 @@
         "path": "assets/logo.jpg"
       },
       {
-        "commits": 3,
-        "lines": 100,
+        "commits": 4,
+        "lines": 116,
         "path": "atlas/README.md"
       },
       {
@@ -231,23 +231,23 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 3,
-        "lines": 312,
+        "commits": 4,
+        "lines": 367,
         "path": "atlas/page.json"
       },
       {
-        "commits": 3,
-        "lines": 827,
+        "commits": 4,
+        "lines": 863,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 3,
-        "lines": 2497,
+        "commits": 4,
+        "lines": 2691,
         "path": "atlas/structure.json"
       },
       {
-        "commits": 1,
-        "lines": 217,
+        "commits": 2,
+        "lines": 219,
         "path": "bin/dogfood-jazz.mjs"
       },
       {
@@ -256,8 +256,8 @@
         "path": "package-lock.json"
       },
       {
-        "commits": 1,
-        "lines": 68,
+        "commits": 3,
+        "lines": 74,
         "path": "package.json"
       },
       {
@@ -266,8 +266,8 @@
         "path": "pyproject.toml"
       },
       {
-        "commits": 1,
-        "lines": 230,
+        "commits": 2,
+        "lines": 268,
         "path": "roster/characters.json"
       },
       {
@@ -462,6 +462,51 @@
       },
       {
         "commits": 1,
+        "lines": 0,
+        "path": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_piano.mid"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/004-old-soul-new-orleans/004-old-soul-new-orleans_quartet.mid"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "sessions/004-old-soul-new-orleans/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 297,
+        "path": "sessions/004-old-soul-new-orleans/manifest.json"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/004-old-soul-new-orleans/master_instrumental.mp3"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/004-old-soul-new-orleans/master_studio.mp3"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/004-old-soul-new-orleans/master_unplugged_trio.mp3"
+      },
+      {
+        "commits": 1,
+        "lines": 3165,
+        "path": "sessions/004-old-soul-new-orleans/piano_roll.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "sessions/004-old-soul-new-orleans/spectrogram.png"
+      },
+      {
+        "commits": 1,
         "lines": 36,
         "path": "site/astro.config.mjs"
       },
@@ -491,33 +536,33 @@
         "path": "site/src/content.config.ts"
       },
       {
-        "commits": 1,
-        "lines": 60,
+        "commits": 2,
+        "lines": 80,
         "path": "site/src/content/docs/handbook/album-sessions.md"
       },
       {
-        "commits": 1,
-        "lines": 54,
+        "commits": 2,
+        "lines": 63,
         "path": "site/src/content/docs/handbook/architecture.md"
       },
       {
-        "commits": 1,
-        "lines": 101,
+        "commits": 2,
+        "lines": 104,
         "path": "site/src/content/docs/handbook/character-voices.md"
       },
       {
-        "commits": 1,
-        "lines": 95,
+        "commits": 2,
+        "lines": 102,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 1,
-        "lines": 36,
+        "commits": 2,
+        "lines": 44,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 1,
-        "lines": 99,
+        "commits": 2,
+        "lines": 113,
         "path": "site/src/content/docs/handbook/reference.md"
       },
       {
@@ -531,8 +576,8 @@
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 1,
-        "lines": 189,
+        "commits": 2,
+        "lines": 220,
         "path": "site/src/site-config.ts"
       },
       {
@@ -551,8 +596,8 @@
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 5,
-        "lines": 790,
+        "commits": 6,
+        "lines": 870,
         "path": "src/dogfood_jazz_cli.py"
       },
       {
@@ -561,8 +606,8 @@
         "path": "src/index.d.ts"
       },
       {
-        "commits": 1,
-        "lines": 207,
+        "commits": 2,
+        "lines": 226,
         "path": "src/index.mjs"
       },
       {
@@ -571,8 +616,8 @@
         "path": "src/jazz_improv/__init__.py"
       },
       {
-        "commits": 2,
-        "lines": 744,
+        "commits": 3,
+        "lines": 1064,
         "path": "src/jazz_improv/arrangement.py"
       },
       {
@@ -586,13 +631,13 @@
         "path": "src/jazz_improv/factor_oracle.py"
       },
       {
-        "commits": 1,
-        "lines": 614,
+        "commits": 2,
+        "lines": 761,
         "path": "src/jazz_improv/harmony_viterbi.py"
       },
       {
-        "commits": 1,
-        "lines": 448,
+        "commits": 2,
+        "lines": 467,
         "path": "src/jazz_improv/melody_ir.py"
       },
       {
@@ -606,8 +651,8 @@
         "path": "src/jazz_improv/microtiming.py"
       },
       {
-        "commits": 1,
-        "lines": 81,
+        "commits": 2,
+        "lines": 99,
         "path": "src/jazz_improv/presets.py"
       },
       {
@@ -616,8 +661,8 @@
         "path": "src/jazz_improv/prng.py"
       },
       {
-        "commits": 1,
-        "lines": 366,
+        "commits": 2,
+        "lines": 424,
         "path": "src/jazz_improv/rhythm_euclid.py"
       },
       {
@@ -626,8 +671,8 @@
         "path": "src/jazz_improv/smf1.py"
       },
       {
-        "commits": 4,
-        "lines": 63,
+        "commits": 5,
+        "lines": 66,
         "path": "src/rhythm_dsp/__init__.py"
       },
       {
@@ -636,9 +681,14 @@
         "path": "src/rhythm_dsp/brushed_drums.py"
       },
       {
-        "commits": 1,
-        "lines": 148,
+        "commits": 2,
+        "lines": 155,
         "path": "src/rhythm_dsp/characters.py"
+      },
+      {
+        "commits": 1,
+        "lines": 202,
+        "path": "src/rhythm_dsp/hammond_b3.py"
       },
       {
         "commits": 2,
@@ -651,8 +701,8 @@
         "path": "src/rhythm_dsp/nylon_guitar.py"
       },
       {
-        "commits": 2,
-        "lines": 328,
+        "commits": 3,
+        "lines": 351,
         "path": "src/rhythm_dsp/salamander_piano.py"
       },
       {
@@ -661,18 +711,18 @@
         "path": "src/rhythm_dsp/upright_bass.py"
       },
       {
-        "commits": 3,
-        "lines": 849,
+        "commits": 4,
+        "lines": 894,
         "path": "src/rhythm_dsp/vocal_prosody.py"
       },
       {
-        "commits": 1,
-        "lines": 89,
+        "commits": 2,
+        "lines": 106,
         "path": "tests/node-cli.test.mjs"
       },
       {
-        "commits": 3,
-        "lines": 215,
+        "commits": 4,
+        "lines": 255,
         "path": "tests/test_improv_invariants.py"
       }
     ]
@@ -681,9 +731,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-14T19:58:42.110Z",
+  "generatedAt": "2026-12-15T01:11:04.120Z",
   "generatedFrom": {
-    "commit": "e5c76b2f9e75952666f9eb63f63f1f1d69d1e8a1"
+    "commit": "fd7d45d964d28069d7b19b852075389aed45d396"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -695,7 +745,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 28.5,
+    "appliedChangesetLimit": 35.5,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -704,16 +754,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-14T14:21:41-05:00",
-    "inScopeFiles": 114,
+    "headDate": "2026-12-14T15:17:13-05:00",
+    "inScopeFiles": 142,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 6,
+    "qualifyingCommits": 8,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-17T19:21:41.000Z",
+    "since": "2026-06-17T20:17:13.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

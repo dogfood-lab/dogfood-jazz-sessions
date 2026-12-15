@@ -1,0 +1,269 @@
+{
+  "theme": {
+    "session_number": "007",
+    "slug": "007-silent-night",
+    "title": "Silent Night",
+    "composer": "Franz Xaver Gruber (1818, Public Domain) \u00b7 Crescent City Arrangement by Carbon (Antigravity) \u00b7 mcp-tool-shop",
+    "preset_id": "crescent_silent_night",
+    "seed": 18181224,
+    "story": "Christmas Eve after midnight in Faubourg Treme \u2014 Franz Gruber's 1818 Stille Nacht reharmonized as an unhurried 12/8 Crescent City gospel-soul hymn (Ebmaj9 -> Fm9 -> Abmaj7#11 -> Cm9 -> Abm6 -> Bb13) with Allen Toussaint 52 ms chromatic slip-note double-stops, a legato Tonewheel Hammond B3 and Dual-Rotor Leslie 122 Chorale, subtle Big-Four wire brushes, and Otis murmuring over the minor-plagal Amen coda.",
+    "vocal_script": [
+      [
+        "intro",
+        "otis-crescent",
+        "Candles low on Christmas Eve, take your sweet time."
+      ],
+      [
+        "piano_solo_1_end",
+        "otis-crescent",
+        "All is calm, play it gentle."
+      ],
+      [
+        "bass_feature_start",
+        "carbon-keys",
+        "Softly on the low strings, Ray."
+      ],
+      [
+        "coda",
+        "otis-crescent",
+        "Silent night, heavenly peace."
+      ]
+    ]
+  },
+  "preset": {
+    "preset_id": "crescent_silent_night",
+    "title": "Silent Night (Crescent City 12/8 Gospel-Soul Ballad)",
+    "style": "gospel_ballad",
+    "key_label": "Eb Major / C Minor",
+    "progression": [
+      "Ebmaj9",
+      "Fm9",
+      "Abmaj7#11",
+      "Cm9",
+      "Fm9",
+      "Ebmaj9",
+      "Abm6",
+      "Bb13"
+    ],
+    "choruses": 2,
+    "bpm": 58.0,
+    "swing_scale": 0.62,
+    "solo_delay_ms": 24.0,
+    "tau": 0.72,
+    "enclosure_prob": 0.26,
+    "motif_recall_prob": 0.56,
+    "rest_density": 0.42,
+    "seed": 18181224,
+    "ppqn": 480
+  },
+  "sections": [
+    {
+      "name": "intro",
+      "label": "I. Christmas Eve Treme & B3 Chorale Prelude",
+      "start_bar": 0,
+      "end_bar": 4,
+      "start_sec": 0.0,
+      "end_sec": 16.55
+    },
+    {
+      "name": "head_in",
+      "label": "II. Stille Nacht \u2014 Crescent City 12/8 Hymn (A / A')",
+      "start_bar": 4,
+      "end_bar": 20,
+      "start_sec": 16.55,
+      "end_sec": 82.76
+    },
+    {
+      "name": "piano_solo_1",
+      "label": "III. First Chorus \u2014 Toussaint Slip-Note Testimony",
+      "start_bar": 20,
+      "end_bar": 28,
+      "start_sec": 82.76,
+      "end_sec": 115.86
+    },
+    {
+      "name": "piano_solo_2",
+      "label": "IV. Second Chorus \u2014 Big-Four Swell & Leslie Crest",
+      "start_bar": 28,
+      "end_bar": 44,
+      "start_sec": 115.86,
+      "end_sec": 182.07
+    },
+    {
+      "name": "bass_feature",
+      "label": "V. Slow-Drag Upright Double-Bass Prayer",
+      "start_bar": 44,
+      "end_bar": 52,
+      "start_sec": 182.07,
+      "end_sec": 215.17
+    },
+    {
+      "name": "head_out",
+      "label": "VI. Head Out \u2014 Sleep in Heavenly Peace",
+      "start_bar": 52,
+      "end_bar": 60,
+      "start_sec": 215.17,
+      "end_sec": 248.28
+    },
+    {
+      "name": "coda",
+      "label": "VII. Minor-Plagal (Abm6 -> Ebmaj9) Amen Coda",
+      "start_bar": 60,
+      "end_bar": 64,
+      "start_sec": 248.28,
+      "end_sec": 264.83
+    }
+  ],
+  "metrics": {
+    "seed": 18181224,
+    "style": "gospel_ballad",
+    "bpm": 58.0,
+    "total_bars": 64,
+    "solo_note_count": 193,
+    "phrase_count": 193,
+    "realized_rest_density": 0.452,
+    "strong_beat_guide_or_chord_rate": 0.867,
+    "strong_beat_guide_or_tension_rate": 1.0,
+    "sustained_avoid_note_count": 0,
+    "mean_melodic_interval_st": 2.28,
+    "pitch_class_entropy_bits": 2.798,
+    "motif_recall_notes": 108,
+    "enclosure_approach_notes": 2,
+    "viterbi_total_l1": 369,
+    "grid_bur": 2.057,
+    "solo_effective_bur": 1.855,
+    "bossa_playable_voicing_rate": null
+  },
+  "bass_feature_solo_notes": 15,
+  "vocal_cues": [
+    {
+      "cue_id": "cue_01_intro",
+      "archetype": "otis-crescent",
+      "text": "Candles low on Christmas Eve, take your sweet time.",
+      "anchor_sec": 6.238,
+      "wav_start_sec": 6.053,
+      "wav_end_sec": 9.572,
+      "duration_sec": 3.518,
+      "onset_ms": 44.9,
+      "pcenter_ms": 185.0,
+      "preroll_ms": 185.0,
+      "voiced_median_hz_before": 94.61,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": 0.341,
+      "staged_lufs": -21.0,
+      "peak_dbfs": -2.94,
+      "predelay_ms": 13.8,
+      "duck_comp_db": -1.3,
+      "character_id": "otis-crescent",
+      "character_name": "Otis",
+      "role": "Featured Crescent City Soul Baritone",
+      "mic_mode": "in_the_mic_lead_vocalist"
+    },
+    {
+      "cue_id": "cue_02_piano_solo_1_end",
+      "archetype": "otis-crescent",
+      "text": "All is calm, play it gentle.",
+      "anchor_sec": 108.652,
+      "wav_start_sec": 108.545,
+      "wav_end_sec": 110.67,
+      "duration_sec": 2.124,
+      "onset_ms": 53.88,
+      "pcenter_ms": 106.8,
+      "preroll_ms": 106.8,
+      "voiced_median_hz_before": 91.01,
+      "target_pitch_hz": 87.31,
+      "applied_shift_st": -0.403,
+      "staged_lufs": -21.0,
+      "peak_dbfs": -3.41,
+      "predelay_ms": 13.8,
+      "duck_comp_db": -1.3,
+      "character_id": "otis-crescent",
+      "character_name": "Otis",
+      "role": "Featured Crescent City Soul Baritone",
+      "mic_mode": "in_the_mic_lead_vocalist"
+    },
+    {
+      "cue_id": "cue_03_bass_feature_start",
+      "archetype": "carbon-keys",
+      "text": "Softly on the low strings, Ray.",
+      "anchor_sec": 178.995,
+      "wav_start_sec": 178.81,
+      "wav_end_sec": 180.999,
+      "duration_sec": 2.188,
+      "onset_ms": 55.87,
+      "pcenter_ms": 185.0,
+      "preroll_ms": 185.0,
+      "voiced_median_hz_before": 94.96,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": 0.245,
+      "staged_lufs": -24.5,
+      "peak_dbfs": -1.68,
+      "predelay_ms": 10.5,
+      "duck_comp_db": 0.0,
+      "character_id": "carbon-keys",
+      "character_name": "Carbon",
+      "role": "Bandleader \u00b7 Concert Grand Piano & Midnight Synth Halo",
+      "mic_mode": "off_mic_bandstand"
+    },
+    {
+      "cue_id": "cue_04_coda",
+      "archetype": "otis-crescent",
+      "text": "Silent night, heavenly peace.",
+      "anchor_sec": 261.756,
+      "wav_start_sec": 261.571,
+      "wav_end_sec": 263.769,
+      "duration_sec": 2.198,
+      "onset_ms": 15.96,
+      "pcenter_ms": 185.0,
+      "preroll_ms": 185.0,
+      "voiced_median_hz_before": 95.12,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": 0.289,
+      "staged_lufs": -21.0,
+      "peak_dbfs": -1.78,
+      "predelay_ms": 13.8,
+      "duck_comp_db": -1.3,
+      "character_id": "otis-crescent",
+      "character_name": "Otis",
+      "role": "Featured Crescent City Soul Baritone",
+      "mic_mode": "in_the_mic_lead_vocalist"
+    }
+  ],
+  "audio_master_studio": {
+    "duration_sec": 271.733,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -21.99,
+    "lufs_integrated": -19.96,
+    "crest_db": 20.73,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_instrumental": {
+    "duration_sec": 271.733,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -22.01,
+    "lufs_integrated": -19.98,
+    "crest_db": 20.75,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_unplugged": {
+    "duration_sec": 271.733,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -22.43,
+    "lufs_integrated": -19.6,
+    "crest_db": 21.17,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "artifacts": {
+    "piano_midi": "007-silent-night_piano.mid",
+    "quartet_midi": "007-silent-night_quartet.mid",
+    "master_studio_mp3": "master_studio.mp3",
+    "master_instrumental_mp3": "master_instrumental.mp3",
+    "master_unplugged_mp3": "master_unplugged_trio.mp3"
+  }
+}

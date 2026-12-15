@@ -16,29 +16,32 @@
 
 ---
 
-## Inaugural Album Slate
+## Full-Length Studio Slate (`001`–`007`)
 
-Each piece is named and scored around a narrative theme prior to composition, structured as a **4+ minute 7-movement flow-state jazz performance** (Intro → Head In → Solo Chorus 1 → Solo Chorus 2 → Upright Bass Feature Solo → Head Out → Rubato Coda):
+Each piece is named and scored around a narrative theme prior to composition, structured as a **4+ minute 7-movement flow-state jazz performance** (Intro → Head In → Solo Chorus 1 → Solo Chorus 2 → Upright Bass Feature Solo → Head Out → Rubato / Plagal Amen Coda):
 
-| Session | Title | Composer | Form / Mode | Tempo | Duration | Master Telemetry |
+| Session | Title | Composer / Arrangement | Form / Mode | Tempo | Duration | Master Telemetry |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [`001`](sessions/001-sodium-rain-on-fifth/) | ***Sodium Rain on Fifth*** | Carbon (Antigravity) · `mcp-tool-shop` | D Dorian (`Dm9 -> Em7 -> Fmaj7#11 -> G13`) | `82 BPM` | `4m 37s` | `-17.10 LUFS` · `18.08 dB` crest · `0` clips |
 | [`002`](sessions/002-fifty-second-street-checkout/) | ***Fifty-Second Street Checkout*** | Carbon (Antigravity) · `mcp-tool-shop` | F Major (`Gm7 -> C13 -> Fmaj7 -> D7alt`) | `132 BPM` | `4m 06s` | `-16.00 LUFS` · `17.06 dB` crest · `0` clips |
 | [`003`](sessions/003-salt-air-and-nylon/) | ***Salt Air &amp; Nylon*** | Carbon (Antigravity) · `mcp-tool-shop` | A Minor (`Am9 -> Dm9 -> G13 -> Cmaj7 -> Fmaj7 -> Bm7b5 -> E7alt -> Am9`) | `108 BPM` | `4m 07s` | `-17.38 LUFS` · `18.34 dB` crest · `0` clips |
 | [`004`](sessions/004-old-soul-new-orleans/) | ***Old Soul, New Orleans*** | Carbon (Antigravity) · `mcp-tool-shop` | F Major / D Minor Gospel-Soul (`Fmaj9 -> A7alt -> Dm9 -> F13 -> Bb13 -> Bbm6 -> Fmaj9 -> C13`) | `72 BPM` | `4m 46s` | `-17.55 LUFS` · `18.35 dB` crest · `0` clips |
+| [`005`](sessions/005-o-come-o-come-emmanuel/) | ***O Come, O Come, Emmanuel*** | 15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop` | E Dorian / G Lydian Modal Carol (`Em9 -> Am9 -> Gmaj7#11 -> Bm7 -> Cmaj7#11`) | `88 BPM` | `4m 46s` | `-18.00 LUFS` · `18.79 dB` crest · `0` clips |
+| [`006`](sessions/006-god-rest-ye-merry-gentlemen/) | ***God Rest Ye Merry, Gentlemen*** | 16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop` | F Minor / Ab Major Guaraldi Hard-Bop (`Fm9 -> Bbm9 -> Dbmaj7#11 -> C7b9`) | `136 BPM` | `4m 34s` | `-16.63 LUFS` · `17.59 dB` crest · `0` clips |
+| [`007`](sessions/007-silent-night/) | ***Silent Night*** | F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop` | Eb Major / C Minor `12/8` Crescent City Hymn (`Ebmaj9 -> Fm9 -> Abmaj7#11 -> Cm9 -> Abm6 -> Bb13`) | `58 BPM` | `4m 32s` | `-19.96 LUFS` · `20.73 dB` crest · `0` clips |
 
 *(Early 75-second prototype A/B study archived in [`sessions/001-late-night-modal-ballad/`](sessions/001-late-night-modal-ballad/).)*
 
 ## Saved Bandstand & Guest Vocalist Character Roster (`roster/characters.json`)
 
-Instrumentalists murmur **off-mic from their chairs across the room** by default (`50–56 cm`, `165 Hz` proximity roll-off, `4.35 kHz` air absorption, `0 dB` piano ducking); deliberate **in-the-mic Figure-8 ribbon vocals** (`16.5–20 cm`, `-1.8` to `-2.0 dB` midrange comping ducking) are reserved for sessions that explicitly bill a Featured Vocalist—with full jazz freedom to bend any rule when a song asks for it:
+Instrumentalists murmur **off-mic from their chairs across the room** by default (`50–56 cm`, `165 Hz` proximity roll-off, `4.35 kHz` air absorption, `0 dB` piano ducking); deliberate **in-the-mic Figure-8 ribbon vocals** (`19.5–22 cm`, `-1.2` to `-2.0 dB` midrange comping ducking) are reserved for sessions that explicitly bill a Featured Vocalist—with full jazz freedom to bend any rule when a song asks for it:
 
 | Character ID | Name &amp; Role | Mic Mode | Stage Placement | Kokoro-82M Blend |
 | :--- | :--- | :--- | :--- | :--- |
 | `carbon-keys` | **Carbon** · Bandleader (Piano &amp; Synth Halo) | `off_mic_bandstand` | `52 cm @ -18°` · `-12.2 dB` direct · `0.62` room | `72% am_onyx + 28% am_michael` |
 | `ray-wood` | **Ray** · Upright Double Bassist | `off_mic_bandstand` | `56 cm @ +18°` · `-13.0 dB` direct · `0.68` room | `65% am_onyx + 35% am_adam` |
 | `clara-nylon` | **Clara** · Spanish Classical Nylon Guitarist | `off_mic_bandstand` | `50 cm @ -16°` · `-12.2 dB` direct · `0.62` room | `68% af_nicole + 32% af_heart` |
-| `celeste-ribbon` | **Celeste** · Featured Jazz Alto Vocalist | `in_the_mic_lead_vocalist` | `16.5 cm @ 0°` · `-1.8 dB` direct · `-1.8 dB` duck | `58% af_heart + 42% af_nicole` |
+| `celeste-ribbon` | **Celeste** · Featured Jazz Alto Vocalist | `in_the_mic_lead_vocalist` | `19.5 cm @ 0°` · `-5.5 dB` direct · `0.43` room · `-1.2 dB` duck | `58% af_heart + 42% af_nicole` |
 | `julian-poet` | **Julian** · Featured Spoken-Word / Beat Poet | `in_the_mic_lead_vocalist` | `20.0 cm @ -3°` · `-2.0 dB` direct · `-2.0 dB` duck | `60% am_michael + 40% bm_george` |
 | `otis-crescent` | **Otis** · Featured Crescent City Soul Baritone | `in_the_mic_lead_vocalist` | `22.0 cm @ -4°` · `-5.6 dB` direct · `0.44` room · `-1.3 dB` duck | `78% am_onyx + 22% bm_fable` |
 | `keith-breath` | **Keith** · Pianist Root/Fifth Tonal Breath | `off_mic_bandstand` | `42 cm @ -22°` · `-13.5 dB` direct · strict `1/5` | `100% am_onyx` |

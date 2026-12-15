@@ -1,0 +1,281 @@
+{
+  "theme": {
+    "session_number": "006",
+    "slug": "006-god-rest-ye-merry-gentlemen",
+    "title": "God Rest Ye Merry, Gentlemen",
+    "composer": "Traditional (16th-c. English Carol, Public Domain) \u00b7 Jazz Arrangement by Carbon (Antigravity) \u00b7 mcp-tool-shop",
+    "preset_id": "guaraldi_bop_merry",
+    "seed": 19651209,
+    "story": "Joyful December club swing inspired by Vince Guaraldi and Fifty-Second Street hard-bop \u2014 16th-century F Minor carol propelled by 1-semitone Type A/B rootless glides, brisk 4/4 walking upright double bass, dark ride spang-a-lang, and scale-aware Parker enclosures built directly out of 'O tidings of comfort and joy.'",
+    "vocal_script": [
+      [
+        "intro",
+        "carbon-keys",
+        "One, two, merry and bright, swing it."
+      ],
+      [
+        "piano_solo_1_end",
+        "ray-wood",
+        "Yeah, comfort and joy."
+      ],
+      [
+        "bass_feature_start",
+        "carbon-keys",
+        "Walk that bass, Ray."
+      ],
+      [
+        "head_out_start",
+        "ray-wood",
+        "Take it home now."
+      ]
+    ]
+  },
+  "preset": {
+    "preset_id": "guaraldi_bop_merry",
+    "title": "God Rest Ye Merry, Gentlemen (Guaraldi / Hard-Bop Swing)",
+    "style": "bebop_swing",
+    "key_label": "F Minor / Ab Major",
+    "progression": [
+      "Fm9",
+      "Bbm9",
+      "Dbmaj7#11",
+      "C7b9",
+      "Fm9",
+      "Bbm9",
+      "Dbmaj7#11",
+      "C7b9",
+      "Bbm9",
+      "Eb13",
+      "Abmaj9",
+      "Dbmaj7#11",
+      "Gm7b5",
+      "C7b9",
+      "Fm9",
+      "Bbm9",
+      "Dbmaj7#11",
+      "C7b9",
+      "Fm9",
+      "C7alt"
+    ],
+    "choruses": 1,
+    "bpm": 136.0,
+    "swing_scale": 0.75,
+    "solo_delay_ms": 17.0,
+    "tau": 0.88,
+    "enclosure_prob": 0.55,
+    "motif_recall_prob": 0.48,
+    "rest_density": 0.33,
+    "seed": 19651209,
+    "ppqn": 480
+  },
+  "sections": [
+    {
+      "name": "intro",
+      "label": "I. December Club Walk-In",
+      "start_bar": 0,
+      "end_bar": 8,
+      "start_sec": 0.0,
+      "end_sec": 14.12
+    },
+    {
+      "name": "head_in",
+      "label": "II. God Rest Ye Merry \u2014 Guaraldi / Hard-Bop Head",
+      "start_bar": 8,
+      "end_bar": 28,
+      "start_sec": 14.12,
+      "end_sec": 49.41
+    },
+    {
+      "name": "piano_solo_1",
+      "label": "III. First Solo Chorus \u2014 Comfort & Joy Variations",
+      "start_bar": 28,
+      "end_bar": 68,
+      "start_sec": 49.41,
+      "end_sec": 120.0
+    },
+    {
+      "name": "piano_solo_2",
+      "label": "IV. Second Solo Chorus \u2014 Fifty-Second Street Swing Crest",
+      "start_bar": 68,
+      "end_bar": 108,
+      "start_sec": 120.0,
+      "end_sec": 190.59
+    },
+    {
+      "name": "bass_feature",
+      "label": "V. Walking & Singing Upright Double-Bass Solo",
+      "start_bar": 108,
+      "end_bar": 128,
+      "start_sec": 190.59,
+      "end_sec": 225.88
+    },
+    {
+      "name": "head_out",
+      "label": "VI. Head Out \u2014 Tidings of Comfort and Joy",
+      "start_bar": 128,
+      "end_bar": 148,
+      "start_sec": 225.88,
+      "end_sec": 261.18
+    },
+    {
+      "name": "coda",
+      "label": "VII. Rubato Bell-Tone Coda",
+      "start_bar": 148,
+      "end_bar": 152,
+      "start_sec": 261.18,
+      "end_sec": 268.24
+    }
+  ],
+  "metrics": {
+    "seed": 19651209,
+    "style": "bebop_swing",
+    "bpm": 136.0,
+    "total_bars": 152,
+    "solo_note_count": 445,
+    "phrase_count": 445,
+    "realized_rest_density": 0.392,
+    "strong_beat_guide_or_chord_rate": 0.75,
+    "strong_beat_guide_or_tension_rate": 0.979,
+    "sustained_avoid_note_count": 0,
+    "mean_melodic_interval_st": 2.27,
+    "pitch_class_entropy_bits": 3.188,
+    "motif_recall_notes": 104,
+    "enclosure_approach_notes": 40,
+    "viterbi_total_l1": 860,
+    "grid_bur": 2.073,
+    "solo_effective_bur": 1.748,
+    "bossa_playable_voicing_rate": null
+  },
+  "bass_feature_solo_notes": 73,
+  "vocal_cues": [
+    {
+      "cue_id": "cue_01_intro",
+      "archetype": "carbon-keys",
+      "text": "One, two, merry and bright, swing it.",
+      "anchor_sec": 3.994,
+      "wav_start_sec": 3.863,
+      "wav_end_sec": 5.922,
+      "duration_sec": 2.059,
+      "onset_ms": 55.87,
+      "pcenter_ms": 131.75,
+      "preroll_ms": 131.75,
+      "voiced_median_hz_before": 97.33,
+      "target_pitch_hz": 103.83,
+      "applied_shift_st": 0.503,
+      "staged_lufs": -24.5,
+      "peak_dbfs": -7.43,
+      "predelay_ms": 10.5,
+      "duck_comp_db": 0.0,
+      "character_id": "carbon-keys",
+      "character_name": "Carbon",
+      "role": "Bandleader \u00b7 Concert Grand Piano & Midnight Synth Halo",
+      "mic_mode": "off_mic_bandstand"
+    },
+    {
+      "cue_id": "cue_02_piano_solo_1_end",
+      "archetype": "ray-wood",
+      "text": "Yeah, comfort and joy.",
+      "anchor_sec": 117.801,
+      "wav_start_sec": 117.664,
+      "wav_end_sec": 119.293,
+      "duration_sec": 1.628,
+      "onset_ms": 2.99,
+      "pcenter_ms": 136.73,
+      "preroll_ms": 136.73,
+      "voiced_median_hz_before": 100.63,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": -0.174,
+      "staged_lufs": -25.5,
+      "peak_dbfs": -6.12,
+      "predelay_ms": 9.2,
+      "duck_comp_db": 0.0,
+      "character_id": "ray-wood",
+      "character_name": "Ray",
+      "role": "Upright Double Bassist",
+      "mic_mode": "off_mic_bandstand"
+    },
+    {
+      "cue_id": "cue_03_bass_feature_start",
+      "archetype": "carbon-keys",
+      "text": "Walk that bass, Ray.",
+      "anchor_sec": 189.288,
+      "wav_start_sec": 189.123,
+      "wav_end_sec": 190.775,
+      "duration_sec": 1.652,
+      "onset_ms": 38.91,
+      "pcenter_ms": 165.67,
+      "preroll_ms": 165.67,
+      "voiced_median_hz_before": 90.93,
+      "target_pitch_hz": 87.31,
+      "applied_shift_st": -0.317,
+      "staged_lufs": -24.5,
+      "peak_dbfs": -5.5,
+      "predelay_ms": 10.5,
+      "duck_comp_db": 0.0,
+      "character_id": "carbon-keys",
+      "character_name": "Carbon",
+      "role": "Bandleader \u00b7 Concert Grand Piano & Midnight Synth Halo",
+      "mic_mode": "off_mic_bandstand"
+    },
+    {
+      "cue_id": "cue_04_head_out_start",
+      "archetype": "ray-wood",
+      "text": "Take it home now.",
+      "anchor_sec": 223.683,
+      "wav_start_sec": 223.498,
+      "wav_end_sec": 224.676,
+      "duration_sec": 1.177,
+      "onset_ms": 14.97,
+      "pcenter_ms": 185.0,
+      "preroll_ms": 185.0,
+      "voiced_median_hz_before": 99.48,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": -0.098,
+      "staged_lufs": -25.5,
+      "peak_dbfs": -9.26,
+      "predelay_ms": 9.2,
+      "duck_comp_db": 0.0,
+      "character_id": "ray-wood",
+      "character_name": "Ray",
+      "role": "Upright Double Bassist",
+      "mic_mode": "off_mic_bandstand"
+    }
+  ],
+  "audio_master_studio": {
+    "duration_sec": 274.398,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -18.85,
+    "lufs_integrated": -16.63,
+    "crest_db": 17.59,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_instrumental": {
+    "duration_sec": 274.398,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -18.85,
+    "lufs_integrated": -16.63,
+    "crest_db": 17.6,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_unplugged": {
+    "duration_sec": 274.398,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -18.95,
+    "lufs_integrated": -16.68,
+    "crest_db": 17.69,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "artifacts": {
+    "piano_midi": "006-god-rest-ye-merry-gentlemen_piano.mid",
+    "quartet_midi": "006-god-rest-ye-merry-gentlemen_quartet.mid",
+    "master_studio_mp3": "master_studio.mp3",
+    "master_instrumental_mp3": "master_instrumental.mp3",
+    "master_unplugged_mp3": "master_unplugged_trio.mp3"
+  }
+}

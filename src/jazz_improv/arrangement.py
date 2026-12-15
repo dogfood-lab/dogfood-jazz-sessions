@@ -11,8 +11,10 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Sequence
 
+from .carols import CAROL_BUILDERS, build_carol_head_events
 from .factor_oracle import FactorOracle, classify_duration_beats
 from .harmony_viterbi import (
+    PC_NAMES,
     ChordSymbol,
     SymbolicNote,
     generate_bass_line,
@@ -140,6 +142,68 @@ THEMED_SESSIONS: dict[str, SongThemeSpec] = {
             ("coda", "otis-crescent", "Old soul, New Orleans."),
         ),
     ),
+    "005": SongThemeSpec(
+        session_number="005",
+        slug="005-o-come-o-come-emmanuel",
+        title="O Come, O Come, Emmanuel",
+        composer=f"Traditional (15th-c. Veni Emmanuel, Public Domain) · Jazz Arrangement by {COMPOSER_CREDIT}",
+        preset_id="modal_emmanuel",
+        seed=18511224,
+        story=(
+            "Snow falling softly past frosted basement-club glass at midnight — 15th-century "
+            "Veni, Veni, Emmanuel plainsong reimagined through Bill Evans and John Coltrane "
+            "E Dorian / G Lydian quartal harmony, opening into two meditative Factor-Oracle "
+            "modal solo choruses quoting the soaring 'Rejoice!' refrain, a singing spruce "
+            "upright-bass meditation, and Celeste leaning softly into the warm ribbon mic."
+        ),
+        vocal_script=(
+            ("intro", "celeste-ribbon", "First snow on the window, breathe it in slow."),
+            ("piano_solo_1_end", "ray-wood", "Yeah."),
+            ("bass_feature_start", "carbon-keys", "Sing it on the wood, Ray."),
+            ("coda", "celeste-ribbon", "Peace in the quiet dark."),
+        ),
+    ),
+    "006": SongThemeSpec(
+        session_number="006",
+        slug="006-god-rest-ye-merry-gentlemen",
+        title="God Rest Ye Merry, Gentlemen",
+        composer=f"Traditional (16th-c. English Carol, Public Domain) · Jazz Arrangement by {COMPOSER_CREDIT}",
+        preset_id="guaraldi_bop_merry",
+        seed=19651209,
+        story=(
+            "Joyful December club swing inspired by Vince Guaraldi and Fifty-Second Street "
+            "hard-bop — 16th-century F Minor carol propelled by 1-semitone Type A/B rootless "
+            "glides, brisk 4/4 walking upright double bass, dark ride spang-a-lang, and "
+            "scale-aware Parker enclosures built directly out of 'O tidings of comfort and joy.'"
+        ),
+        vocal_script=(
+            ("intro", "carbon-keys", "One, two, merry and bright, swing it."),
+            ("piano_solo_1_end", "ray-wood", "Yeah, comfort and joy."),
+            ("bass_feature_start", "carbon-keys", "Walk that bass, Ray."),
+            ("head_out_start", "ray-wood", "Take it home now."),
+        ),
+    ),
+    "007": SongThemeSpec(
+        session_number="007",
+        slug="007-silent-night",
+        title="Silent Night",
+        composer=f"Franz Xaver Gruber (1818, Public Domain) · Crescent City Arrangement by {COMPOSER_CREDIT}",
+        preset_id="crescent_silent_night",
+        seed=18181224,
+        story=(
+            "Christmas Eve after midnight in Faubourg Treme — Franz Gruber's 1818 Stille Nacht "
+            "reharmonized as an unhurried 12/8 Crescent City gospel-soul hymn (Ebmaj9 -> Fm9 -> "
+            "Abmaj7#11 -> Cm9 -> Abm6 -> Bb13) with Allen Toussaint 52 ms chromatic slip-note "
+            "double-stops, a legato Tonewheel Hammond B3 and Dual-Rotor Leslie 122 Chorale, "
+            "subtle Big-Four wire brushes, and Otis murmuring over the minor-plagal Amen coda."
+        ),
+        vocal_script=(
+            ("intro", "otis-crescent", "Candles low on Christmas Eve, take your sweet time."),
+            ("piano_solo_1_end", "otis-crescent", "All is calm, play it gentle."),
+            ("bass_feature_start", "carbon-keys", "Softly on the low strings, Ray."),
+            ("coda", "otis-crescent", "Silent night, heavenly peace."),
+        ),
+    ),
 }
 
 
@@ -196,6 +260,39 @@ class FullArrangementTake:
             MidiTrack("Brushed Jazz Drums", channel=9, program=0, notes=to_midi_notes(self.drums_timed)),
         ]
         return encode_smf1_midi(tracks, bpm=self.preset.bpm, ppqn=self.preset.ppqn)
+
+
+def _trim_turnaround_breath(
+    events: Sequence[SoloNoteEvent],
+    section_bars: int,
+    open_beats: float = 6.5,
+) -> list[SoloNoteEvent]:
+    """Leave a natural rhythm-section ii-V turnaround breath at the end of brisk bebop solo choruses."""
+    cutoff = section_bars * 4.0 - open_beats
+    trimmed: list[SoloNoteEvent] = []
+    for ev in events:
+        if ev.start_beat >= cutoff - 0.20:
+            continue
+        if ev.start_beat + ev.duration_beat > cutoff:
+            trimmed.append(
+                SoloNoteEvent(
+                    start_beat=ev.start_beat,
+                    duration_beat=round(max(0.35, cutoff - ev.start_beat), 4),
+                    midi=ev.midi,
+                    chord_idx=ev.chord_idx,
+                    phrase_idx=ev.phrase_idx,
+                    is_phrase_start=ev.is_phrase_start,
+                    is_phrase_end=True,
+                    is_enclosure_approach=ev.is_enclosure_approach,
+                    is_strong_target=ev.is_strong_target,
+                    is_syncopated_hold=ev.is_syncopated_hold,
+                    prev_leap_semitones=ev.prev_leap_semitones,
+                    is_motif_recall=ev.is_motif_recall,
+                )
+            )
+        else:
+            trimmed.append(ev)
+    return trimmed
 
 
 def _offset_solo_events(
@@ -286,8 +383,45 @@ def compose_full_arrangement(
     unit_chords = [parse_chord(s) for s in base_preset.progression]
     unit_len = len(unit_chords)  # 8 bars for modal_ballad & bossa, 4 bars for bebop
 
-    # Calibrate choruses per section so total runtime lands cleanly in 3:45 - 4:35!
-    if base_preset.style == "modal_ballad":
+    # Calibrate section bar slices so total runtime lands cleanly in 4:05 - 4:48!
+    custom_sec_chords: dict[str, list[ChordSymbol]] | None = None
+    if base_preset.preset_id == "modal_emmanuel":
+        # 88 BPM, 20-bar Veni Emmanuel unit -> 102 bars = 278.2s (+3.2s = 4m 41.4s!)
+        custom_sec_chords = {
+            "intro": unit_chords[:8],
+            "head_in": list(unit_chords),
+            "piano_solo_1": list(unit_chords),
+            "piano_solo_2": list(unit_chords),
+            "bass_feature": unit_chords[10:20],
+            "head_out": list(unit_chords),
+        }
+        coda_chords = [parse_chord(s) for s in ("Cmaj7#11", "Am9", "Bm7", "Em9")]
+        coda_bars = 4
+    elif base_preset.preset_id == "guaraldi_bop_merry":
+        # 136 BPM, 20-bar God Rest Ye Merry unit -> 152 bars = 268.2s (+3.2s = 4m 31.4s!)
+        custom_sec_chords = {
+            "intro": unit_chords[:8],
+            "head_in": list(unit_chords),
+            "piano_solo_1": list(unit_chords) * 2,
+            "piano_solo_2": list(unit_chords) * 2,
+            "bass_feature": list(unit_chords),
+            "head_out": list(unit_chords),
+        }
+        coda_chords = [unit_chords[0]] * 4
+        coda_bars = 4
+    elif base_preset.preset_id == "crescent_silent_night":
+        # 58 BPM, 8-bar 12/8 Silent Night unit -> 64 bars = 264.8s (+3.2s = 4m 28.0s!)
+        custom_sec_chords = {
+            "intro": [parse_chord(s) for s in ("Ebmaj9", "Fm9", "Abm6", "Bb13")],
+            "head_in": list(unit_chords) * 2,
+            "piano_solo_1": list(unit_chords),
+            "piano_solo_2": list(unit_chords) * 2,
+            "bass_feature": list(unit_chords),
+            "head_out": list(unit_chords),
+        }
+        coda_chords = [parse_chord(s) for s in ("Ebmaj9", "Ab13", "Abm6", "Ebmaj9")]
+        coda_bars = 4
+    elif base_preset.style == "modal_ballad":
         # 82 BPM: 1 bar = 2.927s -> 92 bars = 269.3s = 4m 29s (+ room tail ~4m 33s!)
         sec_units = {
             "intro": 1,          # 8 bars  (0:00 - 0:23)
@@ -298,6 +432,7 @@ def compose_full_arrangement(
             "head_out": 2,       # 16 bars (3:31 - 4:18)
         }
         coda_bars = 4            # 4 bars  (4:18 - 4:32) -> 92 bars total!
+        coda_chords = [unit_chords[0]] * coda_bars
     elif base_preset.style == "gospel_ballad":
         # 72 BPM: 1 bar = 3.333s -> 84 bars = 280.0s = 4m 40s (+ room tail ~4m 43.2s!)
         sec_units = {
@@ -309,6 +444,9 @@ def compose_full_arrangement(
             "head_out": 2,       # 16 bars (3:33 - 4:27)
         }
         coda_bars = 4            # 4 bars  (4:27 - 4:43) -> 84 bars total!
+        t_name = PC_NAMES[unit_chords[0].root_pc]
+        iv_name = PC_NAMES[(unit_chords[0].root_pc + 5) % 12]
+        coda_chords = [parse_chord(s) for s in (f"{t_name}maj9", f"{iv_name}13", f"{iv_name}m6", f"{t_name}maj9")]
     elif base_preset.style == "euclidean_bossa":
         # 108 BPM: 1 bar = 2.222s -> 108 bars = 240.0s = 4m 00s
         sec_units = {
@@ -320,6 +458,7 @@ def compose_full_arrangement(
             "head_out": 2,       # 16 bars
         }
         coda_bars = 4
+        coda_chords = [unit_chords[0]] * coda_bars
     else:  # bebop_swing (4-bar ii-V-I-VI7alt unit @ 132 BPM: 1 bar = 1.818s -> 132 bars = 4m 00s)
         sec_units = {
             "intro": 2,          # 8 bars
@@ -330,8 +469,39 @@ def compose_full_arrangement(
             "head_out": 4,       # 16 bars
         }
         coda_bars = 4
+        coda_chords = [unit_chords[0]] * coda_bars
 
-    if base_preset.style == "gospel_ballad":
+    if base_preset.preset_id == "crescent_silent_night":
+        section_labels = {
+            "intro": "I. Christmas Eve Treme & B3 Chorale Prelude",
+            "head_in": "II. Stille Nacht — Crescent City 12/8 Hymn (A / A')",
+            "piano_solo_1": "III. First Chorus — Toussaint Slip-Note Testimony",
+            "piano_solo_2": "IV. Second Chorus — Big-Four Swell & Leslie Crest",
+            "bass_feature": "V. Slow-Drag Upright Double-Bass Prayer",
+            "head_out": "VI. Head Out — Sleep in Heavenly Peace",
+            "coda": "VII. Minor-Plagal (Abm6 -> Ebmaj9) Amen Coda",
+        }
+    elif base_preset.preset_id == "modal_emmanuel":
+        section_labels = {
+            "intro": "I. First Snow & Quartal Bell Prelude",
+            "head_in": "II. Veni, Veni, Emmanuel — Modal Carol & 'Rejoice!' Refrain",
+            "piano_solo_1": "III. First Chorus — Dorian / Lydian Meditation",
+            "piano_solo_2": "IV. Second Chorus — Swung Ride & Quartal Crest",
+            "bass_feature": "V. Upright Double-Bass Plainsong",
+            "head_out": "VI. Head Out — Rejoice! Return",
+            "coda": "VII. Rubato Quartal Bell Coda",
+        }
+    elif base_preset.preset_id == "guaraldi_bop_merry":
+        section_labels = {
+            "intro": "I. December Club Walk-In",
+            "head_in": "II. God Rest Ye Merry — Guaraldi / Hard-Bop Head",
+            "piano_solo_1": "III. First Solo Chorus — Comfort & Joy Variations",
+            "piano_solo_2": "IV. Second Solo Chorus — Fifty-Second Street Swing Crest",
+            "bass_feature": "V. Walking & Singing Upright Double-Bass Solo",
+            "head_out": "VI. Head Out — Tidings of Comfort and Joy",
+            "coda": "VII. Rubato Bell-Tone Coda",
+        }
+    elif base_preset.style == "gospel_ballad":
         section_labels = {
             "intro": "I. Basin Street Rain & B3 Chorale Prelude",
             "head_in": "II. Crescent City Hymn (A / A')",
@@ -359,8 +529,13 @@ def compose_full_arrangement(
     sec_per_bar = 4.0 * (60.0 / base_preset.bpm)
 
     for sec_name in ("intro", "head_in", "piano_solo_1", "piano_solo_2", "bass_feature", "head_out"):
-        n_bars = sec_units[sec_name] * unit_len
-        bar_chords.extend(unit_chords * sec_units[sec_name])
+        if custom_sec_chords is not None:
+            sec_list = custom_sec_chords[sec_name]
+            n_bars = len(sec_list)
+            bar_chords.extend(sec_list)
+        else:
+            n_bars = sec_units[sec_name] * unit_len
+            bar_chords.extend(unit_chords * sec_units[sec_name])
         sections.append(
             SectionMarker(
                 name=sec_name,
@@ -373,12 +548,8 @@ def compose_full_arrangement(
         )
         bar_cursor += n_bars
 
-    # Coda sustains tonic chord (or realizes a 4-bar Minor-Plagal Bb13 -> Bbm6 -> Fmaj9 Amen in gospel_ballad!)
-    tonic_chord = unit_chords[0]
-    if base_preset.style == "gospel_ballad" and coda_bars == 4:
-        bar_chords.extend([parse_chord(s) for s in ("Fmaj9", "Bb13", "Bbm6", "Fmaj9")])
-    else:
-        bar_chords.extend([tonic_chord] * coda_bars)
+    # Coda sustains tonic chord (or realizes a 4-bar Minor-Plagal IV13 -> ivm6 -> Imaj9 Amen in gospel_ballad!)
+    bar_chords.extend(coda_chords)
     sections.append(
         SectionMarker(
             name="coda",
@@ -395,38 +566,72 @@ def compose_full_arrangement(
     # Layer 1: Globally optimal Viterbi voice-leading across the entire 92+ bar chart!
     voicings, step_l1s, _ = solve_viterbi_voicings(bar_chords, style=base_preset.style)
 
-    # ── Compose Recognizable Head Theme (1st half of head_in = 8 bars) ──
-    head_half_bars = (sec_map["head_in"].end_bar - sec_map["head_in"].start_bar) // 2
-    head_chords_a = bar_chords[sec_map["head_in"].start_bar : sec_map["head_in"].start_bar + head_half_bars]
-    head_phrases_a = plan_phrase_structure(
-        head_half_bars,
-        base_preset.style,
-        rest_density=min(0.50, base_preset.rest_density + 0.05),
-        rng=rng,
-    )
-    head_events_a_raw, shared_oracle = generate_solo_melody(
-        bar_chords=head_chords_a,
-        phrases=head_phrases_a,
-        style=base_preset.style,
-        tau=max(0.62, base_preset.tau - 0.08),
-        enclosure_prob=max(0.10, base_preset.enclosure_prob * 0.5),
-        motif_recall_prob=0.45,
-        rng=rng,
-        p_min=64 if base_preset.style != "euclidean_bossa" else 59,
-        p_max=80 if base_preset.style != "euclidean_bossa" else 76,
-    )
-    head_a_body = head_events_a_raw[:-1]
-    head_ap_body = _vary_head_events(head_a_body, head_chords_a, rng, lift_climax=False)
-    head_app_body = _vary_head_events(head_a_body, head_chords_a, rng, lift_climax=True)
-
+    # ── Compose Recognizable Head Theme (exact Public-Domain Carol score OR original algorithmic Head!) ──
+    is_carol = base_preset.preset_id in CAROL_BUILDERS
     piano_solo_all: list[SoloNoteEvent] = []
     phrase_counter = 0
 
-    # Place Head In (A + A')
-    piano_solo_all.extend(_offset_solo_events(head_a_body, sec_map["head_in"].start_bar, phrase_counter, trim_final_anchor=False))
-    phrase_counter += len(head_phrases_a) + 1
-    piano_solo_all.extend(_offset_solo_events(head_ap_body, sec_map["head_in"].start_bar + head_half_bars, phrase_counter, trim_final_anchor=False))
-    phrase_counter += len(head_phrases_a) + 1
+    if is_carol:
+        hi = sec_map["head_in"]
+        ho = sec_map["head_out"]
+        hi_bars = hi.end_bar - hi.start_bar
+        ho_bars = ho.end_bar - ho.start_bar
+        if hi_bars == unit_len:
+            # Single full 20-bar Verse+Refrain statement on Head In (005, 006)
+            carol_a, shared_oracle = build_carol_head_events(
+                base_preset.preset_id, unit_chords, rng, variation="A"
+            )
+            carol_out, _ = build_carol_head_events(
+                base_preset.preset_id, unit_chords, rng, variation="A_climax"
+            )
+            piano_solo_all.extend(_offset_solo_events(carol_a, hi.start_bar, phrase_counter, trim_final_anchor=False))
+            phrase_counter += 8
+        else:
+            # Double 8-bar Verse statement A + A' on Head In (007 Silent Night)
+            carol_a, shared_oracle = build_carol_head_events(
+                base_preset.preset_id, unit_chords, rng, variation="A"
+            )
+            carol_ap, _ = build_carol_head_events(
+                base_preset.preset_id, unit_chords, rng, variation="A_prime"
+            )
+            carol_out, _ = build_carol_head_events(
+                base_preset.preset_id, unit_chords, rng, variation="A_climax"
+            )
+            piano_solo_all.extend(_offset_solo_events(carol_a, hi.start_bar, phrase_counter, trim_final_anchor=False))
+            phrase_counter += 8
+            piano_solo_all.extend(
+                _offset_solo_events(carol_ap, hi.start_bar + unit_len, phrase_counter, trim_final_anchor=False)
+            )
+            phrase_counter += 8
+    else:
+        head_half_bars = (sec_map["head_in"].end_bar - sec_map["head_in"].start_bar) // 2
+        head_chords_a = bar_chords[sec_map["head_in"].start_bar : sec_map["head_in"].start_bar + head_half_bars]
+        head_phrases_a = plan_phrase_structure(
+            head_half_bars,
+            base_preset.style,
+            rest_density=min(0.50, base_preset.rest_density + 0.05),
+            rng=rng,
+        )
+        head_events_a_raw, shared_oracle = generate_solo_melody(
+            bar_chords=head_chords_a,
+            phrases=head_phrases_a,
+            style=base_preset.style,
+            tau=max(0.62, base_preset.tau - 0.08),
+            enclosure_prob=max(0.10, base_preset.enclosure_prob * 0.5),
+            motif_recall_prob=0.45,
+            rng=rng,
+            p_min=64 if base_preset.style != "euclidean_bossa" else 59,
+            p_max=80 if base_preset.style != "euclidean_bossa" else 76,
+        )
+        head_a_body = head_events_a_raw[:-1]
+        head_ap_body = _vary_head_events(head_a_body, head_chords_a, rng, lift_climax=False)
+        head_app_body = _vary_head_events(head_a_body, head_chords_a, rng, lift_climax=True)
+
+        # Place Head In (A + A')
+        piano_solo_all.extend(_offset_solo_events(head_a_body, sec_map["head_in"].start_bar, phrase_counter, trim_final_anchor=False))
+        phrase_counter += len(head_phrases_a) + 1
+        piano_solo_all.extend(_offset_solo_events(head_ap_body, sec_map["head_in"].start_bar + head_half_bars, phrase_counter, trim_final_anchor=False))
+        phrase_counter += len(head_phrases_a) + 1
 
     # ── Compose Piano Solo Chorus 1 (Lyric & Spacious, draws from Head's Factor Oracle!) ──
     s1 = sec_map["piano_solo_1"]
@@ -442,10 +647,13 @@ def compose_full_arrangement(
         rng=rng,
         p_min=62 if base_preset.style != "euclidean_bossa" else 57,
         p_max=82 if base_preset.style != "euclidean_bossa" else 78,
+        seed_oracle=shared_oracle if is_carol else None,
     )
     # Feed Head motifs into Solo 2's influence pool as well
     for sym in shared_oracle.symbols[:10]:
         s1_oracle.add_external_influence([sym])
+    if base_preset.preset_id == "guaraldi_bop_merry":
+        s1_events = _trim_turnaround_breath(s1_events, s1_bars, open_beats=6.5)
     piano_solo_all.extend(_offset_solo_events(s1_events, s1.start_bar, phrase_counter, trim_final_anchor=True))
     phrase_counter += len(s1_phrases) + 1
 
@@ -468,7 +676,10 @@ def compose_full_arrangement(
         rng=rng,
         p_min=65 if base_preset.style != "euclidean_bossa" else 60,
         p_max=86 if base_preset.style != "euclidean_bossa" else 81,
+        seed_oracle=s1_oracle if is_carol else None,
     )
+    if base_preset.preset_id == "guaraldi_bop_merry":
+        s2_events = _trim_turnaround_breath(s2_events, s2_bars, open_beats=6.5)
     piano_solo_all.extend(_offset_solo_events(s2_events, s2.start_bar, phrase_counter, trim_final_anchor=True))
     phrase_counter += len(s2_phrases) + 1
 
@@ -492,25 +703,33 @@ def compose_full_arrangement(
         p_min=43,  # G2..A3 singing thumb-position acoustic double-bass solo register!
         p_max=57,
     )
+    if base_preset.preset_id == "guaraldi_bop_merry":
+        bass_solo_events_local = _trim_turnaround_breath(bass_solo_events_local, bf_bars, open_beats=6.5)
     bass_solo_events = _offset_solo_events(bass_solo_events_local, bf.start_bar, 0, trim_final_anchor=True)
 
-    # ── Place Head Out (A + lifted A'') ──
+    # ── Place Head Out (A + lifted A'' or single full carol return) ──
     ho = sec_map["head_out"]
-    piano_solo_all.extend(_offset_solo_events(head_a_body, ho.start_bar, phrase_counter, trim_final_anchor=False))
-    phrase_counter += len(head_phrases_a) + 1
-    piano_solo_all.extend(_offset_solo_events(head_app_body, ho.start_bar + head_half_bars, phrase_counter, trim_final_anchor=False))
-    phrase_counter += len(head_phrases_a) + 1
+    if is_carol:
+        piano_solo_all.extend(_offset_solo_events(carol_out, ho.start_bar, phrase_counter, trim_final_anchor=False))
+        phrase_counter += 8
+    else:
+        piano_solo_all.extend(_offset_solo_events(head_a_body, ho.start_bar, phrase_counter, trim_final_anchor=False))
+        phrase_counter += len(head_phrases_a) + 1
+        piano_solo_all.extend(_offset_solo_events(head_app_body, ho.start_bar + head_half_bars, phrase_counter, trim_final_anchor=False))
+        phrase_counter += len(head_phrases_a) + 1
 
     # ── Compose Rubato Bell-Tone Coda (final 4 bars) ──
     cd = sec_map["coda"]
     if base_preset.style == "gospel_ballad":
-        # Minor-plagal Gospel Amen Coda: top bell voice descends D5 -> Db5 -> C5 across Bars 81-83,
-        # leaving Bar 84 open in warm Fmaj9 Hammond B3 Chorale & F2 bass halo for Otis's closing line!
+        # Key-generalized Minor-Plagal Gospel Amen Coda: top bell voice descends (6th of I -> b6th -> 5th)
+        # e.g. D5 -> Db5 -> C5 in F Major, or C5 -> Cb5(B4) -> Bb4 in Eb Major, leaving Bar 4 open for Otis!
+        t_pc = unit_chords[0].root_pc
+        fifth_bell = min(76, 60 + ((t_pc + 7) % 12) + (12 if ((t_pc + 7) % 12) < 5 else 0))
         amen_bells = (
-            (0.4, 2.8, voicings[cd.start_bar][-1] + 12, cd.start_bar),          # Bar 81 Fmaj9 bell
-            (4.2, 2.8, 74, min(total_bars - 1, cd.start_bar + 1)),              # Bar 82 Bb13: D5
-            (7.8, 1.6, 73, min(total_bars - 1, cd.start_bar + 2)),              # Bar 83 Bbm6: Db5 (plagal ache!)
-            (9.8, 1.4, 72, min(total_bars - 1, cd.start_bar + 3)),              # Bar 83.5 Fmaj9: C5 Amen bell -> leaves 5.0s B3 halo!
+            (0.4, 2.8, voicings[cd.start_bar][-1] + 12, cd.start_bar),
+            (4.2, 2.8, fifth_bell + 2, min(total_bars - 1, cd.start_bar + 1)),
+            (7.8, 1.6, fifth_bell + 1, min(total_bars - 1, cd.start_bar + 2)),
+            (9.8, 1.4, fifth_bell, min(total_bars - 1, cd.start_bar + 3)),
         )
         for bi, (b_off, b_dur, b_pitch, c_i) in enumerate(amen_bells):
             piano_solo_all.append(
@@ -531,16 +750,18 @@ def compose_full_arrangement(
             )
     else:
         coda_v = voicings[cd.start_bar]
-        # Gentle ascending bell-like So What arpeggio slowing across Bars 89-91 + final glowing high 9th/5th
+        has_coda_vocal = any(tag == "coda" for tag, _, _ in theme.vocal_script)
+        # Gentle ascending bell-like So What arpeggio; leaves final 6.4 beats open when a coda vocal is billed
         bell_pitches = [p + 12 for p in coda_v]
-        bell_beats = (0.5, 2.2, 4.2, 6.5, 9.2)
+        bell_beats = (0.4, 2.0, 3.8, 5.8, 8.0) if has_coda_vocal else (0.5, 2.2, 4.2, 6.5, 9.2)
         for bi, (b_off, b_pitch) in enumerate(zip(bell_beats, bell_pitches)):
+            dur_b = (1.6 if has_coda_vocal else 2.6) if bi < len(bell_pitches) - 1 else (1.8 if has_coda_vocal else 5.8)
             piano_solo_all.append(
                 SoloNoteEvent(
                     start_beat=cd.start_bar * 4.0 + b_off,
-                    duration_beat=2.6 if bi < len(bell_pitches) - 1 else 5.8,
+                    duration_beat=dur_b,
                     midi=min(86, b_pitch),
-                    chord_idx=cd.start_bar,
+                    chord_idx=min(total_bars - 1, cd.start_bar + min(3, bi)),
                     phrase_idx=phrase_counter,
                     is_phrase_start=(bi == 0),
                     is_phrase_end=(bi == len(bell_pitches) - 1),
@@ -946,7 +1167,8 @@ def _resolve_vocal_windows(
             b_lo, b_hi = max(s.start_bar, s.end_bar - 3), s.end_bar + 1
         elif anchor_tag == "bass_feature_start":
             s = sec_map["bass_feature"]
-            b_lo, b_hi = max(0, s.start_bar - 1), min(len(bar_chords), s.start_bar + 3)
+            back_bars = 2 if theme.preset_id == "guaraldi_bop_merry" else 1
+            b_lo, b_hi = max(0, s.start_bar - back_bars), min(len(bar_chords), s.start_bar + 3)
         elif anchor_tag == "head_out_start":
             s = sec_map["head_out"]
             b_lo, b_hi = max(0, s.start_bar - 2), min(len(bar_chords), s.start_bar + 5)

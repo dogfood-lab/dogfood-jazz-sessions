@@ -418,7 +418,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--list-characters", action="store_true",
                         help="Print the saved bandstand & featured vocalist character roster as JSON and exit.")
     parser.add_argument("--session", choices=sorted(THEMED_SESSIONS.keys()), default=None,
-                        help="Render a full 3.5-4.5 min 7-section themed composition (001, 002, 003).")
+                        help="Render a full 3.5-4.5 min 7-section themed composition (001..007).")
     parser.add_argument("--preset", choices=sorted(PRESETS.keys()), default="modal_ballad")
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--choruses", type=int, default=None)

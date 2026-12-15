@@ -107,7 +107,7 @@
               "line": 215
             }
           ],
-          "hash": "3ce4d106aa29a5fee5bfc7932ba82af08ef2eb389eb13d2f414f65284bd28460",
+          "hash": "7822312c0f3bd276222dfe2d61faaae4d761818e141dd5cd1e2e147ea521125b",
           "importsFiles": [
             "src/index.mjs"
           ],
@@ -215,7 +215,7 @@
           "path": "AGENTS.md"
         },
         {
-          "hash": "e8fc22d9e7ba15a9907bda9acb5308a280ce50cbdbd6460c9dd32f1936769284",
+          "hash": "d745e1342b3848daa23156b335a7196c0ff2a635b7eebb5806c360d370263ee0",
           "path": "CHANGELOG.md"
         },
         {
@@ -223,7 +223,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "71462a922466c5dbda596526d7329b42aeee4bf61d4aca42b8861bede279092d",
+          "hash": "a9c98d6edd1b074afe771c1579543d84b92c612b8fa96f638cd9932aa639c9c9",
           "path": "README.md"
         },
         {
@@ -243,7 +243,7 @@
           "path": "package-lock.json"
         },
         {
-          "hash": "f5c2fc83fec77e40fbeda796dee8637e0dc720151d91c24def1069a2d9e47003",
+          "hash": "514d3e793ffc7a3ae2c7d5d7032b89d9ec1b43c4d431cd1f21a4789817dc03eb",
           "path": "package.json"
         },
         {
@@ -270,7 +270,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "f39816ded65857b22662661bc746094b423cff5488ac2c1514ee5ce0ddce75fd",
+          "hash": "2f2faa47a9e6eabf0ac3c5b661d252e54e32b92f9be9d4d645eccdddf4123008",
           "path": "roster/characters.json"
         }
       ],
@@ -479,6 +479,114 @@
         {
           "hash": "41f241f1c27ca13d74c8367a455aa2fa2c23fad15a9c84498ed1016ea9817f4c",
           "path": "sessions/004-old-soul-new-orleans/spectrogram.png"
+        },
+        {
+          "hash": "045a305b648631e466cae3fca89bce67428ce64a31e348784bb14cd36fba2f97",
+          "path": "sessions/005-o-come-o-come-emmanuel/005-o-come-o-come-emmanuel_piano.mid"
+        },
+        {
+          "hash": "66b860cf1929154eef77bc3a06f689f630a9a16776c451ee84a59c4bbf714dd6",
+          "path": "sessions/005-o-come-o-come-emmanuel/005-o-come-o-come-emmanuel_quartet.mid"
+        },
+        {
+          "hash": "3200aad0d279675ae5140dab2b30f643a2adf475d669c00b1396f585b94b5dcb",
+          "path": "sessions/005-o-come-o-come-emmanuel/README.md"
+        },
+        {
+          "hash": "a00cf52edc44cec70e808c679dfc0d33e38b6193c9233fa8655a36829487aa51",
+          "path": "sessions/005-o-come-o-come-emmanuel/manifest.json"
+        },
+        {
+          "hash": "1441a5ceafe9dd9e46dde13c4e9f379e5d6ea0bdd6238c1e4f11b0e9e1e94065",
+          "path": "sessions/005-o-come-o-come-emmanuel/master_instrumental.mp3"
+        },
+        {
+          "hash": "22e55d47ebc035bd93de443192b239dea5e9b3f4d2bd211e6f1e71147717256b",
+          "path": "sessions/005-o-come-o-come-emmanuel/master_studio.mp3"
+        },
+        {
+          "hash": "139a02e0a47e5320855551b71aefeb034e39d0456686dd13920dc1e6b518ef7a",
+          "path": "sessions/005-o-come-o-come-emmanuel/master_unplugged_trio.mp3"
+        },
+        {
+          "hash": "7a05b106a7144ff08ae1719496dfedb30df0162a602a2e5c7660df26db1ffdfd",
+          "path": "sessions/005-o-come-o-come-emmanuel/piano_roll.svg"
+        },
+        {
+          "hash": "de0d9a7aaca8f47debf85127143f589087cd023cfae93a8ea5acdbb48cbf0b27",
+          "path": "sessions/005-o-come-o-come-emmanuel/spectrogram.png"
+        },
+        {
+          "hash": "85fa69716cca3d1ec5ea8386045b52bcf5570c5dc4c4534f9d21be81579341c2",
+          "path": "sessions/006-god-rest-ye-merry-gentlemen/006-god-rest-ye-merry-gentlemen_piano.mid"
+        },
+        {
+          "hash": "17058e9d19866fcb28f537cecd391b081fe1f43aa4367f8272613b8b101ea094",
+          "path": "sessions/006-god-rest-ye-merry-gentlemen/006-god-rest-ye-merry-gentlemen_quartet.mid"
+        },
+        {
+          "hash": "0b3a544e621ce3d53147bc56e3e52943b6433c7dc75b86e9841a9f0a51e8f158",
+          "path": "sessions/006-god-rest-ye-merry-gentlemen/README.md"
+        },
+        {
+          "hash": "12ba12c7ea7d4de0b5f54be120bd72aa171046d88160c842189e6c7627d28ec7",
+          "path": "sessions/006-god-rest-ye-merry-gentlemen/manifest.json"
+        },
+        {
+          "hash": "a25580a1197c7d6e86bfc2985609f8cc6c7743fb4f9dc857f8ad9a5eb6192c41",
+          "path": "sessions/006-god-rest-ye-merry-gentlemen/master_instrumental.mp3"
+        },
+        {
+          "hash": "63b327609f7c9869fb89c8770e4e0d703959c55a2337bf70fc2bf2559225a52e",
+          "path": "sessions/006-god-rest-ye-merry-gentlemen/master_studio.mp3"
+        },
+        {
+          "hash": "a49e14325da0700b3b4b641ad6b4ea47192090d934755d26bce4a75cdcc934f0",
+          "path": "sessions/006-god-rest-ye-merry-gentlemen/master_unplugged_trio.mp3"
+        },
+        {
+          "hash": "d61e0aaad63fce7f5e52004d5b7fe60e4d45f9efca6c6b586c3723fbab8fa00d",
+          "path": "sessions/006-god-rest-ye-merry-gentlemen/piano_roll.svg"
+        },
+        {
+          "hash": "ac0fc235cf4f63a4d106ba7f48bc04a76785192a5181aea741ce321689559271",
+          "path": "sessions/006-god-rest-ye-merry-gentlemen/spectrogram.png"
+        },
+        {
+          "hash": "979332a84d3e43e1dafecb3710974fda2c77ec2d420dfa7eaf6d4e591d44f870",
+          "path": "sessions/007-silent-night/007-silent-night_piano.mid"
+        },
+        {
+          "hash": "f8c603eedc105f5316fa2c6fc6853941b533b9451b0f427b0fde7642993e7f86",
+          "path": "sessions/007-silent-night/007-silent-night_quartet.mid"
+        },
+        {
+          "hash": "b4c8922cc83449cfa28b6b8a2c4335bac8312fc172a53e7e2142e1e67d0a3140",
+          "path": "sessions/007-silent-night/README.md"
+        },
+        {
+          "hash": "44e92291e7d9b76fd8d1d623620060853f3e13d719ce6329bf9b5394ca0f6d4e",
+          "path": "sessions/007-silent-night/manifest.json"
+        },
+        {
+          "hash": "b5c3c311448fec84cfc80eb792610295eb9fd342f1248360ea9b4854918cb4d1",
+          "path": "sessions/007-silent-night/master_instrumental.mp3"
+        },
+        {
+          "hash": "844b88fe6aa044a7eaa39be9d9ea4cd20d80c94d08f86e6e594cf669aa0c9641",
+          "path": "sessions/007-silent-night/master_studio.mp3"
+        },
+        {
+          "hash": "a94201eb683190fd6ae6cd4f04905f56938af05e1016e4f94da0bf1cca37abe1",
+          "path": "sessions/007-silent-night/master_unplugged_trio.mp3"
+        },
+        {
+          "hash": "8ebcd535f3d016f5eaf6bae8bd17ba9c8fda0a13ab206a1cee1df7400fefea65",
+          "path": "sessions/007-silent-night/piano_roll.svg"
+        },
+        {
+          "hash": "c4613a609d6f553355412bfa3725069f187421b7ab0fda4b85f7d7cb44a95d1e",
+          "path": "sessions/007-silent-night/spectrogram.png"
         }
       ],
       "globs": [
@@ -609,31 +717,31 @@
           "path": "site/src/content.config.ts"
         },
         {
-          "hash": "0033c2511b28b749023d270cedbbb11268ad6ec263cdf1e8fdf6a8f84f71a911",
+          "hash": "60bf06f80470afb9dd752092521ba31eead95ea64f27975b945b2de6bd4ef764",
           "path": "site/src/content/docs/handbook/album-sessions.md"
         },
         {
-          "hash": "56e98f09bdf0ae44ed5599055cbe15eda1323d87417f544407db6f76bc8f9ae8",
+          "hash": "b4c09c6fa50410038607923ccc3a0adaf2704aa636f06f04434fa52d97ac4542",
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
-          "hash": "366557f046e5a659ed7c991fa5ebe8dd29b06da6c013ed0157896c4184accb8d",
+          "hash": "e7ccc2ce453fbce11af48712120d06a6ddb623a58082af281262d089fea4992a",
           "path": "site/src/content/docs/handbook/character-voices.md"
         },
         {
-          "hash": "8835a0d14262205cb9845d3c3277866245b216e21cf98c2ee29f111975e8d476",
+          "hash": "2a46a71edb98bdfb4cdcd6955de88046a8d4a97e887e0b8681e07f2e448d75e6",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "9f50b865cfd6fa2f9ccb3314f7df1870a0b251a20c923b4474565216e1230536",
+          "hash": "bb64cb1a1cbae951fdd5b19c42e4f86e20c7a9b2b5b704c23a3aa575de0481dc",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
-          "hash": "04ef9a664fb5852214969212e10542c0b2a31b59fbca2bcca08f6b23dec96a91",
+          "hash": "dde72811001733001942af9fc123161f45dff65f6a5fee312b92a253b00dfeb3",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
-          "hash": "f57310f86cedb6f47f567c667a7033f610f990d13e31d92f31a9111b1e495b62",
+          "hash": "ff66db3ff646e696c08311e4018381cdbe48239c5b969f385c5f721c3ea4e998",
           "path": "site/src/content/docs/handbook/security.md"
         },
         {
@@ -742,7 +850,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "14848c33620391c6223dd2e97e27e1da39ca63885a8b03b5cffd5751097f1091",
+          "hash": "2752f89b4fe2217769bde2806fd869664ec2ed688fc544290a350baca39d3341",
           "importNames": [
             {
               "form": "import",
@@ -816,7 +924,7 @@
               "line": 512
             }
           ],
-          "hash": "4d096d2a4b253a44ce8c2e573c11d3ef6d7e1ffea7ae85fdb33ff6a90e78328e",
+          "hash": "afd33621800138af31d8a13ef8a25086000e787bbb151675a43cbcf5d7beeb0b",
           "importsFiles": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/__init__.py"
@@ -867,9 +975,10 @@
           "path": "src/index.mjs"
         },
         {
-          "hash": "a4fb9a909e841ce202b1d728ceed8082e681cdbff814118f2dc0856973dbac5f",
+          "hash": "02268ae2bc8ad5fd4d4467754f6c280f6f1f3762c3789ef87c160c4caff443a7",
           "importsFiles": [
             "src/jazz_improv/arrangement.py",
+            "src/jazz_improv/carols.py",
             "src/jazz_improv/engine.py",
             "src/jazz_improv/factor_oracle.py",
             "src/jazz_improv/harmony_viterbi.py",
@@ -887,8 +996,9 @@
           "exports": [
             "compose_full_arrangement"
           ],
-          "hash": "edf94f00e07017e44e34fc93e52fbe3677a984bb0176c374c236bb3258b88f26",
+          "hash": "f4ed030ae9cf0554418abd1e030ce191b960b0594b04b5e1a2d015ef82a5f689",
           "importsFiles": [
+            "src/jazz_improv/carols.py",
             "src/jazz_improv/factor_oracle.py",
             "src/jazz_improv/harmony_viterbi.py",
             "src/jazz_improv/melody_ir.py",
@@ -900,6 +1010,19 @@
             "src/jazz_improv/smf1.py"
           ],
           "path": "src/jazz_improv/arrangement.py"
+        },
+        {
+          "exports": [
+            "build_carol_head_events"
+          ],
+          "hash": "833dc9a70b69ac4d50ea8fee23d59aaa96a6311fabc43400f5fc3b05342e4801",
+          "importsFiles": [
+            "src/jazz_improv/factor_oracle.py",
+            "src/jazz_improv/harmony_viterbi.py",
+            "src/jazz_improv/melody_ir.py",
+            "src/jazz_improv/prng.py"
+          ],
+          "path": "src/jazz_improv/carols.py"
         },
         {
           "exports": [
@@ -971,7 +1094,7 @@
             "schellenberg_reversal",
             "tessitura_boundary_penalty"
           ],
-          "hash": "95055bc7065ae2f39252bc277b8ba5010ae69372961b77ce9331dbca732fd9bf",
+          "hash": "820b93072dde17b4752cdad19f05684976632a65a558a384e61bf68da523fb39",
           "importsFiles": [
             "src/jazz_improv/factor_oracle.py",
             "src/jazz_improv/harmony_viterbi.py",
@@ -1013,7 +1136,7 @@
           "path": "src/jazz_improv/microtiming.py"
         },
         {
-          "hash": "877bcc3fda3edd948f6d24cf165264b977653f1af417990797478fe7f2308be8",
+          "hash": "2d05cbfc362785cf2453e9974351c09c7b27a3ef515e2739c615b1783058d183",
           "path": "src/jazz_improv/presets.py"
         },
         {
@@ -1252,7 +1375,7 @@
         {
           "entry": "runCli",
           "entryRule": 1,
-          "hash": "2d2e709abc639979477d37a266db8ef1c2d905aaa449cadde8eabb237bf0ac0c",
+          "hash": "b38a12d1b93a342378dd0befaf53dfb823a62f7e9735447f298ad3d6d0c1c5b4",
           "importsFiles": [
             "src/index.mjs"
           ],
@@ -1272,13 +1395,14 @@
             "test_full_7_section_themed_arrangements",
             "test_kth_microtiming_equations_match_blueprint",
             "test_mulberry32_matches_javascript_bit_exact",
+            "test_public_domain_christmas_carol_heads_and_seeded_factor_oracle",
             "test_ribbon_eq_and_sub400ms_vad_lufs_parity",
             "test_rotated_euclidean_claves",
             "test_scale_aware_enclosure_avoids_major3rd_clash",
             "test_schellenberg_reversal_bounds",
             "test_viterbi_modal_quartals_and_bebop_rootless"
           ],
-          "hash": "5c8ff331576ff87846da493e366e6b54e01556a45f1be2b0c23cd3271ef1ea23",
+          "hash": "4f8ef8e85253df90b3f290a7bef3b59091f239287f4afc54ec6734987b308e91",
           "importOrder": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/vocal_prosody.py",
@@ -1428,7 +1552,7 @@
             "file": "src/index.mjs",
             "from": "tests/node-cli.test.mjs"
           },
-          "files": 22
+          "files": 23
         }
       ],
       "readers": [],
@@ -1863,7 +1987,7 @@
             "file": "src/index.mjs",
             "from": "tests/node-cli.test.mjs"
           },
-          "files": 22
+          "files": 23
         }
       ],
       "readers": [],
@@ -2072,8 +2196,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "e5c76b2f9e75952666f9eb63f63f1f1d69d1e8a1",
-    "tracked": 109
+    "commit": "fd7d45d964d28069d7b19b852075389aed45d396",
+    "tracked": 137
   },
   "landings": [
     {
@@ -2470,6 +2594,171 @@
         }
       ],
       "target": "sessions/004-old-soul-new-orleans/master_unplugged_trio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/005-o-come-o-come-emmanuel/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/005-o-come-o-come-emmanuel/005-o-come-o-come-emmanuel_piano.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/005-o-come-o-come-emmanuel/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/005-o-come-o-come-emmanuel/005-o-come-o-come-emmanuel_quartet.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/005-o-come-o-come-emmanuel/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/005-o-come-o-come-emmanuel/master_instrumental.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/005-o-come-o-come-emmanuel/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/005-o-come-o-come-emmanuel/master_studio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/005-o-come-o-come-emmanuel/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/005-o-come-o-come-emmanuel/master_unplugged_trio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/006-god-rest-ye-merry-gentlemen/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/006-god-rest-ye-merry-gentlemen/006-god-rest-ye-merry-gentlemen_piano.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/006-god-rest-ye-merry-gentlemen/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/006-god-rest-ye-merry-gentlemen/006-god-rest-ye-merry-gentlemen_quartet.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/006-god-rest-ye-merry-gentlemen/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/006-god-rest-ye-merry-gentlemen/master_instrumental.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/006-god-rest-ye-merry-gentlemen/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/006-god-rest-ye-merry-gentlemen/master_studio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/006-god-rest-ye-merry-gentlemen/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/006-god-rest-ye-merry-gentlemen/master_unplugged_trio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/007-silent-night/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/007-silent-night/007-silent-night_piano.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/007-silent-night/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/007-silent-night/007-silent-night_quartet.mid",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/007-silent-night/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/007-silent-night/master_instrumental.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/007-silent-night/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/007-silent-night/master_studio.mp3",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "sessions/007-silent-night/manifest.json",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "sessions/007-silent-night/master_unplugged_trio.mp3",
       "writers": []
     },
     {

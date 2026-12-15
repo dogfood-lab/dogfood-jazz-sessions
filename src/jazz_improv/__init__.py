@@ -8,6 +8,7 @@ from .arrangement import (
     SongThemeSpec,
     compose_full_arrangement,
 )
+from .carols import CAROL_BUILDERS, build_carol_head_events
 from .engine import JazzTake, improvise_jazz
 from .factor_oracle import FactorOracle
 from .harmony_viterbi import (
@@ -32,9 +33,12 @@ from .rhythm_euclid import bjorklund, inter_onset_intervals
 from .smf1 import MidiNote, MidiTrack, encode_smf1_midi, validate_smf1_bytes, write_smf1_midi
 
 __all__ = [
+    "CAROL_BUILDERS",
     "CHORD_SCALE_TABLE",
+    "COMPOSER_CREDIT",
     "ChordSymbol",
     "FactorOracle",
+    "FullArrangementTake",
     "ImprovMetrics",
     "JazzPreset",
     "JazzTake",
@@ -42,7 +46,12 @@ __all__ = [
     "MidiTrack",
     "Mulberry32",
     "PRESETS",
+    "SectionMarker",
+    "SongThemeSpec",
+    "THEMED_SESSIONS",
     "bjorklund",
+    "build_carol_head_events",
+    "compose_full_arrangement",
     "effective_grid_bur",
     "encode_smf1_midi",
     "improvise_jazz",
