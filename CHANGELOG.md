@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
 ### Added
 
 - **Session `008` — *"Wake Up"* Five-Piece Blue Note Soul-Jazz & Hard-Bop Quintet (`src/rhythm_dsp/horns.py`, `src/jazz_improv/quintet_horns.py`, `brushed_drums.py`, `arrangement.py`, `roster/characters.json`):**
