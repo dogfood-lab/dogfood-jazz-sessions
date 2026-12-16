@@ -74,19 +74,21 @@ def parse_chord_pitch_classes(chord: dict[str, Any] | str) -> tuple[str, set[int
             ivs.add(10)
 
     # Common jazz extensions & alterations
+    has_nat13 = ("13" in ql) and ("b13" not in ql)
+    has_nat11 = ("11" in ql) and ("#11" not in ql)
     if "b9" in ql:
         ivs.add(1)
     elif "#9" in ql:
         ivs.add(3)
-    elif any(t in ql for t in ("9", "11", "13")):
+    elif ("9" in ql) or has_nat11 or has_nat13:
         ivs.add(2)
     if "#11" in ql:
         ivs.add(6)
-    elif "11" in ql:
+    elif has_nat11:
         ivs.add(5)
     if "b13" in ql or "#5" in ql:
         ivs.add(8)
-    elif "13" in ql:
+    elif has_nat13:
         ivs.add(9)
     if "b5" in ql:
         ivs.discard(7)
