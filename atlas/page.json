@@ -9,7 +9,7 @@
   ],
   "breaks": [
     {
-      "doors": 4,
+      "doors": 5,
       "importedBy": [
         "bin"
       ],
@@ -18,7 +18,10 @@
       ],
       "kind": "part",
       "name": "src",
-      "partLabel": "src"
+      "partLabel": "src",
+      "spawnedBy": [
+        "bin"
+      ]
     },
     {
       "doors": 2,
@@ -31,64 +34,76 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 11,
+      "added": 9,
       "assigned": 0,
-      "changed": 22,
+      "changed": 7,
       "moved": 0,
-      "parts": 7,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "landing",
-        "sentence": "sessions/008-wake-up/008-wake-up_piano.mid is now read by sessions/008-wake-up/manifest.json.",
+        "kind": "door",
+        "sentence": "dogfood-jazz now also runs src/vocal_critic/__main__.py.",
         "subjects": [
-          "sessions/008-wake-up/008-wake-up_piano.mid",
-          "sessions/008-wake-up/manifest.json"
+          "package.json",
+          "src/vocal_critic/__main__.py"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "dogfood-jazz-critic (pyproject.toml) is a new command. It runs src/vocal_critic/cli.py.",
+        "subjects": [
+          "pyproject.toml",
+          "src/vocal_critic/cli.py"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "sessions/008-wake-up/008-wake-up_quartet.mid is now read by sessions/008-wake-up/manifest.json.",
+        "sentence": "src/vocal_critic/__main__.py is now read by bin/dogfood-jazz.mjs.",
         "subjects": [
-          "sessions/008-wake-up/008-wake-up_quartet.mid",
-          "sessions/008-wake-up/manifest.json"
+          "src/vocal_critic/__main__.py",
+          "bin/dogfood-jazz.mjs"
         ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "sessions/008-wake-up/master_instrumental.mp3 is now read by sessions/008-wake-up/manifest.json.",
-        "subjects": [
-          "sessions/008-wake-up/master_instrumental.mp3",
-          "sessions/008-wake-up/manifest.json"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 2 more new writers and readers of places.",
-        "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "11 files added and 22 changed content, across 7 parts.",
+        "sentence": "9 files added and 7 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "fd7d45d964d28069d7b19b852075389aed45d396",
-      "generatedAt": "2026-12-15T01:11:04.120Z"
+      "commit": "4aa77523b06e3ab4a7d43173041b88c956915143",
+      "generatedAt": "2026-12-15T02:05:30.301Z"
     },
     "unchanged": false
   },
-  "changesTogether": [],
+  "changesTogether": [
+    {
+      "a": "src/dogfood_jazz_cli.py",
+      "b": "src/rhythm_dsp/__init__.py",
+      "either": 6,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 5
+    }
+  ],
   "changesTogetherNote": [
+    "Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.",
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "4aa77523b06e3ab4a7d43173041b88c956915143",
+  "commit": "5ec4b6cf476f5f80ce2e29fec3bb000dcd513dc9",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (26 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.",
+  "derived": "9 parts, mostly Python (35 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 6 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-critic. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
     {
       "checks": [],
@@ -103,12 +118,12 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 2
+          "files": 3
         },
         {
           "boundary": "src",
           "depth": 1,
-          "files": 25
+          "files": 31
         }
       ],
       "runs": [
@@ -138,12 +153,12 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 2
+          "files": 3
         },
         {
           "boundary": "src",
           "depth": 1,
-          "files": 25
+          "files": 31
         }
       ],
       "runs": [
@@ -212,14 +227,15 @@
         },
         {
           "boundary": "src",
-          "depth": 1,
-          "files": 1
+          "depth": 0,
+          "files": 8
         }
       ],
       "runs": [
-        "bin/dogfood-jazz.mjs"
+        "bin/dogfood-jazz.mjs",
+        "src/vocal_critic/__main__.py"
       ],
-      "runsCount": 1,
+      "runsCount": 2,
       "runsMore": 0,
       "sends": [],
       "stages": [],
@@ -251,6 +267,32 @@
       "sends": [],
       "stages": [],
       "triggers": []
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "pyproject.toml",
+      "id": "pyproject.toml#dogfood-jazz-critic",
+      "kind": "command",
+      "landings": [],
+      "name": "dogfood-jazz-critic",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 6
+        }
+      ],
+      "runs": [
+        "src/vocal_critic/cli.py"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
     }
   ],
   "duplicates": [],
@@ -265,10 +307,10 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-15T02:05:30.301Z",
+  "generatedAt": "2026-12-16T09:52:39.982Z",
   "limits": [
     "2 reads use paths built at run time and are not named here.",
-    "7 writes and 7 reads go to a path their caller passes, not to this repository.",
+    "9 writes and 10 reads go to a path their caller passes, not to this repository.",
     "1 command is built at run time and not followed.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
@@ -299,10 +341,10 @@
   "startReason": "This path follows dogfood-jazz (a command people run) from its entry, since CI runs only tests.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 2,
+  "testFiles": 3,
   "testedBy": {
     "bin": 1,
-    "src": 2
+    "src": 3
   },
   "testedCodeParts": 2,
   "unnamedWrites": 0,

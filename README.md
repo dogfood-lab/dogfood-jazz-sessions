@@ -64,6 +64,10 @@ Instrumentalists murmur **off-mic from their chairs across the room** by default
    - **Brushed &amp; Stick Jazz Drum Kit:** Vintage ribbon-mic circular brushed snare stir + taps, hickory maple-rim cross-stick (`GM 37`) &amp; coated 14" stick snare (`GM 39`), dark FM-bronze ride cymbal *spang-a-lang* + ride-bell accents (`GM 53`), Crescent City **Big-Four** (`1, 2&amp;, 4`) second-line ballad heartbeat, 2 &amp; 4 hi-hat chick, feathered 18" bop kick.
    - **Kokoro-82M Vocal Character Prosody Lane (`characters.py`, `vocal_prosody.py`):** CPU-only local Kokoro-82M synthesis conditioned through **4-step Acoustic P-Center Pre-Roll**, **Void-MLU Zero-Collision Scheduling**, **YIN + TD-PSOLA Formant-Preserving Harmonic Pitch Centering**, **3-Biquad Figure-8 Ribbon-Mic &amp; Off-Mic Room EQ**, and **Sub-400 ms Active-Speech VAD LUFS Staging**.
    - **3D Geometric Pre-Delay Club Mixer (`mixer.py`):** 336 m³ wood-paneled room (`RT60 = 0.78 s`, `180 Hz` return HPF) with stage-depth pre-delays (`16.1 ms` front ribbon vocalist, `12.6 ms` bass, `10.5 ms` / `9.2 ms` off-mic bandstand chairs, `9.1 ms` piano/guitar/pad, `7.8 ms` drums).
+3. **5-Pillar Open-Source "Eyes + Ears" Vocal Craft Critic (`src/vocal_critic/`):**
+   - **Pre-GPU Melodic Singability Preflight (`preflight.py`):** Rejects syllable overcrowding (`> 8.4` notes/phrase), flat rhythmic contrast (`dur_cv < 0.45`), sub-250 ms melisma glitches, singer sweet-spot violations, tight breath gaps, vocal deserts, and dissonant 2-part harmony intervals in milliseconds before synthesis.
+   - **Zero-Bias-Subtraction Pitch Truth &amp; Backing Consonance (`physics.py`):** Measures uncorrected absolute pitch error against `A4 = 440 Hz` (`abs_median_c`, `abs_arpa_25c`, `abs_sour_gt55c`, `interval_corr`), 36-bin/octave CQT backing consonance + Krumhansl-Schmuckler major/minor detection, Anti-EKG horizontal vibrato ribbon flow (`plateau_frac`, `vibrato_ribbon_std_c`, `ekg_spike_rate`), and `2–7 kHz` metallic spectral flatness — pure NumPy/SciPy YIN on CPU with optional CUDA `torchfcpe`.
+   - **Visual Pitch-vs-Harmony Sheets (`visual_sheet.py`) &amp; Local Apache-2.0 Ears/Eye (`ear_critic.py`):** Renders zero-dependency SVG (and optional PNG) Piano-Roll autopsy sheets and optionally bridges to local `Qwen2.5-Omni-7B` exact next-token log-odds / Pairwise A/B (`Apache-2.0`), `LAION-CLAP` (`Apache-2.0`), and local Ollama `qwen3-vl:8b-instruct` (`ROC-AUC = 0.812`, `0/16` false positives on our 22-track Director-graded corpus).
 
 ## Quick Start
 
@@ -86,6 +90,11 @@ uv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx
 # Render Session 001 ("Sodium Rain on Fifth", 4m 37s)
 PYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py \
   --session 001 --out sessions/001-sodium-rain-on-fifth
+
+# Run Pre-GPU vocal score preflight & 5-pillar acoustic/SVG vocal audit
+PYTHONPATH=src .venv/Scripts/python.exe -m vocal_critic preflight --score score.json
+PYTHONPATH=src .venv/Scripts/python.exe -m vocal_critic audit \
+  --vocal vocal.wav --backing inst.wav --score score.json --svg autopsy.svg
 ```
 
 ## Security &amp; Data Scope (Threat Model)

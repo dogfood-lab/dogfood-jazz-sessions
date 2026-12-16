@@ -87,6 +87,10 @@ test("shipped CLI binary satisfies --version, --help, JSON commands, and structu
   assert.equal(ver.status, 0);
   assert.equal(ver.stdout.trim(), getPackageVersion());
 
+  const help = runCli(["--help"]);
+  assert.equal(help.status, 0);
+  assert.ok(help.stdout.includes("dogfood-jazz critic <preflight|audit>"));
+
   const chars = runCli(["characters", "--json"]);
   assert.equal(chars.status, 0);
   const parsedChars = JSON.parse(chars.stdout);

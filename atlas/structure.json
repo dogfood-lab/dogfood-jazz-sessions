@@ -75,39 +75,49 @@
             {
               "in": "parseFlag",
               "kind": "throw",
-              "line": 67
+              "line": 68
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 131
+              "line": 132
             },
             {
               "in": "run",
               "kind": "catch",
-              "line": 149
+              "line": 150
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 175
+              "line": 176
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 192
+              "line": 193
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 204
+              "line": 208
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 225
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 237
             },
             {
               "kind": "catch",
-              "line": 215
+              "line": 248
             }
           ],
-          "hash": "fd0ddc63ba424585bf1ca684a2fa839780fa3386bf2c5c48599c16f6c11b2ec1",
+          "hash": "c649408a30ed442cef69d9bcceacc3aa8035443360370b534303ba729bbb580e",
           "importsFiles": [
             "src/index.mjs"
           ],
@@ -116,7 +126,7 @@
             {
               "calls": [
                 {
-                  "line": 54,
+                  "line": 55,
                   "name": "toJSON",
                   "target": null
                 }
@@ -130,7 +140,7 @@
               "calls": [
                 {
                   "branch": "argv.includes(\"--version\") || argv.includes(\"-v\")",
-                  "line": 85,
+                  "line": 86,
                   "name": "getPackageVersion",
                   "target": {
                     "file": "src/index.mjs"
@@ -138,7 +148,7 @@
                 },
                 {
                   "branch": "cmd === \"sessions\"",
-                  "line": 93,
+                  "line": 94,
                   "name": "listSessions",
                   "target": {
                     "file": "src/index.mjs"
@@ -146,21 +156,21 @@
                 },
                 {
                   "branch": "cmd === \"characters\"",
-                  "line": 113,
+                  "line": 114,
                   "name": "loadCharacterRoster",
                   "target": {
                     "file": "src/index.mjs"
                   }
                 },
                 {
-                  "line": 140,
+                  "line": 141,
                   "name": "getSession",
                   "target": {
                     "file": "src/index.mjs"
                   }
                 },
                 {
-                  "line": 150,
+                  "line": 151,
                   "name": "getCharacter",
                   "target": {
                     "file": "src/index.mjs"
@@ -168,7 +178,7 @@
                 },
                 {
                   "branch": "cmd === \"directive\"",
-                  "line": 167,
+                  "line": 168,
                   "name": "toMusicalVoiceDirective",
                   "target": {
                     "file": "src/index.mjs"
@@ -215,7 +225,7 @@
           "path": "AGENTS.md"
         },
         {
-          "hash": "4e8704df3f237f0b701db569b273bcc1337b3206bdb3ee173ea0b16c7b93fdaf",
+          "hash": "fe5200490a180b6c3b7f047c32cb6cf2288153814ab09a182a0e590541b9228f",
           "path": "CHANGELOG.md"
         },
         {
@@ -223,7 +233,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "2576cd771a15fe503747bd3569c34fe7df4440b30c1526d9f3ee447a60c7db13",
+          "hash": "ddf2060453f83242683a12b370d5e93b75ebd3892447e756df3918fb920e203f",
           "path": "README.md"
         },
         {
@@ -239,15 +249,15 @@
           "path": "SHIP_GATE.md"
         },
         {
-          "hash": "3d385297affd587418babcce498d0fe1fd2f239355e61a6a04fcfd504783a8d3",
+          "hash": "1cffaa11c97e2c533c1dab56289b4846afb1e1ef7dbf208cdc96acba9eaabb4e",
           "path": "package-lock.json"
         },
         {
-          "hash": "61f4a251c90fca75cee3c7378363c8b8475bea38e647bfbcfc9a03b0a7e876a9",
+          "hash": "978d8909b36e12d4ca46fed3569c7563502c974246318f6058ea1231f5b1f24e",
           "path": "package.json"
         },
         {
-          "hash": "0e38f7c0b6c846b5fa1f15be3022d977cb75a6a27cf640c664e25ab6e25d9b6b",
+          "hash": "11cfc11ed4cd2ecbc8737bb611c711b6e98a7eb5b8457112aad12147a6cdafae",
           "path": "pyproject.toml"
         }
       ],
@@ -939,7 +949,8 @@
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
       "entryPoints": [
-        "src/index.d.ts"
+        "src/index.d.ts",
+        "src/vocal_critic/cli.py"
       ],
       "externals": 0,
       "files": [
@@ -1441,6 +1452,366 @@
             "src/rhythm_dsp/characters.py"
           ],
           "path": "src/rhythm_dsp/vocal_prosody.py"
+        },
+        {
+          "hash": "03e5e00c197f98290a8bd75ecccc11e951296c819e7e4a75989602c068706e29",
+          "importsFiles": [
+            "src/vocal_critic/critic.py",
+            "src/vocal_critic/ear_critic.py",
+            "src/vocal_critic/physics.py",
+            "src/vocal_critic/preflight.py",
+            "src/vocal_critic/visual_sheet.py"
+          ],
+          "path": "src/vocal_critic/__init__.py"
+        },
+        {
+          "failurePaths": [
+            {
+              "kind": "raise",
+              "line": 6
+            }
+          ],
+          "hash": "1fbc067133e3c3d2b41bfb087ffccf6459f62303a7dfc52b4c4df45cdb50a557",
+          "importsFiles": [
+            "src/vocal_critic/cli.py"
+          ],
+          "path": "src/vocal_critic/__main__.py"
+        },
+        {
+          "entry": "main",
+          "entryRule": 0,
+          "exports": [
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 56
+            },
+            {
+              "kind": "raise",
+              "line": 86
+            }
+          ],
+          "hash": "2b27306604cd327b2967420afe8fb7231e3444e21643d28b223251f9aa175c75",
+          "importsFiles": [
+            "src/vocal_critic/critic.py",
+            "src/vocal_critic/preflight.py"
+          ],
+          "path": "src/vocal_critic/cli.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "branch": "args.cmd == \"preflight\"",
+                  "line": 44,
+                  "name": "audit_score_preflight",
+                  "target": {
+                    "file": "src/vocal_critic/preflight.py"
+                  }
+                },
+                {
+                  "inner": [
+                    {
+                      "line": 221,
+                      "name": "read_wav_mono",
+                      "target": {
+                        "file": "src/vocal_critic/physics.py"
+                      }
+                    },
+                    {
+                      "line": 228,
+                      "name": "extract_f0_10ms",
+                      "target": {
+                        "file": "src/vocal_critic/physics.py"
+                      }
+                    },
+                    {
+                      "line": 229,
+                      "name": "compute_flow_and_timbre_tells",
+                      "target": {
+                        "file": "src/vocal_critic/physics.py"
+                      }
+                    },
+                    {
+                      "line": 233,
+                      "name": "read_wav_mono",
+                      "target": {
+                        "file": "src/vocal_critic/physics.py"
+                      }
+                    },
+                    {
+                      "line": 236,
+                      "name": "compute_backing_consonance_and_mode",
+                      "target": {
+                        "file": "src/vocal_critic/physics.py"
+                      }
+                    },
+                    {
+                      "line": 243,
+                      "name": "audit_score_preflight",
+                      "target": {
+                        "file": "src/vocal_critic/preflight.py"
+                      }
+                    },
+                    {
+                      "line": 245,
+                      "name": "detect_key_mode_from_text",
+                      "target": {
+                        "file": "src/vocal_critic/preflight.py"
+                      }
+                    },
+                    {
+                      "line": 249,
+                      "name": "compute_uncorrected_pitch_truth",
+                      "target": {
+                        "file": "src/vocal_critic/physics.py"
+                      }
+                    },
+                    {
+                      "line": 261,
+                      "name": "render_visual_sheet_svg",
+                      "target": {
+                        "file": "src/vocal_critic/visual_sheet.py"
+                      }
+                    },
+                    {
+                      "line": 267,
+                      "name": "render_visual_sheet_png",
+                      "target": {
+                        "file": "src/vocal_critic/visual_sheet.py"
+                      }
+                    },
+                    {
+                      "line": 276,
+                      "name": "run_qwen25_omni_ear",
+                      "target": {
+                        "file": "src/vocal_critic/ear_critic.py"
+                      }
+                    },
+                    {
+                      "line": 280,
+                      "name": "run_clap_artifact_guard",
+                      "target": {
+                        "file": "src/vocal_critic/ear_critic.py"
+                      }
+                    }
+                  ],
+                  "innerTruncated": true,
+                  "line": 61,
+                  "name": "audit_vocal_performance",
+                  "target": {
+                    "file": "src/vocal_critic/critic.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "main"
+            }
+          ]
+        },
+        {
+          "entry": "audit_vocal_performance",
+          "entryRule": 4,
+          "exports": [
+            "audit_vocal_performance",
+            "score_five_pillars"
+          ],
+          "hash": "25e41b320c97ecdc6a4c157c517d5093bbb91412829edd10867df6ad73553c1e",
+          "importsFiles": [
+            "src/vocal_critic/ear_critic.py",
+            "src/vocal_critic/physics.py",
+            "src/vocal_critic/preflight.py",
+            "src/vocal_critic/visual_sheet.py"
+          ],
+          "path": "src/vocal_critic/critic.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 221,
+                  "name": "read_wav_mono",
+                  "target": {
+                    "file": "src/vocal_critic/physics.py"
+                  }
+                },
+                {
+                  "line": 228,
+                  "name": "extract_f0_10ms",
+                  "target": {
+                    "file": "src/vocal_critic/physics.py"
+                  }
+                },
+                {
+                  "line": 229,
+                  "name": "compute_flow_and_timbre_tells",
+                  "target": {
+                    "file": "src/vocal_critic/physics.py"
+                  }
+                },
+                {
+                  "line": 233,
+                  "name": "read_wav_mono",
+                  "target": {
+                    "file": "src/vocal_critic/physics.py"
+                  }
+                },
+                {
+                  "line": 236,
+                  "name": "compute_backing_consonance_and_mode",
+                  "target": {
+                    "file": "src/vocal_critic/physics.py"
+                  }
+                },
+                {
+                  "line": 243,
+                  "name": "audit_score_preflight",
+                  "target": {
+                    "file": "src/vocal_critic/preflight.py"
+                  }
+                },
+                {
+                  "line": 245,
+                  "name": "detect_key_mode_from_text",
+                  "target": {
+                    "file": "src/vocal_critic/preflight.py"
+                  }
+                },
+                {
+                  "line": 249,
+                  "name": "compute_uncorrected_pitch_truth",
+                  "target": {
+                    "file": "src/vocal_critic/physics.py"
+                  }
+                },
+                {
+                  "line": 261,
+                  "name": "render_visual_sheet_svg",
+                  "target": {
+                    "file": "src/vocal_critic/visual_sheet.py"
+                  }
+                },
+                {
+                  "line": 267,
+                  "name": "render_visual_sheet_png",
+                  "target": {
+                    "file": "src/vocal_critic/visual_sheet.py"
+                  }
+                },
+                {
+                  "line": 276,
+                  "name": "run_qwen25_omni_ear",
+                  "target": {
+                    "file": "src/vocal_critic/ear_critic.py"
+                  }
+                },
+                {
+                  "line": 280,
+                  "name": "run_clap_artifact_guard",
+                  "target": {
+                    "file": "src/vocal_critic/ear_critic.py"
+                  }
+                },
+                {
+                  "line": 284,
+                  "name": "run_ollama_vision_eye",
+                  "target": {
+                    "file": "src/vocal_critic/ear_critic.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "audit_vocal_performance"
+            }
+          ]
+        },
+        {
+          "exports": [
+            "run_clap_artifact_guard",
+            "run_ollama_vision_eye",
+            "run_qwen25_omni_ear"
+          ],
+          "failurePaths": [
+            {
+              "in": "run_qwen25_omni_ear",
+              "kind": "except",
+              "line": 71
+            },
+            {
+              "in": "run_clap_artifact_guard",
+              "kind": "except",
+              "line": 123
+            },
+            {
+              "in": "run_ollama_vision_eye",
+              "kind": "except",
+              "line": 187
+            },
+            {
+              "in": "run_ollama_vision_eye",
+              "kind": "except",
+              "line": 200
+            }
+          ],
+          "hash": "276bd980b2fbc42a7dd85c1b8af1acf3859b5d7a5539e95a0d4c36109077e680",
+          "path": "src/vocal_critic/ear_critic.py"
+        },
+        {
+          "exports": [
+            "compute_backing_consonance_and_mode",
+            "compute_flow_and_timbre_tells",
+            "compute_uncorrected_pitch_truth",
+            "extract_f0_10ms",
+            "extract_f0_yin_10ms",
+            "read_wav_mono"
+          ],
+          "failurePaths": [
+            {
+              "in": "read_wav_mono",
+              "kind": "except",
+              "line": 44
+            },
+            {
+              "in": "read_wav_mono",
+              "kind": "raise",
+              "line": 55
+            },
+            {
+              "in": "extract_f0_10ms",
+              "kind": "except",
+              "line": 156
+            }
+          ],
+          "hash": "cb67cea9e8a55fcc18ef26e230d2f1d918e2bb6ce7d588429747dc75819d0137",
+          "path": "src/vocal_critic/physics.py"
+        },
+        {
+          "exports": [
+            "audit_score_preflight",
+            "detect_key_mode_from_text"
+          ],
+          "hash": "8f19186d6f690ddbb60324ef396b737da694d52f5228be19f1b06b870ec3b919",
+          "path": "src/vocal_critic/preflight.py"
+        },
+        {
+          "exports": [
+            "render_visual_sheet_png",
+            "render_visual_sheet_svg"
+          ],
+          "failurePaths": [
+            {
+              "in": "render_visual_sheet_png",
+              "kind": "except",
+              "line": 143
+            }
+          ],
+          "hash": "29156c10b437ba4c92eed843129633f61ab81c310cba1bfa4429fcc54b65a89a",
+          "path": "src/vocal_critic/visual_sheet.py"
         }
       ],
       "globs": [
@@ -1451,21 +1822,21 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 7,
+          "reads": 10,
           "where": [
             "caller"
           ],
-          "writes": 7
+          "writes": 9
         }
       ],
-      "outsideReads": 7,
-      "outsideWrites": 7,
+      "outsideReads": 10,
+      "outsideWrites": 9,
       "role": "code",
       "testRunners": [
         "node --test",
         "pytest"
       ],
-      "testedBy": 2,
+      "testedBy": 3,
       "unresolvedSites": 0
     },
     {
@@ -1479,14 +1850,15 @@
         {
           "entry": "runCli",
           "entryRule": 1,
-          "hash": "9a654e853a69c1b28770839986eb65a2fb487cc6b20f8939fb182bbf82cd3ba9",
+          "hash": "92322cb2f5afc6765a4fb239a6b1f2b643299b761b69fe23f954a4369f416ec9",
           "importsFiles": [
             "src/index.mjs"
           ],
           "path": "tests/node-cli.test.mjs",
           "sequences": [],
           "spawns": [
-            "bin/dogfood-jazz.mjs"
+            "bin/dogfood-jazz.mjs",
+            "src/vocal_critic/__main__.py"
           ],
           "testFramework": "node --test"
         },
@@ -1520,6 +1892,26 @@
           ],
           "path": "tests/test_improv_invariants.py",
           "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_cli_preflight_and_audit_real_entrypoint",
+            "test_five_pillar_scoring_catches_metallic_and_robotic_ears",
+            "test_key_mode_detection",
+            "test_preflight_catches_cramped_major_and_harmony_clash",
+            "test_preflight_passes_breathing_v2_score",
+            "test_zero_bias_subtraction_catches_75c_flat_major_singing"
+          ],
+          "hash": "ca9b4b6f68c3daa463ce7fe749f756134cd9bc084d7d6f1102104f8d6c71f1b4",
+          "importsFiles": [
+            "src/vocal_critic/__init__.py"
+          ],
+          "path": "tests/test_vocal_critic.py",
+          "pytestStyle": true,
+          "spawns": [
+            "src/vocal_critic/__main__.py"
+          ],
           "testFramework": "pytest"
         }
       ],
@@ -1648,7 +2040,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 2
+          "files": 3
         },
         {
           "boundary": "src",
@@ -1657,7 +2049,7 @@
             "file": "src/index.mjs",
             "from": "tests/node-cli.test.mjs"
           },
-          "files": 25
+          "files": 31
         }
       ],
       "readers": [],
@@ -1701,7 +2093,7 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 2,
+          "files": 3,
           "job": "python",
           "runner": "pytest",
           "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants"
@@ -2083,7 +2475,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 2
+          "files": 3
         },
         {
           "boundary": "src",
@@ -2092,7 +2484,7 @@
             "file": "src/index.mjs",
             "from": "tests/node-cli.test.mjs"
           },
-          "files": 25
+          "files": 31
         }
       ],
       "readers": [],
@@ -2151,7 +2543,7 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 2,
+          "files": 3,
           "job": "publish",
           "runner": "pytest",
           "step": "Run full Node & Python pre-publish verification"
@@ -2253,18 +2645,61 @@
         },
         {
           "boundary": "src",
-          "depth": 1,
-          "enters": {
-            "file": "src/index.mjs",
-            "from": "bin/dogfood-jazz.mjs"
-          },
-          "files": 1
+          "depth": 0,
+          "files": 8
         }
       ],
       "readers": [],
       "runs": [
         {
           "path": "bin/dogfood-jazz.mjs",
+          "runKind": "executes"
+        },
+        {
+          "path": "src/vocal_critic/__main__.py",
+          "runKind": "executes",
+          "via": "bin/dogfood-jazz.mjs"
+        }
+      ],
+      "runsCount": 2,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "pyproject.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "dogfood-jazz-critic",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 6
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "src/vocal_critic/cli.py",
           "runKind": "executes"
         }
       ],
@@ -2293,6 +2728,11 @@
       "to": "src"
     },
     {
+      "from": "bin",
+      "kind": "spawns",
+      "to": "src"
+    },
+    {
       "from": "tests",
       "fromTests": true,
       "kind": "file",
@@ -2301,8 +2741,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "4aa77523b06e3ab4a7d43173041b88c956915143",
-    "tracked": 148
+    "commit": "5ec4b6cf476f5f80ce2e29fec3bb000dcd513dc9",
+    "tracked": 157
   },
   "landings": [
     {
@@ -2953,6 +3393,17 @@
       ],
       "target": "src/dogfood_jazz_cli.py",
       "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "bin/dogfood-jazz.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "src/vocal_critic/__main__.py",
+      "writers": []
     }
   ],
   "manifests": [
@@ -2961,7 +3412,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "site",
@@ -3036,11 +3487,11 @@
       "name": "@dogfood-lab/dogfood-jazz-sessions",
       "purl": "pkg:npm/%40dogfood-lab/dogfood-jazz-sessions",
       "repository": "https://github.com/dogfood-lab/dogfood-jazz-sessions",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 2,
+  "testFiles": 3,
   "unassigned": []
 }

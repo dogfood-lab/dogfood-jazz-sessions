@@ -13,7 +13,11 @@ dependencies = []
 
 [project.optional-dependencies]
 dsp = ["numpy>=1.26", "scipy>=1.12"]
+critic = ["numpy>=1.26", "scipy>=1.12", "matplotlib>=3.8", "soundfile>=0.12"]
 dev = ["pytest>=8.0"]
+
+[project.scripts]
+dogfood-jazz-critic = "vocal_critic.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

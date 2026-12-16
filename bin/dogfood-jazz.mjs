@@ -24,6 +24,7 @@ Usage:
   dogfood-jazz show <session-or-character> [--json]
   dogfood-jazz directive <character-id> [--bpm <n>] [--chord <sym>] [--swing <0..1>]
   dogfood-jazz render --session <001..008> --out <dir> [--no-vocals] [--no-stems]
+  dogfood-jazz critic <preflight|audit> [options...]
   dogfood-jazz --version
   dogfood-jazz --help
 
@@ -201,10 +202,42 @@ function run(argv) {
     return;
   }
 
+  if (cmd === "critic") {
+    const criticMod = join(PKG_ROOT, "src", "vocal_critic", "__main__.py");
+    if (!existsSync(criticMod)) {
+      throw new JazzCliError(
+        "PYTHON_CRITIC_UNAVAILABLE",
+        "Local Python vocal-critic module (src/vocal_critic/) is only available in a full repository checkout.",
+        "Clone https://github.com/dogfood-lab/dogfood-jazz-sessions to run `dogfood-jazz critic` locally.",
+        false,
+        1,
+      );
+    }
+    const winPy = join(PKG_ROOT, ".venv", "Scripts", "python.exe");
+    const nixPy = join(PKG_ROOT, ".venv", "bin", "python");
+    const pyBin = existsSync(winPy) ? winPy : existsSync(nixPy) ? nixPy : "python";
+    const res = spawnSync(pyBin, ["-m", "vocal_critic", ...argv.slice(1)], {
+      cwd: PKG_ROOT,
+      env: { ...process.env, PYTHONPATH: join(PKG_ROOT, "src") },
+      stdio: "inherit",
+    });
+    if (res.error) {
+      throw new JazzCliError(
+        "PYTHON_EXEC_FAILED",
+        res.error.message,
+        "Create the Python 3.12 virtualenv (`uv venv --python 3.12 .venv`) before calling `dogfood-jazz critic`.",
+        false,
+        1,
+      );
+    }
+    process.exitCode = res.status ?? 1;
+    return;
+  }
+
   throw new JazzCliError(
     "UNKNOWN_COMMAND",
     `Unknown command '${cmd}'.`,
-    "Valid commands: sessions, characters, show, directive, render. Run `dogfood-jazz --help`.",
+    "Valid commands: sessions, characters, show, directive, render, critic. Run `dogfood-jazz --help`.",
     false,
     2,
   );
