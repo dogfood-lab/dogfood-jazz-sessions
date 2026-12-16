@@ -222,6 +222,10 @@ def compute_uncorrected_pitch_truth(
     per_ph_r: list[float] = []
     syl_counts: list[int] = []
     note_details: list[dict[str, Any]] = []
+    worst_ph_mae = 0.0
+    worst_ph_sour = 0.0
+    worst_ph_corr = 1.0
+    broken_phrases: list[str] = []
 
     for ph in phrases:
         if ph.get("role") == "harmony_support":
@@ -254,6 +258,8 @@ def compute_uncorrected_pitch_truth(
         mapping, _ = _dtw_sakoe_chiba(real_c, np.array(ref_list, dtype=np.float64), band_frames=16)
 
         obs = []
+        ph_abs: list[float] = []
+        ph_durs: list[float] = []
         for fs0, fs1, sc_c, dur, wtxt, note_t in note_spans:
             if dur < 0.15:
                 continue
@@ -273,6 +279,8 @@ def compute_uncorrected_pitch_truth(
             signed_errs.append(err)
             abs_errs.append(abs(err))
             durs_all.append(dur)
+            ph_abs.append(abs(err))
+            ph_durs.append(dur)
             obs.append((sc_c, med_c))
             note_details.append({
                 "pid": str(ph.get("pid", "")),
@@ -283,17 +291,35 @@ def compute_uncorrected_pitch_truth(
                 "dur_sec": round(dur, 3),
             })
 
+        ph_r_val: float | None = None
         if len(obs) >= 3:
             si = np.diff([a for a, _ in obs])
             ri = np.diff([b for _, b in obs])
             if np.std(si) > 1e-6 and np.std(ri) > 1e-6:
-                per_ph_r.append(float(np.corrcoef(si, ri)[0, 1]))
+                ph_r_val = float(np.corrcoef(si, ri)[0, 1])
+                per_ph_r.append(ph_r_val)
+
+        if len(ph_durs) >= 3:
+            ph_tot = sum(ph_durs)
+            ph_mae = sum(e * d for e, d in zip(ph_abs, ph_durs)) / ph_tot
+            ph_sour = 100.0 * sum(d for e, d in zip(ph_abs, ph_durs) if e > 55.0) / ph_tot
+            worst_ph_mae = max(worst_ph_mae, ph_mae)
+            worst_ph_sour = max(worst_ph_sour, ph_sour)
+            if ph_r_val is not None:
+                worst_ph_corr = min(worst_ph_corr, ph_r_val)
+            if (ph_r_val is not None and ph_r_val < 0.70) or (ph_mae > 80.0 and ph_sour >= 25.0):
+                pid_lbl = str(ph.get("pid", "p"))
+                r_txt = f"{ph_r_val:.2f}" if ph_r_val is not None else "n/a"
+                broken_phrases.append(f"{pid_lbl}(mae={ph_mae:.0f}c,r={r_txt},sour={ph_sour:.0f}%)")
 
     if not durs_all:
         return {
             "abs_median_c": 0.0, "abs_mae_c": 999.0, "abs_arpa_25c": 0.0,
             "abs_arpa_40c": 0.0, "abs_sour_gt55c": 100.0, "interval_corr": 0.0,
-            "mean_syl_per_phrase": 0.0, "worst_notes": [], "note_details": [],
+            "mean_syl_per_phrase": 0.0, "worst_phrase_mae_c": 0.0,
+            "worst_phrase_sour_pct": 0.0, "worst_phrase_corr": 0.0,
+            "broken_phrase_count": 0, "broken_phrases": [],
+            "worst_notes": [], "note_details": [],
         }
 
     tot_d = sum(durs_all)
@@ -306,6 +332,11 @@ def compute_uncorrected_pitch_truth(
         "abs_sour_gt55c": round(100.0 * sum(d for e, d in zip(abs_errs, durs_all) if e > 55.0) / tot_d, 1),
         "interval_corr": round(float(np.mean(per_ph_r)), 3) if per_ph_r else 0.0,
         "mean_syl_per_phrase": round(float(np.mean(syl_counts)), 2) if syl_counts else 0.0,
+        "worst_phrase_mae_c": round(worst_ph_mae, 1),
+        "worst_phrase_sour_pct": round(worst_ph_sour, 1),
+        "worst_phrase_corr": round(worst_ph_corr, 3) if per_ph_r else 0.0,
+        "broken_phrase_count": len(broken_phrases),
+        "broken_phrases": broken_phrases[:8],
         "worst_notes": worst,
         "note_details": note_details,
     }

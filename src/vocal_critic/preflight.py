@@ -9,14 +9,96 @@ exact structural defects that turn sung melodies into cramped karaoke or out-of-
   - Tight phrase breath crunches (< 0.45 s between consecutive non-harmony phrases)
   - Vocal deserts (instrumental break > 24.5 s or vocal duty cycle < 50%)
   - Unaligned 2-part harmony pitch clashes (minor-2nd / tritone rubs between duet singers)
+  - Score-vs-chord minor-2nd clashes (sustained melody notes rubbing +/-1 st against active chords)
 """
 
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+import re
 from typing import Any
 
 import numpy as np
+
+_ROOT_TO_PC: dict[str, int] = {
+    "C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "Fb": 4,
+    "E#": 5, "F": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8, "Ab": 8, "A": 9,
+    "A#": 10, "Bb": 10, "B": 11, "Cb": 11,
+}
+_PC_NAMES = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"]
+_CHORD_RE = re.compile(r"^\s*([A-G](?:[#b])?)(.*)$")
+
+
+def parse_chord_pitch_classes(chord: dict[str, Any] | str) -> tuple[str, set[int]]:
+    """Resolve a chord event dict (explicit `pitches`/`midi_pitches` or jazz symbol) to pitch classes 0..11."""
+    if isinstance(chord, dict):
+        name = str(chord.get("name") or chord.get("chord") or chord.get("symbol") or "")
+        raw_p = chord.get("pitches") or chord.get("midi_pitches")
+        if raw_p:
+            return name or "custom", {int(p) % 12 for p in raw_p}
+    else:
+        name = str(chord)
+
+    base = name.split("/")[0].strip()
+    m = _CHORD_RE.match(base)
+    if not m:
+        return name, set()
+    root_pc = _ROOT_TO_PC.get(m.group(1))
+    if root_pc is None:
+        return name, set()
+    q = m.group(2).strip()
+    ql = q.lower()
+
+    # Core triad/tetrad quality
+    if "dim7" in ql or "o7" in ql:
+        ivs = {0, 3, 6, 9}
+    elif "dim" in ql or "m7b5" in ql or "ø" in ql:
+        ivs = {0, 3, 6, 10} if ("7" in ql or "ø" in ql) else {0, 3, 6}
+    elif "sus4" in ql or "sus" in ql:
+        ivs = {0, 5, 7}
+        if any(t in ql for t in ("7", "9", "11", "13")):
+            ivs.add(10)
+    elif "maj" in ql:
+        ivs = {0, 4, 7, 11}
+    elif ql.startswith("m") and not ql.startswith("maj"):
+        ivs = {0, 3, 7}
+        if "6" in ql:
+            ivs.add(9)
+        if any(t in ql for t in ("7", "9", "11", "13")):
+            ivs.add(10)
+    else:
+        ivs = {0, 4, 7}
+        if "6" in ql and "13" not in ql:
+            ivs.add(9)
+        if any(t in ql for t in ("7", "9", "11", "13")):
+            ivs.add(10)
+
+    # Common jazz extensions & alterations
+    if "b9" in ql:
+        ivs.add(1)
+    elif "#9" in ql:
+        ivs.add(3)
+    elif any(t in ql for t in ("9", "11", "13")):
+        ivs.add(2)
+    if "#11" in ql:
+        ivs.add(6)
+    elif "11" in ql:
+        ivs.add(5)
+    if "b13" in ql or "#5" in ql:
+        ivs.add(8)
+    elif "13" in ql:
+        ivs.add(9)
+    if "b5" in ql:
+        ivs.discard(7)
+        ivs.add(6)
+
+    # Slash bass note
+    if "/" in name:
+        bass_txt = name.split("/", 1)[1].strip()
+        if bass_txt in _ROOT_TO_PC:
+            ivs.add((_ROOT_TO_PC[bass_txt] - root_pc) % 12)
+
+    return name, {(root_pc + iv) % 12 for iv in ivs}
 
 # Verified SemBridge sweet-spot MIDI ranges (zero pitch-shifter lock zones)
 SINGER_SWEET_SPOTS: dict[str, tuple[int, int]] = {
@@ -171,6 +253,51 @@ def audit_score_preflight(score: dict[str, Any]) -> PreflightReport:
             if iv in (1, 6, 11):
                 harmony_clashes.append(f"{lead_pid}@{idx}(iv={iv}st)")
 
+    # Check score-vs-chord minor-2nd clashes (non-chord melody notes rubbing +/-1 st against active chords)
+    chord_events: list[tuple[float, float, str, set[int]]] = []
+    for ch in score.get("chords") or []:
+        if not isinstance(ch, dict):
+            continue
+        c_st = float(ch.get("start_sec", 0.0))
+        c_en = float(ch.get("end_sec", c_st + float(ch.get("duration_sec", 0.0))))
+        cname, cpcs = parse_chord_pitch_classes(ch)
+        if cpcs and c_en > c_st:
+            chord_events.append((c_st, c_en, cname, cpcs))
+
+    chord_clashes: list[str] = []
+    severe_chord_clashes: list[str] = []
+    if chord_events:
+        for ph in phrases:
+            pid = str(ph.get("pid", "p"))
+            cur_t = float(ph.get("start_sec", 0.0))
+            notes = ph.get("sembridge_notes") or ph.get("notes") or []
+            for n in notes:
+                dur = float(n.get("duration", n.get("duration_sec", 0.0)))
+                p = int(n.get("pitch", 0))
+                note_st = float(n["start_sec"]) if "start_sec" in n else cur_t
+                cur_t = note_st + dur
+                if p <= 0 or dur <= 0.0:
+                    continue
+                mpc = p % 12
+                wtxt = str(n.get("text", "")).strip() or "?"
+                seen_ch: set[str] = set()
+                for frac in (0.15, 0.50, 0.85):
+                    ts = note_st + frac * dur
+                    for c_st, c_en, cname, cpcs in chord_events:
+                        if c_st <= ts < c_en:
+                            if cname in seen_ch:
+                                break
+                            seen_ch.add(cname)
+                            if mpc not in cpcs:
+                                rubs = [cp for cp in cpcs if min((mpc - cp) % 12, (cp - mpc) % 12) == 1]
+                                if rubs:
+                                    rub_str = "/".join(_PC_NAMES[r] for r in sorted(rubs))
+                                    desc = f"{pid}:'{wtxt}'({_PC_NAMES[mpc]},{dur:.2f}s)vs{cname}[{rub_str}]"
+                                    chord_clashes.append(desc)
+                                    if dur >= 0.45:
+                                        severe_chord_clashes.append(desc)
+                            break
+
     penalty = 0.0
     if mean_syl > 8.4:
         penalty += 24.0
@@ -235,6 +362,25 @@ def audit_score_preflight(score: dict[str, Any]) -> PreflightReport:
             prescription="Re-voice harmony notes strictly in parallel/contrary 3rds, 6ths, or open 4ths/5ths on chord tones.",
         ))
 
+    if severe_chord_clashes or len(chord_clashes) >= 3:
+        penalty += 22.0
+        sample_list = severe_chord_clashes[:5] if severe_chord_clashes else chord_clashes[:5]
+        issues.append(PreflightIssue(
+            code="CHORD_MELODY_CLASH", severity="FAIL",
+            message=(
+                f"Found {len(chord_clashes)} minor-2nd melody-vs-chord clashes "
+                f"({len(severe_chord_clashes)} sustained >=0.45s): {', '.join(sample_list)}."
+            ),
+            prescription="Move clashing melody anchors onto active chord tones (1/3/5/7/9) or slow chord changes so sustained words do not collide with the next bar's chord.",
+        ))
+    elif chord_clashes:
+        penalty += 6.0
+        issues.append(PreflightIssue(
+            code="CHORD_MELODY_CLASH", severity="WARN",
+            message=f"Found {len(chord_clashes)} brief passing minor-2nd rub(s) against chords: {', '.join(chord_clashes[:3])}.",
+            prescription="Verify brief passing rubs resolve cleanly onto the next chord tone.",
+        ))
+
     if key_mode == "major":
         issues.append(PreflightIssue(
             code="MAJOR_KEY_STRICT_TUNING_NOTE", severity="WARN",
@@ -262,6 +408,9 @@ def audit_score_preflight(score: dict[str, Any]) -> PreflightReport:
             "longest_inst_gap_sec": round(max_gap, 2),
             "harmony_pairs": len(harmony_by_lead),
             "harmony_clashes": len(harmony_clashes),
+            "chord_clashes": len(chord_clashes),
+            "severe_chord_clashes": len(severe_chord_clashes),
+            "chord_clash_examples": (severe_chord_clashes or chord_clashes)[:8],
             "pitch_ranges_by_singer": {k: [min(v), max(v)] for k, v in pitches_by_singer.items() if v},
         },
         issues=issues,

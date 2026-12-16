@@ -4,9 +4,8 @@ Combines deterministic acoustic/harmonic/flow truth (works offline on CPU) with 
 local open-source Apache-2.0 Ear & Eye models (Qwen2.5-Omni-7B Log-Odds + Pairwise A/B,
 LAION-CLAP artifact guard, and local Ollama qwen3-vl:8b-instruct Vision Eye).
 
-Validated on 22 Director-graded studio tracks (Run 9, 9B, 9C, 10, 10B, Bonus, Jubilee v1):
-  - ROC-AUC = 0.812 vs 0.542 for Audiobox MixPQ alone
-  - 90.9% accuracy (20/22) with 0/16 false positives (100% precision)
+Validated on 25 Director-graded studio tracks (Run 9, 9B, 9C, 10, 10B, Bonus, Jubilee v1, Jubilee v2):
+  - 92.0% accuracy (23/25) with 0/19 false positives (100% precision)
 """
 
 from __future__ import annotations
@@ -56,6 +55,7 @@ def score_five_pillars(
     ear: dict[str, Any] | None = None,
     clap: dict[str, Any] | None = None,
     eye: dict[str, Any] | None = None,
+    severe_chord_clashes: int = 0,
 ) -> tuple[float, str, dict[str, float], list[str], list[str]]:
     """Compute exact 5-pillar Music Craft score (0..100), PASS/FAIL verdict, flags & prescriptions."""
     is_major = (key_mode == "major")
@@ -63,32 +63,42 @@ def score_five_pillars(
     clap_ok = bool(clap and clap.get("available"))
     eye_ok = bool(eye and eye.get("available") and eye.get("parsed", True))
 
-    # --- Pillar 1: Visual Flow & Anti-EKG / Anti-Monotone (25 pts) ---
+    # --- Pillar 1: Visual Flow & Anti-EKG / Anti-Monotone / Anti-Siren (25 pts) ---
     plat = float(physics["plateau_frac"])
     vib = float(physics["vibrato_ribbon_std_c"])
     ekg = float(physics["ekg_spike_rate"])
     syl = float(physics.get("mean_syl_per_phrase") or 7.2)
 
     p_plat = max(0.0, 1.0 - max(0.0, abs(plat - 0.71) - 0.08) / 0.16)
-    p_vib = min(1.0, max(0.0, (vib - 16.0) / 7.5))
+    p_vib_lo = min(1.0, max(0.0, (vib - 16.0) / 7.5))
+    p_vib_hi = max(0.0, 1.0 - max(0.0, vib - 32.0) / 14.0)
+    p_vib = min(p_vib_lo, p_vib_hi)
     p_syl = max(0.0, 1.0 - max(0.0, syl - 7.6) / 2.2)
     p_ekg = max(0.0, 1.0 - max(0.0, ekg - 2.05) / 0.65)
     s_flow = 25.0 * (0.30 * p_plat + 0.25 * p_vib + 0.30 * p_syl + 0.15 * p_ekg)
 
     # --- Pillar 2: Harmonic Intonation & Key-Aware Pitch Truth (25 pts) ---
-    has_score_pitch = float(physics.get("abs_mae_c", 999.0)) < 500.0
+    abs_mae = float(physics.get("abs_mae_c", 999.0))
+    abs_med = float(physics.get("abs_median_c", 0.0))
+    sour = float(physics.get("abs_sour_gt55c", 0.0))
+    corr = float(physics.get("interval_corr", 0.0))
+    has_score_pitch = abs_mae < 500.0
     if has_score_pitch:
         tol_med = 22.0 if is_major else 55.0
-        p_med = max(0.0, 1.0 - max(0.0, abs(float(physics["abs_median_c"])) - tol_med) / 65.0)
-        p_r = min(1.0, max(0.0, (float(physics["interval_corr"]) - 0.72) / 0.24))
+        tol_mae = 28.0 if is_major else 72.0
+        p_med = max(0.0, 1.0 - max(0.0, abs(abs_med) - tol_med) / 65.0)
+        p_mae = max(0.0, 1.0 - max(0.0, abs_mae - tol_mae) / 55.0)
+        p_r = min(1.0, max(0.0, (corr - 0.72) / 0.24))
+        p_pitch_core = 0.25 * p_med + 0.20 * p_mae + 0.30 * p_r
     else:
         # Score-free fallback driven directly by Backing CQT harmonic consonance
         cons = float(physics.get("consonance_score", 0.38))
         clash = float(physics.get("clash_frame_pct", 40.0))
         p_med = max(0.0, min(1.0, (cons - 0.22) / 0.28))
         p_r = max(0.0, min(1.0, 1.0 - max(0.0, clash - 28.0) / 38.0))
+        p_pitch_core = 0.40 * p_med + 0.35 * p_r
     p_air = min(1.0, max(0.0, (float(physics["air_db"]) + 36.0) / 16.0))
-    s_pitch = 25.0 * (0.40 * p_med + 0.35 * p_r + 0.25 * p_air)
+    s_pitch = 25.0 * (p_pitch_core + 0.25 * p_air)
 
     # --- Pillar 3: Assembled Diction & Timbre Purity (15 pts) ---
     p_per = max(0.0, 1.0 - float(assembled_per_pct) / 14.0) if assembled_per_pct is not None else 0.85
@@ -124,18 +134,35 @@ def score_five_pillars(
     prescriptions: list[str] = []
     veto = 0.0
 
-    if has_score_pitch and is_major and (abs(float(physics["abs_median_c"])) > 35.0 or float(physics["abs_sour_gt55c"]) > 35.0):
+    if has_score_pitch and is_major and (abs(abs_med) > 35.0 or sour > 35.0 or abs_mae > 36.0):
         flags.append("MAJOR_OUT_OF_TUNE")
         veto += 18.0
         prescriptions.append(
-            f"Uncorrected median pitch is {physics['abs_median_c']:+.1f}c ({physics['abs_sour_gt55c']:.1f}% notes >55c sour) "
-            "against a bright Major backing; re-roll seeds enforcing strict |abs_median_c| <= 22c or transpose into the singer's center register."
+            f"Uncorrected pitch is median={abs_med:+.1f}c, MAE={abs_mae:.1f}c ({sour:.1f}% notes >55c sour) "
+            "against a bright Major backing; enforce |abs_median_c| <= 22c and MAE <= 34c without off-manifold interpolation."
         )
-    elif has_score_pitch and not is_major and abs(float(physics["abs_median_c"])) > 95.0:
+    elif has_score_pitch and not is_major and abs(abs_med) > 95.0:
         flags.append("SEVERE_PITCH_DRIFT")
         veto += 16.0
         prescriptions.append(
-            f"Vocal sits {physics['abs_median_c']:+.1f}c off target (>95c); verify singer register matches key without pitch-shifters."
+            f"Vocal sits {abs_med:+.1f}c off target (>95c); verify singer register matches key without pitch-shifters."
+        )
+
+    broken_cnt = int(physics.get("broken_phrase_count", 0))
+    if has_score_pitch and (corr < 0.72 or (is_major and broken_cnt >= 1)):
+        flags.append("MELODY_DERAILED")
+        veto += 18.0
+        prescriptions.append(
+            f"Melody tracking derailed (interval_corr={corr:.2f}, broken_phrases={broken_cnt}); "
+            "re-roll unstable phrases with untouched alpha=0.00 synthesis and simpler stepwise intervals."
+        )
+
+    if severe_chord_clashes >= 1:
+        flags.append("HARMONIC_CLASH")
+        veto += 18.0
+        prescriptions.append(
+            f"Score contains {severe_chord_clashes} sustained (>=0.45s) minor-2nd melody-vs-chord clash(es); "
+            "re-voice melody anchors onto chord tones or align chord changes to phrase boundaries."
         )
 
     if plat > 0.87 or vib < 18.2:
@@ -144,6 +171,14 @@ def score_five_pillars(
         prescriptions.append(
             f"Pitch curve is overly flat/monotone (plateau={plat:.2f}, vibrato_std={vib:.1f}c); "
             "use direct prompt_task='speech' with expressive prompt & bimodal melody leaps."
+        )
+
+    if vib > 35.0:
+        flags.append("SIREN_VIBRATO")
+        veto += 14.0
+        prescriptions.append(
+            f"Excessive vibrato/pitch wobble (vibrato_std={vib:.1f}c > 35c); "
+            "remove off-manifold latent interpolation and re-roll for steady vibrato ribbons (20-31c)."
         )
 
     if plat < 0.60 or ekg > 2.20:
@@ -179,15 +214,18 @@ def score_five_pillars(
             "Metallic/phase-vocoder artifact detected; confirm ZERO waveform pitch-shifters (rubberband/PSOLA) were applied."
         )
 
-    if ear_ok and (float(ear.get("q_natural", 1.0)) < 0.42 or float(ear.get("pair_logodds", 0.0)) < -0.10):
+    if ear_ok and (float(ear.get("q_natural", 1.0)) < 0.42 or float(ear.get("pair_logodds", 0.0)) < -0.08):
         flags.append("EAR_ROBOTIC_OR_WEAK")
         veto += 12.0
         prescriptions.append(
-            "Local Ear critic flagged robotic cadence or unnatural vocal delivery; avoid SVS self-bootstrapping and check speech prompt warmth."
+            "Local Ear critic flagged robotic cadence or lost pairwise A/B vs studio champion; avoid SVS self-bootstrapping or off-manifold pitch shifts."
         )
 
-    total = round(max(0.0, min(100.0, base_100 - veto)), 1)
-    verdict = "PASS" if (total >= 65.0 and len(flags) <= 1 and "MAJOR_OUT_OF_TUNE" not in flags and "METALLIC_ARTIFACT" not in flags) else "FAIL"
+    hard_vetoes = {"MAJOR_OUT_OF_TUNE", "METALLIC_ARTIFACT", "HARMONIC_CLASH", "MELODY_DERAILED", "SIREN_VIBRATO"}
+    has_hard_veto = any(f in hard_vetoes for f in flags)
+    raw_total = max(0.0, min(100.0, base_100 - veto))
+    total = round(min(raw_total, 59.9) if has_hard_veto else raw_total, 1)
+    verdict = "PASS" if (total >= 65.0 and len(flags) <= 1 and not has_hard_veto) else "FAIL"
     pillars = {
         "flow_0_25": round(s_flow, 2),
         "intonation_0_25": round(s_pitch, 2),
@@ -283,6 +321,7 @@ def audit_vocal_performance(
     if enable_eye and png_path_str is not None:
         eye_rep = run_ollama_vision_eye(Path(png_path_str))
 
+    severe_clashes = int((preflight_dict or {}).get("metrics", {}).get("severe_chord_clashes", 0))
     total, verdict, pillars, flags, prescriptions = score_five_pillars(
         physics=physics,
         key_mode=key_mode,
@@ -290,6 +329,7 @@ def audit_vocal_performance(
         ear=ear_rep,
         clap=clap_rep,
         eye=eye_rep,
+        severe_chord_clashes=severe_clashes,
     )
 
     return CriticReport(

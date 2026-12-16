@@ -294,3 +294,87 @@ def test_cli_preflight_and_audit_real_entrypoint(tmp_path: Path) -> None:
     aud_d = json.loads(res_aud.stdout)
     assert aud_d["verdict"] == "PASS"
     assert p_svg.exists()
+
+
+def test_preflight_catches_sustained_chord_melody_clash_and_passes_clean_dm9() -> None:
+    """Reproduces the Jubilee v2 Db4-over-Fmaj9 semitone clash and confirms clean Dm9 passes."""
+    clashing_score = {
+        "title": "Chord Clash Regression",
+        "key": "F Major",
+        "total_sec": 8.0,
+        "chords": [
+            {"start_sec": 0.0, "end_sec": 4.0, "name": "Bbm6"},
+            {"start_sec": 4.0, "end_sec": 8.0, "name": "Fmaj9"},
+        ],
+        "phrases": [{
+            "pid": "BR_2", "singer": "celeste", "role": "solo", "start_sec": 4.0, "end_sec": 7.6,
+            "sembridge_notes": [
+                {"text": "through", "pitch": 58, "duration": 0.28, "note_type": 2},
+                {"text": "rain", "pitch": 61, "duration": 1.15, "note_type": 2},  # Db4 against Fmaj9 (C)!
+                {"text": "and", "pitch": 60, "duration": 0.25, "note_type": 2},
+                {"text": "heavy", "pitch": 61, "duration": 0.50, "note_type": 2},
+                {"text": "stone", "pitch": 57, "duration": 1.42, "note_type": 2},
+            ],
+        }],
+    }
+    rep_bad = audit_score_preflight(clashing_score)
+    assert rep_bad.verdict == "FAIL"
+    assert rep_bad.metrics["severe_chord_clashes"] >= 2
+    assert any(i.code == "CHORD_MELODY_CLASH" and i.severity == "FAIL" for i in rep_bad.issues)
+
+    clean_dm9 = {
+        "title": "Clean Dm9 Soul",
+        "key": "Dm9 -> Gm9 -> C13 -> Fmaj9",
+        "total_sec": 8.0,
+        "chords": [
+            {"start_sec": 0.0, "end_sec": 4.0, "name": "Dm9"},
+            {"start_sec": 4.0, "end_sec": 8.0, "name": "Gm9"},
+        ],
+        "phrases": [{
+            "pid": "V1", "singer": "solomon", "role": "solo", "start_sec": 0.9, "end_sec": 5.28,
+            "sembridge_notes": [
+                {"text": "fog", "pitch": 53, "duration": 0.95, "note_type": 2},    # F3 (b3 of Dm9)
+                {"text": "rolls", "pitch": 55, "duration": 0.28, "note_type": 2},
+                {"text": "on", "pitch": 57, "duration": 0.25, "note_type": 2},     # A3 (5 of Dm9)
+                {"text": "the", "pitch": 60, "duration": 0.25, "note_type": 2},    # C4 (b7 of Dm9)
+                {"text": "wharf", "pitch": 57, "duration": 1.40, "note_type": 2},  # A3 (5 of Dm9, 9 of Gm9)
+                {"text": "tonight", "pitch": 58, "duration": 1.25, "note_type": 2},  # Bb3 starts at 4.03s -> Gm9!
+            ],
+        }],
+    }
+    rep_ok = audit_score_preflight(clean_dm9)
+    assert rep_ok.verdict == "PASS"
+    assert rep_ok.metrics["chord_clashes"] == 0
+    assert rep_ok.metrics["severe_chord_clashes"] == 0
+
+
+def test_five_pillar_v2_catches_cancelled_major_mae_derailed_siren_and_chord_clash() -> None:
+    """Verifies all 4 Jubilee v2 blind-spot fixes and hard-veto <=59.9 score cap."""
+    base = {
+        "plateau_frac": 0.72, "vibrato_ribbon_std_c": 24.0, "ekg_spike_rate": 1.1,
+        "mean_syl_per_phrase": 6.0, "abs_median_c": -2.0, "abs_mae_c": 18.0,
+        "abs_sour_gt55c": 4.0, "interval_corr": 0.97, "air_db": -19.0, "sfm_2_7k": 0.03,
+        "broken_phrase_count": 0,
+    }
+    # 1. Cancelled +/- errors in Major (median -2c, MAE 41c!)
+    sc, verd, _, fl, _ = score_five_pillars(physics={**base, "abs_mae_c": 41.0}, key_mode="major")
+    assert verd == "FAIL" and "MAJOR_OUT_OF_TUNE" in fl and sc <= 59.9
+
+    # 2. Derailed melody tracking (interval_corr = 0.37)
+    sc, verd, _, fl, _ = score_five_pillars(physics={**base, "interval_corr": 0.37}, key_mode="minor_blues")
+    assert verd == "FAIL" and "MELODY_DERAILED" in fl and sc <= 59.9
+
+    # 3. Excessive siren vibrato wobble (45.5c)
+    sc, verd, _, fl, _ = score_five_pillars(physics={**base, "vibrato_ribbon_std_c": 45.5}, key_mode="minor_blues")
+    assert verd == "FAIL" and "SIREN_VIBRATO" in fl and sc <= 59.9
+
+    # 4. Severe score-vs-chord minor-2nd clash propagated from preflight
+    sc, verd, _, fl, _ = score_five_pillars(physics=base, key_mode="major", severe_chord_clashes=2)
+    assert verd == "FAIL" and "HARMONIC_CLASH" in fl and sc <= 59.9
+
+    # 5. Pairwise A/B loss vs studio champion (-0.094)
+    sc, verd, _, fl, _ = score_five_pillars(
+        physics=base, key_mode="minor_blues",
+        ear={"available": True, "pair_logodds": -0.094, "q_natural": 1.25, "q_clean": -0.56},
+    )
+    assert "EAR_ROBOTIC_OR_WEAK" in fl
