@@ -778,3 +778,136 @@ class JazzVocalSynthesizer:
             mic_mode=char_rec.mic_mode,
         )
         return stereo_clip, receipt
+
+
+# ─── White-Box SVS v4.1 Laws (Dogfood-Lab Vocal Monograph II) ───────────────
+
+
+@dataclass(frozen=True)
+class WhiteBoxSvsSpec:
+    """Verified single-stage 44.1 kHz SemBridge White-Box v4.1 numerical & biomechanical invariants."""
+
+    engine: str = "ASLP-lab/SemBridge"
+    license: str = "Apache-2.0"
+    sample_rate_hz: int = SAMPLE_RATE
+    patch_duration_sec: float = 0.080
+    context_patches: int = 2
+    min_silent_tail_patches: int = 3  # Law I: M_tail = 3 > C_ctx = 2 (240 ms > 160 ms)
+    max_tail_dbfs: float = -80.0
+    spherical_latent_dim: int = 64
+    ode_solver: str = "fp32_explicit_midpoint_rk2"  # Law II: eliminates BF16 Euler mantissa parity
+    flow_steps: int = 14
+    tikhonov_cfg_lambda: float = 6.4  # 0.1 * D
+    cfg_zero_clamp: tuple[float, float] = (0.65, 1.20)
+    pre_append_stop_head: bool = True  # Law V
+    max_new_patches_ratio: float = 1.20
+    whole_word_slur_note_type: int = 3  # Law VI: eliminates BPE sub-word G2P corruption
+    phrase3_only_breath_rel_db: float = -43.5
+    rms_tilt_corridor: tuple[float, float] = (0.45, 0.72)  # Law VII
+
+
+WHITEBOX_SEMBRIDGE_V4_1_SPEC = WhiteBoxSvsSpec()
+
+
+def _peaking_biquad_sos(freq_hz: float, gain_db: float, q: float, sr: int = SAMPLE_RATE) -> np.ndarray:
+    a = 10.0 ** (gain_db / 40.0)
+    w0 = 2.0 * np.pi * freq_hz / float(sr)
+    cw, sw = float(np.cos(w0)), float(np.sin(w0))
+    alpha = sw / (2.0 * max(0.05, q))
+    b0, b1, b2 = 1.0 + alpha * a, -2.0 * cw, 1.0 - alpha * a
+    a0, a1, a2 = 1.0 + alpha / a, -2.0 * cw, 1.0 - alpha / a
+    return np.array([[b0 / a0, b1 / a0, b2 / a0, 1.0, a1 / a0, a2 / a0]], dtype=np.float64)
+
+
+def verify_whitebox_svs_boundary_hygiene(
+    prompt_mono: np.ndarray,
+    sr: int = SAMPLE_RATE,
+    breath_templates: Sequence[np.ndarray] | None = None,
+    spec: WhiteBoxSvsSpec = WHITEBOX_SEMBRIDGE_V4_1_SPEC,
+) -> dict[str, object]:
+    """Verify Law I (silent KV-cache prompt tail guard >= 240 ms & 0.0% voiced breath templates)."""
+    tail_samples = int(round(spec.min_silent_tail_patches * spec.patch_duration_sec * sr))
+    issues: list[str] = []
+    if len(prompt_mono) < tail_samples * 2:
+        issues.append("PROMPT_TOO_SHORT")
+        tail_dbfs = 0.0
+    else:
+        tail = np.asarray(prompt_mono[-tail_samples:], dtype=np.float64)
+        tail_rms = float(np.sqrt(np.mean(tail * tail) + 1e-18))
+        tail_dbfs = 20.0 * float(np.log10(tail_rms))
+        if tail_dbfs > spec.max_tail_dbfs:
+            issues.append(f"PROMPT_TAIL_NOT_SILENT ({tail_dbfs:.1f} dBFS > {spec.max_tail_dbfs:.1f} dBFS)")
+
+    voiced_breaths = 0
+    if breath_templates:
+        for bi, b_wav in enumerate(breath_templates):
+            _, f0_tr, _ = yin_pitch_track(np.asarray(b_wav, dtype=np.float64), sr=sr, fmin=75.0, fmax=520.0)
+            if np.any(f0_tr > 75.0):
+                voiced_breaths += 1
+                issues.append(f"VOICED_BREATH_TEMPLATE_{bi}")
+
+    return {
+        "ok": len(issues) == 0,
+        "tail_samples": tail_samples,
+        "tail_dbfs": round(tail_dbfs, 2),
+        "voiced_breath_count": voiced_breaths,
+        "issues": issues,
+    }
+
+
+def apply_zero_phase_envelope_coupled_tilt(
+    vocal_mono: np.ndarray,
+    sr: int = SAMPLE_RATE,
+) -> tuple[np.ndarray, float]:
+    """Apply Law VII: Zero-phase (`sosfiltfilt`) dual-path RMS <-> Spectral Tilt coupling with consonant bypass.
+
+    Returns (shaped_mono_float32, measured_rms_alpha_corr).
+    """
+    x = np.asarray(vocal_mono, dtype=np.float64)
+    n = len(x)
+    if n < int(0.15 * sr):
+        return x.astype(np.float32), 0.0
+
+    nyq = 0.5 * sr
+    v_hp = sosfiltfilt(butter(2, 95.0 / nyq, btype="highpass", output="sos"), x)
+
+    # Zero-phase forward-backward shelves (phi(omega) === 0 across both paths -> zero phase-comb notch!)
+    p_warm = sosfiltfilt(_peaking_biquad_sos(235.0, +0.8, 0.85, sr), v_hp)
+    p_warm = sosfiltfilt(_peaking_biquad_sos(3150.0, -2.4, 0.78, sr), p_warm)
+    p_warm = sosfiltfilt(butter(1, min(11200.0, 0.48 * sr) / nyq, btype="lowpass", output="sos"), p_warm)
+
+    p_bright = sosfiltfilt(_peaking_biquad_sos(2850.0, +0.8, 1.10, sr), v_hp)
+    p_bright = sosfiltfilt(_peaking_biquad_sos(4450.0, -0.9, 1.10, sr), p_bright)
+
+    hop = max(1, int(round(0.010 * sr)))
+    nf = max(1, n // hop)
+    v_band = sosfiltfilt(butter(2, [280.0 / nyq, 3000.0 / nyq], btype="bandpass", output="sos"), v_hp)
+    v_rms = np.sqrt(np.mean(v_band[: nf * hop].reshape(nf, hop) ** 2, axis=1) + 1e-16)
+    act = v_rms[v_rms > float(np.max(v_rms)) * 0.06]
+    p95 = float(np.percentile(act, 95)) if len(act) else 0.05
+    v_rel_db = 20.0 * np.log10(v_rms / max(1e-9, p95) + 1e-9)
+    w_loud = np.clip((v_rel_db + 15.0) / 15.5, 0.04, 0.92)
+
+    if sr > 10_000:
+        fric = sosfiltfilt(butter(2, [4200.0 / nyq, min(12000.0, 0.48 * sr) / nyq], btype="bandpass", output="sos"), v_hp)
+        f_rms = np.sqrt(np.mean(fric[: nf * hop].reshape(nf, hop) ** 2, axis=1) + 1e-16)
+        is_cons = (20.0 * np.log10(f_rms / np.maximum(1e-7, v_rms) + 1e-9) > -15.5) & (f_rms > p95 * 0.008)
+        w_10ms = np.where(is_cons, np.maximum(w_loud, 0.95), w_loud)
+    else:
+        w_10ms = w_loud
+
+    w_sm = np.convolve(w_10ms, np.array([0.2, 0.6, 0.2]), mode="same")
+    w_samp = np.interp(np.arange(n), np.arange(nf) * hop, w_sm)
+    y = (1.0 - w_samp) * p_warm + w_samp * p_bright
+
+    # Measure achieved RMS <-> Tilt alpha correlation across active frames
+    lo_b = sosfiltfilt(butter(2, [80.0 / nyq, 1000.0 / nyq], btype="bandpass", output="sos"), y)
+    hi_b = sosfiltfilt(butter(2, [1000.0 / nyq, min(5000.0, 0.46 * sr) / nyq], btype="bandpass", output="sos"), y)
+    lo_db = 10.0 * np.log10(np.mean(lo_b[: nf * hop].reshape(nf, hop) ** 2, axis=1) + 1e-16)
+    hi_db = 10.0 * np.log10(np.mean(hi_b[: nf * hop].reshape(nf, hop) ** 2, axis=1) + 1e-16)
+    alpha = hi_db - lo_db
+    mask = v_rel_db > -22.0
+    r_val = float(np.corrcoef(v_rel_db[mask], alpha[mask])[0, 1]) if int(np.sum(mask)) >= 5 else 0.0
+    if not np.isfinite(r_val):
+        r_val = 0.0
+    return y.astype(np.float32), round(r_val, 3)
