@@ -346,3 +346,41 @@ def test_wake_up_two_horn_quintet_harmony_and_ci_fallback_dsp(tmp_path) -> None:
         assert stem.shape == (int(round(1.6 * 44_100)), 2)
         assert not np.isnan(stem).any()
         assert float(np.max(np.abs(stem))) > 0.01
+
+
+def test_whitebox_svs_v4_1_boundary_hygiene_and_zero_phase_envelope_tilt() -> None:
+    """Verify Monograph II Laws I & VII: 3-patch silent KV-cache guard, 0%-voiced breath check, and zero-phase RMS-Tilt coupling."""
+    import numpy as np
+    from rhythm_dsp import (
+        WHITEBOX_SEMBRIDGE_V4_1_SPEC,
+        apply_zero_phase_envelope_coupled_tilt,
+        verify_whitebox_svs_boundary_hygiene,
+    )
+
+    sr = 44_100
+    assert WHITEBOX_SEMBRIDGE_V4_1_SPEC.min_silent_tail_patches > WHITEBOX_SEMBRIDGE_V4_1_SPEC.context_patches
+    assert WHITEBOX_SEMBRIDGE_V4_1_SPEC.ode_solver == "fp32_explicit_midpoint_rk2"
+
+    t = np.arange(int(1.2 * sr)) / float(sr)
+    voiced_prompt = (0.25 * np.sin(2.0 * np.pi * 220.0 * t)).astype(np.float32)
+    bad_hygiene = verify_whitebox_svs_boundary_hygiene(voiced_prompt, sr, breath_templates=[voiced_prompt[: int(0.22 * sr)]])
+    assert bad_hygiene["ok"] is False
+    assert bad_hygiene["voiced_breath_count"] == 1
+
+    rng = np.random.default_rng(20261217)
+    dither_tail = (rng.standard_normal(int(0.26 * sr)) * (10.0 ** (-85.0 / 20.0))).astype(np.float32)
+    clean_prompt = np.concatenate([voiced_prompt[: int(0.8 * sr)], dither_tail])
+    unvoiced_breath = (rng.standard_normal(int(0.22 * sr)) * 0.02 * np.hanning(int(0.22 * sr))).astype(np.float32)
+    ok_hygiene = verify_whitebox_svs_boundary_hygiene(clean_prompt, sr, breath_templates=[unvoiced_breath])
+    assert ok_hygiene["ok"] is True
+    assert ok_hygiene["voiced_breath_count"] == 0
+
+    # Dynamic messa-di-voce harmonic swell: zero-phase coupling must produce positive RMS <-> Tilt correlation
+    t_sw = np.arange(int(2.0 * sr)) / float(sr)
+    swell_env = 0.04 + 0.36 * (np.sin(np.pi * t_sw / 2.0) ** 2)
+    harmonic = sum((1.0 / k) * np.sin(2.0 * np.pi * 261.63 * k * t_sw) for k in range(1, 16))
+    raw_swell = (swell_env * harmonic / 3.0).astype(np.float32)
+    shaped, r_corr = apply_zero_phase_envelope_coupled_tilt(raw_swell, sr)
+    assert len(shaped) == len(raw_swell)
+    assert not np.isnan(shaped).any()
+    assert r_corr >= 0.45

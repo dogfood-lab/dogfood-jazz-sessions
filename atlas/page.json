@@ -31,62 +31,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 11,
+      "added": 0,
       "assigned": 0,
-      "changed": 22,
+      "changed": 8,
       "moved": 0,
-      "parts": 7,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "landing",
-        "sentence": "sessions/008-wake-up/008-wake-up_piano.mid is now read by sessions/008-wake-up/manifest.json.",
-        "subjects": [
-          "sessions/008-wake-up/008-wake-up_piano.mid",
-          "sessions/008-wake-up/manifest.json"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "sessions/008-wake-up/008-wake-up_quartet.mid is now read by sessions/008-wake-up/manifest.json.",
-        "subjects": [
-          "sessions/008-wake-up/008-wake-up_quartet.mid",
-          "sessions/008-wake-up/manifest.json"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "sessions/008-wake-up/master_instrumental.mp3 is now read by sessions/008-wake-up/manifest.json.",
-        "subjects": [
-          "sessions/008-wake-up/master_instrumental.mp3",
-          "sessions/008-wake-up/manifest.json"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 2 more new writers and readers of places.",
-        "subjects": []
-      },
-      {
         "kind": "counts",
-        "sentence": "11 files added and 22 changed content, across 7 parts.",
+        "sentence": "Nothing structural changed since 2026-12-15; 8 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "fd7d45d964d28069d7b19b852075389aed45d396",
-      "generatedAt": "2026-12-15T01:11:04.120Z"
+      "commit": "4aa77523b06e3ab4a7d43173041b88c956915143",
+      "generatedAt": "2026-12-15T02:05:30.301Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "4aa77523b06e3ab4a7d43173041b88c956915143",
+  "commit": "5ec4b6cf476f5f80ce2e29fec3bb000dcd513dc9",
   "defaultBranch": "main",
   "derived": "9 parts, mostly Python (26 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
@@ -265,7 +236,7 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-15T02:05:30.301Z",
+  "generatedAt": "2026-12-17T07:11:30.345Z",
   "limits": [
     "2 reads use paths built at run time and are not named here.",
     "7 writes and 7 reads go to a path their caller passes, not to this repository.",

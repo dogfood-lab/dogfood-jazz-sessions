@@ -1,18 +1,14 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2026-12-15 from commit 4aa7752 by Atlas 1.29.0.
+Mapped at 2026-12-17 from commit 5ec4b6c by Atlas 1.29.0.
 
 ## What this is
 
 9 parts, mostly Python (26 files), JavaScript (4), TypeScript (3), CSS (2) and Astro (1). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-15 (fd7d45d)
+## What changed since 2026-12-15 (4aa7752)
 
-- sessions/008-wake-up/008-wake-up_piano.mid is now read by sessions/008-wake-up/manifest.json.
-- sessions/008-wake-up/008-wake-up_quartet.mid is now read by sessions/008-wake-up/manifest.json.
-- sessions/008-wake-up/master_instrumental.mp3 is now read by sessions/008-wake-up/manifest.json.
-- And 2 more new writers and readers of places.
-- 11 files added and 22 changed content, across 7 parts.
+Nothing structural changed since 2026-12-15; 8 files changed content.
 
 ## What comes in
 

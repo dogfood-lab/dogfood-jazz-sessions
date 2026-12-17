@@ -102,3 +102,11 @@ vocal_script=(
 ```
 
 Notice you can freely mix **deliberate front-mic lead vocals** (`celeste-ribbon`) with **off-mic bandstand murmurs** (`ray-wood`, `carbon-keys`) inside the same performance—the Void-MLU scheduler guarantees zero collisions with solo notes and consecutive vocal lines, while the 3D stage mixer places each person at their exact chair and microphone distance in the `336 m³` club.
+
+## Full-Length Sung Sessions (`SemBridge 44.1 kHz White-Box v4.1` — Monograph II Laws I–VIII)
+
+For full-length sung lead vocals (`Session 009+`), `src/rhythm_dsp/vocal_prosody.py` enforces the **White-Box v4.1** invariants codified in [`dogfood-lab/dogfood-vocals` Monograph II](https://github.com/dogfood-lab/dogfood-vocals/blob/main/papers/2026-12-17-whitebox-flow-matching-svs-forensics-vocal-shape-atlas-and-scorescope.md):
+
+1. **Single-Stage Native `44.1 kHz` `ASLP-lab/SemBridge` (`Apache-2.0`) Standard:** Cast character prompts via `Qwen3-TTS-12Hz-1.7B-VoiceDesign` (`06_qwen3_gravel_sage` baritone in `Dm9`, `MIDI 50–65`) or `Kokoro-82M` (`celeste-ribbon` alto in `Fm9` / `Db Major`, `MIDI 53–68`) with deterministic spherical prompt mode $\sqrt{64}\,m/\|m\|_2$ and $M_{\text{tail}} = 3 > C_{\text{ctx}} = 2$ patches (`240 ms`) of `-85 dBFS` silent KV-cache padding (`verify_whitebox_svs_boundary_hygiene`).
+2. **FP32 Explicit Midpoint (`RK2`) + Tikhonov `CFG-Zero*` ($\lambda = 6.4$):** Replaces 10-step `bfloat16` Euler and unregularized `CFG-Zero*`, paired with pre-append `stop_head > 0.5` cutoff, `<= 1.20x` patch cap, whole-word `GTSinger` `note_type=3` slurs (`0.0%` Whisper WER), and `0.0%`-voiced `-43.5 dB` Phrase-3-only breath spacing.
+3. **Zero-Phase Envelope-Coupled Spectral Tilt (`apply_zero_phase_envelope_coupled_tilt`) & 4-Gate `vocal-critic glitch-scan`:** Forward-backward `sosfiltfilt` dual-path tilt keeps `r(RMS, α) ∈ [+0.45, +0.72]` with zero parallel phase-comb notches, gated to `0` `FAIL` events before mixing.

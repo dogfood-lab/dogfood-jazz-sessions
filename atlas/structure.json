@@ -215,7 +215,7 @@
           "path": "AGENTS.md"
         },
         {
-          "hash": "4e8704df3f237f0b701db569b273bcc1337b3206bdb3ee173ea0b16c7b93fdaf",
+          "hash": "fe5200490a180b6c3b7f047c32cb6cf2288153814ab09a182a0e590541b9228f",
           "path": "CHANGELOG.md"
         },
         {
@@ -239,15 +239,15 @@
           "path": "SHIP_GATE.md"
         },
         {
-          "hash": "3d385297affd587418babcce498d0fe1fd2f239355e61a6a04fcfd504783a8d3",
+          "hash": "1cffaa11c97e2c533c1dab56289b4846afb1e1ef7dbf208cdc96acba9eaabb4e",
           "path": "package-lock.json"
         },
         {
-          "hash": "61f4a251c90fca75cee3c7378363c8b8475bea38e647bfbcfc9a03b0a7e876a9",
+          "hash": "978d8909b36e12d4ca46fed3569c7563502c974246318f6058ea1231f5b1f24e",
           "path": "package.json"
         },
         {
-          "hash": "0e38f7c0b6c846b5fa1f15be3022d977cb75a6a27cf640c664e25ab6e25d9b6b",
+          "hash": "53eba956ee0b365d1e5c5567a9b4f8c51b3da7fa92ec253a37fb7735e6601e5f",
           "path": "pyproject.toml"
         }
       ],
@@ -761,7 +761,7 @@
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
-          "hash": "c429b8f7a117c9c9614a7d10527943ceec37268c69ff43b15defecaab526ef73",
+          "hash": "b86a4eb24e12327f50853e0d4893c782105b2c35cf739f0aa80414063a727563",
           "path": "site/src/content/docs/handbook/character-voices.md"
         },
         {
@@ -1301,7 +1301,7 @@
           "path": "src/jazz_improv/smf1.py"
         },
         {
-          "hash": "6a1375d3a0738de438f44376c11f179762eef223ced5a64955fd8a04c8fa5a61",
+          "hash": "42d89b66f9a9f008bc2848f8b5ba83ad0811e57fb038914fa18a4c30c58d51be",
           "importsFiles": [
             "src/rhythm_dsp/brushed_drums.py",
             "src/rhythm_dsp/characters.py",
@@ -1428,15 +1428,17 @@
         {
           "exports": [
             "apply_ribbon_mic_eq",
+            "apply_zero_phase_envelope_coupled_tilt",
             "default_kokoro_paths",
             "equal_power_pan",
             "estimate_pcenter_preroll",
             "resolve_harmonic_pitch_shift",
             "stage_active_speech_lufs",
             "td_psola_pitch_shift",
+            "verify_whitebox_svs_boundary_hygiene",
             "yin_pitch_track"
           ],
-          "hash": "223803fc36ba50ca9d2ce6baa39e33b38e4f907fa4fd1fa05179bb5c817e87ec",
+          "hash": "f3eaea3c0214bad9d495fdbf3f80d600f0560115111b00c998f43994767ceb49",
           "importsFiles": [
             "src/rhythm_dsp/characters.py"
           ],
@@ -1505,9 +1507,10 @@
             "test_scale_aware_enclosure_avoids_major3rd_clash",
             "test_schellenberg_reversal_bounds",
             "test_viterbi_modal_quartals_and_bebop_rootless",
-            "test_wake_up_two_horn_quintet_harmony_and_ci_fallback_dsp"
+            "test_wake_up_two_horn_quintet_harmony_and_ci_fallback_dsp",
+            "test_whitebox_svs_v4_1_boundary_hygiene_and_zero_phase_envelope_tilt"
           ],
-          "hash": "d827728dbf578e48719aaf63623fddafc63333336b09c54fd9a6ce2a58538688",
+          "hash": "b9e742fe631001abcaf77589574860f5ff92006da8b81cd52b070b27d2bcf392",
           "importOrder": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/vocal_prosody.py",
@@ -2301,7 +2304,7 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "4aa77523b06e3ab4a7d43173041b88c956915143",
+    "commit": "5ec4b6cf476f5f80ce2e29fec3bb000dcd513dc9",
     "tracked": 148
   },
   "landings": [
@@ -2961,7 +2964,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "site",
@@ -3036,7 +3039,7 @@
       "name": "@dogfood-lab/dogfood-jazz-sessions",
       "purl": "pkg:npm/%40dogfood-lab/dogfood-jazz-sessions",
       "repository": "https://github.com/dogfood-lab/dogfood-jazz-sessions",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ],
   "submodules": [],
