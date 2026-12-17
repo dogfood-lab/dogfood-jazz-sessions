@@ -1,6 +1,6 @@
 {
   "name": "@dogfood-lab/dogfood-jazz-sessions",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Full-length algorithmic jazz compositions, acoustic rhythm-section DSP, and pocket-locked vocal character prosody.",
   "license": "MIT",

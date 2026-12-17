@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-17
+
+### Added
+
+- **White-Box SVS v4.1 Vocal Prosody & Zero-Phase Envelope-Tilt Laws (`src/rhythm_dsp/vocal_prosody.py`, `character-voices.md`, `#10`):**
+  - Codified Dogfood-Lab Vocal Monograph II invariants (`WHITEBOX_SEMBRIDGE_V4_1_SPEC`, `WhiteBoxSvsSpec`), `verify_whitebox_svs_boundary_hygiene` ($M_{\text{tail}} = 3 > C_{\text{ctx}} = 2$ silent KV-cache prompt tail guard $\le -80\text{ dBFS}$ + $0.0\%$ YIN-voiced breath template check), and `apply_zero_phase_envelope_coupled_tilt` (`sosfiltfilt` zero-phase dual-path `RMS ↔ Spectral Tilt` coupling with $4.2\text{–}12\text{ kHz}$ consonant bypass and $61/61$ `pytest` coverage).
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
