@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-28
+
+### Added & Changed
+
+- **Interactive Jazz Listening Room & WCAG 2.2 Accessibility (`#14`, `#17`, `#26`):**
+  - Added the interactive Jazz Listening Room across the landing page and `/listen/`, resolved ARIA tablist keyboard navigation, mute-state sync, and `<main>` landmark defects (`#14`, `#17`), and enabled PR-gated `site` CI validation with build, `npm audit`, and local `pa11y@9.1.1` checks (`#26`).
+- **DSP Performance Optimizations (`#15`, `#16`):**
+  - Bounded Salamander piano pitch resampling, cached shifted sample prefixes, and indexed SFZ regions (`~6.4x` faster resampling, `#15`).
+  - Cached linear reverb buses and vectorized loudness gating in `mix_quartet` (`#16`).
+- **CLI, Packaging & Cross-Platform Reliability (`#18`, `#19`, `#20`, `#21`, `#22`, `#23`, `#24`, `#25`):**
+  - Declared `[project.scripts]` (`dogfood-jazz-cli`), fixed `[dev]` and `[vocals]` extras, migrated `pyproject.toml` to PEP 639 SPDX `license = "MIT"`, and adopted universal `uv.lock` + `uv sync --frozen` across Python `3.11`/`3.12` CI matrices (`#18`, `#20`, `#21`, `#23`, `#24`).
+  - Enforced strict CLI validation, caller CWD preservation, fail-closed `_encode_mp3()` error propagation, cross-platform `resolvePythonBin()` / `isDirectExecution()`, and removed legacy machine-specific Kokoro paths (`#19`, `#21`).
+  - Added `.nvmrc` (`22`) and `site` `engines.node >= 22.23.4` (`#22`), plus deterministic DSP and CLI test suites with synthetic SFZ fixtures (`108` pytest + `13` Node tests, `#25`).
+
 ## [0.3.0] - 2026-12-27
 
 ### Added
