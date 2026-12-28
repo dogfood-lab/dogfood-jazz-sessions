@@ -71,6 +71,9 @@
         {
           "entry": "run",
           "entryRule": 1,
+          "exports": [
+            "resolvePythonBin"
+          ],
           "failurePaths": [
             {
               "in": "parseSubcommandArgs",
@@ -100,17 +103,7 @@
             {
               "in": "run",
               "kind": "throw",
-              "line": 175
-            },
-            {
-              "in": "run",
-              "kind": "throw",
-              "line": 246
-            },
-            {
-              "in": "run",
-              "kind": "catch",
-              "line": 264
+              "line": 195
             },
             {
               "in": "run",
@@ -119,25 +112,40 @@
             },
             {
               "in": "run",
-              "kind": "throw",
-              "line": 309
+              "kind": "catch",
+              "line": 284
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 341
+              "line": 286
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 353
+              "line": 329
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 349
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 361
+            },
+            {
+              "in": "isDirectExecution",
+              "kind": "catch",
+              "line": 375
             },
             {
               "kind": "catch",
-              "line": 364
+              "line": 383
             }
           ],
-          "hash": "5e62a4714cdcb73c5ef146b6eae3ed5776322092c791c708f5ee9b6a7111952c",
+          "hash": "92d8307b7fde9ed9a814093f38300500708ec3cee05870cafb21fabff8af22a1",
           "importsFiles": [
             "src/index.mjs"
           ],
@@ -160,7 +168,7 @@
               "calls": [
                 {
                   "branch": "cmd === \"--version\" || cmd === \"-v\"",
-                  "line": 183,
+                  "line": 203,
                   "name": "getPackageVersion",
                   "target": {
                     "file": "src/index.mjs"
@@ -168,7 +176,7 @@
                 },
                 {
                   "branch": "cmd === \"sessions\"",
-                  "line": 196,
+                  "line": 216,
                   "name": "listSessions",
                   "target": {
                     "file": "src/index.mjs"
@@ -176,21 +184,21 @@
                 },
                 {
                   "branch": "cmd === \"characters\"",
-                  "line": 222,
+                  "line": 242,
                   "name": "loadCharacterRoster",
                   "target": {
                     "file": "src/index.mjs"
                   }
                 },
                 {
-                  "line": 255,
+                  "line": 275,
                   "name": "getSession",
                   "target": {
                     "file": "src/index.mjs"
                   }
                 },
                 {
-                  "line": 268,
+                  "line": 288,
                   "name": "getCharacter",
                   "target": {
                     "file": "src/index.mjs"
@@ -198,7 +206,7 @@
                 },
                 {
                   "branch": "cmd === \"directive\"",
-                  "line": 301,
+                  "line": 321,
                   "name": "toMusicalVoiceDirective",
                   "target": {
                     "file": "src/index.mjs"
@@ -225,7 +233,6 @@
         "pytest"
       ],
       "testedBy": 1,
-      "testedThroughSpawn": true,
       "unresolvedSites": 0
     },
     {
@@ -257,7 +264,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "a5814edd8e03569a19171f4e263726ae09c23be54e8fbb4bdf7b207d5a69d9f5",
+          "hash": "f956b8a94820f002db544c226705f330d1f787ea0223695600f335f1ded3345a",
           "path": "README.md"
         },
         {
@@ -281,7 +288,7 @@
           "path": "package.json"
         },
         {
-          "hash": "7ed4c62b895c61f1aafdce28b58603913b40d49dc065dfdb0c86b7dbf044102a",
+          "hash": "e65861183e9e0048a5dcc2a678dedc833604527ec43375eb32e595f64c33c0ec",
           "path": "pyproject.toml"
         }
       ],
@@ -846,7 +853,7 @@
           "path": "site/src/content/docs/handbook/character-voices.md"
         },
         {
-          "hash": "d3e87857f0fd81ce90bcaef5b9bc5c2dc4db4c19b6a77f6679e33d57b958715e",
+          "hash": "1e5912eb48be62d79c0babf9702630784316c68532c198dc0d3a21a0bf1c1e55",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
@@ -854,7 +861,7 @@
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
-          "hash": "9fd973a6362c3327a062db1840026b6628b3b1ac7556e7f53dc0cd2547b7fe92",
+          "hash": "50569b59f6b8e262e89a72d6add926b1013c10cc40425fde192b86e5d4838f35",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
@@ -1043,7 +1050,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "bf8142a0940d5f2a1775f1e3a64a7ce9172b1c2e885dd8cb2dc5f4a86ff3a936",
+          "hash": "93b51422a7a6f1a464d956fa972d2dbc200e790fb219b15c1182e0351b747218",
           "importNames": [
             {
               "form": "import",
@@ -2481,7 +2488,19 @@
             "verify_whitebox_svs_boundary_hygiene",
             "yin_pitch_track"
           ],
-          "hash": "f3eaea3c0214bad9d495fdbf3f80d600f0560115111b00c998f43994767ceb49",
+          "failurePaths": [
+            {
+              "in": "__init__",
+              "kind": "except",
+              "line": 607
+            },
+            {
+              "in": "__init__",
+              "kind": "raise",
+              "line": 608
+            }
+          ],
+          "hash": "16add970d3810d522285921d33df840e1e10b87458afc9fccc7bd118127806d5",
           "importsFiles": [
             "src/rhythm_dsp/characters.py"
           ],
@@ -2536,8 +2555,9 @@
         {
           "entry": "runCli",
           "entryRule": 1,
-          "hash": "a8cdb65b51f687a1db29bca26075311f31b32a37110af37fc0d0d126357480ee",
+          "hash": "9cdff7aad5fa191d3ccd25d46280cf435cafbfd4acd44d2bf4d9e023913fca4e",
           "importsFiles": [
+            "bin/dogfood-jazz.mjs",
             "src/index.mjs"
           ],
           "names": [
@@ -2556,6 +2576,7 @@
             "test_amber_on_the_ledger_session_009_nocturne_and_pat045_release_gate",
             "test_character_roster_off_mic_vs_lead_vocalist_recipes",
             "test_crescent_city_minor_plagal_and_hammond_b3_chorale",
+            "test_default_kokoro_paths_cross_platform",
             "test_encode_mp3_raises_and_propagates_ffmpeg_errors",
             "test_factor_oracle_anti_loop_and_recall",
             "test_five_seed_invariants_across_all_presets",
@@ -2573,7 +2594,7 @@
             "test_wake_up_two_horn_quintet_harmony_and_ci_fallback_dsp",
             "test_whitebox_svs_v4_1_boundary_hygiene_and_zero_phase_envelope_tilt"
           ],
-          "hash": "390915c1106f933171a01131825779b35a3f9b25c12c270af5de1b5f026eda41",
+          "hash": "c4a5c91b4b4b65cdfb504f4d2a04f689b247292ea0bbb767ab259f1ac9f451e7",
           "importOrder": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/vocal_prosody.py",
@@ -2839,6 +2860,15 @@
           "boundary": "tests",
           "depth": 0,
           "files": 4
+        },
+        {
+          "boundary": "bin",
+          "depth": 1,
+          "enters": {
+            "file": "bin/dogfood-jazz.mjs",
+            "from": "tests/node-cli.test.mjs"
+          },
+          "files": 1
         }
       ],
       "readers": [],
@@ -3305,6 +3335,15 @@
           "files": 4
         },
         {
+          "boundary": "bin",
+          "depth": 1,
+          "enters": {
+            "file": "bin/dogfood-jazz.mjs",
+            "from": "tests/node-cli.test.mjs"
+          },
+          "files": 1
+        },
+        {
           "boundary": "src",
           "depth": 1,
           "enters": {
@@ -3557,12 +3596,18 @@
       "from": "tests",
       "fromTests": true,
       "kind": "file",
+      "to": "bin"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
       "to": "src"
     }
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "90efcf5835d2c91fd0653ceca47e66c3f630876f",
+    "commit": "0f04bf3f69c84776131838fde91c9c2aa252f670",
     "tracked": 165
   },
   "landings": [

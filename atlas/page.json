@@ -21,6 +21,16 @@
       "partLabel": "src"
     },
     {
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "bin",
+      "partLabel": "bin"
+    },
+    {
       "doors": 2,
       "importedBy": [],
       "importedByTests": [],
@@ -41,24 +51,74 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 4,
+      "changed": 10,
       "moved": 0,
-      "parts": 3,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "landing",
+        "sentence": "sessions/001-late-night-modal-ballad/manifest.json is now read by tests/node-cli.test.mjs.",
+        "subjects": [
+          "sessions/001-late-night-modal-ballad/manifest.json",
+          "tests/node-cli.test.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/scripts/stage-media.mjs is now read by tests/node-cli.test.mjs.",
+        "subjects": [
+          "site/scripts/stage-media.mjs",
+          "tests/node-cli.test.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/src/lib/sessions.ts is now read by tests/node-cli.test.mjs.",
+        "subjects": [
+          "site/src/lib/sessions.ts",
+          "tests/node-cli.test.mjs"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `mkdir`, before `improvise_jazz`.",
+        "subjects": [
+          "src/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `improvise_jazz`, after `mkdir`.",
+        "subjects": [
+          "src/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "In src/dogfood_jazz_cli.py, `main` lost a step, `PianoNote`.",
+        "subjects": [
+          "src/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "And 19 more changes to the order of work.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-28; 4 files changed content.",
+        "sentence": "10 files changed content, across 6 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "9374f1d0f430589305cf95d1ec38eab0da7a69ce",
-      "generatedAt": "2026-12-28T22:26:28.257Z"
+      "commit": "e4c52f5deab8e87ed1c4603c114fff1f405fa188",
+      "generatedAt": "2026-12-28T22:30:33.417Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -74,12 +134,12 @@
         "tests"
       ],
       "relation": "b-imports-a",
-      "shared": 6
+      "shared": 5
     },
     {
-      "a": "src/dogfood_jazz_cli.py",
-      "b": "src/rhythm_dsp/__init__.py",
-      "either": 10,
+      "a": "src/rhythm_dsp/__init__.py",
+      "b": "src/rhythm_dsp/vocal_prosody.py",
+      "either": 7,
       "partLabels": [
         "src",
         "src"
@@ -89,7 +149,22 @@
         "src"
       ],
       "relation": "inside",
-      "shared": 6
+      "shared": 4
+    },
+    {
+      "a": "src/dogfood_jazz_cli.py",
+      "b": "src/rhythm_dsp/__init__.py",
+      "either": 9,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 5
     },
     {
       "a": "src/dogfood_jazz_cli.py",
@@ -104,7 +179,22 @@
         "tests"
       ],
       "relation": "b-imports-a",
-      "shared": 6
+      "shared": 5
+    },
+    {
+      "a": "site/src/site-config.ts",
+      "b": "tests/test_improv_invariants.py",
+      "either": 8,
+      "partLabels": [
+        "the site",
+        "tests"
+      ],
+      "parts": [
+        "site",
+        "tests"
+      ],
+      "relation": "none",
+      "shared": 4
     }
   ],
   "changesTogetherNote": [
@@ -112,9 +202,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "90efcf5835d2c91fd0653ceca47e66c3f630876f",
+  "commit": "0f04bf3f69c84776131838fde91c9c2aa252f670",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 3 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
+  "derived": "9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
     {
       "checks": [],
@@ -140,6 +230,11 @@
           "boundary": "tests",
           "depth": 0,
           "files": 4
+        },
+        {
+          "boundary": "bin",
+          "depth": 1,
+          "files": 1
         }
       ],
       "runs": [
@@ -175,6 +270,11 @@
           "boundary": "tests",
           "depth": 0,
           "files": 4
+        },
+        {
+          "boundary": "bin",
+          "depth": 1,
+          "files": 1
         },
         {
           "boundary": "src",
@@ -322,6 +422,16 @@
   "duplicatesNote": [],
   "edges": [
     {
+      "from": "bin",
+      "fromTests": false,
+      "to": "src"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "to": "bin"
+    },
+    {
       "from": "tests",
       "fromTests": true,
       "to": "src"
@@ -329,7 +439,7 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-28T22:29:54.606Z",
+  "generatedAt": "2026-12-28T22:34:23.633Z",
   "limits": [
     "2 imports could not be resolved: `src/dogfood_jazz_cli.py` imports a path built at run time; `src/rhythm_dsp/__init__.py` imports a path built at run time.",
     "2 reads use paths built at run time and are not named here.",
@@ -543,9 +653,6 @@
       ]
     }
   ],
-  "spawnTested": [
-    "bin"
-  ],
   "startBeside": [
     {
       "files": [
@@ -585,8 +692,6 @@
   "unreadFiles": 0,
   "unreadNote": [],
   "untested": [],
-  "untestedNote": [
-    "bin is touched by tests only through a spawn: a test runs its files as a child process."
-  ],
+  "untestedNote": [],
   "written": 0
 }

@@ -1,14 +1,21 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2026-12-28 from commit 90efcf5 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit 0f04bf3 by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 3 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.
+9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-28 (9374f1d)
+## What changed since 2026-12-28 (e4c52f5)
 
-Nothing structural changed since 2026-12-28; 4 files changed content.
+- sessions/001-late-night-modal-ballad/manifest.json is now read by tests/node-cli.test.mjs.
+- site/scripts/stage-media.mjs is now read by tests/node-cli.test.mjs.
+- site/src/lib/sessions.ts is now read by tests/node-cli.test.mjs.
+- In src/dogfood_jazz_cli.py, `main` gained a step, `mkdir`, before `improvise_jazz`.
+- In src/dogfood_jazz_cli.py, `main` gained a step, `improvise_jazz`, after `mkdir`.
+- In src/dogfood_jazz_cli.py, `main` lost a step, `PianoNote`.
+- And 19 more changes to the order of work.
+- 10 files changed content, across 6 parts.
 
 ## What comes in
 
@@ -47,7 +54,8 @@ Nothing structural changed since 2026-12-28; 4 files changed content.
       6. `apply_solo_microtiming_and_dynamics`
       7. `apply_rhythm_microtiming`
       8. `compute_improv_metrics`
-2. It writes to site/public/media/, which is not tracked.
+2. That reaches bin (1 file).
+3. It writes to site/public/media/, which is not tracked.
 
 ## Who reads the results
 
@@ -55,7 +63,7 @@ CI writes only to site/public/media/, which is not tracked.
 
 ## The other doors
 
-**Release** runs tests/node-cli.test.mjs and tests/, reaches src, publishes to npm, creates a GitHub release, and uploads *.tgz and SHA256SUMS to the release.
+**Release** runs tests/node-cli.test.mjs and tests/, reaches bin and src, publishes to npm, creates a GitHub release, and uploads *.tgz and SHA256SUMS to the release.
 
 **Deploy site to GitHub Pages** runs site/scripts/stage-media.mjs, site/astro.config.mjs and site/src/, writes to site/public/media/, which is not tracked, and deploys the site.
 
@@ -68,14 +76,17 @@ CI writes only to site/public/media/, which is not tracked.
 ## What breaks what
 
 - **src** is imported by 1 part (bin), and by 1 more only from tests; it sits on the path of 5 doors.
+- **bin** is imported only from tests, by 1 part (tests), and sits on the path of 3 doors.
 - **the site** is imported by no other part and sits on the path of 2 doors.
 - **tests** is imported by no other part and sits on the path of 2 doors.
 
 ## What tends to change together
 
-- **src/rhythm_dsp/__init__.py** and **tests/test_improv_invariants.py** changed together in 6 of 8 commits, and the tests part imports the src part.
-- **src/dogfood_jazz_cli.py** and **src/rhythm_dsp/__init__.py** changed together in 6 of 10 commits, inside the src part.
-- **src/dogfood_jazz_cli.py** and **tests/test_improv_invariants.py** changed together in 6 of 10 commits, and the tests part imports the src part.
+- **src/rhythm_dsp/__init__.py** and **tests/test_improv_invariants.py** changed together in 5 of 8 commits, and the tests part imports the src part.
+- **src/rhythm_dsp/__init__.py** and **src/rhythm_dsp/vocal_prosody.py** changed together in 4 of 7 commits, inside the src part.
+- **src/dogfood_jazz_cli.py** and **src/rhythm_dsp/__init__.py** changed together in 5 of 9 commits, inside the src part.
+- **src/dogfood_jazz_cli.py** and **tests/test_improv_invariants.py** changed together in 5 of 10 commits, and the tests part imports the src part.
+- **site/src/site-config.ts** and **tests/test_improv_invariants.py** changed together in 4 of 8 commits, though neither part imports the other.
 
 Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
@@ -83,9 +94,7 @@ Window: 180 days; a pair counts from 3 shared commits, since the window holds fe
 
 ## What no test touches
 
-Every code part is touched by at least one test.
-
-bin is touched by tests only through a spawn: a test runs its files as a child process.
+Every code part is imported by at least one test.
 
 ## Written but never read
 

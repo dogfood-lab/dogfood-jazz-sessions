@@ -166,7 +166,18 @@ class VocalCueReceipt:
 
 
 def default_kokoro_paths() -> tuple[Path, Path]:
-    base = Path(os.environ.get("KOKORO_MODEL_DIR", "E:/AI-Models/kokoro"))
+    """Resolve Kokoro-82M model paths via KOKORO_MODEL_DIR, repo .cache/kokoro, or user cache."""
+    env_dir = os.environ.get("KOKORO_MODEL_DIR", "").strip()
+    if env_dir:
+        base = Path(env_dir)
+    else:
+        repo_cache = Path(__file__).resolve().parents[2] / ".cache" / "kokoro"
+        if repo_cache.exists():
+            base = repo_cache
+        else:
+            xdg_cache = os.environ.get("XDG_CACHE_HOME", "").strip()
+            user_cache = Path(xdg_cache) if xdg_cache else Path.home() / ".cache"
+            base = user_cache / "kokoro"
     return base / "kokoro-v1.0.onnx", base / "voices-v1.0.bin"
 
 
@@ -591,7 +602,14 @@ class JazzVocalSynthesizer:
 
     def __init__(self, model_path: Path | None = None, voices_path: Path | None = None) -> None:
         os.environ.setdefault("ONNX_PROVIDER", "CPUExecutionProvider")
-        from kokoro_onnx import Kokoro
+        try:
+            from kokoro_onnx import Kokoro
+        except ImportError as exc:
+            raise ImportError(
+                "kokoro-onnx is required for vocal synthesis. "
+                'Install it with `pip install -e ".[vocals]"` (or `uv pip install -e ".[vocals]"`), '
+                "or pass `--no-vocals` to render instrumental masters without Kokoro."
+            ) from exc
 
         m_path, v_path = default_kokoro_paths()
         self.model_path = model_path or m_path

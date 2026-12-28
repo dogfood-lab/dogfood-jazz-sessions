@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import { delimiter, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -155,6 +155,26 @@ function resolveRenderArgs(rawArgs, callerCwd) {
     }
   }
   return resolved;
+}
+
+export function resolvePythonBin({
+  env = process.env,
+  platform = process.platform,
+  pkgRoot = PKG_ROOT,
+  existsSyncFn = existsSync,
+  spawnSyncFn = spawnSync,
+} = {}) {
+  const envPy = env.PYTHON?.trim();
+  if (envPy) return envPy;
+  const winPy = join(pkgRoot, ".venv", "Scripts", "python.exe");
+  const nixPy = join(pkgRoot, ".venv", "bin", "python");
+  if (existsSyncFn(winPy)) return winPy;
+  if (existsSyncFn(nixPy)) return nixPy;
+  if (platform !== "win32") {
+    const probe = spawnSyncFn("python3", ["--version"], { env, stdio: "ignore", shell: false });
+    if (probe.status === 0) return "python3";
+  }
+  return "python";
 }
 
 function run(argv) {
@@ -318,35 +338,23 @@ function run(argv) {
     const renderArgs = resolveRenderArgs(subArgs, callerCwd);
     const srcDir = join(PKG_ROOT, "src");
     const pythonPath = process.env.PYTHONPATH ? `${srcDir}${delimiter}${process.env.PYTHONPATH}` : srcDir;
-    const winPy = join(PKG_ROOT, ".venv", "Scripts", "python.exe");
-    const nixPy = join(PKG_ROOT, ".venv", "bin", "python");
-    const pyCandidates = [];
-    if (existsSync(winPy)) pyCandidates.push(winPy);
-    if (existsSync(nixPy)) pyCandidates.push(nixPy);
-    if (process.platform !== "win32") pyCandidates.push("python3");
-    pyCandidates.push("python");
-
-    let res;
-    for (const pyBin of pyCandidates) {
-      res = spawnSync(pyBin, [pyScript, ...renderArgs], {
-        cwd: callerCwd,
-        env: { ...process.env, PYTHONPATH: pythonPath },
-        stdio: "inherit",
-      });
-      if (!res.error || res.error.code !== "ENOENT") {
-        break;
-      }
-    }
-    if (res?.error) {
+    const pyBin = resolvePythonBin({ env: process.env, pkgRoot: PKG_ROOT });
+    const res = spawnSync(pyBin, [pyScript, ...renderArgs], {
+      cwd: callerCwd,
+      env: { ...process.env, PYTHONPATH: pythonPath },
+      stdio: "inherit",
+      shell: false,
+    });
+    if (res.error) {
       throw new JazzCliError(
         "PYTHON_EXEC_FAILED",
         res.error.message,
-        "Create the Python 3.12 virtualenv (`uv venv --python 3.12 .venv`) or ensure `python3` is on PATH before calling `dogfood-jazz render`.",
+        'Create the Python 3.12 virtualenv (`uv venv --python 3.12 .venv` and `uv pip install -e ".[dsp,vocals]"`) or ensure `python3` is on PATH before calling `dogfood-jazz render`.',
         false,
         1,
       );
     }
-    process.exitCode = res?.status ?? 1;
+    process.exitCode = res.status ?? 1;
     return;
   }
 
@@ -359,8 +367,20 @@ function run(argv) {
   );
 }
 
-try {
-  run(process.argv.slice(2));
-} catch (err) {
-  emitError(err, process.argv.includes("--json"));
+function isDirectExecution() {
+  if (!process.argv[1]) return false;
+  const selfPath = fileURLToPath(import.meta.url);
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(selfPath);
+  } catch {
+    return resolve(process.argv[1]) === resolve(selfPath);
+  }
+}
+
+if (isDirectExecution()) {
+  try {
+    run(process.argv.slice(2));
+  } catch (err) {
+    emitError(err, process.argv.includes("--json"));
+  }
 }
