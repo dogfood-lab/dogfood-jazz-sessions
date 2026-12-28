@@ -9,7 +9,7 @@
   ],
   "breaks": [
     {
-      "doors": 4,
+      "doors": 5,
       "importedBy": [
         "bin"
       ],
@@ -51,39 +51,27 @@
     "fileCounts": {
       "added": 1,
       "assigned": 0,
-      "changed": 4,
+      "changed": 0,
       "moved": 0,
-      "parts": 3,
-      "removed": 1,
+      "parts": 1,
+      "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI now also runs site/astro.config.mjs, site/scripts/stage-media.mjs, site/src/ and 3 more.",
+        "sentence": "CI now also runs src/dogfood_jazz_cli.py and tests/.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "site/astro.config.mjs",
-          "site/scripts/stage-media.mjs",
-          "site/src/",
-          "tests/test_improv_invariants.py",
-          "tests/test_mixer_optimizations.py",
-          "tests/test_salamander_piano.py"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI no longer runs tests/.",
-        "subjects": [
-          ".github/workflows/ci.yml",
+          "src/dogfood_jazz_cli.py",
           "tests/"
         ]
       },
       {
         "kind": "door",
-        "sentence": "Release now also runs tests/test_improv_invariants.py, tests/test_mixer_optimizations.py and tests/test_salamander_piano.py.",
+        "sentence": "CI no longer runs tests/test_improv_invariants.py, tests/test_mixer_optimizations.py and tests/test_salamander_piano.py.",
         "subjects": [
-          ".github/workflows/release.yml",
+          ".github/workflows/ci.yml",
           "tests/test_improv_invariants.py",
           "tests/test_mixer_optimizations.py",
           "tests/test_salamander_piano.py"
@@ -91,18 +79,50 @@
       },
       {
         "kind": "door",
-        "sentence": "And 1 more change to a door.",
+        "sentence": "Release now also runs tests/.",
+        "subjects": [
+          ".github/workflows/release.yml",
+          "tests/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 2 more changes to doors.",
         "subjects": []
       },
       {
+        "kind": "landing",
+        "sentence": "LICENSE is now read by pyproject.toml.",
+        "subjects": [
+          "LICENSE",
+          "pyproject.toml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "README.md is now read by pyproject.toml.",
+        "subjects": [
+          "README.md",
+          "pyproject.toml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "pyproject.toml is now read by .github/workflows/release.yml.",
+        "subjects": [
+          "pyproject.toml",
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "1 file added, 1 removed and 4 changed content, across 3 parts.",
+        "sentence": "1 file added, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "84ddf35ed8a08046d7cf15241bf55bebf53c7d57",
-      "generatedAt": "2026-12-28T21:13:02.929Z"
+      "commit": "b6fc8256ba6bdc3b8cc76aa3667c3e400334f741",
+      "generatedAt": "2026-12-28T22:26:21.589Z"
     },
     "unchanged": false
   },
@@ -188,9 +208,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "b6fc8256ba6bdc3b8cc76aa3667c3e400334f741",
+  "commit": "e4c52f5deab8e87ed1c4603c114fff1f405fa188",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 5 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.",
+  "derived": "9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
     {
       "checks": [],
@@ -208,6 +228,11 @@
           "files": 10
         },
         {
+          "boundary": "src",
+          "depth": 0,
+          "files": 26
+        },
+        {
           "boundary": "tests",
           "depth": 0,
           "files": 4
@@ -216,24 +241,18 @@
           "boundary": "bin",
           "depth": 1,
           "files": 1
-        },
-        {
-          "boundary": "src",
-          "depth": 1,
-          "files": 26
         }
       ],
       "runs": [
         "site/scripts/stage-media.mjs",
+        "src/dogfood_jazz_cli.py",
         "tests/node-cli.test.mjs",
         "site/astro.config.mjs",
         "site/src/",
-        "tests/test_improv_invariants.py",
-        "tests/test_mixer_optimizations.py",
-        "tests/test_salamander_piano.py"
+        "tests/"
       ],
-      "runsCount": 7,
-      "runsMore": 6,
+      "runsCount": 6,
+      "runsMore": 8,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -271,12 +290,10 @@
       ],
       "runs": [
         "tests/node-cli.test.mjs",
-        "tests/test_improv_invariants.py",
-        "tests/test_mixer_optimizations.py",
-        "tests/test_salamander_piano.py"
+        "tests/"
       ],
-      "runsCount": 4,
-      "runsMore": 1,
+      "runsCount": 2,
+      "runsMore": 0,
       "sends": [
         "publishes to npm",
         "creates a GitHub release",
@@ -378,6 +395,32 @@
       "sends": [],
       "stages": [],
       "triggers": []
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "pyproject.toml",
+      "id": "pyproject.toml#dogfood-jazz-cli",
+      "kind": "command",
+      "landings": [],
+      "name": "dogfood-jazz-cli",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 25
+        }
+      ],
+      "runs": [
+        "src/dogfood_jazz_cli.py"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
     }
   ],
   "duplicates": [],
@@ -402,7 +445,7 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-28T22:26:21.589Z",
+  "generatedAt": "2026-12-28T22:30:33.417Z",
   "limits": [
     "2 reads use paths built at run time and are not named here.",
     "2 writes go to places this repository does not track, so they are not listed as generated.",
@@ -427,12 +470,37 @@
   "readers": [],
   "repo": "dogfood-lab/dogfood-jazz-sessions",
   "sequences": [],
-  "startDoor": "package.json#dogfood-jazz",
-  "startHere": [
-    "bin/dogfood-jazz.mjs",
-    "src/index.mjs"
+  "startBeside": [
+    {
+      "files": [
+        "src/rhythm_dsp/characters.py",
+        "src/rhythm_dsp/salamander_piano.py",
+        "src/rhythm_dsp/upright_bass.py",
+        "src/rhythm_dsp/brushed_drums.py",
+        "src/rhythm_dsp/nylon_guitar.py",
+        "src/rhythm_dsp/hammond_b3.py",
+        "src/rhythm_dsp/horns.py"
+      ],
+      "from": "src/dogfood_jazz_cli.py"
+    },
+    {
+      "files": [
+        "src/jazz_improv/quintet_horns.py",
+        "src/jazz_improv/melody_ir.py",
+        "src/jazz_improv/rhythm_euclid.py"
+      ],
+      "from": "src/jazz_improv/arrangement.py"
+    }
   ],
-  "startReason": "This path follows dogfood-jazz (a command people run) from its entry, since CI runs only tests and scripts that import no code here.",
+  "startDoor": ".github/workflows/ci.yml",
+  "startHere": [
+    ".github/workflows/ci.yml",
+    "src/dogfood_jazz_cli.py",
+    "src/jazz_improv/__init__.py",
+    "src/jazz_improv/arrangement.py",
+    "src/jazz_improv/harmony_viterbi.py",
+    "src/jazz_improv/prng.py"
+  ],
   "summary": null,
   "summaryFrom": null,
   "testFiles": 4,

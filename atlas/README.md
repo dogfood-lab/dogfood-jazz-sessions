@@ -1,31 +1,35 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2026-12-28 from commit b6fc825 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit e4c52f5 by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 5 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
+9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-28 (84ddf35)
+## What changed since 2026-12-28 (b6fc825)
 
-- CI now also runs site/astro.config.mjs, site/scripts/stage-media.mjs, site/src/ and 3 more.
-- CI no longer runs tests/.
-- Release now also runs tests/test_improv_invariants.py, tests/test_mixer_optimizations.py and tests/test_salamander_piano.py.
-- And 1 more change to a door.
-- 1 file added, 1 removed and 4 changed content, across 3 parts.
+- CI now also runs src/dogfood_jazz_cli.py and tests/.
+- CI no longer runs tests/test_improv_invariants.py, tests/test_mixer_optimizations.py and tests/test_salamander_piano.py.
+- Release now also runs tests/.
+- And 2 more changes to doors.
+- LICENSE is now read by pyproject.toml.
+- README.md is now read by pyproject.toml.
+- pyproject.toml is now read by .github/workflows/release.yml.
+- 1 file added, across 1 part.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main; or by hand. Runs site/scripts/stage-media.mjs, tests/node-cli.test.mjs, site/astro.config.mjs and 6 more.
-2. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs tests/node-cli.test.mjs, tests/test_improv_invariants.py, tests/test_mixer_optimizations.py and 1 more.
+1. **CI.** On a pull request to main; on a push to main; or by hand. Runs site/scripts/stage-media.mjs, src/dogfood_jazz_cli.py, tests/node-cli.test.mjs and 8 more.
+2. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs tests/node-cli.test.mjs and tests/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 4 paths; or by hand. Runs site/scripts/stage-media.mjs, site/astro.config.mjs and site/src/.
 4. **dogfood-jazz** (a command people run). Runs bin/dogfood-jazz.mjs.
 5. **@dogfood-lab/dogfood-jazz-sessions** (the package people import). Loads src/index.d.ts and src/index.mjs.
+6. **dogfood-jazz-cli** (a command people run). Runs src/dogfood_jazz_cli.py.
 
 ## What happens through CI
 
-1. The workflow runs site/scripts/stage-media.mjs, site/astro.config.mjs and site/src/ in the site and 4 files in tests.
-2. That reaches bin (1 file) and src (26 files).
+1. The workflow runs site/scripts/stage-media.mjs, site/astro.config.mjs and site/src/ in the site, src/dogfood_jazz_cli.py in src, and tests/node-cli.test.mjs and tests/ in tests.
+2. That reaches bin (1 file).
 3. It writes to site/public/media/, which is not tracked.
 
 ## Who reads the results
@@ -34,7 +38,7 @@ CI writes only to site/public/media/, which is not tracked.
 
 ## The other doors
 
-**Release** runs tests/node-cli.test.mjs, tests/test_improv_invariants.py, tests/test_mixer_optimizations.py and 1 more, reaches bin and src, publishes to npm, creates a GitHub release, and uploads *.tgz and SHA256SUMS to the release.
+**Release** runs tests/node-cli.test.mjs and tests/, reaches bin and src, publishes to npm, creates a GitHub release, and uploads *.tgz and SHA256SUMS to the release.
 
 **Deploy site to GitHub Pages** runs site/scripts/stage-media.mjs, site/astro.config.mjs and site/src/, writes to site/public/media/, which is not tracked, and deploys the site.
 
@@ -42,9 +46,11 @@ CI writes only to site/public/media/, which is not tracked.
 
 **@dogfood-lab/dogfood-jazz-sessions** (the package people import) loads src/index.d.ts and src/index.mjs.
 
+**dogfood-jazz-cli** (a command people run) runs src/dogfood_jazz_cli.py.
+
 ## What breaks what
 
-- **src** is imported by 1 part (bin), and by 1 more only from tests; it sits on the path of 4 doors.
+- **src** is imported by 1 part (bin), and by 1 more only from tests; it sits on the path of 5 doors.
 - **bin** is imported only from tests, by 1 part (tests), and sits on the path of 3 doors.
 - **the site** is imported by no other part and sits on the path of 2 doors.
 - **tests** is imported by no other part and sits on the path of 2 doors.
@@ -83,9 +89,11 @@ People write .github/, the repository root, sessions/ and site/. Nothing in this
 
 ## Where to start
 
-bin/dogfood-jazz.mjs → src/index.mjs
+.github/workflows/ci.yml → src/dogfood_jazz_cli.py → src/jazz_improv/__init__.py → src/jazz_improv/arrangement.py → src/jazz_improv/harmony_viterbi.py → src/jazz_improv/prng.py
 
-Read those in order to follow one run of dogfood-jazz end to end. This path follows dogfood-jazz (a command people run) from its entry, since CI runs only tests and scripts that import no code here.
+Read those in order to follow one pull request end to end.
+
+Beside the path, src/dogfood_jazz_cli.py also calls src/rhythm_dsp/characters.py, src/rhythm_dsp/salamander_piano.py, src/rhythm_dsp/upright_bass.py, src/rhythm_dsp/brushed_drums.py and 3 more files. Beside the path, src/jazz_improv/arrangement.py also calls src/jazz_improv/quintet_horns.py, src/jazz_improv/melody_ir.py and src/jazz_improv/rhythm_euclid.py.
 
 ## What this map cannot see
 
