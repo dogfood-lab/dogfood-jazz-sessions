@@ -100,23 +100,42 @@ def _read_wav_stereo_float64(path: Path) -> tuple[np.ndarray, int]:
     return np.column_stack([data, data]), sr
 
 
-def _resample_pitch(audio: np.ndarray, semitone_shift: float) -> np.ndarray:
+def _resampled_length(n_in: int, semitone_shift: float) -> int:
+    """Return full output frame count for Catmull-Rom pitch resampling."""
+    if abs(semitone_shift) < 1e-6:
+        return n_in
+    ratio = 2.0 ** (semitone_shift / 12.0)
+    return max(1, int(np.floor((n_in - 2) / ratio)))
+
+
+def _resample_pitch(
+    audio: np.ndarray,
+    semitone_shift: float,
+    max_out: int | None = None,
+) -> np.ndarray:
     """High-precision pitch shift via Catmull-Rom cubic interpolation (±1 semitone max)."""
     if abs(semitone_shift) < 1e-6:
-        return audio
+        return audio if max_out is None else audio[: max(0, max_out)]
     ratio = 2.0 ** (semitone_shift / 12.0)
     n_in = audio.shape[0]
-    n_out = max(1, int(np.floor((n_in - 2) / ratio)))
+    full_n_out = max(1, int(np.floor((n_in - 2) / ratio)))
+    n_out = full_n_out if max_out is None else min(full_n_out, max_out)
+    if n_out <= 0:
+        return audio[:0].copy()
+
+    src_len = min(n_in, int(np.ceil(n_out * ratio)) + 4)
+    src = audio[:src_len]
     pos = np.arange(n_out, dtype=np.float64) * ratio
     i0 = np.floor(pos).astype(np.int64)
     f = (pos - i0)[:, None]
 
     # Clamped 4-point Catmull-Rom stencil (crisp transient & zero aliasing at ±1 st)
-    im1 = np.clip(i0 - 1, 0, n_in - 1)
-    i1 = np.clip(i0 + 1, 0, n_in - 1)
-    i2 = np.clip(i0 + 2, 0, n_in - 1)
+    max_idx = src_len - 1
+    im1 = np.clip(i0 - 1, 0, max_idx)
+    i1 = np.clip(i0 + 1, 0, max_idx)
+    i2 = np.clip(i0 + 2, 0, max_idx)
 
-    p0, p1, p2, p3 = audio[im1], audio[i0], audio[i1], audio[i2]
+    p0, p1, p2, p3 = src[im1], src[i0], src[i1], src[i2]
     f2 = f * f
     f3 = f2 * f
     return 0.5 * (
@@ -142,7 +161,10 @@ class SalamanderGrandSampler:
         self.note_regions: list[_SfzRegion] = []
         self.release_map: dict[int, Path] = {}
         self._wav_cache: dict[Path, np.ndarray] = {}
+        self._pitched_cache: dict[tuple[Path, int], np.ndarray] = {}
+        self._region_table: list[list[_SfzRegion | None]] = []
         self._parse_sfz()
+        self._build_region_table()
 
     def _parse_sfz(self) -> None:
         section = "notes"
@@ -195,20 +217,39 @@ class SalamanderGrandSampler:
         self._wav_cache[path] = audio
         return audio
 
-    def _find_region(self, midi: int, velocity: int) -> _SfzRegion:
-        m = int(np.clip(midi, 21, 108))
-        v = int(np.clip(velocity, 1, 127))
+    def _build_region_table(self) -> None:
+        table: list[list[_SfzRegion | None]] = [[None] * 128 for _ in range(88)]
         for reg in self.note_regions:
-            if reg.lokey <= m <= reg.hikey and reg.lovel <= v <= reg.hivel:
-                return reg
-        # Fallback: nearest pitch & velocity region
-        return min(
-            self.note_regions,
-            key=lambda r: (
-                abs(m - r.pitch_keycenter),
-                abs(v - 0.5 * (r.lovel + r.hivel)),
-            ),
-        )
+            lo_m = max(21, reg.lokey)
+            hi_m = min(108, reg.hikey)
+            lo_v = max(1, reg.lovel)
+            hi_v = min(127, reg.hivel)
+            for m in range(lo_m, hi_m + 1):
+                row = table[m - 21]
+                for v in range(lo_v, hi_v + 1):
+                    if row[v] is None:
+                        row[v] = reg
+        if self.note_regions:
+            for m in range(21, 109):
+                row = table[m - 21]
+                for v in range(1, 128):
+                    if row[v] is None:
+                        row[v] = min(
+                            self.note_regions,
+                            key=lambda r: (
+                                abs(m - r.pitch_keycenter),
+                                abs(v - 0.5 * (r.lovel + r.hivel)),
+                            ),
+                        )
+        self._region_table = table
+
+    def _find_region(self, midi: int, velocity: int) -> _SfzRegion:
+        m = 21 if midi < 21 else (108 if midi > 108 else int(midi))
+        v = 1 if velocity < 1 else (127 if velocity > 127 else int(velocity))
+        reg = self._region_table[m - 21][v]
+        if reg is None:
+            raise ValueError("No SFZ note regions loaded")
+        return reg
 
     def render(
         self,
@@ -229,8 +270,7 @@ class SalamanderGrandSampler:
 
             reg = self._find_region(note.midi, note.velocity)
             raw = self._load_wav(reg.sample_path)
-            shift = note.midi - reg.pitch_keycenter
-            pitched = _resample_pitch(raw, shift) if shift != 0 else raw.copy()
+            shift = int(note.midi - reg.pitch_keycenter)
 
             # Smooth velocity curve within & across the 16 layers (matches SFZ amp_veltrack=73)
             vel_norm = float(np.clip(note.velocity / 127.0, 0.08, 1.0))
@@ -247,8 +287,20 @@ class SalamanderGrandSampler:
                 rel_sec = max(rel_sec, 0.85)
             hold_n = int(round(hold_sec * sr))
             rel_n = int(round(rel_sec * sr))
-            needed = min(pitched.shape[0], hold_n + rel_n)
-            seg = pitched[:needed].copy() * gain
+            target_n = hold_n + rel_n
+
+            if shift == 0:
+                needed = min(raw.shape[0], target_n)
+                seg = raw[:needed] * gain
+            else:
+                full_n_out = _resampled_length(raw.shape[0], shift)
+                needed = min(full_n_out, target_n)
+                cache_key = (reg.sample_path, shift)
+                cached = self._pitched_cache.get(cache_key)
+                if cached is None or cached.shape[0] < needed:
+                    cached = _resample_pitch(raw, shift, max_out=target_n)
+                    self._pitched_cache[cache_key] = cached
+                seg = cached[:needed] * gain
 
             # Apply smooth exponential damper-felt release starting at note_off
             if hold_n < seg.shape[0]:
