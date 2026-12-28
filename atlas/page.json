@@ -49,15 +49,50 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 10,
+      "changed": 20,
       "moved": 0,
-      "parts": 6,
+      "parts": 7,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
+      {
+        "kind": "import-added",
+        "sentence": "tests now imports bin.",
+        "subjects": [
+          "tests",
+          "bin"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs site/astro.config.mjs, site/scripts/stage-media.mjs, site/src/ and 1 more.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "site/astro.config.mjs",
+          "site/scripts/stage-media.mjs",
+          "site/src/",
+          "src/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "dogfood-jazz-cli (pyproject.toml) is a new command. It runs src/dogfood_jazz_cli.py.",
+        "subjects": [
+          "pyproject.toml",
+          "src/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "LICENSE is now read by pyproject.toml.",
+        "subjects": [
+          "LICENSE",
+          "pyproject.toml"
+        ]
+      },
       {
         "kind": "landing",
         "sentence": "sessions/001-late-night-modal-ballad/manifest.json is now read by tests/node-cli.test.mjs.",
@@ -76,47 +111,18 @@
       },
       {
         "kind": "landing",
-        "sentence": "site/src/lib/sessions.ts is now read by tests/node-cli.test.mjs.",
-        "subjects": [
-          "site/src/lib/sessions.ts",
-          "tests/node-cli.test.mjs"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `mkdir`, before `improvise_jazz`.",
-        "subjects": [
-          "src/dogfood_jazz_cli.py"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `improvise_jazz`, after `mkdir`.",
-        "subjects": [
-          "src/dogfood_jazz_cli.py"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In src/dogfood_jazz_cli.py, `main` lost a step, `PianoNote`.",
-        "subjects": [
-          "src/dogfood_jazz_cli.py"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "And 19 more changes to the order of work.",
+        "sentence": "And 1 more new writer or reader of a place.",
         "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "10 files changed content, across 6 parts.",
+        "sentence": "1 file added and 20 changed content, across 7 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "e4c52f5deab8e87ed1c4603c114fff1f405fa188",
-      "generatedAt": "2026-12-28T22:30:33.417Z"
+      "commit": "84ddf35ed8a08046d7cf15241bf55bebf53c7d57",
+      "generatedAt": "2026-12-28T21:17:02.466Z"
     },
     "unchanged": false
   },
@@ -124,7 +130,7 @@
     {
       "a": "src/rhythm_dsp/__init__.py",
       "b": "tests/test_improv_invariants.py",
-      "either": 8,
+      "either": 7,
       "partLabels": [
         "src",
         "tests"
@@ -135,21 +141,6 @@
       ],
       "relation": "b-imports-a",
       "shared": 5
-    },
-    {
-      "a": "src/rhythm_dsp/__init__.py",
-      "b": "src/rhythm_dsp/vocal_prosody.py",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 4
     },
     {
       "a": "src/dogfood_jazz_cli.py",
@@ -169,7 +160,7 @@
     {
       "a": "src/dogfood_jazz_cli.py",
       "b": "tests/test_improv_invariants.py",
-      "either": 10,
+      "either": 9,
       "partLabels": [
         "src",
         "tests"
@@ -180,21 +171,6 @@
       ],
       "relation": "b-imports-a",
       "shared": 5
-    },
-    {
-      "a": "site/src/site-config.ts",
-      "b": "tests/test_improv_invariants.py",
-      "either": 8,
-      "partLabels": [
-        "the site",
-        "tests"
-      ],
-      "parts": [
-        "site",
-        "tests"
-      ],
-      "relation": "none",
-      "shared": 4
     }
   ],
   "changesTogetherNote": [
@@ -202,7 +178,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "0f04bf3f69c84776131838fde91c9c2aa252f670",
+  "commit": "763753a754508ebe6c86b98654fd5c892b9af13b",
   "defaultBranch": "main",
   "derived": "9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
@@ -439,7 +415,7 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-28T22:34:23.633Z",
+  "generatedAt": "2026-12-28T22:37:22.594Z",
   "limits": [
     "2 imports could not be resolved: `src/dogfood_jazz_cli.py` imports a path built at run time; `src/rhythm_dsp/__init__.py` imports a path built at run time.",
     "2 reads use paths built at run time and are not named here.",

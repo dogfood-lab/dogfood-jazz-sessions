@@ -66,9 +66,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install package with dev & DSP dependencies
-        run: |
-          uv venv --python 3.12 .venv
-          uv pip install --python .venv/bin/python -e ".[dev]"
+        run: uv sync --frozen --python 3.12 --extra dsp --extra dev
 
       - name: Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants
         run: .venv/bin/python -m pytest -v

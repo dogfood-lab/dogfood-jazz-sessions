@@ -9,11 +9,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "b444090fb32c70e6db33ea41c1e38d2931387877089a496356ee8fe26ffcaec8",
+          "hash": "d773d60ed9571c3c9f7fb8c14b7af865b6a41d2c57a661290d36efdbbb89babe",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "209b8afcf53e415b7379e33963e85c88f0662db4faad517fb057f1699753f9a6",
+          "hash": "e2281be4760ee621a3efe4f0b64c07bc3d23d503bd52cbc66bbe705541a2b8a7",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -21,7 +21,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "9d416edadb26b5ddc36727d8a9168bc9e664c4d4681d235b0afd1374e6f90cac",
+          "hash": "3e2ffc76be262d8bb0d8dc663779d3b6f9583b35da907945d2d96acbd0e05a82",
           "path": ".github/workflows/release.yml"
         }
       ],
@@ -288,8 +288,12 @@
           "path": "package.json"
         },
         {
-          "hash": "e65861183e9e0048a5dcc2a678dedc833604527ec43375eb32e595f64c33c0ec",
+          "hash": "8938de41dd550115314ad8d40aea4d579c6a9186d94e8c39afa4aed55b788aeb",
           "path": "pyproject.toml"
+        },
+        {
+          "hash": "20a059438c3ab9f25793acec9b492aebf58b90566b469df517838aafd0ff3cc0",
+          "path": "uv.lock"
         }
       ],
       "globs": [
@@ -2966,6 +2970,15 @@
           "manifest": "pyproject.toml",
           "requires": ">=3.11",
           "rule": "D1-python",
+          "step": "Install package with dev & DSP dependencies",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        },
+        {
+          "job": "python",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
           "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants",
           "tool": "python pytest",
           "why": "no setup-python step before it"
@@ -3433,7 +3446,7 @@
           "requires": ">=3.11",
           "rule": "D1-python",
           "step": "Run full Node & Python pre-publish verification",
-          "tool": "python pytest",
+          "tool": "uv sync",
           "why": "no setup-python step before it"
         }
       ],
@@ -3607,8 +3620,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "0f04bf3f69c84776131838fde91c9c2aa252f670",
-    "tracked": 165
+    "commit": "763753a754508ebe6c86b98654fd5c892b9af13b",
+    "tracked": 166
   },
   "landings": [
     {

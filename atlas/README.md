@@ -1,21 +1,21 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2026-12-28 from commit 0f04bf3 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit 763753a by Atlas 1.29.0.
 
 ## What this is
 
 9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-28 (e4c52f5)
+## What changed since 2026-12-28 (84ddf35)
 
+- tests now imports bin.
+- CI now also runs site/astro.config.mjs, site/scripts/stage-media.mjs, site/src/ and 1 more.
+- dogfood-jazz-cli (pyproject.toml) is a new command. It runs src/dogfood_jazz_cli.py.
+- LICENSE is now read by pyproject.toml.
 - sessions/001-late-night-modal-ballad/manifest.json is now read by tests/node-cli.test.mjs.
 - site/scripts/stage-media.mjs is now read by tests/node-cli.test.mjs.
-- site/src/lib/sessions.ts is now read by tests/node-cli.test.mjs.
-- In src/dogfood_jazz_cli.py, `main` gained a step, `mkdir`, before `improvise_jazz`.
-- In src/dogfood_jazz_cli.py, `main` gained a step, `improvise_jazz`, after `mkdir`.
-- In src/dogfood_jazz_cli.py, `main` lost a step, `PianoNote`.
-- And 19 more changes to the order of work.
-- 10 files changed content, across 6 parts.
+- And 1 more new writer or reader of a place.
+- 1 file added and 20 changed content, across 7 parts.
 
 ## What comes in
 
@@ -82,11 +82,9 @@ CI writes only to site/public/media/, which is not tracked.
 
 ## What tends to change together
 
-- **src/rhythm_dsp/__init__.py** and **tests/test_improv_invariants.py** changed together in 5 of 8 commits, and the tests part imports the src part.
-- **src/rhythm_dsp/__init__.py** and **src/rhythm_dsp/vocal_prosody.py** changed together in 4 of 7 commits, inside the src part.
+- **src/rhythm_dsp/__init__.py** and **tests/test_improv_invariants.py** changed together in 5 of 7 commits, and the tests part imports the src part.
 - **src/dogfood_jazz_cli.py** and **src/rhythm_dsp/__init__.py** changed together in 5 of 9 commits, inside the src part.
-- **src/dogfood_jazz_cli.py** and **tests/test_improv_invariants.py** changed together in 5 of 10 commits, and the tests part imports the src part.
-- **site/src/site-config.ts** and **tests/test_improv_invariants.py** changed together in 4 of 8 commits, though neither part imports the other.
+- **src/dogfood_jazz_cli.py** and **tests/test_improv_invariants.py** changed together in 5 of 9 commits, and the tests part imports the src part.
 
 Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
