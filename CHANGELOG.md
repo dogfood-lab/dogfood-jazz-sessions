@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-27
+
 ### Added
 
 - **Session `009` — *"Amber on the Ledger (417)"* Nocturnal Two-Horn Blue Note Quintet + Hammond B3 (`src/jazz_improv/quintet_horns.py`, `presets.py`, `arrangement.py`, `dogfood_jazz_cli.py`, `sessions/009-amber-on-the-ledger/`):**
