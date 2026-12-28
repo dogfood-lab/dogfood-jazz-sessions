@@ -65,10 +65,117 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install DSP & test dependencies
+      - name: Install package with dev & DSP dependencies
         run: |
           uv venv --python 3.12 .venv
-          uv pip install --python .venv/bin/python numpy scipy pytest
+          uv pip install --python .venv/bin/python -e ".[dev]"
 
       - name: Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants
-        run: PYTHONPATH=src .venv/bin/python -m pytest -v
+        run: .venv/bin/python -m pytest -v
+
+      - name: Verify wheel packaging & console script
+        run: |
+          .venv/bin/dogfood-jazz-cli --help
+          rm -rf /tmp/wheel-check
+          uv build --wheel --out-dir /tmp/wheel-check
+          .venv/bin/python -c '
+          import glob, zipfile
+          wheels = glob.glob("/tmp/wheel-check/*.whl")
+          assert len(wheels) == 1, f"Expected 1 wheel, found {wheels}"
+          with zipfile.ZipFile(wheels[0]) as zf:
+              names = set(zf.namelist())
+              assert "dogfood_jazz_cli.py" in names, f"dogfood_jazz_cli.py missing from wheel: {sorted(names)}"
+              assert any(n.startswith("jazz_improv/") for n in names), "jazz_improv/ missing from wheel"
+              assert any(n.startswith("rhythm_dsp/") for n in names), "rhythm_dsp/ missing from wheel"
+              ep_files = [n for n in names if n.endswith(".dist-info/entry_points.txt")]
+              assert ep_files, "entry_points.txt missing from wheel"
+              ep_text = zf.read(ep_files[0]).decode("utf-8")
+              assert "dogfood-jazz-cli = dogfood_jazz_cli:main" in ep_text, f"console script missing from entry_points.txt:\n{ep_text}"
+          '
+
+  site:
+    name: Site build, audit & WCAG2AA a11y
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install & audit site dependencies
+        working-directory: site
+        run: |
+          npm ci
+          npm audit --audit-level=high
+
+      - name: Build landing page & Starlight handbook
+        working-directory: site
+        run: npm run build
+
+      - name: pa11y accessibility audit (WCAG2AA against local preview)
+        working-directory: site
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/astro preview --host 127.0.0.1 --port 4321 >/tmp/astro-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+
+          base="http://127.0.0.1:4321/dogfood-jazz-sessions/"
+          ready=0
+          for _ in $(seq 1 30); do
+            if curl -fsS -o /dev/null "$base"; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "::error::astro preview did not become ready at $base"
+            cat /tmp/astro-preview.log
+            exit 1
+          fi
+
+          targets=(
+            "${base}"
+            "${base}listen/"
+            "${base}handbook/"
+            "${base}handbook/album-sessions/"
+            "${base}handbook/character-voices/"
+            "${base}handbook/architecture/"
+            "${base}handbook/reference/"
+          )
+          cat > /tmp/pa11y-ci.json <<'EOF'
+          {
+            "chromeLaunchConfig": {
+              "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+            }
+          }
+          EOF
+          failures=()
+          for target in "${targets[@]}"; do
+            ok=0
+            for attempt in 1 2 3; do
+              if npx -y pa11y@9.1.1 --standard WCAG2AA --reporter cli --threshold 0 --config /tmp/pa11y-ci.json "$target"; then
+                ok=1
+                break
+              fi
+              if [ "$attempt" -lt 3 ]; then
+                sleep $((attempt * 10))
+              fi
+            done
+            if [ "$ok" -eq 0 ]; then
+              failures+=("$target")
+            fi
+          done
+          if [ "${#failures[@]}" -gt 0 ]; then
+            echo "::error::pa11y failed on ${#failures[@]} page(s)"
+            exit 1
+          fi

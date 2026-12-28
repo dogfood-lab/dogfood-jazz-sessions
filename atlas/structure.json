@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "9f186bd00e6c501aeb70e48c96ef3fba6c6622ed6ae7951a3ac8832a1e702bd2",
+          "hash": "209b8afcf53e415b7379e33963e85c88f0662db4faad517fb057f1699753f9a6",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -21,7 +21,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "ae53295ca561ed2c396ed461e0d87cbf7f88947dafb10edb8b218a575ca0c85d",
+          "hash": "9d416edadb26b5ddc36727d8a9168bc9e664c4d4681d235b0afd1374e6f90cac",
           "path": ".github/workflows/release.yml"
         }
       ],
@@ -199,8 +199,7 @@
       "origin": "authored",
       "role": "code",
       "testRunners": [
-        "node --test",
-        "pytest"
+        "node --test"
       ],
       "testedBy": 1,
       "unresolvedSites": 0
@@ -216,6 +215,10 @@
         {
           "hash": "e8efc786dee49aff76e3d746ee246262abbb6b2a8e0e1f1db1e347f3976e1ca9",
           "path": ".gitignore"
+        },
+        {
+          "hash": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+          "path": ".nvmrc"
         },
         {
           "hash": "35cc92f8a608307b5fa66c7a234c4197b31d82b81632fbfe859b463cbdaa6e63",
@@ -252,10 +255,6 @@
         {
           "hash": "2cbb87270ee8f7e1be05d34d5ecbad522948e19e81e09be0b0e6bac06caae12d",
           "path": "package.json"
-        },
-        {
-          "hash": "f81bffad40ed9132abcfe53f2bf76d35b341af5c3a0eeb85b46ec79d761b78a2",
-          "path": "pyproject.toml"
         }
       ],
       "globs": [
@@ -743,11 +742,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "72fb067305837e28acbe6aa5ce8917a6be08ff4678656f5086fbbda811fe89c0",
+          "hash": "87ecac647d02e84b74c9ab3fb3ffaa3815c42ac8f46bb6858068938ec6cbb832",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "0533f9f64ae0a3f003ba81bc60f69d028bb56f92987a16ea514ab07b493fe825",
+          "hash": "8c577f8865ac8322436e8255728301bbf9a3c4451bd99e54ee516f3d43bc869c",
           "path": "site/package.json"
         },
         {
@@ -1795,7 +1794,7 @@
           "programs": [
             "uv"
           ],
-          "step": "Install DSP & test dependencies"
+          "step": "Install package with dev & DSP dependencies"
         },
         {
           "dir": "",
@@ -1804,6 +1803,49 @@
             ".venv/bin/python"
           ],
           "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants"
+        },
+        {
+          "dir": "",
+          "job": "python",
+          "programs": [
+            ".venv/bin/dogfood-jazz-cli",
+            ".venv/bin/python",
+            "rm",
+            "uv"
+          ],
+          "step": "Verify wheel packaging & console script"
+        },
+        {
+          "dir": "site",
+          "job": "site",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install & audit site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "site",
+          "programs": [
+            "npm"
+          ],
+          "step": "Build landing page & Starlight handbook"
+        },
+        {
+          "dir": "site",
+          "job": "site",
+          "programs": [
+            "./node_modules/.bin/astro",
+            "1",
+            "cat",
+            "curl",
+            "echo",
+            "npx",
+            "seq",
+            "sleep",
+            "trap"
+          ],
+          "step": "pa11y accessibility audit (WCAG2AA against local preview)"
         }
       ],
       "elsewhere": [],
@@ -1857,6 +1899,35 @@
               }
             }
           ]
+        },
+        {
+          "basis": "declared",
+          "name": "site",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
         }
       ],
       "landings": [],
@@ -1867,6 +1938,11 @@
       ],
       "pushes": false,
       "reach": [
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 10
+        },
         {
           "boundary": "tests",
           "depth": 0,
@@ -1894,20 +1970,53 @@
       "readers": [],
       "runs": [
         {
-          "directory": true,
-          "job": "python",
+          "job": "site",
           "matched": true,
-          "path": "tests/",
+          "path": "site/astro.config.mjs",
           "runKind": "executes",
-          "via": "pytest pyproject.toml"
+          "via": "astro build"
+        },
+        {
+          "job": "site",
+          "path": "site/scripts/stage-media.mjs",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "site",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
         },
         {
           "job": "node",
           "path": "tests/node-cli.test.mjs",
           "runKind": "executes"
+        },
+        {
+          "job": "python",
+          "matched": true,
+          "path": "tests/test_improv_invariants.py",
+          "runKind": "executes",
+          "via": "pytest"
+        },
+        {
+          "job": "python",
+          "matched": true,
+          "path": "tests/test_mixer_optimizations.py",
+          "runKind": "executes",
+          "via": "pytest"
+        },
+        {
+          "job": "python",
+          "matched": true,
+          "path": "tests/test_salamander_piano.py",
+          "runKind": "executes",
+          "via": "pytest"
         }
       ],
-      "runsCount": 2,
+      "runsCount": 7,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -1931,8 +2040,7 @@
           ]
         },
         {
-          "config": "pyproject.toml",
-          "files": 4,
+          "files": 3,
           "job": "python",
           "runner": "pytest",
           "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants"
@@ -1955,16 +2063,8 @@
           "event": "workflow_dispatch"
         }
       ],
-      "unresolvedChecks": [
-        {
-          "job": "python",
-          "manifest": "pyproject.toml",
-          "requires": ">=3.11",
-          "rule": "D1-python",
-          "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants",
-          "tool": "python pytest",
-          "why": "no setup-python step before it"
-        }
+      "untrackedLandings": [
+        "site/public/media/"
       ],
       "uses": [
         "actions/checkout",
@@ -2307,10 +2407,6 @@
         {
           "job": "publish",
           "path": "package.json"
-        },
-        {
-          "job": "publish",
-          "path": "pyproject.toml"
         }
       ],
       "name": "Release",
@@ -2348,20 +2444,33 @@
       "readers": [],
       "runs": [
         {
-          "directory": true,
-          "job": "publish",
-          "matched": true,
-          "path": "tests/",
-          "runKind": "executes",
-          "via": "pytest pyproject.toml"
-        },
-        {
           "job": "publish",
           "path": "tests/node-cli.test.mjs",
           "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "tests/test_improv_invariants.py",
+          "runKind": "executes",
+          "via": "pytest"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "tests/test_mixer_optimizations.py",
+          "runKind": "executes",
+          "via": "pytest"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "tests/test_salamander_piano.py",
+          "runKind": "executes",
+          "via": "pytest"
         }
       ],
-      "runsCount": 2,
+      "runsCount": 4,
       "secrets": [
         "GITHUB_TOKEN"
       ],
@@ -2400,8 +2509,7 @@
           ]
         },
         {
-          "config": "pyproject.toml",
-          "files": 4,
+          "files": 3,
           "job": "publish",
           "runner": "pytest",
           "step": "Run full Node & Python pre-publish verification"
@@ -2416,17 +2524,6 @@
         },
         {
           "event": "workflow_dispatch"
-        }
-      ],
-      "unresolvedChecks": [
-        {
-          "job": "publish",
-          "manifest": "pyproject.toml",
-          "requires": ">=3.11",
-          "rule": "D1-python",
-          "step": "Run full Node & Python pre-publish verification",
-          "tool": "python pytest",
-          "why": "no setup-python step before it"
         }
       ],
       "uses": [
@@ -2557,7 +2654,7 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "84ddf35ed8a08046d7cf15241bf55bebf53c7d57",
+    "commit": "b6fc8256ba6bdc3b8cc76aa3667c3e400334f741",
     "tracked": 164
   },
   "landings": [
@@ -2569,17 +2666,6 @@
         }
       ],
       "target": "CHANGELOG.md",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": "pyproject.toml",
-          "call": "configuration",
-          "confidence": "config"
-        }
-      ],
-      "target": "README.md",
       "writers": []
     },
     {
@@ -2612,16 +2698,6 @@
         }
       ],
       "target": "package.json",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": ".github/workflows/release.yml",
-          "confidence": "config"
-        }
-      ],
-      "target": "pyproject.toml",
       "writers": []
     },
     {
@@ -3311,7 +3387,7 @@
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install & audit site dependencies: npm ci in site",
+      "roleFrom": "door CI, job site, step Install & audit site dependencies: npm ci in site",
       "version": "0.0.1"
     }
   ],
