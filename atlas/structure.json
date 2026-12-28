@@ -73,41 +73,71 @@
           "entryRule": 1,
           "failurePaths": [
             {
-              "in": "parseFlag",
+              "in": "parseSubcommandArgs",
+              "kind": "catch",
+              "line": 73
+            },
+            {
+              "in": "parseSubcommandArgs",
               "kind": "throw",
-              "line": 67
+              "line": 80
+            },
+            {
+              "in": "parseSubcommandArgs",
+              "kind": "throw",
+              "line": 89
+            },
+            {
+              "in": "parseNumericFlag",
+              "kind": "throw",
+              "line": 103
+            },
+            {
+              "in": "parseNumericFlag",
+              "kind": "throw",
+              "line": 113
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 131
+              "line": 155
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 226
             },
             {
               "in": "run",
               "kind": "catch",
-              "line": 149
+              "line": 244
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 175
+              "line": 246
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 192
+              "line": 289
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 204
+              "line": 320
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 332
             },
             {
               "kind": "catch",
-              "line": 215
+              "line": 343
             }
           ],
-          "hash": "0157dbfd005b016af12f4778496f9d448c165d00eb0ae86fdefbc8eb7504e109",
+          "hash": "d052f9a2a9e93b6d8a70bebe70c0d6a985808dcf73321ea660e65af4db9ea057",
           "importsFiles": [
             "src/index.mjs"
           ],
@@ -116,7 +146,7 @@
             {
               "calls": [
                 {
-                  "line": 54,
+                  "line": 55,
                   "name": "toJSON",
                   "target": null
                 }
@@ -129,8 +159,8 @@
             {
               "calls": [
                 {
-                  "branch": "argv.includes(\"--version\") || argv.includes(\"-v\")",
-                  "line": 85,
+                  "branch": "cmd === \"--version\" || cmd === \"-v\"",
+                  "line": 163,
                   "name": "getPackageVersion",
                   "target": {
                     "file": "src/index.mjs"
@@ -138,7 +168,7 @@
                 },
                 {
                   "branch": "cmd === \"sessions\"",
-                  "line": 93,
+                  "line": 176,
                   "name": "listSessions",
                   "target": {
                     "file": "src/index.mjs"
@@ -146,21 +176,21 @@
                 },
                 {
                   "branch": "cmd === \"characters\"",
-                  "line": 113,
+                  "line": 202,
                   "name": "loadCharacterRoster",
                   "target": {
                     "file": "src/index.mjs"
                   }
                 },
                 {
-                  "line": 140,
+                  "line": 235,
                   "name": "getSession",
                   "target": {
                     "file": "src/index.mjs"
                   }
                 },
                 {
-                  "line": 150,
+                  "line": 248,
                   "name": "getCharacter",
                   "target": {
                     "file": "src/index.mjs"
@@ -168,7 +198,7 @@
                 },
                 {
                   "branch": "cmd === \"directive\"",
-                  "line": 167,
+                  "line": 281,
                   "name": "toMusicalVoiceDirective",
                   "target": {
                     "file": "src/index.mjs"
@@ -305,7 +335,7 @@
           "path": "sessions/001-late-night-modal-ballad/ab_trio_vs_pad.mp3"
         },
         {
-          "hash": "4b6108125535797612e2a91a3ba404a36652894f72b7d7c7467d73945c55803f",
+          "hash": "1735d12b3ebc1f726c0ebaf6a411348dc3b70db78d9268ed2694719abe3372c9",
           "path": "sessions/001-late-night-modal-ballad/manifest.json"
         },
         {
@@ -748,7 +778,7 @@
           "path": "site/public/favicon.svg"
         },
         {
-          "hash": "fba8af830e9e40b8fa9e4a3c6ce37c5787381c4c0ec976e70152e115da6a2616",
+          "hash": "e54a35721f8b15b79b6c8097b564ff359aca92dc7814829eee77a29588ce7a17",
           "path": "site/scripts/stage-media.mjs"
         },
         {
@@ -756,7 +786,7 @@
           "path": "site/src/assets/logo.png"
         },
         {
-          "hash": "aed575c6a9d2f36dd7a81c7d3d29366676cc9fd058a34e3f03e34024d200a4eb",
+          "hash": "124f8f43a511b89cdf396e27de5bb2fb312572e48081acc8db294b1577a9c228",
           "importsFiles": [
             "site/src/lib/sessions.ts"
           ],
@@ -832,11 +862,11 @@
             "loadJazzCharacters",
             "loadJazzSessions"
           ],
-          "hash": "5139e2644aafaa9fa3bd98110c55e2865ec47452aff7eaf524fb46723d2a74ee",
+          "hash": "bf3cdc7611b7f1dea40fa4968f5b11c4f5f4020e55c226f1b5b1ec55b85f57d0",
           "path": "site/src/lib/sessions.ts"
         },
         {
-          "hash": "2bbd9711ad49b822280200bf467027d242e18bb1efabc0ac90a058469b775954",
+          "hash": "9df18468907c569510962eaf17fa3cefe36ac4f870838156db221a440d1a54e2",
           "importNames": [
             {
               "form": "import",
@@ -974,7 +1004,7 @@
           "path": "site/src/pages/index.astro"
         },
         {
-          "hash": "0b91c4c665cb18787d3dc9ba788d6f6bd7b267a2c5fc65dba2c38f03912e7f9c",
+          "hash": "db86109d6313f6276e731d0b63a6f5eb67a7c2dbab0424a8c709e7c8998fd734",
           "importNames": [
             {
               "form": "import",
@@ -1105,19 +1135,34 @@
           ],
           "failurePaths": [
             {
+              "in": "__getattr__",
+              "kind": "raise",
+              "line": 51
+            },
+            {
+              "in": "_encode_mp3",
+              "kind": "raise",
+              "line": 72
+            },
+            {
+              "in": "_encode_mp3",
+              "kind": "raise",
+              "line": 91
+            },
+            {
               "in": "main",
               "kind": "except",
-              "line": 579
+              "line": 645
             },
             {
               "kind": "raise",
-              "line": 595
+              "line": 661
             }
           ],
-          "hash": "7a2ed8bb9a408adf6c9ab8fa76e721e51575a5b96251a160d14ee1c930e4f5ce",
+          "hash": "f74e4a9744b89633631b12188d9f6c262c6e0aa2f1db50d18b52e9845b4dd4c7",
           "importsFiles": [
             "src/jazz_improv/__init__.py",
-            "src/rhythm_dsp/__init__.py"
+            "src/rhythm_dsp/characters.py"
           ],
           "path": "src/dogfood_jazz_cli.py"
         },
@@ -1151,17 +1196,37 @@
               "line": 77
             },
             {
-              "in": "getSession",
+              "in": "validateNumericOption",
               "kind": "throw",
-              "line": 186
+              "line": 93
+            },
+            {
+              "in": "validateNumericOption",
+              "kind": "throw",
+              "line": 103
+            },
+            {
+              "in": "listSessions",
+              "kind": "catch",
+              "line": 195
+            },
+            {
+              "in": "listSessions",
+              "kind": "throw",
+              "line": 196
             },
             {
               "in": "getSession",
               "kind": "throw",
-              "line": 203
+              "line": 240
+            },
+            {
+              "in": "getSession",
+              "kind": "throw",
+              "line": 257
             }
           ],
-          "hash": "0c028c16723f3eba05f59b2f79ec08abc67c7d91bcdd81f99eb7c6b98d174b17",
+          "hash": "52be17417a9bb50b7d1fddac28276835817e593946dd8c1766f7d8d103e572b4",
           "path": "src/index.mjs"
         },
         {
@@ -1456,17 +1521,16 @@
           "path": "src/jazz_improv/smf1.py"
         },
         {
-          "hash": "42d89b66f9a9f008bc2848f8b5ba83ad0811e57fb038914fa18a4c30c58d51be",
+          "failurePaths": [
+            {
+              "in": "__getattr__",
+              "kind": "raise",
+              "line": 59
+            }
+          ],
+          "hash": "ed10ee1b6d54d1376730d47bbfd1816462969cc9fc595c9c4a7239ca68c3776b",
           "importsFiles": [
-            "src/rhythm_dsp/brushed_drums.py",
-            "src/rhythm_dsp/characters.py",
-            "src/rhythm_dsp/hammond_b3.py",
-            "src/rhythm_dsp/horns.py",
-            "src/rhythm_dsp/mixer.py",
-            "src/rhythm_dsp/nylon_guitar.py",
-            "src/rhythm_dsp/salamander_piano.py",
-            "src/rhythm_dsp/upright_bass.py",
-            "src/rhythm_dsp/vocal_prosody.py"
+            "src/rhythm_dsp/characters.py"
           ],
           "path": "src/rhythm_dsp/__init__.py"
         },
@@ -1533,7 +1597,7 @@
             "mix_quartet",
             "write_wav_stereo"
           ],
-          "hash": "ea693f137b14ccd73d4283c7148ec5917dad7e2b5e29d89cd32e7f984d0292c0",
+          "hash": "485935871d8b6ea9c8be8492a6919c92ea0a3545504c60572549749fcd8115b7",
           "path": "src/rhythm_dsp/mixer.py"
         },
         {
@@ -1562,15 +1626,20 @@
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 137
+              "line": 156
             },
             {
               "in": "_load_wav",
               "kind": "raise",
-              "line": 194
+              "line": 216
+            },
+            {
+              "in": "_find_region",
+              "kind": "raise",
+              "line": 251
             }
           ],
-          "hash": "8af5a70ddc82c61663f8d948b83a22270045629029eccd7ad943808a82c371f1",
+          "hash": "0eeda83cc725621a031965265074cbcd56a556b847c82900a612ef06f88b3126",
           "path": "src/rhythm_dsp/salamander_piano.py"
         },
         {
@@ -1608,22 +1677,34 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 7,
+          "reads": 9,
           "where": [
             "caller"
           ],
           "writes": 7
         }
       ],
-      "outsideReads": 7,
+      "outsideReads": 9,
       "outsideWrites": 7,
       "role": "code",
       "testRunners": [
         "node --test",
         "pytest"
       ],
-      "testedBy": 2,
-      "unresolvedSites": 0
+      "testedBy": 4,
+      "unresolvedNamed": [
+        {
+          "path": "src/dogfood_jazz_cli.py",
+          "specifier": null,
+          "why": "dynamic"
+        },
+        {
+          "path": "src/rhythm_dsp/__init__.py",
+          "specifier": null,
+          "why": "dynamic"
+        }
+      ],
+      "unresolvedSites": 2
     },
     {
       "dynamicReads": 0,
@@ -1636,9 +1717,13 @@
         {
           "entry": "runCli",
           "entryRule": 1,
-          "hash": "a19fb107e7b8910ad0e913d35dc22eddc920587c19db7094005c1f7271dbc2c6",
+          "hash": "5e0ba446f333ceeefcefa266f10cfecefb7ad07f217899421c3559c78636db55",
           "importsFiles": [
             "src/index.mjs"
+          ],
+          "names": [
+            "site/scripts/stage-media.mjs",
+            "site/src/lib/sessions.ts"
           ],
           "path": "tests/node-cli.test.mjs",
           "sequences": [],
@@ -1652,12 +1737,15 @@
             "test_amber_on_the_ledger_session_009_nocturne_and_pat045_release_gate",
             "test_character_roster_off_mic_vs_lead_vocalist_recipes",
             "test_crescent_city_minor_plagal_and_hammond_b3_chorale",
+            "test_encode_mp3_raises_and_propagates_ffmpeg_errors",
             "test_factor_oracle_anti_loop_and_recall",
             "test_five_seed_invariants_across_all_presets",
             "test_full_7_section_themed_arrangements",
             "test_kth_microtiming_equations_match_blueprint",
             "test_mulberry32_matches_javascript_bit_exact",
+            "test_node_cli_render_preserves_caller_cwd_for_relative_out",
             "test_public_domain_christmas_carol_heads_and_seeded_factor_oracle",
+            "test_python_cli_help_and_list_characters_run_without_numpy_or_scipy",
             "test_ribbon_eq_and_sub400ms_vad_lufs_parity",
             "test_rotated_euclidean_claves",
             "test_scale_aware_enclosure_avoids_major3rd_clash",
@@ -1666,20 +1754,60 @@
             "test_wake_up_two_horn_quintet_harmony_and_ci_fallback_dsp",
             "test_whitebox_svs_v4_1_boundary_hygiene_and_zero_phase_envelope_tilt"
           ],
-          "hash": "be6c9608938b2ee2cb4761f7cc71d760711c29f561e00301f6f2e6463dbef085",
+          "hash": "556cc4de2d32e6f35261e76c87a4c8001f19e9d6d3632743dfbd056da27e257d",
           "importOrder": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/vocal_prosody.py",
             "src/rhythm_dsp/__init__.py",
-            "src/rhythm_dsp/salamander_piano.py"
+            "src/rhythm_dsp/salamander_piano.py",
+            "src/dogfood_jazz_cli.py"
           ],
           "importsFiles": [
+            "src/dogfood_jazz_cli.py",
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/__init__.py",
             "src/rhythm_dsp/salamander_piano.py",
             "src/rhythm_dsp/vocal_prosody.py"
           ],
+          "names": [
+            "bin/dogfood-jazz.mjs"
+          ],
           "path": "tests/test_improv_invariants.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_apply_vocal_midrange_duck_no_unused_csum_and_exact_output",
+            "test_audio_equivalence_cached_vs_uncached_mix_quartet",
+            "test_call_count_regressions_themed_sessions_and_render_session",
+            "test_loudness_equivalence_vectorized_and_analytical_regating"
+          ],
+          "hash": "f59c5b9baaccc58bd199da817d539e2cdf220a547dbf648d4bd49710ed5a730b",
+          "importsFiles": [
+            "src/dogfood_jazz_cli.py",
+            "src/rhythm_dsp/__init__.py",
+            "src/rhythm_dsp/mixer.py"
+          ],
+          "path": "tests/test_mixer_optimizations.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_find_region_table_matches_linear_scan_and_fallback",
+            "test_pitched_cache_hit_and_growth_behavior",
+            "test_render_bit_exact_parity_shifted_unshifted_growing_and_clipped",
+            "test_render_very_short_wav_and_target_exceeding_full_length",
+            "test_resample_pitch_bounded_bit_exact_parity",
+            "test_resample_pitch_short_max_out_avoids_full_length_allocation",
+            "test_resample_pitch_very_short_inputs"
+          ],
+          "hash": "15bbb26457bbe31beb6e9f02272e432c5b331573f0ec4f54eb22211a6320cddb",
+          "importsFiles": [
+            "src/rhythm_dsp/salamander_piano.py"
+          ],
+          "path": "tests/test_salamander_piano.py",
           "pytestStyle": true,
           "testFramework": "pytest"
         }
@@ -1809,7 +1937,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 2
+          "files": 4
         },
         {
           "boundary": "src",
@@ -1818,7 +1946,7 @@
             "file": "src/index.mjs",
             "from": "tests/node-cli.test.mjs"
           },
-          "files": 25
+          "files": 21
         }
       ],
       "readers": [],
@@ -1862,7 +1990,7 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 2,
+          "files": 4,
           "job": "python",
           "runner": "pytest",
           "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants"
@@ -2254,7 +2382,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 2
+          "files": 4
         },
         {
           "boundary": "src",
@@ -2263,7 +2391,7 @@
             "file": "src/index.mjs",
             "from": "tests/node-cli.test.mjs"
           },
-          "files": 25
+          "files": 21
         }
       ],
       "readers": [],
@@ -2322,7 +2450,7 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 2,
+          "files": 4,
           "job": "publish",
           "runner": "pytest",
           "step": "Run full Node & Python pre-publish verification"
@@ -2472,8 +2600,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "bc00a5078999fca75ba7276ef8a7773c96fc3a79",
-    "tracked": 162
+    "commit": "84ddf35ed8a08046d7cf15241bf55bebf53c7d57",
+    "tracked": 164
   },
   "landings": [
     {
@@ -2589,6 +2717,18 @@
         }
       ],
       "target": "sessions",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/node-cli.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "sessions/001-late-night-modal-ballad/manifest.json",
       "writers": []
     },
     {
@@ -3182,6 +3322,18 @@
     {
       "readers": [
         {
+          "by": "tests/node-cli.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/scripts/stage-media.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -3199,6 +3351,18 @@
         }
       ],
       "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/node-cli.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/lib/sessions.ts",
       "writers": []
     },
     {
@@ -3299,6 +3463,6 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 2,
+  "testFiles": 4,
   "unassigned": []
 }

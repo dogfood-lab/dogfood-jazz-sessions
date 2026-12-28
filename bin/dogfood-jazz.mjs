@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { delimiter, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 
 import {
   JazzCliError,
@@ -60,38 +61,120 @@ function emitError(err, asJson) {
   process.exitCode = structured.exitCode;
 }
 
-function parseFlag(args, flag, fallback) {
-  const idx = args.indexOf(flag);
-  if (idx === -1) return fallback;
-  if (idx + 1 >= args.length) {
+function parseSubcommandArgs(subcommand, args, options, { maxPositionals = 0 } = {}) {
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args,
+      options,
+      allowPositionals: true,
+      strict: true,
+    });
+  } catch (err) {
+    const code =
+      err?.code === "ERR_PARSE_ARGS_UNKNOWN_OPTION"
+        ? "UNKNOWN_FLAG"
+        : err?.code === "ERR_PARSE_ARGS_INVALID_OPTION_VALUE"
+          ? "INVALID_FLAG_VALUE"
+          : "INVALID_ARGS";
     throw new JazzCliError(
-      "MISSING_FLAG_VALUE",
-      `Flag ${flag} requires a value.`,
-      "Run `dogfood-jazz --help` for flag syntax.",
+      code,
+      err instanceof Error ? err.message : String(err),
+      `Run \`dogfood-jazz --help\` for valid \`${subcommand}\` options.`,
       false,
       2,
     );
   }
-  return args[idx + 1];
+  if (parsed.positionals.length > maxPositionals) {
+    throw new JazzCliError(
+      "UNEXPECTED_ARGUMENT",
+      `Unexpected positional argument '${parsed.positionals[maxPositionals]}' for \`dogfood-jazz ${subcommand}\`.`,
+      "Run `dogfood-jazz --help` for usage details.",
+      false,
+      2,
+    );
+  }
+  return parsed;
+}
+
+function parseNumericFlag(raw, { flag, min, max, fallback }) {
+  if (raw === undefined) return fallback;
+  if (typeof raw !== "string" || raw.trim() === "") {
+    throw new JazzCliError(
+      "INVALID_FLAG_VALUE",
+      `Invalid value '${raw}' for ${flag}. Expected a finite number between ${min} and ${max}.`,
+      `Pass a finite number between ${min} and ${max} for ${flag}.`,
+      false,
+      2,
+    );
+  }
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < min || n > max) {
+    throw new JazzCliError(
+      "INVALID_FLAG_VALUE",
+      `Invalid value '${raw}' for ${flag}. Expected a finite number between ${min} and ${max}.`,
+      `Pass a finite number between ${min} and ${max} for ${flag}.`,
+      false,
+      2,
+    );
+  }
+  return n;
+}
+
+function resolveRenderArgs(rawArgs, callerCwd) {
+  const resolved = [...rawArgs];
+  for (let i = 0; i < resolved.length; i += 1) {
+    if (resolved[i] === "--out" && i + 1 < resolved.length) {
+      resolved[i + 1] = resolve(callerCwd, resolved[i + 1]);
+      i += 1;
+    } else if (resolved[i].startsWith("--out=")) {
+      const value = resolved[i].slice("--out=".length);
+      if (value.length > 0) {
+        resolved[i] = `--out=${resolve(callerCwd, value)}`;
+      }
+    }
+  }
+  return resolved;
 }
 
 function run(argv) {
-  const asJson = argv.includes("--json");
-  if (argv.length === 0 || argv.includes("--help") || argv.includes("-h")) {
+  if (argv.length === 0) {
     process.stdout.write(HELP_TEXT);
-    return;
-  }
-  if (argv.includes("--version") || argv.includes("-v")) {
-    process.stdout.write(`${getPackageVersion()}\n`);
     return;
   }
 
   const cmd = argv[0];
-  const rest = argv.slice(1).filter((a) => a !== "--json");
+
+  if (cmd !== "render" && (argv.includes("--help") || argv.includes("-h"))) {
+    process.stdout.write(HELP_TEXT);
+    return;
+  }
+
+  if (cmd === "--version" || cmd === "-v") {
+    if (argv.length > 1) {
+      throw new JazzCliError(
+        "UNEXPECTED_ARGUMENT",
+        `Unexpected argument '${argv[1]}' with ${cmd}.`,
+        "Run `dogfood-jazz --version` with no additional arguments.",
+        false,
+        2,
+      );
+    }
+    process.stdout.write(`${getPackageVersion()}\n`);
+    return;
+  }
+
+  const subArgs = argv.slice(1);
 
   if (cmd === "sessions") {
+    const { values } = parseSubcommandArgs(
+      "sessions",
+      subArgs,
+      { json: { type: "boolean", default: false } },
+      { maxPositionals: 0 },
+    );
     const sessions = listSessions();
-    if (asJson) {
+    if (values.json) {
       process.stdout.write(
         `${JSON.stringify(
           sessions.map(({ manifest: _m, ...summary }) => summary),
@@ -110,8 +193,14 @@ function run(argv) {
   }
 
   if (cmd === "characters") {
+    const { values } = parseSubcommandArgs(
+      "characters",
+      subArgs,
+      { json: { type: "boolean", default: false } },
+      { maxPositionals: 0 },
+    );
     const roster = loadCharacterRoster();
-    if (asJson) {
+    if (values.json) {
       process.stdout.write(`${JSON.stringify(roster, null, 2)}\n`);
       return;
     }
@@ -126,7 +215,13 @@ function run(argv) {
   }
 
   if (cmd === "show") {
-    const target = rest[0];
+    const { values, positionals } = parseSubcommandArgs(
+      "show",
+      subArgs,
+      { json: { type: "boolean", default: false } },
+      { maxPositionals: 1 },
+    );
+    const target = positionals[0];
     if (!target) {
       throw new JazzCliError(
         "TARGET_REQUIRED",
@@ -138,7 +233,7 @@ function run(argv) {
     }
     try {
       const session = getSession(target);
-      if (asJson) {
+      if (values.json) {
         process.stdout.write(`${JSON.stringify(session, null, 2)}\n`);
       } else {
         process.stdout.write(
@@ -146,9 +241,12 @@ function run(argv) {
         );
       }
       return;
-    } catch {
+    } catch (err) {
+      if (!(err instanceof JazzCliError) || err.code !== "UNKNOWN_SESSION") {
+        throw err;
+      }
       const ch = getCharacter(target);
-      if (asJson) {
+      if (values.json) {
         process.stdout.write(`${JSON.stringify(ch, null, 2)}\n`);
       } else {
         process.stdout.write(
@@ -160,10 +258,26 @@ function run(argv) {
   }
 
   if (cmd === "directive") {
-    const target = rest[0];
-    const bpm = Number(parseFlag(rest, "--bpm", "82"));
-    const chord = String(parseFlag(rest, "--chord", "Dm9"));
-    const swingScale = Number(parseFlag(rest, "--swing", "0.75"));
+    const { values, positionals } = parseSubcommandArgs(
+      "directive",
+      subArgs,
+      {
+        json: { type: "boolean", default: false },
+        bpm: { type: "string" },
+        chord: { type: "string" },
+        swing: { type: "string" },
+      },
+      { maxPositionals: 1 },
+    );
+    const target = positionals[0];
+    const bpm = parseNumericFlag(values.bpm, { flag: "--bpm", min: 30, max: 300, fallback: 82 });
+    const chord = values.chord !== undefined ? String(values.chord) : "Dm9";
+    const swingScale = parseNumericFlag(values.swing, {
+      flag: "--swing",
+      min: 0,
+      max: 1,
+      fallback: 0.75,
+    });
     const directive = toMusicalVoiceDirective(target, { bpm, chord, swingScale });
     process.stdout.write(`${JSON.stringify(directive, null, 2)}\n`);
     return;
@@ -180,24 +294,38 @@ function run(argv) {
         1,
       );
     }
+    const callerCwd = process.cwd();
+    const renderArgs = resolveRenderArgs(subArgs, callerCwd);
+    const srcDir = join(PKG_ROOT, "src");
+    const pythonPath = process.env.PYTHONPATH ? `${srcDir}${delimiter}${process.env.PYTHONPATH}` : srcDir;
     const winPy = join(PKG_ROOT, ".venv", "Scripts", "python.exe");
     const nixPy = join(PKG_ROOT, ".venv", "bin", "python");
-    const pyBin = existsSync(winPy) ? winPy : existsSync(nixPy) ? nixPy : "python";
-    const res = spawnSync(pyBin, [pyScript, ...argv.slice(1)], {
-      cwd: PKG_ROOT,
-      env: { ...process.env, PYTHONPATH: join(PKG_ROOT, "src") },
-      stdio: "inherit",
-    });
-    if (res.error) {
+    const pyCandidates = [];
+    if (existsSync(winPy)) pyCandidates.push(winPy);
+    if (existsSync(nixPy)) pyCandidates.push(nixPy);
+    pyCandidates.push("python3", "python");
+
+    let res;
+    for (const pyBin of pyCandidates) {
+      res = spawnSync(pyBin, [pyScript, ...renderArgs], {
+        cwd: callerCwd,
+        env: { ...process.env, PYTHONPATH: pythonPath },
+        stdio: "inherit",
+      });
+      if (!res.error || res.error.code !== "ENOENT") {
+        break;
+      }
+    }
+    if (res?.error) {
       throw new JazzCliError(
         "PYTHON_EXEC_FAILED",
         res.error.message,
-        "Create the Python 3.12 virtualenv (`uv venv --python 3.12 .venv`) before calling `dogfood-jazz render`.",
+        "Create the Python 3.12 virtualenv (`uv venv --python 3.12 .venv`) or ensure `python3` is on PATH before calling `dogfood-jazz render`.",
         false,
         1,
       );
     }
-    process.exitCode = res.status ?? 1;
+    process.exitCode = res?.status ?? 1;
     return;
   }
 
