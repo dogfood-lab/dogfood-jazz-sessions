@@ -2533,7 +2533,7 @@
         "node --test",
         "pytest"
       ],
-      "testedBy": 4,
+      "testedBy": 7,
       "unresolvedNamed": [
         {
           "path": "src/dogfood_jazz_cli.py",
@@ -2550,23 +2550,37 @@
     },
     {
       "dynamicReads": 0,
-      "dynamicSpawns": 0,
-      "dynamicSpawnsInTests": 0,
+      "dynamicSpawns": 1,
+      "dynamicSpawnsInTests": 1,
       "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
       "files": [
         {
+          "exports": [
+            "build_synthetic_salamander_sfz",
+            "synthetic_salamander_sfz",
+            "write_stereo_wav_16bit"
+          ],
+          "hash": "fa7e9a66f9892cc8afd7313a8840f2176fee8b0bd2e8586629a0944acfc90964",
+          "importsFiles": [
+            "src/rhythm_dsp/salamander_piano.py"
+          ],
+          "path": "tests/conftest.py",
+          "testFramework": "pytest"
+        },
+        {
           "entry": "runCli",
           "entryRule": 1,
-          "hash": "9cdff7aad5fa191d3ccd25d46280cf435cafbfd4acd44d2bf4d9e023913fca4e",
+          "hash": "87693b11608b8f1f631401e02af4125e53699b554d8e63f919374f597682b910",
           "importsFiles": [
             "bin/dogfood-jazz.mjs",
             "src/index.mjs"
           ],
           "names": [
             "site/scripts/stage-media.mjs",
-            "site/src/lib/sessions.ts"
+            "site/src/lib/sessions.ts",
+            "src/dogfood_jazz_cli.py"
           ],
           "path": "tests/node-cli.test.mjs",
           "sequences": [],
@@ -2574,6 +2588,42 @@
             "bin/dogfood-jazz.mjs"
           ],
           "testFramework": "node --test"
+        },
+        {
+          "exports": [
+            "test_cli_list_characters_outputs_roster_json",
+            "test_cli_main_preset_render_session_short_duration",
+            "test_cli_main_themed_bossa_and_gospel_short_runs",
+            "test_cli_missing_out_returns_exit_code_2_with_structured_error",
+            "test_cli_render_exception_returns_exit_code_1_json",
+            "test_encode_mp3_absent_and_present_ffmpeg"
+          ],
+          "hash": "97f803a7962c0f11f49842f71c7aeeb47f2dd064810a8ac7042ee6efbe960110",
+          "importsFiles": [
+            "src/dogfood_jazz_cli.py",
+            "src/rhythm_dsp/salamander_piano.py"
+          ],
+          "path": "tests/test_dogfood_jazz_cli.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_mixer_reverb_duck_mix_and_wav_export",
+            "test_nylon_guitar_empty_and_bossa_short_clip",
+            "test_salamander_piano_fixture_io_and_warm_pad",
+            "test_upright_bass_empty_and_walking_short_clip"
+          ],
+          "hash": "3dcdc2f67dfcfb08db2630ef64584dda8e1a0a5fdc7753719dfe9f9233dcf0c1",
+          "importsFiles": [
+            "src/rhythm_dsp/mixer.py",
+            "src/rhythm_dsp/nylon_guitar.py",
+            "src/rhythm_dsp/salamander_piano.py",
+            "src/rhythm_dsp/upright_bass.py"
+          ],
+          "path": "tests/test_dsp_renderers.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         },
         {
           "exports": [
@@ -2598,7 +2648,7 @@
             "test_wake_up_two_horn_quintet_harmony_and_ci_fallback_dsp",
             "test_whitebox_svs_v4_1_boundary_hygiene_and_zero_phase_envelope_tilt"
           ],
-          "hash": "c4a5c91b4b4b65cdfb504f4d2a04f689b247292ea0bbb767ab259f1ac9f451e7",
+          "hash": "2675a64d803ab4e3bff3858799b1076feeb7f74ed54112b4625e1da198caf267",
           "importOrder": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/vocal_prosody.py",
@@ -2858,12 +2908,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 21
+          "files": 23
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 4
+          "files": 7
         },
         {
           "boundary": "bin",
@@ -2941,7 +2991,7 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 4,
+          "files": 7,
           "job": "python",
           "runner": "pytest",
           "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants"
@@ -3352,7 +3402,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 4
+          "files": 7
         },
         {
           "boundary": "bin",
@@ -3367,10 +3417,10 @@
           "boundary": "src",
           "depth": 1,
           "enters": {
-            "file": "src/index.mjs",
-            "from": "tests/node-cli.test.mjs"
+            "file": "src/rhythm_dsp/salamander_piano.py",
+            "from": "tests/conftest.py"
           },
-          "files": 21
+          "files": 23
         }
       ],
       "readers": [],
@@ -3429,7 +3479,7 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 4,
+          "files": 7,
           "job": "publish",
           "runner": "pytest",
           "step": "Run full Node & Python pre-publish verification"
@@ -3627,8 +3677,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "35ade19348cece306b7ad1f30085e59d412c7146",
-    "tracked": 166
+    "commit": "ef9bb2b6e6a5104767beff2e9d9622a6aa529f29",
+    "tracked": 169
   },
   "landings": [
     {
@@ -4409,9 +4459,27 @@
           "by": "bin/dogfood-jazz.mjs",
           "call": "existsSync",
           "confidence": "ast"
+        },
+        {
+          "by": "tests/node-cli.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "src/dogfood_jazz_cli.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/node-cli.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/index.mjs",
       "writers": []
     }
   ],
@@ -4501,6 +4569,6 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 4,
+  "testFiles": 7,
   "unassigned": []
 }

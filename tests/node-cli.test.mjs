@@ -1,8 +1,18 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { delimiter, dirname, join, resolve } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -26,6 +36,7 @@ function runCli(args, options = {}) {
     env: options.env ?? process.env,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
+    ...options,
   });
 }
 
@@ -112,6 +123,209 @@ test("shipped CLI binary satisfies --version, --help, JSON commands, and structu
   assert.equal(errObj.code, "UNKNOWN_COMMAND");
   assert.equal(typeof errObj.hint, "string");
   assert.equal(errObj.retryable, false);
+});
+
+test("CLI --help, -h, empty args, and -v print usage and version", () => {
+  for (const args of [[], ["--help"], ["-h"]]) {
+    const res = runCli(args);
+    assert.equal(res.status, 0);
+    assert.match(res.stdout, /Usage:/);
+    assert.match(res.stdout, /dogfood-jazz render --session/);
+  }
+
+  const shortVer = runCli(["-v"]);
+  assert.equal(shortVer.status, 0);
+  assert.equal(shortVer.stdout.trim(), getPackageVersion());
+});
+
+test("CLI text-mode sessions, characters, and show format human-readable output and errors", () => {
+  const sessions = runCli(["sessions"]);
+  assert.equal(sessions.status, 0);
+  assert.match(sessions.stdout, /001\s+Sodium Rain on Fifth/);
+  assert.match(sessions.stdout, /\d+:\d{2}/);
+  assert.match(sessions.stdout, /LUFS, 0 clips/);
+
+  const characters = runCli(["characters"]);
+  assert.equal(characters.status, 0);
+  assert.match(characters.stdout, /^Ethos:/);
+  assert.match(characters.stdout, /celeste-ribbon/);
+  assert.match(characters.stdout, /in_the_mic_lead_vocalist/);
+
+  const showSessionText = runCli(["show", "001"]);
+  assert.equal(showSessionText.status, 0);
+  assert.match(showSessionText.stdout, /Session 001: "Sodium Rain on Fifth"/);
+  assert.match(showSessionText.stdout, /Runtime: \d+:\d{2}/);
+
+  const showSessionJson = runCli(["show", "001", "--json"]);
+  assert.equal(showSessionJson.status, 0);
+  assert.equal(JSON.parse(showSessionJson.stdout).title, "Sodium Rain on Fifth");
+
+  const showCharText = runCli(["show", "ray-wood"]);
+  assert.equal(showCharText.status, 0);
+  assert.match(showCharText.stdout, /Ray \(ray-wood\)/);
+  assert.match(showCharText.stdout, /Mic Mode: off_mic_bandstand/);
+
+  const missingTargetJson = runCli(["show", "--json"]);
+  assert.equal(missingTargetJson.status, 2);
+  assert.equal(JSON.parse(missingTargetJson.stderr).code, "TARGET_REQUIRED");
+
+  const missingTargetText = runCli(["show"]);
+  assert.equal(missingTargetText.status, 2);
+  assert.match(missingTargetText.stderr, /Error \[TARGET_REQUIRED\]:/);
+  assert.match(missingTargetText.stderr, /Hint:/);
+
+  const unknownText = runCli(["show", "does-not-exist"]);
+  assert.equal(unknownText.status, 2);
+  assert.match(unknownText.stderr, /Error \[UNKNOWN_CHARACTER\]:/);
+  assert.match(unknownText.stderr, /Hint:/);
+});
+
+test("CLI directive parses default and custom flags and rejects missing flag values", () => {
+  const defaultDir = runCli(["directive", "celeste-ribbon"]);
+  assert.equal(defaultDir.status, 0);
+  const parsedDefault = JSON.parse(defaultDir.stdout);
+  assert.equal(parsedDefault.characterId, "celeste-ribbon");
+  assert.equal(parsedDefault.bpm, 82);
+  assert.equal(parsedDefault.harmonicCenter.chord, "Dm9");
+
+  const customDir = runCli([
+    "directive",
+    "otis-crescent",
+    "--bpm",
+    "96",
+    "--chord",
+    "Cm9",
+    "--swing",
+    "0.65",
+  ]);
+  assert.equal(customDir.status, 0);
+  const parsedCustom = JSON.parse(customDir.stdout);
+  assert.equal(parsedCustom.characterId, "otis-crescent");
+  assert.equal(parsedCustom.bpm, 96);
+  assert.equal(parsedCustom.harmonicCenter.chord, "Cm9");
+  assert.equal(parsedCustom.swingScale, 0.65);
+
+  const missingVal = runCli(["directive", "celeste-ribbon", "--bpm"]);
+  assert.equal(missingVal.status, 2);
+  assert.match(missingVal.stderr, /Error \[MISSING_FLAG_VALUE\]:/);
+
+  const missingValJson = runCli(["directive", "celeste-ribbon", "--chord", "--json"]);
+  assert.equal(missingValJson.status, 2);
+  assert.equal(JSON.parse(missingValJson.stderr).code, "MISSING_FLAG_VALUE");
+});
+
+test("CLI render delegates to src/dogfood_jazz_cli.py and handles missing renderer and python errors", () => {
+  const tmpPkg = mkdtempSync(join(tmpdir(), "dogfood-jazz-cli-pkg-"));
+  const shimDir = mkdtempSync(join(tmpdir(), "dogfood-jazz-py-shim-"));
+  try {
+    mkdirSync(join(tmpPkg, "bin"));
+    mkdirSync(join(tmpPkg, "src"));
+    const linkedCli = join(tmpPkg, "bin", "dogfood-jazz.mjs");
+    let usedSymlink = true;
+    const linkOrCopy = (src, dest) => {
+      try {
+        symlinkSync(src, dest);
+      } catch (err) {
+        if (process.platform === "win32" && err?.code === "EPERM") {
+          usedSymlink = false;
+          copyFileSync(src, dest);
+        } else {
+          throw err;
+        }
+      }
+    };
+    linkOrCopy(CLI, linkedCli);
+    linkOrCopy(join(ROOT, "src", "index.mjs"), join(tmpPkg, "src", "index.mjs"));
+
+    const runLinked = (args, env = process.env) => {
+      const nodeArgs = usedSymlink ? ["--preserve-symlinks-main", linkedCli, ...args] : [linkedCli, ...args];
+      return spawnSync(process.execPath, nodeArgs, {
+        cwd: tmpPkg,
+        env,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+    };
+
+    // 1. Missing src/dogfood_jazz_cli.py -> PYTHON_RENDERER_UNAVAILABLE (exit 1)
+    const missingPy = runLinked(["render", "--session", "001", "--json"]);
+    assert.equal(missingPy.status, 1);
+    assert.equal(JSON.parse(missingPy.stderr).code, "PYTHON_RENDERER_UNAVAILABLE");
+
+    // 2. Present src/dogfood_jazz_cli.py without .venv -> delegates to python3/python on PATH
+    writeFileSync(
+      join(tmpPkg, "src", "dogfood_jazz_cli.py"),
+      [
+        "import json, os, signal, sys",
+        'if len(sys.argv) > 1 and sys.argv[1] == "--list-characters":',
+        '    print(json.dumps({"delegated": True, "script": __file__, "pythonpath": os.environ.get("PYTHONPATH", "")}))',
+        "    raise SystemExit(0)",
+        'if len(sys.argv) > 1 and sys.argv[1] == "--kill-self":',
+        '    if hasattr(signal, "SIGTERM") and os.name != "nt":',
+        "        os.kill(os.getpid(), signal.SIGTERM)",
+        "    raise SystemExit(1)",
+        'sys.stderr.write(\'{"code":"MISSING_OUT_DIR"}\\n\')',
+        "raise SystemExit(2)",
+      ].join("\n") + "\n",
+      "utf8",
+    );
+
+    // 2a. Missing python binary on PATH -> PYTHON_EXEC_FAILED (exit 1)
+    const noPy = runLinked(["render", "--list-characters", "--json"], { PATH: "" });
+    assert.equal(noPy.status, 1);
+    assert.equal(JSON.parse(noPy.stderr).code, "PYTHON_EXEC_FAILED");
+
+    // 2b. Fast python shim at BOTH python3 and python verifies script path, PYTHONPATH, args, exit codes, and signal null status
+    const posixShimBody =
+      [
+        "#!/bin/sh",
+        'if [ "$1" = "--version" ]; then',
+        '  echo "Python 3.12.0"',
+        "  exit 0",
+        "fi",
+        'if [ "$2" = "--list-characters" ]; then',
+        '  printf \'{"delegated":true,"script":"%s","pythonpath":"%s"}\\n\' "$1" "$PYTHONPATH"',
+        "  exit 0",
+        "fi",
+        'if [ "$2" = "--kill-self" ]; then',
+        "  kill -TERM $$",
+        "fi",
+        'printf \'{"code":"MISSING_OUT_DIR"}\\n\' >&2',
+        "exit 2",
+      ].join("\n") + "\n";
+
+    for (const binName of ["python3", "python"]) {
+      const shimPath = join(shimDir, binName);
+      writeFileSync(shimPath, posixShimBody, "utf8");
+      chmodSync(shimPath, 0o755);
+      if (process.platform === "win32") {
+        writeFileSync(join(shimDir, `${binName}.cmd`), "@python %*\r\n", "utf8");
+      }
+    }
+
+    const { PYTHON: _ignoredPy, ...baseEnv } = process.env;
+    const shimEnv = {
+      ...baseEnv,
+      PATH: `${shimDir}${delimiter}${process.env.PATH ?? ""}`,
+    };
+
+    const listRes = runLinked(["render", "--list-characters"], shimEnv);
+    assert.equal(listRes.status, 0, listRes.stderr);
+    const delegated = JSON.parse(listRes.stdout);
+    assert.equal(delegated.delegated, true);
+    assert.ok(delegated.script.endsWith(join("src", "dogfood_jazz_cli.py")));
+    assert.ok(delegated.pythonpath.endsWith("src"));
+
+    const missingOut = runLinked(["render", "--session", "001"], shimEnv);
+    assert.equal(missingOut.status, 2);
+    assert.equal(JSON.parse(missingOut.stderr).code, "MISSING_OUT_DIR");
+
+    const killed = runLinked(["render", "--kill-self"], shimEnv);
+    assert.equal(killed.status, 1);
+  } finally {
+    rmSync(tmpPkg, { recursive: true, force: true });
+    rmSync(shimDir, { recursive: true, force: true });
+  }
 });
 
 test("resolvePythonBin honors PYTHON env override and falls back to python3 on POSIX", () => {

@@ -388,11 +388,11 @@ def test_whitebox_svs_v4_1_boundary_hygiene_and_zero_phase_envelope_tilt() -> No
     assert r_corr >= 0.45
 
 
-def test_amber_on_the_ledger_session_009_nocturne_and_pat045_release_gate() -> None:
+def test_amber_on_the_ledger_session_009_nocturne_and_pat045_release_gate(synthetic_salamander_sfz: Path) -> None:
     """Verify Session 009 ('Amber on the Ledger (417)') 2-horn nocturne invariants and PAT-045 SFZ release gate."""
-    import inspect
+    import numpy as np
     from jazz_improv import PRESETS, build_amber_head, compose_full_arrangement, parse_chord, validate_smf1_bytes
-    from rhythm_dsp.salamander_piano import SalamanderGrandSampler
+    from rhythm_dsp.salamander_piano import PianoNote, SAMPLE_RATE, SalamanderGrandSampler
 
     chords = [parse_chord(s) for s in PRESETS["amber_on_the_ledger"].progression]
     trp, ten, oracle = build_amber_head(chords, is_head_out=False)
@@ -417,9 +417,21 @@ def test_amber_on_the_ledger_session_009_nocturne_and_pat045_release_gate() -> N
     assert validate_smf1_bytes(arr.quartet_midi_bytes())["tracks"] == 7
 
     # PAT-045: SFZ release-sample trigger gated strictly to >= 1.35 s sustained holds
-    src = inspect.getsource(SalamanderGrandSampler.render)
-    assert "note.duration_sec >= 1.35" in src
-    assert "r_gain = 0.006" in src
+    sampler = SalamanderGrandSampler(synthetic_salamander_sfz)
+    short_note = [PianoNote(start_sec=0.05, duration_sec=1.34, midi=60, velocity=100, sustain_tail_sec=0.25)]
+    short_with_rel = sampler.render(short_note, total_duration_sec=1.80, include_release_noise=True)
+    short_no_rel = sampler.render(short_note, total_duration_sec=1.80, include_release_noise=False)
+    assert np.isfinite(short_with_rel).all()
+    assert np.array_equal(short_with_rel, short_no_rel)
+
+    sustained_note = [PianoNote(start_sec=0.05, duration_sec=1.35, midi=60, velocity=100, sustain_tail_sec=0.25)]
+    sustained_with_rel = sampler.render(sustained_note, total_duration_sec=1.80, include_release_noise=True)
+    sustained_no_rel = sampler.render(sustained_note, total_duration_sec=1.80, include_release_noise=False)
+    assert np.isfinite(sustained_with_rel).all()
+    diff = sustained_with_rel - sustained_no_rel
+    rel_start = int(round((0.05 + 1.35) * SAMPLE_RATE))
+    assert float(np.max(np.abs(diff[:rel_start]))) == 0.0
+    assert float(np.max(np.abs(diff[rel_start:]))) > 1e-4
 
 
 def test_default_kokoro_paths_cross_platform(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
@@ -628,4 +640,3 @@ def test_node_cli_render_preserves_caller_cwd_for_relative_out(tmp_path) -> None
     assert (caller_dir / "tmp-out" / "modal_ballad_piano.mid").exists()
     assert (caller_dir / "tmp-out" / "modal_ballad_quartet.mid").exists()
     assert not (repo_root / "tmp-out").exists()
-

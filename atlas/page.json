@@ -49,9 +49,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 1,
       "assigned": 0,
-      "changed": 25,
+      "changed": 19,
       "moved": 0,
       "parts": 7,
       "removed": 0,
@@ -64,33 +64,6 @@
         "subjects": [
           "tests",
           "bin"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs site/astro.config.mjs, site/scripts/stage-media.mjs, site/src/ and 1 more.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "site/astro.config.mjs",
-          "site/scripts/stage-media.mjs",
-          "site/src/",
-          "src/dogfood_jazz_cli.py"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "dogfood-jazz-cli (pyproject.toml) is a new command. It runs src/dogfood_jazz_cli.py.",
-        "subjects": [
-          "pyproject.toml",
-          "src/dogfood_jazz_cli.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "LICENSE is now read by pyproject.toml.",
-        "subjects": [
-          "LICENSE",
-          "pyproject.toml"
         ]
       },
       {
@@ -111,18 +84,47 @@
       },
       {
         "kind": "landing",
-        "sentence": "And 1 more new writer or reader of a place.",
+        "sentence": "site/src/lib/sessions.ts is now read by tests/node-cli.test.mjs.",
+        "subjects": [
+          "site/src/lib/sessions.ts",
+          "tests/node-cli.test.mjs"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `mkdir`, before `improvise_jazz`.",
+        "subjects": [
+          "src/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `improvise_jazz`, after `mkdir`.",
+        "subjects": [
+          "src/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "In src/dogfood_jazz_cli.py, `main` lost a step, `PianoNote`.",
+        "subjects": [
+          "src/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "And 19 more changes to the order of work.",
         "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "4 files added and 25 changed content, across 7 parts.",
+        "sentence": "1 file added and 19 changed content, across 7 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "bc00a5078999fca75ba7276ef8a7773c96fc3a79",
-      "generatedAt": "2026-12-28T17:29:50.836Z"
+      "commit": "f0ff8dd1f85223f09c025db789d41bae4af4e552",
+      "generatedAt": "2026-12-28T22:26:15.695Z"
     },
     "unchanged": false
   },
@@ -130,7 +132,7 @@
     {
       "a": "src/rhythm_dsp/__init__.py",
       "b": "tests/test_improv_invariants.py",
-      "either": 7,
+      "either": 8,
       "partLabels": [
         "src",
         "tests"
@@ -160,7 +162,7 @@
     {
       "a": "src/dogfood_jazz_cli.py",
       "b": "tests/test_improv_invariants.py",
-      "either": 9,
+      "either": 10,
       "partLabels": [
         "src",
         "tests"
@@ -178,9 +180,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "35ade19348cece306b7ad1f30085e59d412c7146",
+  "commit": "ef9bb2b6e6a5104767beff2e9d9622a6aa529f29",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
+  "derived": "9 parts, mostly Python (31 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
     {
       "checks": [],
@@ -200,12 +202,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 21
+          "files": 23
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 4
+          "files": 7
         },
         {
           "boundary": "bin",
@@ -222,7 +224,7 @@
         "tests/"
       ],
       "runsCount": 6,
-      "runsMore": 8,
+      "runsMore": 11,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -245,7 +247,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 4
+          "files": 7
         },
         {
           "boundary": "bin",
@@ -255,7 +257,7 @@
         {
           "boundary": "src",
           "depth": 1,
-          "files": 21
+          "files": 23
         }
       ],
       "runs": [
@@ -415,14 +417,14 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-28T22:40:23.971Z",
+  "generatedAt": "2026-12-28T22:44:39.196Z",
   "limits": [
     "2 imports could not be resolved: `src/dogfood_jazz_cli.py` imports a path built at run time; `src/rhythm_dsp/__init__.py` imports a path built at run time.",
     "2 reads use paths built at run time and are not named here.",
     "2 writes go to places this repository does not track, so they are not listed as generated.",
     "7 writes and 9 reads go to a path their caller passes, not to this repository.",
     "11 reads go to the directory the command is run in (roster/ and sessions/), not to this repository.",
-    "1 command is built at run time and not followed.",
+    "2 commands are built at run time and not followed, 1 of them in tests.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -657,10 +659,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 4,
+  "testFiles": 7,
   "testedBy": {
     "bin": 1,
-    "src": 4
+    "src": 7
   },
   "testedCodeParts": 2,
   "unnamedWrites": 0,

@@ -1,25 +1,26 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2026-12-28 from commit 35ade19 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit ef9bb2b by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.
+9 parts, mostly Python (31 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-28 (bc00a50)
+## What changed since 2026-12-28 (f0ff8dd)
 
 - tests now imports bin.
-- CI now also runs site/astro.config.mjs, site/scripts/stage-media.mjs, site/src/ and 1 more.
-- dogfood-jazz-cli (pyproject.toml) is a new command. It runs src/dogfood_jazz_cli.py.
-- LICENSE is now read by pyproject.toml.
 - sessions/001-late-night-modal-ballad/manifest.json is now read by tests/node-cli.test.mjs.
 - site/scripts/stage-media.mjs is now read by tests/node-cli.test.mjs.
-- And 1 more new writer or reader of a place.
-- 4 files added and 25 changed content, across 7 parts.
+- site/src/lib/sessions.ts is now read by tests/node-cli.test.mjs.
+- In src/dogfood_jazz_cli.py, `main` gained a step, `mkdir`, before `improvise_jazz`.
+- In src/dogfood_jazz_cli.py, `main` gained a step, `improvise_jazz`, after `mkdir`.
+- In src/dogfood_jazz_cli.py, `main` lost a step, `PianoNote`.
+- And 19 more changes to the order of work.
+- 1 file added and 19 changed content, across 7 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main; or by hand. Runs site/scripts/stage-media.mjs, src/dogfood_jazz_cli.py, tests/node-cli.test.mjs and 8 more.
+1. **CI.** On a pull request to main; on a push to main; or by hand. Runs site/scripts/stage-media.mjs, src/dogfood_jazz_cli.py, tests/node-cli.test.mjs and 11 more.
 2. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs tests/node-cli.test.mjs and tests/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 4 paths; or by hand. Runs site/scripts/stage-media.mjs, site/astro.config.mjs and site/src/.
 4. **dogfood-jazz** (a command people run). Runs bin/dogfood-jazz.mjs.
@@ -82,9 +83,9 @@ CI writes only to site/public/media/, which is not tracked.
 
 ## What tends to change together
 
-- **src/rhythm_dsp/__init__.py** and **tests/test_improv_invariants.py** changed together in 5 of 7 commits, and the tests part imports the src part.
+- **src/rhythm_dsp/__init__.py** and **tests/test_improv_invariants.py** changed together in 5 of 8 commits, and the tests part imports the src part.
 - **src/dogfood_jazz_cli.py** and **src/rhythm_dsp/__init__.py** changed together in 5 of 9 commits, inside the src part.
-- **src/dogfood_jazz_cli.py** and **tests/test_improv_invariants.py** changed together in 5 of 9 commits, and the tests part imports the src part.
+- **src/dogfood_jazz_cli.py** and **tests/test_improv_invariants.py** changed together in 5 of 10 commits, and the tests part imports the src part.
 
 Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
@@ -125,7 +126,7 @@ Beside the path, src/dogfood_jazz_cli.py also calls src/jazz_improv/engine.py an
 - 2 writes go to places this repository does not track, so they are not listed as generated.
 - 7 writes and 9 reads go to a path their caller passes, not to this repository.
 - 11 reads go to the directory the command is run in (roster/ and sessions/), not to this repository.
-- 1 command is built at run time and not followed.
+- 2 commands are built at run time and not followed, 1 of them in tests.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.
