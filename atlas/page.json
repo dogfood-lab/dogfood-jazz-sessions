@@ -49,9 +49,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 4,
       "assigned": 0,
-      "changed": 20,
+      "changed": 25,
       "moved": 0,
       "parts": 7,
       "removed": 0,
@@ -116,13 +116,13 @@
       },
       {
         "kind": "counts",
-        "sentence": "1 file added and 20 changed content, across 7 parts.",
+        "sentence": "4 files added and 25 changed content, across 7 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "84ddf35ed8a08046d7cf15241bf55bebf53c7d57",
-      "generatedAt": "2026-12-28T21:17:02.466Z"
+      "commit": "bc00a5078999fca75ba7276ef8a7773c96fc3a79",
+      "generatedAt": "2026-12-28T17:29:50.836Z"
     },
     "unchanged": false
   },
@@ -178,7 +178,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "763753a754508ebe6c86b98654fd5c892b9af13b",
+  "commit": "35ade19348cece306b7ad1f30085e59d412c7146",
   "defaultBranch": "main",
   "derived": "9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
@@ -415,7 +415,7 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-28T22:37:22.594Z",
+  "generatedAt": "2026-12-28T22:40:23.971Z",
   "limits": [
     "2 imports could not be resolved: `src/dogfood_jazz_cli.py` imports a path built at run time; `src/rhythm_dsp/__init__.py` imports a path built at run time.",
     "2 reads use paths built at run time and are not named here.",
