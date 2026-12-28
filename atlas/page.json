@@ -9,7 +9,7 @@
   ],
   "breaks": [
     {
-      "doors": 4,
+      "doors": 5,
       "importedBy": [
         "bin"
       ],
@@ -19,6 +19,24 @@
       "kind": "part",
       "name": "src",
       "partLabel": "src"
+    },
+    {
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "bin",
+      "partLabel": "bin"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "site",
+      "partLabel": "the site"
     },
     {
       "doors": 2,
@@ -33,61 +51,78 @@
     "fileCounts": {
       "added": 4,
       "assigned": 0,
-      "changed": 9,
+      "changed": 25,
       "moved": 0,
-      "parts": 3,
+      "parts": 7,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "Deploy site to GitHub Pages's push trigger now also names `roster/**` and `sessions/**`.",
+        "kind": "import-added",
+        "sentence": "tests now imports bin.",
         "subjects": [
-          ".github/workflows/pages.yml"
+          "tests",
+          "bin"
         ]
       },
       {
         "kind": "door",
-        "sentence": "Deploy site to GitHub Pages now also runs site/scripts/stage-media.mjs.",
+        "sentence": "CI now also runs site/astro.config.mjs, site/scripts/stage-media.mjs, site/src/ and 1 more.",
         "subjects": [
-          ".github/workflows/pages.yml",
-          "site/scripts/stage-media.mjs"
+          ".github/workflows/ci.yml",
+          "site/astro.config.mjs",
+          "site/scripts/stage-media.mjs",
+          "site/src/",
+          "src/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "dogfood-jazz-cli (pyproject.toml) is a new command. It runs src/dogfood_jazz_cli.py.",
+        "subjects": [
+          "pyproject.toml",
+          "src/dogfood_jazz_cli.py"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "site/public/media is now written by site/scripts/stage-media.mjs.",
+        "sentence": "LICENSE is now read by pyproject.toml.",
         "subjects": [
-          "site/public/media",
-          "site/scripts/stage-media.mjs"
+          "LICENSE",
+          "pyproject.toml"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "site/public/media/* is now written by site/scripts/stage-media.mjs.",
+        "sentence": "sessions/001-late-night-modal-ballad/manifest.json is now read by tests/node-cli.test.mjs.",
         "subjects": [
-          "site/public/media/*",
-          "site/scripts/stage-media.mjs"
+          "sessions/001-late-night-modal-ballad/manifest.json",
+          "tests/node-cli.test.mjs"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "sessions/ is now also read by site/scripts/stage-media.mjs.",
+        "sentence": "site/scripts/stage-media.mjs is now read by tests/node-cli.test.mjs.",
         "subjects": [
-          "sessions/",
-          "site/scripts/stage-media.mjs"
+          "site/scripts/stage-media.mjs",
+          "tests/node-cli.test.mjs"
         ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 1 more new writer or reader of a place.",
+        "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "4 files added and 9 changed content, across 3 parts.",
+        "sentence": "4 files added and 25 changed content, across 7 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "24f7c489ec2d134da20fdb89770d5fad315b24c9",
-      "generatedAt": "2026-12-28T00:02:59.275Z"
+      "commit": "bc00a5078999fca75ba7276ef8a7773c96fc3a79",
+      "generatedAt": "2026-12-28T17:29:50.836Z"
     },
     "unchanged": false
   },
@@ -110,7 +145,7 @@
     {
       "a": "src/dogfood_jazz_cli.py",
       "b": "src/rhythm_dsp/__init__.py",
-      "either": 8,
+      "either": 9,
       "partLabels": [
         "src",
         "src"
@@ -125,7 +160,7 @@
     {
       "a": "src/dogfood_jazz_cli.py",
       "b": "tests/test_improv_invariants.py",
-      "either": 8,
+      "either": 9,
       "partLabels": [
         "src",
         "tests"
@@ -143,9 +178,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "bc00a5078999fca75ba7276ef8a7773c96fc3a79",
+  "commit": "35ade19348cece306b7ad1f30085e59d412c7146",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (26 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.",
+  "derived": "9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
     {
       "checks": [],
@@ -158,29 +193,44 @@
       "pushes": false,
       "reach": [
         {
-          "boundary": "tests",
+          "boundary": "site",
           "depth": 0,
-          "files": 2
+          "files": 10
         },
         {
           "boundary": "src",
+          "depth": 0,
+          "files": 21
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 4
+        },
+        {
+          "boundary": "bin",
           "depth": 1,
-          "files": 25
+          "files": 1
         }
       ],
       "runs": [
+        "site/scripts/stage-media.mjs",
+        "src/dogfood_jazz_cli.py",
         "tests/node-cli.test.mjs",
+        "site/astro.config.mjs",
+        "site/src/",
         "tests/"
       ],
-      "runsCount": 2,
-      "runsMore": 0,
+      "runsCount": 6,
+      "runsMore": 8,
       "sends": [],
       "stages": [],
       "triggers": [
         "on a pull request to main",
         "on a push to main",
         "or by hand"
-      ]
+      ],
+      "untracked": "site/public/media/, which is not tracked"
     },
     {
       "checks": [],
@@ -195,12 +245,17 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 2
+          "files": 4
+        },
+        {
+          "boundary": "bin",
+          "depth": 1,
+          "files": 1
         },
         {
           "boundary": "src",
           "depth": 1,
-          "files": 25
+          "files": 21
         }
       ],
       "runs": [
@@ -310,12 +365,48 @@
       "sends": [],
       "stages": [],
       "triggers": []
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "pyproject.toml",
+      "id": "pyproject.toml#dogfood-jazz-cli",
+      "kind": "command",
+      "landings": [],
+      "name": "dogfood-jazz-cli",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 16
+        }
+      ],
+      "runs": [
+        "src/dogfood_jazz_cli.py"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
     }
   ],
   "duplicates": [],
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [
+    {
+      "from": "bin",
+      "fromTests": false,
+      "to": "src"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "to": "bin"
+    },
     {
       "from": "tests",
       "fromTests": true,
@@ -324,11 +415,12 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-28T17:29:50.836Z",
+  "generatedAt": "2026-12-28T22:40:23.971Z",
   "limits": [
+    "2 imports could not be resolved: `src/dogfood_jazz_cli.py` imports a path built at run time; `src/rhythm_dsp/__init__.py` imports a path built at run time.",
     "2 reads use paths built at run time and are not named here.",
     "2 writes go to places this repository does not track, so they are not listed as generated.",
-    "7 writes and 7 reads go to a path their caller passes, not to this repository.",
+    "7 writes and 9 reads go to a path their caller passes, not to this repository.",
     "11 reads go to the directory the command is run in (roster/ and sessions/), not to this repository.",
     "1 command is built at run time and not followed.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
@@ -348,22 +440,227 @@
   "parts": 9,
   "readers": [],
   "repo": "dogfood-lab/dogfood-jazz-sessions",
-  "sequences": [],
-  "spawnTested": [
-    "bin"
+  "sequences": [
+    {
+      "alternatives": [
+        {
+          "steps": [
+            {
+              "name": "load_character_roster",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`load_character_roster`"
+            }
+          ],
+          "when": "args.list_characters"
+        },
+        {
+          "steps": [
+            {
+              "name": "compose_full_arrangement",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`compose_full_arrangement`"
+            }
+          ],
+          "when": "args.session is not None"
+        }
+      ],
+      "entry": "main",
+      "file": "src/dogfood_jazz_cli.py",
+      "inner": [
+        {
+          "file": "src/jazz_improv/arrangement.py",
+          "name": "compose_full_arrangement",
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`compose_full_arrangement`",
+          "steps": [
+            {
+              "name": "Mulberry32",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`Mulberry32`"
+            },
+            {
+              "name": "parse_chord",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`parse_chord`"
+            },
+            {
+              "name": "solve_viterbi_voicings",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`solve_viterbi_voicings`"
+            },
+            {
+              "name": "build_amber_head",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`build_amber_head`"
+            },
+            {
+              "name": "SoloNoteEvent",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`SoloNoteEvent`"
+            },
+            {
+              "name": "plan_phrase_structure",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`plan_phrase_structure`"
+            },
+            {
+              "name": "generate_solo_melody",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`generate_solo_melody`"
+            },
+            {
+              "name": "SoloNoteEvent",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`SoloNoteEvent`"
+            },
+            {
+              "name": "plan_phrase_structure",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`plan_phrase_structure`"
+            },
+            {
+              "name": "generate_solo_melody",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`generate_solo_melody`"
+            },
+            {
+              "name": "build_trumpet_background_pads",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`build_trumpet_background_pads`"
+            },
+            {
+              "name": "plan_phrase_structure",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`plan_phrase_structure`"
+            }
+          ]
+        },
+        {
+          "file": "src/jazz_improv/engine.py",
+          "name": "improvise_jazz",
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`improvise_jazz`",
+          "steps": [
+            {
+              "name": "JazzPreset",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`JazzPreset`"
+            },
+            {
+              "name": "Mulberry32",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`Mulberry32`"
+            },
+            {
+              "count": 3,
+              "name": null,
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`harmony_viterbi.py`"
+            },
+            {
+              "count": 3,
+              "name": null,
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`rhythm_euclid.py`"
+            },
+            {
+              "name": "generate_solo_melody",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`generate_solo_melody`"
+            },
+            {
+              "name": "apply_solo_microtiming_and_dynamics",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`apply_solo_microtiming_and_dynamics`"
+            },
+            {
+              "name": "apply_rhythm_microtiming",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`apply_rhythm_microtiming`"
+            },
+            {
+              "name": "compute_improv_metrics",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`compute_improv_metrics`"
+            }
+          ]
+        }
+      ],
+      "part": "src",
+      "partLabel": "src",
+      "phrase": "`main`",
+      "steps": [
+        {
+          "name": "keys",
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`keys`"
+        },
+        {
+          "name": "improvise_jazz",
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`improvise_jazz`"
+        }
+      ]
+    }
   ],
-  "startDoor": "package.json#dogfood-jazz",
+  "startBeside": [
+    {
+      "files": [
+        "src/jazz_improv/engine.py",
+        "src/rhythm_dsp/characters.py"
+      ],
+      "from": "src/dogfood_jazz_cli.py"
+    },
+    {
+      "files": [
+        "src/jazz_improv/quintet_horns.py",
+        "src/jazz_improv/melody_ir.py",
+        "src/jazz_improv/rhythm_euclid.py"
+      ],
+      "from": "src/jazz_improv/arrangement.py"
+    }
+  ],
+  "startDoor": ".github/workflows/ci.yml",
   "startHere": [
-    "bin/dogfood-jazz.mjs",
-    "src/index.mjs"
+    ".github/workflows/ci.yml",
+    "src/dogfood_jazz_cli.py",
+    "src/jazz_improv/__init__.py",
+    "src/jazz_improv/arrangement.py",
+    "src/jazz_improv/harmony_viterbi.py",
+    "src/jazz_improv/prng.py"
   ],
-  "startReason": "This path follows dogfood-jazz (a command people run) from its entry, since CI runs only tests.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 2,
+  "testFiles": 4,
   "testedBy": {
     "bin": 1,
-    "src": 2
+    "src": 4
   },
   "testedCodeParts": 2,
   "unnamedWrites": 0,
@@ -371,8 +668,6 @@
   "unreadFiles": 0,
   "unreadNote": [],
   "untested": [],
-  "untestedNote": [
-    "bin is touched by tests only through a spawn: a test runs its files as a child process."
-  ],
+  "untestedNote": [],
   "written": 0
 }

@@ -69,13 +69,32 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install package with DSP & test dependencies
-        run: |
-          uv venv --python ${{ matrix.python-version }} .venv
-          uv pip install --python .venv/bin/python -e ".[dsp,dev]"
+      - name: Install package with dev & DSP dependencies
+        run: uv sync --frozen --python ${{ matrix.python-version }} --extra dsp --extra dev
 
       - name: Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants
         run: .venv/bin/python -m pytest -v
+
+      - name: Verify wheel packaging & console script
+        if: matrix.python-version == '3.12'
+        run: |
+          .venv/bin/dogfood-jazz-cli --help
+          rm -rf /tmp/wheel-check
+          uv build --wheel --out-dir /tmp/wheel-check
+          .venv/bin/python -c '
+          import glob, zipfile
+          wheels = glob.glob("/tmp/wheel-check/*.whl")
+          assert len(wheels) == 1, f"Expected 1 wheel, found {wheels}"
+          with zipfile.ZipFile(wheels[0]) as zf:
+              names = set(zf.namelist())
+              assert "dogfood_jazz_cli.py" in names, f"dogfood_jazz_cli.py missing from wheel: {sorted(names)}"
+              assert any(n.startswith("jazz_improv/") for n in names), "jazz_improv/ missing from wheel"
+              assert any(n.startswith("rhythm_dsp/") for n in names), "rhythm_dsp/ missing from wheel"
+              ep_files = [n for n in names if n.endswith(".dist-info/entry_points.txt")]
+              assert ep_files, "entry_points.txt missing from wheel"
+              ep_text = zf.read(ep_files[0]).decode("utf-8")
+              assert "dogfood-jazz-cli = dogfood_jazz_cli:main" in ep_text, f"console script missing from entry_points.txt:\n{ep_text}"
+          '
 
   site:
     name: Site build, audit & WCAG2AA a11y

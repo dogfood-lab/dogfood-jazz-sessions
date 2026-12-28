@@ -92,9 +92,8 @@ jobs:
         run: |
           npm ci
           npm run verify
-          uv venv --python 3.12 .venv
-          uv pip install --python .venv/bin/python numpy scipy pytest
-          PYTHONPATH=src .venv/bin/python -m pytest -q
+          uv sync --frozen --python 3.12 --extra dsp --extra dev
+          .venv/bin/python -m pytest -q
 
       - name: Extract release notes from CHANGELOG.md
         run: |
