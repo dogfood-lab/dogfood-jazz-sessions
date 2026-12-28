@@ -157,7 +157,6 @@ def apply_vocal_midrange_duck(
     # Smooth vocal envelope via 60 ms RMS window
     v_mono = 0.5 * (np.abs(vocal_stereo[:n, 0]) + np.abs(vocal_stereo[:n, 1]))
     win = max(16, int(round(0.080 * sr)))
-    csum = np.concatenate([[0.0], np.cumsum(v_mono)])
     padded = np.pad(v_mono, (win // 2, win - win // 2 - 1), mode="edge")
     p_csum = np.concatenate([[0.0], np.cumsum(padded)])
     env = (p_csum[win : win + n] - p_csum[:n]) / win
@@ -178,10 +177,35 @@ def apply_vocal_midrange_duck(
     return out
 
 
-def _k_weighted_lufs(stereo: np.ndarray, sr: int = SAMPLE_RATE) -> float:
+def _lufs_from_block_energies(block_energies: np.ndarray, is_short: bool = False) -> float:
+    """Compute ITU-R BS.1770-4 gated loudness (LUFS) from 1D block mean-square energies."""
+    if block_energies.size == 0:
+        return -120.0
+    if is_short:
+        return float(-0.691 + 10.0 * np.log10(max(float(block_energies[0]), 1e-12)))
+    pos = block_energies[block_energies > 0.0]
+    if pos.size == 0:
+        return -120.0
+    abs_gated = pos[(-0.691 + 10.0 * np.log10(pos)) > -70.0]
+    if abs_gated.size == 0:
+        return -120.0
+    avg_abs = float(np.mean(abs_gated))
+    rel_thresh_z = avg_abs * 0.1
+    rel_gated = abs_gated[abs_gated >= rel_thresh_z]
+    final_z = float(np.mean(rel_gated)) if rel_gated.size > 0 else avg_abs
+    return float(-0.691 + 10.0 * np.log10(max(final_z, 1e-12)))
+
+
+def _k_weighted_lufs(
+    stereo: np.ndarray,
+    sr: int = SAMPLE_RATE,
+    *,
+    _return_energies: bool = False,
+) -> float | tuple[float, np.ndarray, bool]:
     """Approximate ITU-R BS.1770-4 integrated loudness (LUFS) with K-weighting & gating."""
     if stereo.size == 0:
-        return -120.0
+        empty = np.zeros(0, dtype=np.float64)
+        return (-120.0, empty, False) if _return_energies else -120.0
     hp = butter(2, 38.0, btype="highpass", fs=sr, output="sos")
     hi = butter(2, 1500.0, btype="highpass", fs=sr, output="sos")
     k_sig = np.empty_like(stereo)
@@ -192,28 +216,26 @@ def _k_weighted_lufs(stereo: np.ndarray, sr: int = SAMPLE_RATE) -> float:
     blk = max(1, int(round(0.400 * sr)))
     hop = max(1, int(round(0.100 * sr)))
     n = stereo.shape[0]
+    sq_sum = k_sig[:, 0] ** 2 + k_sig[:, 1] ** 2
     if n < blk:
-        mean_sq = float(np.mean(k_sig[:, 0] ** 2 + k_sig[:, 1] ** 2))
-        return float(-0.691 + 10.0 * np.log10(max(mean_sq, 1e-12)))
+        block_energies = np.array([float(np.mean(sq_sum))], dtype=np.float64)
+        lufs = _lufs_from_block_energies(block_energies, is_short=True)
+        return (lufs, block_energies, True) if _return_energies else lufs
 
-    energies = []
-    for start in range(0, n - blk + 1, hop):
-        seg = k_sig[start : start + blk]
-        z = float(np.mean(seg[:, 0] ** 2) + np.mean(seg[:, 1] ** 2))
-        if z > 0.0:
-            l_blk = -0.691 + 10.0 * np.log10(z)
-            if l_blk > -70.0:
-                energies.append(z)
-    if not energies:
-        return -120.0
-    avg_abs = float(np.mean(energies))
-    rel_thresh_z = avg_abs * 0.1
-    gated = [z for z in energies if z >= rel_thresh_z]
-    final_z = float(np.mean(gated)) if gated else avg_abs
-    return float(-0.691 + 10.0 * np.log10(max(final_z, 1e-12)))
+    csum = np.empty(n + 1, dtype=np.float64)
+    csum[0] = 0.0
+    np.cumsum(sq_sum, out=csum[1:])
+    starts = np.arange(0, n - blk + 1, hop)
+    block_energies = np.maximum((csum[starts + blk] - csum[starts]) / blk, 0.0)
+    lufs = _lufs_from_block_energies(block_energies, is_short=False)
+    return (lufs, block_energies, False) if _return_energies else lufs
 
 
-def analyze_stereo(stereo: np.ndarray, sr: int = SAMPLE_RATE) -> AudioReport:
+def analyze_stereo(
+    stereo: np.ndarray,
+    sr: int = SAMPLE_RATE,
+    lufs_override: float | None = None,
+) -> AudioReport:
     n = stereo.shape[0]
     if n == 0:
         return AudioReport(0.0, sr, -120.0, -120.0, -120.0, 0.0, 0, 0.0)
@@ -221,7 +243,7 @@ def analyze_stereo(stereo: np.ndarray, sr: int = SAMPLE_RATE) -> AudioReport:
     rms = float(np.sqrt(np.mean(stereo ** 2)))
     peak_db = float(20.0 * np.log10(max(peak, 1e-12)))
     rms_db = float(20.0 * np.log10(max(rms, 1e-12)))
-    lufs = _k_weighted_lufs(stereo, sr=sr)
+    lufs = _k_weighted_lufs(stereo, sr=sr) if lufs_override is None else float(lufs_override)
     clipped = int(np.sum(np.abs(stereo) >= 0.9995))
     dc = float(np.max(np.abs(np.mean(stereo, axis=0))))
     return AudioReport(
@@ -236,51 +258,181 @@ def analyze_stereo(stereo: np.ndarray, sr: int = SAMPLE_RATE) -> AudioReport:
     )
 
 
+def _add_shifted_wet(
+    wet_bus: np.ndarray,
+    unit_wet: np.ndarray,
+    scale_factor: float,
+    pd_samples: int,
+) -> None:
+    """Add a scaled, right-shifted wet reverb tail into wet_bus (truncated to wet_bus length)."""
+    n = wet_bus.shape[0]
+    if pd_samples == 0:
+        take = min(n, unit_wet.shape[0])
+        wet_bus[:take] += unit_wet[:take] * scale_factor
+    elif pd_samples < n:
+        take = min(n - pd_samples, unit_wet.shape[0])
+        wet_bus[pd_samples : pd_samples + take] += unit_wet[:take] * scale_factor
+
+
+def _match_cached_sub_bus(
+    uncached: list[tuple[StereoStem, float, int]],
+    reverb_cache: dict[object, object],
+    n: int,
+    sr: int,
+    reverb_rt60: float,
+) -> tuple[np.ndarray, list[int]] | None:
+    """Find the largest cached sub-bus whose stems are a subset of uncached."""
+    sig_to_indices: dict[tuple[int, float, float, float], list[int]] = {}
+    for idx, (stem, _, _) in enumerate(uncached):
+        sig = (id(stem.audio), stem.gain_db, stem.reverb_send, stem.predelay_ms)
+        sig_to_indices.setdefault(sig, []).append(idx)
+
+    best_len = 0
+    best_match: tuple[np.ndarray, list[int]] | None = None
+    for key, val in reverb_cache.items():
+        if not (isinstance(key, tuple) and len(key) == 5 and key[0] == "bus"):
+            continue
+        _, bus_sigs, bus_n, bus_sr, bus_rt60 = key
+        if bus_n != n or bus_sr != sr or bus_rt60 != reverb_rt60:
+            continue
+        if len(bus_sigs) <= best_len or len(bus_sigs) > len(uncached):
+            continue
+        audio_refs, bus_wet = val  # type: ignore[misc]
+        used_counts: dict[tuple[int, float, float, float], int] = {}
+        matched_indices: list[int] = []
+        valid = True
+        for sig in bus_sigs:
+            avail = sig_to_indices.get(sig)
+            pos = used_counts.get(sig, 0)
+            if not avail or pos >= len(avail):
+                valid = False
+                break
+            idx = avail[pos]
+            if audio_refs.get(sig[0]) is not uncached[idx][0].audio:
+                valid = False
+                break
+            used_counts[sig] = pos + 1
+            matched_indices.append(idx)
+        if valid:
+            best_len = len(bus_sigs)
+            best_match = (bus_wet, matched_indices)
+    return best_match
+
+
 def mix_quartet(
     stems: Sequence[StereoStem],
     sr: int = SAMPLE_RATE,
     target_lufs: float = -16.0,
     ceiling_dbfs: float = -1.2,
     reverb_rt60: float = 0.78,
-) -> tuple[np.ndarray, AudioReport]:
+    reverb_cache: dict[object, object] | None = None,
+    compute_report: bool = True,
+) -> tuple[np.ndarray, AudioReport | None]:
     """Sum stereo stems with per-stem 3D geometric pre-delays into shared club reverb."""
     if not stems:
         empty = np.zeros((1, 2), dtype=np.float64)
-        return empty, analyze_stereo(empty, sr)
+        return empty, (analyze_stereo(empty, sr) if compute_report else None)
 
     n = max(s.audio.shape[0] for s in stems)
     dry_bus = np.zeros((n, 2), dtype=np.float64)
-    rev_send = np.zeros((n, 2), dtype=np.float64)
+    active_rev: list[tuple[StereoStem, float, int]] = []
 
     for stem in stems:
         g = 10.0 ** (stem.gain_db / 20.0)
         ln = stem.audio.shape[0]
-        scaled = stem.audio * g
-        dry_bus[:ln] += scaled
+        dry_bus[:ln] += stem.audio * g
         if stem.reverb_send > 0.0:
             pd_samples = max(0, int(round((stem.predelay_ms / 1000.0) * sr)))
-            if pd_samples == 0:
-                rev_send[:ln] += scaled * stem.reverb_send
-            elif pd_samples < n:
-                take = min(ln, n - pd_samples)
-                rev_send[pd_samples : pd_samples + take] += scaled[:take] * stem.reverb_send
+            if pd_samples < n:
+                active_rev.append((stem, g, pd_samples))
 
-    wet_bus = apply_jazz_club_reverb(rev_send, sr=sr, rt60_sec=reverb_rt60)
+    wet_bus = np.zeros((n, 2), dtype=np.float64)
+    if active_rev:
+        uncached: list[tuple[StereoStem, float, int]] = []
+        if reverb_cache is not None:
+            for stem, g, pd_samples in active_rev:
+                stem_key = ("stem", id(stem.audio), sr, reverb_rt60)
+                cached = reverb_cache.get(stem_key)
+                if cached is not None:
+                    cached_audio, unit_wet = cached  # type: ignore[misc]
+                    if (
+                        cached_audio is stem.audio
+                        and stem.audio.shape[0] >= n - pd_samples
+                        and unit_wet.shape[0] >= n - pd_samples
+                    ):
+                        _add_shifted_wet(wet_bus, unit_wet, g * stem.reverb_send, pd_samples)
+                        continue
+                uncached.append((stem, g, pd_samples))
+        else:
+            uncached = list(active_rev)
+
+        used_sub_bus = False
+        if reverb_cache is not None and len(uncached) >= 2:
+            matched = _match_cached_sub_bus(uncached, reverb_cache, n, sr, reverb_rt60)
+            if matched is not None:
+                bus_wet, matched_indices = matched
+                wet_bus += bus_wet
+                matched_set = set(matched_indices)
+                uncached = [item for idx, item in enumerate(uncached) if idx not in matched_set]
+                used_sub_bus = True
+
+        if len(uncached) == 1 and reverb_cache is not None:
+            stem, g, pd_samples = uncached[0]
+            if stem.audio.shape[0] == n:
+                unit_wet = apply_jazz_club_reverb(stem.audio, sr=sr, rt60_sec=reverb_rt60)
+                reverb_cache[("stem", id(stem.audio), sr, reverb_rt60)] = (stem.audio, unit_wet)
+                _add_shifted_wet(wet_bus, unit_wet, g * stem.reverb_send, pd_samples)
+                uncached = []
+
+        if uncached:
+            rev_send = np.zeros((n, 2), dtype=np.float64)
+            for stem, g, pd_samples in uncached:
+                ln = stem.audio.shape[0]
+                scale = g * stem.reverb_send
+                if pd_samples == 0:
+                    rev_send[:ln] += stem.audio * scale
+                else:
+                    take = min(ln, n - pd_samples)
+                    rev_send[pd_samples : pd_samples + take] += stem.audio[:take] * scale
+            residual_wet = apply_jazz_club_reverb(rev_send, sr=sr, rt60_sec=reverb_rt60)
+            wet_bus += residual_wet
+            if reverb_cache is not None and len(uncached) >= 2:
+                sigs = tuple(
+                    sorted((id(s.audio), s.gain_db, s.reverb_send, s.predelay_ms) for s, _, _ in uncached)
+                )
+                audio_refs = {id(s.audio): s.audio for s, _, _ in uncached}
+                reverb_cache[("bus", sigs, n, sr, reverb_rt60)] = (audio_refs, residual_wet)
+
+        if reverb_cache is not None and used_sub_bus and len(active_rev) >= 2:
+            all_sigs = tuple(
+                sorted((id(s.audio), s.gain_db, s.reverb_send, s.predelay_ms) for s, _, _ in active_rev)
+            )
+            bus_key = ("bus", all_sigs, n, sr, reverb_rt60)
+            if bus_key not in reverb_cache:
+                all_refs = {id(s.audio): s.audio for s, _, _ in active_rev}
+                reverb_cache[bus_key] = (all_refs, wet_bus)
+
     mix = dry_bus + wet_bus
     mix -= np.mean(mix, axis=0, keepdims=True)
 
-    cur_lufs = _k_weighted_lufs(mix, sr=sr)
+    cur_lufs, block_energies, is_short = _k_weighted_lufs(mix, sr=sr, _return_energies=True)  # type: ignore[misc]
     ceiling_lin = 10.0 ** (ceiling_dbfs / 20.0)
+    total_gain_lin = 1.0
     if cur_lufs > -90.0:
         gain_db = np.clip(target_lufs - cur_lufs, -18.0, 18.0)
-        mix *= 10.0 ** (gain_db / 20.0)
+        g_lufs = float(10.0 ** (gain_db / 20.0))
+        mix *= g_lufs
+        total_gain_lin *= g_lufs
 
     peak = float(np.max(np.abs(mix)))
     if peak > ceiling_lin * 1.18:
-        mix *= (ceiling_lin * 1.12) / peak
+        g_peak = (ceiling_lin * 1.12) / peak
+        mix *= g_peak
+        total_gain_lin *= g_peak
     knee = ceiling_lin * 0.86
     over = np.abs(mix) > knee
-    if np.any(over):
+    soft_clipped = bool(np.any(over))
+    if soft_clipped:
         headroom = ceiling_lin - knee
         sign = np.sign(mix[over])
         excess = np.abs(mix[over]) - knee
@@ -288,9 +440,20 @@ def mix_quartet(
 
     final_peak = float(np.max(np.abs(mix)))
     if final_peak > ceiling_lin:
-        mix *= ceiling_lin / final_peak
+        g_ceil = ceiling_lin / final_peak
+        mix *= g_ceil
+        total_gain_lin *= g_ceil
 
-    return mix, analyze_stereo(mix, sr=sr)
+    if not compute_report:
+        return mix, None
+
+    lufs_override: float | None = None
+    if not soft_clipped:
+        lufs_override = _lufs_from_block_energies(
+            block_energies * (total_gain_lin ** 2),
+            is_short=is_short,
+        )
+    return mix, analyze_stereo(mix, sr=sr, lufs_override=lufs_override)
 
 
 def write_wav_stereo(path: str | Path, stereo: np.ndarray, sr: int = SAMPLE_RATE) -> Path:
