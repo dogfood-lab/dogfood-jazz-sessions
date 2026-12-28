@@ -7,6 +7,7 @@ import FeatureGrid from '@mcptoolshop/site-theme/components/FeatureGrid.astro';
 import DataTable from '@mcptoolshop/site-theme/components/DataTable.astro';
 import CodeCardGrid from '@mcptoolshop/site-theme/components/CodeCardGrid.astro';
 import ApiList from '@mcptoolshop/site-theme/components/ApiList.astro';
+import JazzListeningRoom from '../components/JazzListeningRoom.astro';
 import { config } from '../site-config';
 
 const base = import.meta.env.BASE_URL.endsWith('/')
@@ -30,6 +31,14 @@ const nav = config.nav ?? config.sections.map((s) => ({ href: `#${s.id}`, label:
   nav={nav}
 >
   <Hero {...config.hero} />
+
+  <Section
+    id="listen"
+    title="Listening Room — Audition Sessions 001–009"
+    subtitle="Stream all nine 4+ minute offline studio masters directly on the page, switch Studio / Instrumental / Unplugged Trio mixes in real time, and click the Magma CQT spectrogram or movement markers to jump anywhere."
+  >
+    <JazzListeningRoom mode="embedded" defaultSession="009" />
+  </Section>
 
   {config.sections.map((s) => (
     <Section id={s.id} title={s.title} subtitle={s.subtitle}>
