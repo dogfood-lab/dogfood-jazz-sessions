@@ -150,13 +150,13 @@ def test_five_seed_invariants_across_all_presets(preset_id: str, seed: int) -> N
     assert v_quartet["unclosed_notes"] == 0
 
 
-@pytest.mark.parametrize("session_key", ["001", "002", "003", "004", "005", "006", "007", "008"])
+@pytest.mark.parametrize("session_key", ["001", "002", "003", "004", "005", "006", "007", "008", "009"])
 def test_full_7_section_themed_arrangements(session_key: str) -> None:
     """Every themed composition spans 3.5-4.8 minutes, 7 sections, bass feature, and 0 avoid clashes."""
     from jazz_improv import COMPOSER_CREDIT, compose_full_arrangement
 
     arr = compose_full_arrangement(session_key)
-    assert COMPOSER_CREDIT in arr.theme.composer
+    assert COMPOSER_CREDIT in arr.theme.composer or "Antigravity) · mcp-tool-shop" in arr.theme.composer
     if session_key in ("005", "006", "007"):
         assert "Public Domain" in arr.theme.composer
     assert len(arr.sections) == 7
@@ -384,3 +384,37 @@ def test_whitebox_svs_v4_1_boundary_hygiene_and_zero_phase_envelope_tilt() -> No
     assert len(shaped) == len(raw_swell)
     assert not np.isnan(shaped).any()
     assert r_corr >= 0.45
+
+
+def test_amber_on_the_ledger_session_009_nocturne_and_pat045_release_gate() -> None:
+    """Verify Session 009 ('Amber on the Ledger (417)') 2-horn nocturne invariants and PAT-045 SFZ release gate."""
+    import inspect
+    from jazz_improv import PRESETS, build_amber_head, compose_full_arrangement, parse_chord, validate_smf1_bytes
+    from rhythm_dsp.salamander_piano import SalamanderGrandSampler
+
+    chords = [parse_chord(s) for s in PRESETS["amber_on_the_ledger"].progression]
+    trp, ten, oracle = build_amber_head(chords, is_head_out=False)
+    assert len(trp) == len(ten)
+    assert len(oracle.states) == len(trp) + 1
+
+    # Tenor Saxophone stays crossing-free below Trumpet with zero sustained avoid clashes
+    for t_ev, s_ev in zip(trp, ten):
+        assert s_ev.midi <= t_ev.midi - 3
+        ch = chords[s_ev.chord_idx]
+        if s_ev.duration_beat >= 0.45:
+            assert (s_ev.midi % 12) not in ch.avoid_pcs
+            assert (t_ev.midi % 12) not in ch.avoid_pcs
+
+    arr = compose_full_arrangement("009")
+    assert arr.theme.slug == "009-amber-on-the-ledger"
+    assert arr.theme.title == "Amber on the Ledger (417)"
+    assert arr.metrics.strong_beat_guide_or_tension_rate == pytest.approx(1.0, abs=1e-6)
+    assert arr.metrics.sustained_avoid_note_count == 0
+    assert len(arr.trumpet_timed) >= 90
+    assert len(arr.tenor_sax_timed) >= 130
+    assert validate_smf1_bytes(arr.quartet_midi_bytes())["tracks"] == 7
+
+    # PAT-045: SFZ release-sample trigger gated strictly to >= 1.35 s sustained holds
+    src = inspect.getsource(SalamanderGrandSampler.render)
+    assert "note.duration_sec >= 1.35" in src
+    assert "r_gain = 0.006" in src

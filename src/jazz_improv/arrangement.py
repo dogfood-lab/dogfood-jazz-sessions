@@ -14,6 +14,7 @@ from typing import Sequence
 from .carols import CAROL_BUILDERS, build_carol_head_events
 from .factor_oracle import FactorOracle, classify_duration_beats
 from .quintet_horns import (
+    build_amber_head,
     build_quintet_shout_chorus,
     build_trumpet_background_pads,
     build_wake_up_head,
@@ -234,6 +235,29 @@ THEMED_SESSIONS: dict[str, SongThemeSpec] = {
             ("bass_feature_start", "coleman-reed", "Walk that morning line, Ray."),
             ("head_out_start", "ray-wood", "Horns, bring it home."),
             ("coda", "marcus-brass", "Wide awake now."),
+        ),
+    ),
+    "009": SongThemeSpec(
+        session_number="009",
+        slug="009-amber-on-the-ledger",
+        title="Amber on the Ledger (417)",
+        composer="The Publisher & Archivist (Antigravity) · mcp-tool-shop",
+        preset_id="amber_on_the_ledger",
+        seed=20261227,
+        story=(
+            "6:25 PM after an 8-repo sprint and 417 of 400 Stitch credits spent to the last drop — "
+            "warm forge-amber desk lamp glowing over a clean closed ledger. A late-night C Minor / "
+            "Eb Major nocturnal quintet opens with Marcus (Trumpet) and Coleman (Tenor Saxophone) "
+            "stating a lyrical 4-1-7 twilight motif over Concert Grand quartals, a breathing "
+            "Hammond B3 Chorale, Ray's singing upright bass solo, wire brushes, and Celeste "
+            "closing the evening into the vintage RCA 44-BX ribbon mic."
+        ),
+        vocal_script=(
+            ("intro", "celeste-ribbon", "Four seventeen on the clock, let the amber settle."),
+            ("piano_solo_1_end", "ray-wood", "Clean ledger, right in the pocket."),
+            ("bass_feature_start", "marcus-brass", "Walk it home, Ray."),
+            ("head_out_start", "carbon-keys", "Eight for eight, bring it home."),
+            ("coda", "celeste-ribbon", "Amber on the ledger, good night."),
         ),
     ),
 }
@@ -475,6 +499,18 @@ def compose_full_arrangement(
         }
         coda_chords = [parse_chord(s) for s in ("Gm9", "C13", "Ebmaj7#11", "Gm9")]
         coda_bars = 4
+    elif base_preset.preset_id == "amber_on_the_ledger":
+        # 94 BPM, 12-bar C Minor / Eb Major Nocturnal Quintet -> 92 bars = 234.9s (+4.2s = 4m 01s!)
+        custom_sec_chords = {
+            "intro": [parse_chord(s) for s in ("Cm9", "Fm9", "Dm7b5", "G7alt")],
+            "head_in": list(unit_chords),               # 12 bars: Two-Horn 4-1-7 Nocturne Head
+            "piano_solo_1": list(unit_chords) * 2,      # 24 bars: Salamander Concert Grand Solo
+            "piano_solo_2": list(unit_chords) * 2,      # 24 bars: Tenor Sax Solo + Chorus-2 Trumpet Pads
+            "bass_feature": list(unit_chords),          # 12 bars: Upright Double-Bass Feature Solo
+            "head_out": list(unit_chords),              # 12 bars: Full Quintet Reunion Head Out
+        }
+        coda_chords = [parse_chord(s) for s in ("Abmaj7#11", "Fm9", "Cm9", "Cm9")]
+        coda_bars = 4
     elif base_preset.style == "modal_ballad":
         # 82 BPM: 1 bar = 2.927s -> 92 bars = 269.3s = 4m 29s (+ room tail ~4m 33s!)
         sec_units = {
@@ -565,6 +601,16 @@ def compose_full_arrangement(
             "head_out": "VI. Two-Horn Quintet Shout Chorus & 'Wake Up!' Head Out",
             "coda": "VII. Sunrise Quintet Dawn Chord & Rim-Click Tag",
         }
+    elif base_preset.preset_id == "amber_on_the_ledger":
+        section_labels = {
+            "intro": "I. Intro (Midnight Desk Lamp)",
+            "head_in": "II. Head In (Two-Horn Nocturne)",
+            "piano_solo_1": "III. Concert Grand Piano Solo",
+            "piano_solo_2": "IV. Tenor Saxophone Solo & Trumpet Pads",
+            "bass_feature": "V. Upright Double-Bass Feature Solo",
+            "head_out": "VI. Head Out (Full Quintet Reunion)",
+            "coda": "VII. Rubato Amber Coda",
+        }
     elif base_preset.style == "gospel_ballad":
         section_labels = {
             "intro": "I. Basin Street Rain & B3 Chorale Prelude",
@@ -632,7 +678,9 @@ def compose_full_arrangement(
 
     # ── Compose Recognizable Head Theme (exact Public-Domain Carol score, Quintet 2-Horn Head, OR original algorithmic Head!) ──
     is_carol = base_preset.preset_id in CAROL_BUILDERS
-    is_quintet = base_preset.preset_id == "wake_up_quintet"
+    is_wake_up = base_preset.preset_id == "wake_up_quintet"
+    is_amber = base_preset.preset_id == "amber_on_the_ledger"
+    is_quintet = is_wake_up or is_amber
     piano_solo_all: list[SoloNoteEvent] = []
     trumpet_all: list[SoloNoteEvent] = []
     tenor_all: list[SoloNoteEvent] = []
@@ -641,7 +689,133 @@ def compose_full_arrangement(
     ensemble_kick_beats: list[float] = []
     phrase_counter = 0
 
-    if is_quintet:
+    if is_amber:
+        hi = sec_map["head_in"]
+        s1 = sec_map["piano_solo_1"]
+        s2 = sec_map["piano_solo_2"]
+        bf = sec_map["bass_feature"]
+        ho = sec_map["head_out"]
+        cd = sec_map["coda"]
+
+        # Movement II: Head In (Two-Horn 4-1-7 Nocturne)
+        trp_in, ten_in, shared_oracle = build_amber_head(unit_chords, is_head_out=False)
+        trp_in_g = _offset_solo_events(trp_in, hi.start_bar, phrase_counter, trim_final_anchor=False)
+        ten_in_g = _offset_solo_events(ten_in, hi.start_bar, phrase_counter + 20, trim_final_anchor=False)
+        trumpet_all.extend(trp_in_g)
+        tenor_all.extend(ten_in_g)
+        primary_lead_relay.extend(trp_in_g)
+        phrase_counter += 6
+
+        # Movement III: Concert Grand Piano Solo (24 bars, seeded by Head's Factor Oracle)
+        s1_bars = s1.end_bar - s1.start_bar
+        s1_phrases = plan_phrase_structure(s1_bars, "modal_ballad", base_preset.rest_density, rng)
+        s1_events, s1_oracle = generate_solo_melody(
+            bar_chords=bar_chords[s1.start_bar : s1.end_bar],
+            phrases=s1_phrases,
+            style="modal_ballad",
+            tau=base_preset.tau,
+            enclosure_prob=base_preset.enclosure_prob,
+            motif_recall_prob=base_preset.motif_recall_prob,
+            rng=rng,
+            p_min=62,
+            p_max=82,
+            seed_oracle=shared_oracle,
+        )
+        s1_events = _trim_turnaround_breath(s1_events, s1_bars, open_beats=5.5)
+        s1_g = _offset_solo_events(s1_events, s1.start_bar, phrase_counter, trim_final_anchor=True)
+        piano_solo_all.extend(s1_g)
+        primary_lead_relay.extend(s1_g)
+        phrase_counter += len(s1_phrases) + 1
+
+        # Movement IV: Tenor Saxophone Solo (24 bars) + Chorus-2 Trumpet Background Pads
+        s2_bars = s2.end_bar - s2.start_bar
+        s2_phrases = plan_phrase_structure(s2_bars, "modal_ballad", rest_density=0.31, rng=rng)
+        for sym in shared_oracle.symbols[:10]:
+            s1_oracle.add_external_influence([sym])
+        ten_solo_local, _ = generate_solo_melody(
+            bar_chords=bar_chords[s2.start_bar : s2.end_bar],
+            phrases=s2_phrases,
+            style="modal_ballad",
+            tau=0.86,
+            enclosure_prob=0.42,
+            motif_recall_prob=0.56,
+            rng=rng,
+            p_min=52,
+            p_max=72,
+            seed_oracle=s1_oracle,
+        )
+        ten_solo_local = _trim_turnaround_breath(ten_solo_local, s2_bars, open_beats=5.5)
+        ten_solo_g = _offset_solo_events(ten_solo_local, s2.start_bar, phrase_counter, trim_final_anchor=True)
+        tenor_all.extend(ten_solo_g)
+        primary_lead_relay.extend(ten_solo_g)
+        bg_start_bar = s2.start_bar + 12
+        trumpet_bg_all.extend(
+            build_trumpet_background_pads(
+                bar_chords[bg_start_bar : s2.end_bar],
+                global_start_bar=bg_start_bar,
+                phrase_offset=phrase_counter + 50,
+            )
+        )
+        phrase_counter += len(s2_phrases) + 1
+
+        # Movement V: Upright Double-Bass Feature Solo (12 bars, Ray spotlight)
+        bf_bars = bf.end_bar - bf.start_bar
+        bf_phrases = plan_phrase_structure(bf_bars, "modal_ballad", rest_density=0.34, rng=rng)
+        bass_solo_local, _ = generate_solo_melody(
+            bar_chords=bar_chords[bf.start_bar : bf.end_bar],
+            phrases=bf_phrases,
+            style="modal_ballad",
+            tau=0.72,
+            enclosure_prob=0.24,
+            motif_recall_prob=0.50,
+            rng=rng,
+            p_min=43,
+            p_max=57,
+        )
+        bass_solo_events = _offset_solo_events(bass_solo_local, bf.start_bar, 0, trim_final_anchor=True)
+
+        # Movement VI: Head Out — Full Quintet Reunion (lifted G5 crest)
+        trp_out, ten_out, _ = build_amber_head(unit_chords, is_head_out=True)
+        trp_out_g = _offset_solo_events(trp_out, ho.start_bar, phrase_counter, trim_final_anchor=False)
+        ten_out_g = _offset_solo_events(ten_out, ho.start_bar, phrase_counter + 40, trim_final_anchor=False)
+        trumpet_all.extend(trp_out_g)
+        tenor_all.extend(ten_out_g)
+        primary_lead_relay.extend(trp_out_g)
+        phrase_counter += 6
+
+        # Movement VII: Rubato Amber Coda (4 bars — Abmaj7#11 -> Fm9 -> Cm9 -> Cm9, open tail for Celeste)
+        coda_specs = (
+            (0.2, 3.2, 74, 67, 79, 0),
+            (4.2, 2.8, 72, 65, 77, 1),
+            (7.6, 2.0, 74, 67, 79, 2),
+        )
+        for bi, (b_off, b_dur, trp_m, ten_m, pno_m, b_d) in enumerate(coda_specs):
+            c_idx = min(total_bars - 1, cd.start_bar + b_d)
+            st_b = cd.start_bar * 4.0 + b_off
+            for target_list, pitch, p_off in (
+                (trumpet_all, trp_m, 0),
+                (tenor_all, ten_m, 100),
+                (piano_solo_all, pno_m, 120),
+            ):
+                ev = SoloNoteEvent(
+                    start_beat=st_b + (0.20 if p_off == 120 else 0.0),
+                    duration_beat=b_dur,
+                    midi=pitch,
+                    chord_idx=c_idx,
+                    phrase_idx=phrase_counter + p_off,
+                    is_phrase_start=(bi == 0),
+                    is_phrase_end=(bi == len(coda_specs) - 1),
+                    is_enclosure_approach=False,
+                    is_strong_target=True,
+                    is_syncopated_hold=False,
+                    prev_leap_semitones=2,
+                    is_motif_recall=True,
+                )
+                target_list.append(ev)
+                if p_off == 0:
+                    primary_lead_relay.append(ev)
+
+    elif is_wake_up:
         hi = sec_map["head_in"]
         s1 = sec_map["piano_solo_1"]
         s2 = sec_map["piano_solo_2"]
@@ -1061,14 +1235,19 @@ def compose_full_arrangement(
             shaped_comp.append(n)
 
     # Accompaniment Upright Bass (omitted during bass_feature bars where Bass Solo takes over!)
-    raw_bass = generate_bass_line(bar_chords, style=base_preset.style, rng=rng, bars_per_chorus=unit_len * 2)
+    raw_bass = generate_bass_line(
+        bar_chords,
+        style=base_preset.style,
+        rng=rng,
+        bars_per_chorus=12 if is_amber else unit_len * 2,
+    )
     accompany_bass: list[SymbolicNote] = []
     for n in raw_bass:
         bar_i = int(n.start_beat // 4.0)
         if bf.start_bar <= bar_i < bf.end_bar:
             continue  # Same single bassist is playing the melodic solo in Bars 57-72!
         if bar_i < sec_map["head_in"].start_bar:
-            if is_quintet:
+            if is_wake_up:
                 # Groovy Horace Silver / Sidewinder syncopated morning upright-bass wake-up riff!
                 in_b = n.start_beat % 4.0
                 if in_b < 0.2:
@@ -1080,12 +1259,12 @@ def compose_full_arrangement(
             # Intro: sparse deep pedal roots on Beat 1 only
             if (n.start_beat % 4.0) > 0.2:
                 continue
-            accompany_bass.append(SymbolicNote(n.start_beat, 3.6, n.midi, 78, "bass_pedal", bar_i))
+            accompany_bass.append(SymbolicNote(n.start_beat, 3.6, n.midi, 76 if is_amber else 78, "bass_pedal", bar_i))
         elif bar_i >= cd.start_bar:
-            if base_preset.style == "gospel_ballad":
-                # Sustain each of the 4 plagal Amen coda roots (F2 -> Bb1/Bb2 -> Bb2 -> F2)
+            if base_preset.style == "gospel_ballad" or is_amber:
+                # Sustain each of the 4 coda roots
                 if (n.start_beat % 4.0) < 0.2:
-                    accompany_bass.append(SymbolicNote(n.start_beat, 3.6, n.midi, 76, "bass_coda", bar_i))
+                    accompany_bass.append(SymbolicNote(n.start_beat, 3.6, n.midi, 74 if is_amber else 76, "bass_coda", bar_i))
             elif (n.start_beat % 8.0) < 0.2:
                 accompany_bass.append(SymbolicNote(n.start_beat, 7.2, n.midi, 76, "bass_coda", bar_i))
         else:
@@ -1116,10 +1295,10 @@ def compose_full_arrangement(
             trumpet_all,
             bpm=base_preset.bpm,
             k_swing=base_preset.swing_scale,
-            solo_delay_ms=max(8.0, base_preset.solo_delay_ms * 0.78),
+            solo_delay_ms=16.0 if is_amber else max(8.0, base_preset.solo_delay_ms * 0.78),
             rng=rng,
             ppqn=base_preset.ppqn,
-            base_velocity=86,
+            base_velocity=82 if is_amber else 86,
         )
         if trumpet_all
         else []
@@ -1132,7 +1311,7 @@ def compose_full_arrangement(
             solo_delay_ms=base_preset.solo_delay_ms,
             rng=rng,
             ppqn=base_preset.ppqn,
-            base_velocity=58,
+            base_velocity=56 if is_amber else 58,
         )
         if trumpet_bg_all
         else []
@@ -1149,7 +1328,7 @@ def compose_full_arrangement(
             solo_delay_ms=base_preset.solo_delay_ms,
             rng=rng,
             ppqn=base_preset.ppqn,
-            base_velocity=84,
+            base_velocity=82 if is_amber else 84,
         )
         if tenor_all
         else []
@@ -1158,7 +1337,7 @@ def compose_full_arrangement(
         bass_solo_events,
         bpm=base_preset.bpm,
         k_swing=base_preset.swing_scale,
-        solo_delay_ms=max(10.0, base_preset.solo_delay_ms * 0.72),
+        solo_delay_ms=15.0 if is_amber else max(10.0, base_preset.solo_delay_ms * 0.72),
         rng=rng,
         ppqn=base_preset.ppqn,
         base_velocity=82,
@@ -1188,10 +1367,14 @@ def compose_full_arrangement(
             *drums_timed,
         )
     )
-    total_dur = round(max_end + 3.2, 3)
+    total_dur = round(max_end + (4.2 if is_amber else 3.2), 3)
 
     metrics_events = primary_lead_relay if is_quintet else piano_solo_all
-    metrics_timed = trumpet_lead_timed if is_quintet else piano_solo_timed
+    metrics_timed = (
+        sorted([*piano_solo_timed, *trumpet_lead_timed, *tenor_sax_timed], key=lambda e: (e.start_tick, e.midi))
+        if is_amber
+        else (trumpet_lead_timed if is_wake_up else piano_solo_timed)
+    )
     metrics = compute_improv_metrics(
         seed=seed,
         style=base_preset.style,

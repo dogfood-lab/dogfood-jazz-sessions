@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  Full-length algorithmic jazz compositions, acoustic rhythm-section DSP, and pocket-locked vocal character prosody composed by <strong>Carbon (Antigravity) · mcp-tool-shop</strong> alongside <a href="https://github.com/mcp-tool-shop-org/ai-jam-sessions">ai-jam-sessions</a> and <a href="https://github.com/mcp-tool-shop-org/mcp-voice-soundboard">mcp-voice-soundboard</a>.
+  Full-length algorithmic jazz compositions, acoustic rhythm-section DSP, and pocket-locked vocal character prosody composed by <strong>mcp-tool-shop Studio (Antigravity)</strong> alongside <a href="https://github.com/mcp-tool-shop-org/ai-jam-sessions">ai-jam-sessions</a>, <a href="https://github.com/dogfood-lab/dogfood-vocals">dogfood-vocals</a>, and <a href="https://github.com/mcp-tool-shop-org/mcp-voice-soundboard">mcp-voice-soundboard</a>.
 </p>
 
 <p align="center">
@@ -16,9 +16,9 @@
 
 ---
 
-## Full-Length Studio Slate (`001`–`008`)
+## Full-Length Studio Slate (`001`–`009`)
 
-Each piece is named and scored around a narrative theme prior to composition, structured as a **4+ minute 7-movement flow-state jazz performance** (Intro → Head In → Solo Chorus 1 → Solo Chorus 2 → Upright Bass Feature Solo → Head Out → Rubato / Plagal Amen Coda):
+Each piece is named and scored around a narrative theme before composition, structured as a **4+ minute 7-movement flow-state jazz performance** (Intro → Head In → Solo Chorus 1 → Solo Chorus 2 → Upright Bass Feature Solo → Head Out → Rubato / Plagal Amen Coda):
 
 | Session | Title | Composer / Arrangement | Form / Mode | Tempo | Duration | Master Telemetry |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -30,6 +30,7 @@ Each piece is named and scored around a narrative theme prior to composition, st
 | [`006`](sessions/006-god-rest-ye-merry-gentlemen/) | ***God Rest Ye Merry, Gentlemen*** | 16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop` | F Minor / Ab Major Guaraldi Hard-Bop (`Fm9 -> Bbm9 -> Dbmaj7#11 -> C7b9`) | `136 BPM` | `4m 34s` | `-16.63 LUFS` · `17.59 dB` crest · `0` clips |
 | [`007`](sessions/007-silent-night/) | ***Silent Night*** | F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop` | Eb Major / C Minor `12/8` Crescent City Hymn (`Ebmaj9 -> Fm9 -> Abmaj7#11 -> Cm9 -> Abm6 -> Bb13`) | `58 BPM` | `4m 32s` | `-19.96 LUFS` · `20.73 dB` crest · `0` clips |
 | [`008`](sessions/008-wake-up/) | ***Wake Up*** | Carbon (Antigravity) · `mcp-tool-shop` | G Minor / Bb Major Blue Note Soul-Jazz &amp; Hard-Bop Quintet (`Gm9 -> C13 -> Ebmaj7#11 -> D7alt`) | `124 BPM` | `4m 22s` | `-16.00 LUFS` · `16.99 dB` crest · `0` clips |
+| [`009`](sessions/009-amber-on-the-ledger/) | ***Amber on the Ledger (417)*** | The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop` | C Minor / Eb Major Nocturnal Two-Horn Quintet + Hammond B3 (`Cm9 -> Fm9 -> Bb13 -> Ebmaj9 -> Abmaj7#11 -> Dm7b5 -> G7alt`) | `94 BPM` | `4m 01s` | `-18.15 LUFS` · `19.25 dB` crest · `0` clips |
 
 *(Early 75-second prototype A/B study archived in [`sessions/001-late-night-modal-ballad/`](sessions/001-late-night-modal-ballad/).)*
 
@@ -59,11 +60,18 @@ Instrumentalists murmur **off-mic from their chairs across the room** by default
    - **Layer 5 — Expressive Microtiming &amp; Dynamics:** KTH tempo-dependent swing grid, laid-back soloist downbeat delay, and Abeßer/Frieler Bayesian dynamic accents.
    - Bit-exact `mulberry32` PRNG parity with `@mcptoolshop/ai-jam-sessions` + zero-dependency 480 PPQN SMF Format-1 `.mid` encoder.
 2. **Acoustic Ensemble &amp; 3D Club Stage Renderer (`src/rhythm_dsp/`):**
-   - **16-Velocity-Layer Salamander Concert Grand, Two-Horn Blue Note Frontline, Tonewheel Hammond B3 Chorale, Spanish Cedar Nylon Guitar &amp; Velvet Midnight Pad:** Local Yamaha C5 SFZ sampler (CC-BY 3.0) paired with our warm stereo `piano+synth` midnight pad halo, YIN concert-pitch-calibrated `CC0-1.0` Frontline Jazz Trumpet &amp; Tenor Saxophone (`horns.py`, `quintet_horns.py`, with pure-DSP lip-reed/conical-bore headless CI fallback), a legato tonewheel Hammond B3 (`88 8310 000`) through an `800 Hz` Dual-Rotor Leslie 122 on *Chorale* (`hammond_b3.py`), and a physical Fletcher-Rossing bridge-force plucked Spanish classical nylon-string guitar (`nylon_guitar.py`).
+   - **16-Velocity-Layer Salamander Concert Grand (`PAT-045` Click-Free Gate), Two-Horn Blue Note Frontline, Tonewheel Hammond B3 Chorale, Spanish Cedar Nylon Guitar &amp; Velvet Midnight Pad:** Local Yamaha C5 SFZ sampler (`CC-BY 3.0`) with `PAT-045` damper-release gating (`>= 1.35 s` holds at `<= 0.006` gain so rhythmic comping stays free of key-off clicks), paired with our warm stereo `piano+synth` midnight pad halo, YIN concert-pitch-calibrated `CC0-1.0` Frontline Jazz Trumpet &amp; Tenor Saxophone (`horns.py`, `quintet_horns.py`, with pure-DSP lip-reed/conical-bore headless CI fallback), a legato tonewheel Hammond B3 (`88 8310 000`) through an `800 Hz` Dual-Rotor Leslie 122 on *Chorale* (`hammond_b3.py`), and a physical Fletcher-Rossing bridge-force plucked Spanish classical nylon-string guitar (`nylon_guitar.py`).
    - **Pizzicato Upright Double Bass:** Fractional-delay Karplus-Strong waveguide string + Helmholtz/spruce body resonances (`68 Hz` / `195 Hz`), featured both in walking accompaniment and a dedicated 16–24 bar thumb-position **Upright Bass Feature Solo**.
    - **Brushed &amp; Stick Jazz Drum Kit:** Vintage ribbon-mic circular brushed snare stir + taps, hickory maple-rim cross-stick (`GM 37`) &amp; coated 14" stick snare (`GM 39`), dark FM-bronze ride cymbal *spang-a-lang* + ride-bell accents (`GM 53`), Crescent City **Big-Four** (`1, 2&amp;, 4`) second-line ballad heartbeat, 2 &amp; 4 hi-hat chick, feathered 18" bop kick.
    - **Kokoro-82M Vocal Character Prosody Lane (`characters.py`, `vocal_prosody.py`):** CPU-only local Kokoro-82M synthesis conditioned through **4-step Acoustic P-Center Pre-Roll**, **Void-MLU Zero-Collision Scheduling**, **YIN + TD-PSOLA Formant-Preserving Harmonic Pitch Centering**, **3-Biquad Figure-8 Ribbon-Mic &amp; Off-Mic Room EQ**, and **Sub-400 ms Active-Speech VAD LUFS Staging**.
    - **3D Geometric Pre-Delay Club Mixer (`mixer.py`):** 336 m³ wood-paneled room (`RT60 = 0.78 s`, `180 Hz` return HPF) with stage-depth pre-delays (`16.1 ms` front ribbon vocalist, `12.6 ms` bass, `10.5 ms` / `9.2 ms` off-mic bandstand chairs, `9.1 ms` piano/guitar/pad, `7.8 ms` drums).
+
+## Cross-Repo Lessons Exported to `ai-jam-sessions`
+
+Every empirical rule proven in `dogfood-jazz-sessions` (`001`–`009`) and [`dogfood-vocals`](https://github.com/dogfood-lab/dogfood-vocals) (`v0.3.0`, `PAT-001`–`PAT-046`) flows upstream into [`@mcptoolshop/ai-jam-sessions`](https://github.com/mcp-tool-shop-org/ai-jam-sessions) as deterministic TypeScript verification gates, MCP tools, and documentation:
+
+- **Jazz Harmony &amp; Two-Horn Frontline:** Extended chord templates (`m9`, `13`, `maj7#11`, `7alt`, `m7b5`, `m6`), Bill Evans rootless &amp; *So What* quartal verification (`verifyHarmony(..., { voicingStyle: "jazz" })`), Session `008`–`009` crossing-free Blue Note frontline checks (`verifyTwoHornFrontline`), and 7-movement arrangement breathing guards (`auditArrangementBreath`, `PAT-044`).
+- **Studio Vocal Craft &amp; Acoustic Hygiene:** 5-gate white-box glitch forensics (`auditVocalGlitches` incl. Gate 5 octave-jump &amp; `PAT-028` rubato tolerance), 3-engine Studio Readiness Scorecard (`auditStudioVocalScorecard` combining vibrato mastery `PAT-006`/`007` and expression/breath-swoosh/de-glare guards `PAT-032`/`035`/`036`/`042`), `PAT-045` SFZ release-sample gating, and the queryable `get_production_lessons` catalog (`JAZZ-001..012` + `PAT-*`).
 
 ## Quick Start
 
@@ -73,7 +81,8 @@ Instrumentalists murmur **off-mic from their chairs across the room** by default
 npm test
 node bin/dogfood-jazz.mjs sessions
 node bin/dogfood-jazz.mjs characters
-node bin/dogfood-jazz.mjs directive celeste-ribbon --bpm 82 --chord Dm9
+node bin/dogfood-jazz.mjs show 009
+node bin/dogfood-jazz.mjs directive celeste-ribbon --bpm 94 --chord Cm9
 ```
 
 ### Local Python `>= 3.11` Acoustic Studio Renderer
@@ -81,11 +90,11 @@ node bin/dogfood-jazz.mjs directive celeste-ribbon --bpm 82 --chord Dm9
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx
-.venv/Scripts/python.exe -m pytest -v
+PYTHONPATH=src .venv/Scripts/python.exe -m pytest -v
 
-# Render Session 001 ("Sodium Rain on Fifth", 4m 37s)
+# Render Session 009 ("Amber on the Ledger (417)", 4m 01s)
 PYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py \
-  --session 001 --out sessions/001-sodium-rain-on-fifth
+  --session 009 --out sessions/009-amber-on-the-ledger --no-stems
 ```
 
 ## Security &amp; Data Scope (Threat Model)
@@ -107,7 +116,7 @@ See [SECURITY.md](SECURITY.md) for private vulnerability reporting and [Handbook
 | B. Error Handling | 10/10 |
 | C. Operator Docs | 10/10 |
 | D. Shipping Hygiene | 10/10 |
-| E. Identity (soft) | 8/10 *(translations deferred until `v0.1.0` public release cut)* |
+| E. Identity (soft) | 8/10 *(7-language translations opt-in for major public release cuts)* |
 | **Overall** | **48/50** |
 
 > Full audit: [SHIP_GATE.md](SHIP_GATE.md) · [SCORECARD.md](SCORECARD.md)

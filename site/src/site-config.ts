@@ -5,7 +5,12 @@ export const config: SiteConfig = {
   description: 'Full-length algorithmic jazz compositions, acoustic rhythm-section DSP, and pocket-locked vocal character prosody.',
   logoBadge: 'DJ',
   brandName: 'dogfood-jazz-sessions',
+  handbookUrl: 'handbook/',
+  handbookLabel: 'Handbook',
   repoUrl: 'https://github.com/dogfood-lab/dogfood-jazz-sessions',
+  packageUrl: 'https://www.npmjs.com/package/@dogfood-lab/dogfood-jazz-sessions',
+  packageLabel: 'npm',
+  npmUrl: 'https://www.npmjs.com/package/@dogfood-lab/dogfood-jazz-sessions',
   nav: [
     { href: '#sessions', label: 'Sessions' },
     { href: '#architecture', label: '5-Layer Engine' },
@@ -27,7 +32,7 @@ export const config: SiteConfig = {
       { label: 'Inspect Voice Roster', code: 'npx @dogfood-lab/dogfood-jazz-sessions characters' },
       {
         label: 'Export Prosody Directive',
-        code: 'npx @dogfood-lab/dogfood-jazz-sessions directive celeste-ribbon --bpm 82 --chord Dm9',
+        code: 'npx @dogfood-lab/dogfood-jazz-sessions directive celeste-ribbon --bpm 94 --chord Cm9',
       },
     ],
   },
@@ -36,7 +41,7 @@ export const config: SiteConfig = {
     {
       kind: 'data-table',
       id: 'sessions',
-      title: 'Full-Length Studio Slate (001–008)',
+      title: 'Full-Length Studio Slate (001–009)',
       subtitle:
         'Every performance is named around a narrative theme before composition, arranged across 7 movements (Intro → Head In → Solo 1 → Solo 2 → Upright Bass Feature → Head Out → Coda), and mastered with 0 clipped samples.',
       columns: ['Session', 'Title', 'Form / Mode', 'Tempo & Seed', 'Runtime', 'Master Telemetry'],
@@ -105,13 +110,21 @@ export const config: SiteConfig = {
           '4m 22s (132 bars)',
           '-16.00 LUFS · 16.99 dB crest · 0 clips',
         ],
+        [
+          '009',
+          'Amber on the Ledger (417)',
+          'C Minor / Eb Major Nocturnal Two-Horn Quintet + Hammond B3 (4–1–7 Motif)',
+          '94 BPM · seed 20261227',
+          '4m 01s (92 bars)',
+          '-18.15 LUFS · 19.25 dB crest · 0 clips',
+        ],
       ],
     },
     {
       kind: 'features',
       id: 'architecture',
       title: 'Five-Layer Mathematical Improv & Acoustic DSP',
-      subtitle: 'Deterministic mulberry32 PRNG parity between Python 3.12 and TypeScript — zero sustained avoid clashes across 2,201 solo notes.',
+      subtitle: 'Deterministic mulberry32 PRNG parity between Python 3.12 and TypeScript — zero sustained avoid clashes across 2,397 solo notes, with proven laws exported upstream to ai-jam-sessions.',
       features: [
         {
           title: 'Z₁₂ Viterbi Voice-Leading',
@@ -123,19 +136,19 @@ export const config: SiteConfig = {
         },
         {
           title: 'Head-Seeded Factor Oracle',
-          desc: 'Linear O(N) chord-relative Factor Oracle seeded by each song’s 16-bar A/A′ thematic Head so solos recall and twist recognizable melodic hooks.',
+          desc: 'Linear O(N) chord-relative Factor Oracle seeded by each song’s thematic Head so solos recall and twist recognizable melodic hooks (49–108 recalls per track).',
         },
         {
           title: 'Euclidean Claves & KTH Pocket',
-          desc: 'Rotated Björklund E(3,8) and E(5,16) (3,3,4,3,3) bossa claves paired with KTH tempo-dependent swing and +10–24 ms laid-back soloist downbeat delay.',
+          desc: 'Rotated Björklund E(3,8) and E(5,16) (3,3,4,3,3) bossa claves paired with KTH tempo-dependent swing and +10–26 ms laid-back soloist downbeat delay.',
         },
         {
-          title: 'Two-Horn Frontline, B3 & Waveguide DSP',
-          desc: '16-layer Salamander Concert Grand, YIN pitch-calibrated Two-Horn Blue Note Frontline (Trumpet + Tenor Sax), Hammond B3 + Leslie 122 Chorale, Karplus-Strong upright bass, Fletcher-Rossing nylon guitar, and stick/brush jazz drums.',
+          title: 'Two-Horn Frontline, B3 & PAT-045 DSP',
+          desc: '16-layer Salamander Concert Grand with PAT-045 ≥ 1.35 s damper-release click gating, YIN-calibrated Two-Horn Frontline (Trumpet + Tenor Sax), Hammond B3 + Leslie 122 Chorale, Karplus-Strong upright bass, Fletcher-Rossing nylon guitar, and jazz drums.',
         },
         {
-          title: '4-Pillar Vocal Prosody Lane',
-          desc: '4-step vowel P-center pre-roll (35–185 ms), Void-MLU rest-gap scheduling (0 note collisions), YIN + TD-PSOLA harmonic centering, and 20 ms VAD LUFS staging.',
+          title: '4-Pillar Prosody & Upstream Export',
+          desc: 'Vowel P-center pre-roll (35–185 ms), Void-MLU zero-collision scheduling, YIN + TD-PSOLA centering, and 20 ms VAD LUFS staging — exported alongside dogfood-vocals PAT-001..046 into @mcptoolshop/ai-jam-sessions.',
         },
       ],
     },
@@ -219,11 +232,11 @@ export const config: SiteConfig = {
       cards: [
         {
           title: 'Inspect Sessions & Character Recipes (Node >= 22)',
-          code: `# List all 8 full-length studio masters & telemetry\ndogfood-jazz sessions\n\n# Inspect saved off-mic & featured-vocalist character recipes\ndogfood-jazz characters\n\n# Export a voice-soundboard MusicalVoiceDirective v1 payload\ndogfood-jazz directive marcus-brass --bpm 124 --chord Gm9`,
+          code: `# List all 9 full-length studio masters & telemetry\ndogfood-jazz sessions\n\n# Inspect Session 009 ("Amber on the Ledger (417)")\ndogfood-jazz show 009\n\n# Export a voice-soundboard MusicalVoiceDirective v1 payload\ndogfood-jazz directive celeste-ribbon --bpm 94 --chord Cm9`,
         },
         {
           title: 'Reproduce Full 44.1 kHz Studio Masters Locally (Python 3.12)',
-          code: `uv venv --python 3.12 .venv\nuv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx\n\n# Run all 60 theory, PRNG, SMF-1, two-horn frontline, carol head, B3, and prosody checks\n.venv/Scripts/python.exe -m pytest -v\n\n# Render Session 008 ("Wake Up", 4m 22s)\nPYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py \\\n  --session 008 --out sessions/008-wake-up`,
+          code: `uv venv --python 3.12 .venv\nuv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx\n\n# Run all 68 theory, PRNG, SMF-1, two-horn, B3, PAT-045 & prosody checks\nPYTHONPATH=src .venv/Scripts/python.exe -m pytest -v\n\n# Render Session 009 ("Amber on the Ledger (417)", 4m 01s)\nPYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py \\\n  --session 009 --out sessions/009-amber-on-the-ledger --no-stems`,
         },
       ],
     },

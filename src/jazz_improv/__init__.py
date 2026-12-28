@@ -11,6 +11,7 @@ from .arrangement import (
 from .carols import CAROL_BUILDERS, build_carol_head_events
 from .engine import JazzTake, improvise_jazz
 from .quintet_horns import (
+    build_amber_head,
     build_quintet_shout_chorus,
     build_trumpet_background_pads,
     build_wake_up_head,
@@ -56,6 +57,7 @@ __all__ = [
     "SongThemeSpec",
     "THEMED_SESSIONS",
     "bjorklund",
+    "build_amber_head",
     "build_carol_head_events",
     "build_quintet_shout_chorus",
     "build_trumpet_background_pads",
