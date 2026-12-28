@@ -93,7 +93,7 @@ jobs:
           npm ci
           npm run verify
           uv sync --frozen --python 3.12 --extra dsp --extra dev
-          PYTHONPATH=src .venv/bin/python -m pytest -q
+          .venv/bin/python -m pytest -q
 
       - name: Extract release notes from CHANGELOG.md
         run: |

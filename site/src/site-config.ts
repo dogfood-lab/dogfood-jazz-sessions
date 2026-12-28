@@ -237,7 +237,7 @@ export const config: SiteConfig = {
         },
         {
           title: 'Reproduce Full 44.1 kHz Studio Masters Locally (Python 3.12)',
-          code: `uv venv --python 3.12 .venv\nuv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx\n\n# Run all 68 theory, PRNG, SMF-1, two-horn, B3, PAT-045 & prosody checks\nPYTHONPATH=src .venv/Scripts/python.exe -m pytest -v\n\n# Render Session 009 ("Amber on the Ledger (417)", 4m 01s)\nPYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py \\\n  --session 009 --out sessions/009-amber-on-the-ledger --no-stems`,
+          code: `uv venv --python 3.12 .venv\nsource .venv/bin/activate      # Linux / macOS (.venv\\Scripts\\Activate.ps1 on Windows)\npip install -e ".[dsp,vocals,dev]"\n\n# Run theory, PRNG, SMF-1, two-horn, B3, PAT-045 & prosody checks\npytest -v\n\n# Render Session 009 ("Amber on the Ledger (417)", 4m 01s)\npython src/dogfood_jazz_cli.py \\\n  --session 009 --out sessions/009-amber-on-the-ledger --no-stems`,
         },
       ],
     },

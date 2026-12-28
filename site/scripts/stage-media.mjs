@@ -14,7 +14,7 @@ const repoRoot = resolve(siteDir, '..');
 const sessionsRoot = join(repoRoot, 'sessions');
 const mediaOut = join(siteDir, 'public', 'media');
 
-const SESSION_PATTERN = /^00[1-9]-/;
+const SESSION_PATTERN = /^\d{3}-/;
 const MEDIA_FILES = [
   'master_studio.mp3',
   'master_instrumental.mp3',

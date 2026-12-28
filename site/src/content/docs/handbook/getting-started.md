@@ -55,17 +55,19 @@ To synthesize full `44.1 kHz` audio masters from scratch, create a Python 3.12 v
 ```bash
 uv venv --python 3.12 .venv
 
-# Windows (PowerShell)
-uv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx
-
 # Linux / macOS
-uv pip install --python .venv/bin/python numpy scipy pytest kokoro-onnx
+source .venv/bin/activate
+
+# Windows (PowerShell)
+# .venv\Scripts\Activate.ps1
+
+pip install -e ".[dsp,vocals,dev]"
 ```
 
-Run the 68-test music-theory, PRNG parity, SMF-1 MIDI, two-horn quintet harmony, Public-Domain carol head, Hammond B3 Chorale, PAT-045 SFZ damper-release gate, character-roster, and ribbon-EQ invariant suite (`~2.0 s`, no sample packs required):
+Run the music-theory, PRNG parity, SMF-1 MIDI, two-horn quintet harmony, Public-Domain carol head, Hammond B3 Chorale, PAT-045 SFZ damper-release gate, character-roster, and ribbon-EQ invariant suite (`~2.0 s`, no sample packs required):
 
 ```bash
-PYTHONPATH=src .venv/Scripts/python.exe -m pytest -v
+pytest -v
 ```
 
 ## 3. Local Acoustic Assets (Never Redistributed in Git)
@@ -87,8 +89,8 @@ Full audio rendering uses three open-licensed local asset directories (all exclu
 # Render Session 009 ("Amber on the Ledger (417)", ~4m 01s) via the Node CLI bridge
 node bin/dogfood-jazz.mjs render --session 009 --out sessions/009-amber-on-the-ledger --no-stems
 
-# Or invoke the Python renderer directly
-PYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py \
+# Or invoke the Python renderer directly (with .venv activated)
+python src/dogfood_jazz_cli.py \
   --session 009 \
   --out sessions/009-amber-on-the-ledger \
   --no-stems

@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "6acef2d078234daf6519aedde9dffbfe534ba9dc5a9752faf240ebf02eac7597",
+          "hash": "e2281be4760ee621a3efe4f0b64c07bc3d23d503bd52cbc66bbe705541a2b8a7",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -21,7 +21,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "1840b823f27e4a07aafa08261c87c076f7ebbfd1446c27cfff6b04e73a76f00c",
+          "hash": "3e2ffc76be262d8bb0d8dc663779d3b6f9583b35da907945d2d96acbd0e05a82",
           "path": ".github/workflows/release.yml"
         }
       ],
@@ -71,43 +71,81 @@
         {
           "entry": "run",
           "entryRule": 1,
+          "exports": [
+            "resolvePythonBin"
+          ],
           "failurePaths": [
             {
-              "in": "parseFlag",
+              "in": "parseSubcommandArgs",
+              "kind": "catch",
+              "line": 90
+            },
+            {
+              "in": "parseSubcommandArgs",
               "kind": "throw",
-              "line": 67
+              "line": 100
+            },
+            {
+              "in": "parseSubcommandArgs",
+              "kind": "throw",
+              "line": 109
+            },
+            {
+              "in": "parseNumericFlag",
+              "kind": "throw",
+              "line": 123
+            },
+            {
+              "in": "parseNumericFlag",
+              "kind": "throw",
+              "line": 133
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 131
+              "line": 195
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 266
             },
             {
               "in": "run",
               "kind": "catch",
-              "line": 149
+              "line": 284
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 175
+              "line": 286
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 192
+              "line": 329
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 204
+              "line": 349
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 361
+            },
+            {
+              "in": "isDirectExecution",
+              "kind": "catch",
+              "line": 375
             },
             {
               "kind": "catch",
-              "line": 215
+              "line": 383
             }
           ],
-          "hash": "0157dbfd005b016af12f4778496f9d448c165d00eb0ae86fdefbc8eb7504e109",
+          "hash": "92d8307b7fde9ed9a814093f38300500708ec3cee05870cafb21fabff8af22a1",
           "importsFiles": [
             "src/index.mjs"
           ],
@@ -116,7 +154,7 @@
             {
               "calls": [
                 {
-                  "line": 54,
+                  "line": 55,
                   "name": "toJSON",
                   "target": null
                 }
@@ -129,8 +167,8 @@
             {
               "calls": [
                 {
-                  "branch": "argv.includes(\"--version\") || argv.includes(\"-v\")",
-                  "line": 85,
+                  "branch": "cmd === \"--version\" || cmd === \"-v\"",
+                  "line": 203,
                   "name": "getPackageVersion",
                   "target": {
                     "file": "src/index.mjs"
@@ -138,7 +176,7 @@
                 },
                 {
                   "branch": "cmd === \"sessions\"",
-                  "line": 93,
+                  "line": 216,
                   "name": "listSessions",
                   "target": {
                     "file": "src/index.mjs"
@@ -146,21 +184,21 @@
                 },
                 {
                   "branch": "cmd === \"characters\"",
-                  "line": 113,
+                  "line": 242,
                   "name": "loadCharacterRoster",
                   "target": {
                     "file": "src/index.mjs"
                   }
                 },
                 {
-                  "line": 140,
+                  "line": 275,
                   "name": "getSession",
                   "target": {
                     "file": "src/index.mjs"
                   }
                 },
                 {
-                  "line": 150,
+                  "line": 288,
                   "name": "getCharacter",
                   "target": {
                     "file": "src/index.mjs"
@@ -168,7 +206,7 @@
                 },
                 {
                   "branch": "cmd === \"directive\"",
-                  "line": 167,
+                  "line": 321,
                   "name": "toMusicalVoiceDirective",
                   "target": {
                     "file": "src/index.mjs"
@@ -195,7 +233,6 @@
         "pytest"
       ],
       "testedBy": 1,
-      "testedThroughSpawn": true,
       "unresolvedSites": 0
     },
     {
@@ -211,6 +248,10 @@
           "path": ".gitignore"
         },
         {
+          "hash": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+          "path": ".nvmrc"
+        },
+        {
           "hash": "35cc92f8a608307b5fa66c7a234c4197b31d82b81632fbfe859b463cbdaa6e63",
           "path": "AGENTS.md"
         },
@@ -223,7 +264,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "a5814edd8e03569a19171f4e263726ae09c23be54e8fbb4bdf7b207d5a69d9f5",
+          "hash": "f956b8a94820f002db544c226705f330d1f787ea0223695600f335f1ded3345a",
           "path": "README.md"
         },
         {
@@ -247,11 +288,11 @@
           "path": "package.json"
         },
         {
-          "hash": "f932a1556cb8c490e970c819b8c6ee4fe688cd036bee58f4aeca9a45cc1e6775",
+          "hash": "8938de41dd550115314ad8d40aea4d579c6a9186d94e8c39afa4aed55b788aeb",
           "path": "pyproject.toml"
         },
         {
-          "hash": "845e43c5497e1f809f5fd2ad90a6ea197058ad509af54b367b9e250f5a6e6ea8",
+          "hash": "20a059438c3ab9f25793acec9b492aebf58b90566b469df517838aafd0ff3cc0",
           "path": "uv.lock"
         }
       ],
@@ -309,7 +350,7 @@
           "path": "sessions/001-late-night-modal-ballad/ab_trio_vs_pad.mp3"
         },
         {
-          "hash": "4b6108125535797612e2a91a3ba404a36652894f72b7d7c7467d73945c55803f",
+          "hash": "1735d12b3ebc1f726c0ebaf6a411348dc3b70db78d9268ed2694719abe3372c9",
           "path": "sessions/001-late-night-modal-ballad/manifest.json"
         },
         {
@@ -740,11 +781,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "72fb067305837e28acbe6aa5ce8917a6be08ff4678656f5086fbbda811fe89c0",
+          "hash": "87ecac647d02e84b74c9ab3fb3ffaa3815c42ac8f46bb6858068938ec6cbb832",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "0533f9f64ae0a3f003ba81bc60f69d028bb56f92987a16ea514ab07b493fe825",
+          "hash": "8c577f8865ac8322436e8255728301bbf9a3c4451bd99e54ee516f3d43bc869c",
           "path": "site/package.json"
         },
         {
@@ -752,7 +793,7 @@
           "path": "site/public/favicon.svg"
         },
         {
-          "hash": "fba8af830e9e40b8fa9e4a3c6ce37c5787381c4c0ec976e70152e115da6a2616",
+          "hash": "e54a35721f8b15b79b6c8097b564ff359aca92dc7814829eee77a29588ce7a17",
           "path": "site/scripts/stage-media.mjs"
         },
         {
@@ -816,7 +857,7 @@
           "path": "site/src/content/docs/handbook/character-voices.md"
         },
         {
-          "hash": "d3e87857f0fd81ce90bcaef5b9bc5c2dc4db4c19b6a77f6679e33d57b958715e",
+          "hash": "1e5912eb48be62d79c0babf9702630784316c68532c198dc0d3a21a0bf1c1e55",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
@@ -824,7 +865,7 @@
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
-          "hash": "9fd973a6362c3327a062db1840026b6628b3b1ac7556e7f53dc0cd2547b7fe92",
+          "hash": "50569b59f6b8e262e89a72d6add926b1013c10cc40425fde192b86e5d4838f35",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
@@ -836,7 +877,7 @@
             "loadJazzCharacters",
             "loadJazzSessions"
           ],
-          "hash": "5139e2644aafaa9fa3bd98110c55e2865ec47452aff7eaf524fb46723d2a74ee",
+          "hash": "bf3cdc7611b7f1dea40fa4968f5b11c4f5f4020e55c226f1b5b1ec55b85f57d0",
           "path": "site/src/lib/sessions.ts"
         },
         {
@@ -1013,7 +1054,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "bf8142a0940d5f2a1775f1e3a64a7ce9172b1c2e885dd8cb2dc5f4a86ff3a936",
+          "hash": "93b51422a7a6f1a464d956fa972d2dbc200e790fb219b15c1182e0351b747218",
           "importNames": [
             {
               "form": "import",
@@ -1097,11 +1138,14 @@
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
       "entryPoints": [
+        "src/dogfood_jazz_cli.py",
         "src/index.d.ts"
       ],
       "externals": 0,
       "files": [
         {
+          "entry": "main",
+          "entryRule": 0,
           "exports": [
             "main",
             "render_session",
@@ -1109,21 +1153,306 @@
           ],
           "failurePaths": [
             {
+              "in": "__getattr__",
+              "kind": "raise",
+              "line": 51
+            },
+            {
+              "in": "_encode_mp3",
+              "kind": "raise",
+              "line": 72
+            },
+            {
+              "in": "_encode_mp3",
+              "kind": "raise",
+              "line": 91
+            },
+            {
               "in": "main",
               "kind": "except",
-              "line": 611
+              "line": 645
             },
             {
               "kind": "raise",
-              "line": 627
+              "line": 661
             }
           ],
-          "hash": "deef881a8d34d003f8d8ae968fe257131cf4d01e6a5de6f6b509a664e0b92089",
+          "hash": "afdeec57529ee9e211d38c97880cc8144673be8f578fc9fc5890767f187c31fc",
           "importsFiles": [
             "src/jazz_improv/__init__.py",
-            "src/rhythm_dsp/__init__.py"
+            "src/rhythm_dsp/characters.py"
           ],
-          "path": "src/dogfood_jazz_cli.py"
+          "path": "src/dogfood_jazz_cli.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 107,
+                  "name": "mkdir",
+                  "target": null
+                },
+                {
+                  "line": 108,
+                  "name": "compose_full_arrangement",
+                  "target": {
+                    "file": "src/jazz_improv/arrangement.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "render_themed_session"
+            },
+            {
+              "calls": [
+                {
+                  "line": 498,
+                  "name": "mkdir",
+                  "target": null
+                },
+                {
+                  "line": 499,
+                  "name": "improvise_jazz",
+                  "target": {
+                    "file": "src/jazz_improv/engine.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "render_session"
+            },
+            {
+              "calls": [
+                {
+                  "line": 567,
+                  "name": "keys",
+                  "target": {
+                    "file": "src/jazz_improv/__init__.py"
+                  }
+                },
+                {
+                  "branch": "args.list_characters",
+                  "line": 583,
+                  "name": "load_character_roster",
+                  "target": {
+                    "file": "src/rhythm_dsp/characters.py"
+                  }
+                },
+                {
+                  "branch": "args.session is not None",
+                  "line": 107,
+                  "name": "mkdir",
+                  "target": null,
+                  "via": "render_themed_session"
+                },
+                {
+                  "branch": "args.session is not None",
+                  "inner": [
+                    {
+                      "line": 447,
+                      "name": "Mulberry32",
+                      "target": {
+                        "file": "src/jazz_improv/prng.py"
+                      }
+                    },
+                    {
+                      "line": 449,
+                      "name": "parse_chord",
+                      "target": {
+                        "file": "src/jazz_improv/harmony_viterbi.py"
+                      }
+                    },
+                    {
+                      "line": 677,
+                      "name": "solve_viterbi_voicings",
+                      "target": {
+                        "file": "src/jazz_improv/harmony_viterbi.py"
+                      }
+                    },
+                    {
+                      "line": 701,
+                      "name": "build_amber_head",
+                      "target": {
+                        "file": "src/jazz_improv/quintet_horns.py"
+                      }
+                    },
+                    {
+                      "line": 376,
+                      "name": "SoloNoteEvent",
+                      "target": {
+                        "file": "src/jazz_improv/melody_ir.py"
+                      },
+                      "via": "_offset_solo_events"
+                    },
+                    {
+                      "line": 711,
+                      "name": "plan_phrase_structure",
+                      "target": {
+                        "file": "src/jazz_improv/rhythm_euclid.py"
+                      }
+                    },
+                    {
+                      "line": 712,
+                      "name": "generate_solo_melody",
+                      "target": {
+                        "file": "src/jazz_improv/melody_ir.py"
+                      }
+                    },
+                    {
+                      "line": 344,
+                      "name": "SoloNoteEvent",
+                      "target": {
+                        "file": "src/jazz_improv/melody_ir.py"
+                      },
+                      "via": "_trim_turnaround_breath"
+                    },
+                    {
+                      "line": 732,
+                      "name": "plan_phrase_structure",
+                      "target": {
+                        "file": "src/jazz_improv/rhythm_euclid.py"
+                      }
+                    },
+                    {
+                      "line": 735,
+                      "name": "generate_solo_melody",
+                      "target": {
+                        "file": "src/jazz_improv/melody_ir.py"
+                      }
+                    },
+                    {
+                      "line": 753,
+                      "name": "build_trumpet_background_pads",
+                      "target": {
+                        "file": "src/jazz_improv/quintet_horns.py"
+                      }
+                    },
+                    {
+                      "line": 763,
+                      "name": "plan_phrase_structure",
+                      "target": {
+                        "file": "src/jazz_improv/rhythm_euclid.py"
+                      }
+                    }
+                  ],
+                  "innerTruncated": true,
+                  "line": 108,
+                  "name": "compose_full_arrangement",
+                  "target": {
+                    "file": "src/jazz_improv/arrangement.py"
+                  },
+                  "via": "render_themed_session"
+                },
+                {
+                  "line": 498,
+                  "name": "mkdir",
+                  "target": null,
+                  "via": "render_session"
+                },
+                {
+                  "inner": [
+                    {
+                      "line": 93,
+                      "name": "JazzPreset",
+                      "target": {
+                        "file": "src/jazz_improv/presets.py"
+                      }
+                    },
+                    {
+                      "line": 111,
+                      "name": "Mulberry32",
+                      "target": {
+                        "file": "src/jazz_improv/prng.py"
+                      }
+                    },
+                    {
+                      "line": 112,
+                      "name": "parse_chord",
+                      "target": {
+                        "file": "src/jazz_improv/harmony_viterbi.py"
+                      }
+                    },
+                    {
+                      "line": 118,
+                      "name": "solve_viterbi_voicings",
+                      "target": {
+                        "file": "src/jazz_improv/harmony_viterbi.py"
+                      }
+                    },
+                    {
+                      "line": 119,
+                      "name": "generate_bass_line",
+                      "target": {
+                        "file": "src/jazz_improv/harmony_viterbi.py"
+                      }
+                    },
+                    {
+                      "line": 122,
+                      "name": "plan_phrase_structure",
+                      "target": {
+                        "file": "src/jazz_improv/rhythm_euclid.py"
+                      }
+                    },
+                    {
+                      "line": 123,
+                      "name": "schedule_comping_rhythm",
+                      "target": {
+                        "file": "src/jazz_improv/rhythm_euclid.py"
+                      }
+                    },
+                    {
+                      "line": 124,
+                      "name": "generate_drum_track",
+                      "target": {
+                        "file": "src/jazz_improv/rhythm_euclid.py"
+                      }
+                    },
+                    {
+                      "line": 127,
+                      "name": "generate_solo_melody",
+                      "target": {
+                        "file": "src/jazz_improv/melody_ir.py"
+                      }
+                    },
+                    {
+                      "line": 138,
+                      "name": "apply_solo_microtiming_and_dynamics",
+                      "target": {
+                        "file": "src/jazz_improv/microtiming.py"
+                      }
+                    },
+                    {
+                      "line": 146,
+                      "name": "apply_rhythm_microtiming",
+                      "target": {
+                        "file": "src/jazz_improv/microtiming.py"
+                      }
+                    },
+                    {
+                      "line": 162,
+                      "name": "compute_improv_metrics",
+                      "target": {
+                        "file": "src/jazz_improv/metrics.py"
+                      }
+                    }
+                  ],
+                  "line": 499,
+                  "name": "improvise_jazz",
+                  "target": {
+                    "file": "src/jazz_improv/engine.py"
+                  },
+                  "via": "render_session"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "main"
+            }
+          ]
         },
         {
           "hash": "c4a2fcf046af69f053cfce2d648f31cb0ad1ec638ed4c41dd4ffd5fd5019ae8d",
@@ -1155,17 +1484,37 @@
               "line": 77
             },
             {
-              "in": "getSession",
+              "in": "validateNumericOption",
               "kind": "throw",
-              "line": 186
+              "line": 93
+            },
+            {
+              "in": "validateNumericOption",
+              "kind": "throw",
+              "line": 103
+            },
+            {
+              "in": "listSessions",
+              "kind": "catch",
+              "line": 195
+            },
+            {
+              "in": "listSessions",
+              "kind": "throw",
+              "line": 196
             },
             {
               "in": "getSession",
               "kind": "throw",
-              "line": 203
+              "line": 240
+            },
+            {
+              "in": "getSession",
+              "kind": "throw",
+              "line": 257
             }
           ],
-          "hash": "0c028c16723f3eba05f59b2f79ec08abc67c7d91bcdd81f99eb7c6b98d174b17",
+          "hash": "52be17417a9bb50b7d1fddac28276835817e593946dd8c1766f7d8d103e572b4",
           "path": "src/index.mjs"
         },
         {
@@ -1203,23 +1552,12 @@
           "path": "src/jazz_improv/__init__.py"
         },
         {
+          "entry": "compose_full_arrangement",
+          "entryRule": 4,
           "exports": [
             "compose_full_arrangement"
           ],
           "hash": "9d5fd022905c0094cc7c5644fd5be01b60e0cca3d64fe31e425453eda18c8fc6",
-          "importOrder": [
-            "src/jazz_improv/carols.py",
-            "src/jazz_improv/factor_oracle.py",
-            "src/jazz_improv/quintet_horns.py",
-            "src/jazz_improv/harmony_viterbi.py",
-            "src/jazz_improv/melody_ir.py",
-            "src/jazz_improv/metrics.py",
-            "src/jazz_improv/microtiming.py",
-            "src/jazz_improv/presets.py",
-            "src/jazz_improv/prng.py",
-            "src/jazz_improv/rhythm_euclid.py",
-            "src/jazz_improv/smf1.py"
-          ],
           "importsFiles": [
             "src/jazz_improv/carols.py",
             "src/jazz_improv/factor_oracle.py",
@@ -1233,7 +1571,464 @@
             "src/jazz_improv/rhythm_euclid.py",
             "src/jazz_improv/smf1.py"
           ],
-          "path": "src/jazz_improv/arrangement.py"
+          "path": "src/jazz_improv/arrangement.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 344,
+                  "name": "SoloNoteEvent",
+                  "target": {
+                    "file": "src/jazz_improv/melody_ir.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_trim_turnaround_breath"
+            },
+            {
+              "calls": [
+                {
+                  "line": 376,
+                  "name": "SoloNoteEvent",
+                  "target": {
+                    "file": "src/jazz_improv/melody_ir.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_offset_solo_events"
+            },
+            {
+              "calls": [
+                {
+                  "line": 409,
+                  "name": "random",
+                  "target": null
+                },
+                {
+                  "line": 418,
+                  "name": "choice",
+                  "target": null
+                },
+                {
+                  "line": 421,
+                  "name": "SoloNoteEvent",
+                  "target": {
+                    "file": "src/jazz_improv/melody_ir.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_vary_head_events"
+            },
+            {
+              "calls": [
+                {
+                  "line": 447,
+                  "name": "Mulberry32",
+                  "target": {
+                    "file": "src/jazz_improv/prng.py"
+                  }
+                },
+                {
+                  "line": 449,
+                  "name": "parse_chord",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 677,
+                  "name": "solve_viterbi_voicings",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 701,
+                  "name": "build_amber_head",
+                  "target": {
+                    "file": "src/jazz_improv/quintet_horns.py"
+                  }
+                },
+                {
+                  "line": 376,
+                  "name": "SoloNoteEvent",
+                  "target": {
+                    "file": "src/jazz_improv/melody_ir.py"
+                  },
+                  "via": "_offset_solo_events"
+                },
+                {
+                  "line": 711,
+                  "name": "plan_phrase_structure",
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 712,
+                  "name": "generate_solo_melody",
+                  "target": {
+                    "file": "src/jazz_improv/melody_ir.py"
+                  }
+                },
+                {
+                  "line": 344,
+                  "name": "SoloNoteEvent",
+                  "target": {
+                    "file": "src/jazz_improv/melody_ir.py"
+                  },
+                  "via": "_trim_turnaround_breath"
+                },
+                {
+                  "line": 732,
+                  "name": "plan_phrase_structure",
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 735,
+                  "name": "generate_solo_melody",
+                  "target": {
+                    "file": "src/jazz_improv/melody_ir.py"
+                  }
+                },
+                {
+                  "line": 753,
+                  "name": "build_trumpet_background_pads",
+                  "target": {
+                    "file": "src/jazz_improv/quintet_horns.py"
+                  }
+                },
+                {
+                  "line": 763,
+                  "name": "plan_phrase_structure",
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 764,
+                  "name": "generate_solo_melody",
+                  "target": {
+                    "file": "src/jazz_improv/melody_ir.py"
+                  }
+                },
+                {
+                  "line": 778,
+                  "name": "build_amber_head",
+                  "target": {
+                    "file": "src/jazz_improv/quintet_horns.py"
+                  }
+                },
+                {
+                  "line": 800,
+                  "name": "SoloNoteEvent",
+                  "target": {
+                    "file": "src/jazz_improv/melody_ir.py"
+                  }
+                },
+                {
+                  "line": 827,
+                  "name": "build_wake_up_head",
+                  "target": {
+                    "file": "src/jazz_improv/quintet_horns.py"
+                  }
+                },
+                {
+                  "line": 837,
+                  "name": "plan_phrase_structure",
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 838,
+                  "name": "generate_solo_melody",
+                  "target": {
+                    "file": "src/jazz_improv/melody_ir.py"
+                  }
+                },
+                {
+                  "line": 856,
+                  "name": "plan_phrase_structure",
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 857,
+                  "name": "generate_solo_melody",
+                  "target": {
+                    "file": "src/jazz_improv/melody_ir.py"
+                  }
+                },
+                {
+                  "line": 877,
+                  "name": "plan_phrase_structure",
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 883,
+                  "name": "generate_solo_melody",
+                  "target": {
+                    "file": "src/jazz_improv/melody_ir.py"
+                  }
+                },
+                {
+                  "line": 904,
+                  "name": "build_trumpet_background_pads",
+                  "target": {
+                    "file": "src/jazz_improv/quintet_horns.py"
+                  }
+                },
+                {
+                  "line": 915,
+                  "name": "plan_phrase_structure",
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "compose_full_arrangement",
+              "truncated": true
+            },
+            {
+              "calls": [
+                {
+                  "line": 1479,
+                  "name": "random",
+                  "target": null
+                },
+                {
+                  "line": 1491,
+                  "name": "TimedEvent",
+                  "target": {
+                    "file": "src/jazz_improv/microtiming.py"
+                  }
+                },
+                {
+                  "line": 1507,
+                  "name": "random",
+                  "target": null
+                },
+                {
+                  "line": 1521,
+                  "name": "TimedEvent",
+                  "target": {
+                    "file": "src/jazz_improv/microtiming.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_apply_toussaint_gospel_ornaments"
+            },
+            {
+              "calls": [
+                {
+                  "line": 1566,
+                  "name": "SymbolicNote",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 1566,
+                  "name": "GM_RIDE_PING",
+                  "passed": true,
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 1567,
+                  "name": "SymbolicNote",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 1567,
+                  "name": "GM_KICK",
+                  "passed": true,
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 1569,
+                  "name": "SymbolicNote",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 1569,
+                  "name": "GM_SIDE_STICK",
+                  "passed": true,
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 1570,
+                  "name": "SymbolicNote",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 1570,
+                  "name": "GM_RIDE_BELL",
+                  "passed": true,
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 1575,
+                  "name": "SymbolicNote",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 1575,
+                  "name": "GM_KICK",
+                  "passed": true,
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 1576,
+                  "name": "SymbolicNote",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 1576,
+                  "name": "GM_KICK",
+                  "passed": true,
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 1577,
+                  "name": "SymbolicNote",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 1577,
+                  "name": "GM_HIHAT_PEDAL",
+                  "passed": true,
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 1578,
+                  "name": "SymbolicNote",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 1578,
+                  "name": "GM_HIHAT_PEDAL",
+                  "passed": true,
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 1579,
+                  "name": "SymbolicNote",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 1579,
+                  "name": "GM_SIDE_STICK",
+                  "passed": true,
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 1580,
+                  "name": "SymbolicNote",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 1580,
+                  "name": "GM_SIDE_STICK",
+                  "passed": true,
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 1582,
+                  "name": "SymbolicNote",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 1582,
+                  "name": "GM_RIDE_PING",
+                  "passed": true,
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 1587,
+                  "name": "SymbolicNote",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 1587,
+                  "name": "GM_HIHAT_PEDAL",
+                  "passed": true,
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_schedule_arrangement_drums",
+              "truncated": true
+            }
+          ]
         },
         {
           "exports": [
@@ -1249,6 +2044,8 @@
           "path": "src/jazz_improv/carols.py"
         },
         {
+          "entry": "improvise_jazz",
+          "entryRule": 4,
           "exports": [
             "improvise_jazz"
           ],
@@ -1264,7 +2061,101 @@
             "src/jazz_improv/rhythm_euclid.py",
             "src/jazz_improv/smf1.py"
           ],
-          "path": "src/jazz_improv/engine.py"
+          "path": "src/jazz_improv/engine.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 93,
+                  "name": "JazzPreset",
+                  "target": {
+                    "file": "src/jazz_improv/presets.py"
+                  }
+                },
+                {
+                  "line": 111,
+                  "name": "Mulberry32",
+                  "target": {
+                    "file": "src/jazz_improv/prng.py"
+                  }
+                },
+                {
+                  "line": 112,
+                  "name": "parse_chord",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 118,
+                  "name": "solve_viterbi_voicings",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 119,
+                  "name": "generate_bass_line",
+                  "target": {
+                    "file": "src/jazz_improv/harmony_viterbi.py"
+                  }
+                },
+                {
+                  "line": 122,
+                  "name": "plan_phrase_structure",
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 123,
+                  "name": "schedule_comping_rhythm",
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 124,
+                  "name": "generate_drum_track",
+                  "target": {
+                    "file": "src/jazz_improv/rhythm_euclid.py"
+                  }
+                },
+                {
+                  "line": 127,
+                  "name": "generate_solo_melody",
+                  "target": {
+                    "file": "src/jazz_improv/melody_ir.py"
+                  }
+                },
+                {
+                  "line": 138,
+                  "name": "apply_solo_microtiming_and_dynamics",
+                  "target": {
+                    "file": "src/jazz_improv/microtiming.py"
+                  }
+                },
+                {
+                  "line": 146,
+                  "name": "apply_rhythm_microtiming",
+                  "target": {
+                    "file": "src/jazz_improv/microtiming.py"
+                  }
+                },
+                {
+                  "line": 162,
+                  "name": "compute_improv_metrics",
+                  "target": {
+                    "file": "src/jazz_improv/metrics.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "improvise_jazz"
+            }
+          ]
         },
         {
           "exports": [
@@ -1460,17 +2351,16 @@
           "path": "src/jazz_improv/smf1.py"
         },
         {
-          "hash": "42d89b66f9a9f008bc2848f8b5ba83ad0811e57fb038914fa18a4c30c58d51be",
+          "failurePaths": [
+            {
+              "in": "__getattr__",
+              "kind": "raise",
+              "line": 59
+            }
+          ],
+          "hash": "ed10ee1b6d54d1376730d47bbfd1816462969cc9fc595c9c4a7239ca68c3776b",
           "importsFiles": [
-            "src/rhythm_dsp/brushed_drums.py",
-            "src/rhythm_dsp/characters.py",
-            "src/rhythm_dsp/hammond_b3.py",
-            "src/rhythm_dsp/horns.py",
-            "src/rhythm_dsp/mixer.py",
-            "src/rhythm_dsp/nylon_guitar.py",
-            "src/rhythm_dsp/salamander_piano.py",
-            "src/rhythm_dsp/upright_bass.py",
-            "src/rhythm_dsp/vocal_prosody.py"
+            "src/rhythm_dsp/characters.py"
           ],
           "path": "src/rhythm_dsp/__init__.py"
         },
@@ -1602,7 +2492,19 @@
             "verify_whitebox_svs_boundary_hygiene",
             "yin_pitch_track"
           ],
-          "hash": "f3eaea3c0214bad9d495fdbf3f80d600f0560115111b00c998f43994767ceb49",
+          "failurePaths": [
+            {
+              "in": "__init__",
+              "kind": "except",
+              "line": 607
+            },
+            {
+              "in": "__init__",
+              "kind": "raise",
+              "line": 608
+            }
+          ],
+          "hash": "16add970d3810d522285921d33df840e1e10b87458afc9fccc7bd118127806d5",
           "importsFiles": [
             "src/rhythm_dsp/characters.py"
           ],
@@ -1617,14 +2519,14 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 7,
+          "reads": 9,
           "where": [
             "caller"
           ],
           "writes": 7
         }
       ],
-      "outsideReads": 7,
+      "outsideReads": 9,
       "outsideWrites": 7,
       "role": "code",
       "testRunners": [
@@ -1632,7 +2534,19 @@
         "pytest"
       ],
       "testedBy": 4,
-      "unresolvedSites": 0
+      "unresolvedNamed": [
+        {
+          "path": "src/dogfood_jazz_cli.py",
+          "specifier": null,
+          "why": "dynamic"
+        },
+        {
+          "path": "src/rhythm_dsp/__init__.py",
+          "specifier": null,
+          "why": "dynamic"
+        }
+      ],
+      "unresolvedSites": 2
     },
     {
       "dynamicReads": 0,
@@ -1645,9 +2559,14 @@
         {
           "entry": "runCli",
           "entryRule": 1,
-          "hash": "a19fb107e7b8910ad0e913d35dc22eddc920587c19db7094005c1f7271dbc2c6",
+          "hash": "9cdff7aad5fa191d3ccd25d46280cf435cafbfd4acd44d2bf4d9e023913fca4e",
           "importsFiles": [
+            "bin/dogfood-jazz.mjs",
             "src/index.mjs"
+          ],
+          "names": [
+            "site/scripts/stage-media.mjs",
+            "site/src/lib/sessions.ts"
           ],
           "path": "tests/node-cli.test.mjs",
           "sequences": [],
@@ -1661,12 +2580,16 @@
             "test_amber_on_the_ledger_session_009_nocturne_and_pat045_release_gate",
             "test_character_roster_off_mic_vs_lead_vocalist_recipes",
             "test_crescent_city_minor_plagal_and_hammond_b3_chorale",
+            "test_default_kokoro_paths_cross_platform",
+            "test_encode_mp3_raises_and_propagates_ffmpeg_errors",
             "test_factor_oracle_anti_loop_and_recall",
             "test_five_seed_invariants_across_all_presets",
             "test_full_7_section_themed_arrangements",
             "test_kth_microtiming_equations_match_blueprint",
             "test_mulberry32_matches_javascript_bit_exact",
+            "test_node_cli_render_preserves_caller_cwd_for_relative_out",
             "test_public_domain_christmas_carol_heads_and_seeded_factor_oracle",
+            "test_python_cli_help_and_list_characters_run_without_numpy_or_scipy",
             "test_ribbon_eq_and_sub400ms_vad_lufs_parity",
             "test_rotated_euclidean_claves",
             "test_scale_aware_enclosure_avoids_major3rd_clash",
@@ -1675,18 +2598,23 @@
             "test_wake_up_two_horn_quintet_harmony_and_ci_fallback_dsp",
             "test_whitebox_svs_v4_1_boundary_hygiene_and_zero_phase_envelope_tilt"
           ],
-          "hash": "be6c9608938b2ee2cb4761f7cc71d760711c29f561e00301f6f2e6463dbef085",
+          "hash": "c4a5c91b4b4b65cdfb504f4d2a04f689b247292ea0bbb767ab259f1ac9f451e7",
           "importOrder": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/vocal_prosody.py",
             "src/rhythm_dsp/__init__.py",
-            "src/rhythm_dsp/salamander_piano.py"
+            "src/rhythm_dsp/salamander_piano.py",
+            "src/dogfood_jazz_cli.py"
           ],
           "importsFiles": [
+            "src/dogfood_jazz_cli.py",
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/__init__.py",
             "src/rhythm_dsp/salamander_piano.py",
             "src/rhythm_dsp/vocal_prosody.py"
+          ],
+          "names": [
+            "bin/dogfood-jazz.mjs"
           ],
           "path": "tests/test_improv_invariants.py",
           "pytestStyle": true,
@@ -1778,7 +2706,7 @@
           "programs": [
             "uv"
           ],
-          "step": "Install DSP & test dependencies"
+          "step": "Install package with dev & DSP dependencies"
         },
         {
           "dir": "",
@@ -1787,6 +2715,49 @@
             ".venv/bin/python"
           ],
           "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants"
+        },
+        {
+          "dir": "",
+          "job": "python",
+          "programs": [
+            ".venv/bin/dogfood-jazz-cli",
+            ".venv/bin/python",
+            "rm",
+            "uv"
+          ],
+          "step": "Verify wheel packaging & console script"
+        },
+        {
+          "dir": "site",
+          "job": "site",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install & audit site dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "site",
+          "programs": [
+            "npm"
+          ],
+          "step": "Build landing page & Starlight handbook"
+        },
+        {
+          "dir": "site",
+          "job": "site",
+          "programs": [
+            "./node_modules/.bin/astro",
+            "1",
+            "cat",
+            "curl",
+            "echo",
+            "npx",
+            "seq",
+            "sleep",
+            "trap"
+          ],
+          "step": "pa11y accessibility audit (WCAG2AA against local preview)"
         }
       ],
       "elsewhere": [],
@@ -1840,6 +2811,35 @@
               }
             }
           ]
+        },
+        {
+          "basis": "declared",
+          "name": "site",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
         }
       ],
       "landings": [],
@@ -1851,22 +2851,57 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "site",
+          "depth": 0,
+          "files": 10
+        },
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 21
+        },
+        {
           "boundary": "tests",
           "depth": 0,
           "files": 4
         },
         {
-          "boundary": "src",
+          "boundary": "bin",
           "depth": 1,
           "enters": {
-            "file": "src/index.mjs",
+            "file": "bin/dogfood-jazz.mjs",
             "from": "tests/node-cli.test.mjs"
           },
-          "files": 26
+          "files": 1
         }
       ],
       "readers": [],
       "runs": [
+        {
+          "job": "site",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "job": "site",
+          "path": "site/scripts/stage-media.mjs",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "site",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "job": "python",
+          "path": "src/dogfood_jazz_cli.py",
+          "runKind": "executes"
+        },
         {
           "directory": true,
           "job": "python",
@@ -1881,7 +2916,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 2,
+      "runsCount": 6,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -1935,7 +2970,7 @@
           "manifest": "pyproject.toml",
           "requires": ">=3.11",
           "rule": "D1-python",
-          "step": "Install DSP & test dependencies",
+          "step": "Install package with dev & DSP dependencies",
           "tool": "uv sync",
           "why": "no setup-python step before it"
         },
@@ -1948,6 +2983,9 @@
           "tool": "python pytest",
           "why": "no setup-python step before it"
         }
+      ],
+      "untrackedLandings": [
+        "site/public/media/"
       ],
       "uses": [
         "actions/checkout",
@@ -2310,13 +3348,22 @@
           "files": 4
         },
         {
+          "boundary": "bin",
+          "depth": 1,
+          "enters": {
+            "file": "bin/dogfood-jazz.mjs",
+            "from": "tests/node-cli.test.mjs"
+          },
+          "files": 1
+        },
+        {
           "boundary": "src",
           "depth": 1,
           "enters": {
             "file": "src/index.mjs",
             "from": "tests/node-cli.test.mjs"
           },
-          "files": 26
+          "files": 21
         }
       ],
       "readers": [],
@@ -2508,6 +3555,48 @@
       "triggers": [],
       "uses": [],
       "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "pyproject.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "dogfood-jazz-cli",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 16
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "src/dogfood_jazz_cli.py",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
     }
   ],
   "edges": [
@@ -2520,13 +3609,19 @@
       "from": "tests",
       "fromTests": true,
       "kind": "file",
+      "to": "bin"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
       "to": "src"
     }
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "84ddf35ed8a08046d7cf15241bf55bebf53c7d57",
-    "tracked": 165
+    "commit": "763753a754508ebe6c86b98654fd5c892b9af13b",
+    "tracked": 166
   },
   "landings": [
     {
@@ -2537,6 +3632,17 @@
         }
       ],
       "target": "CHANGELOG.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "pyproject.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "LICENSE",
       "writers": []
     },
     {
@@ -2642,6 +3748,18 @@
         }
       ],
       "target": "sessions",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/node-cli.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "sessions/001-late-night-modal-ballad/manifest.json",
       "writers": []
     },
     {
@@ -3235,6 +4353,18 @@
     {
       "readers": [
         {
+          "by": "tests/node-cli.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/scripts/stage-media.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -3252,6 +4382,18 @@
         }
       ],
       "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/node-cli.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/lib/sessions.ts",
       "writers": []
     },
     {
@@ -3279,7 +4421,7 @@
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install & audit site dependencies: npm ci in site",
+      "roleFrom": "door CI, job site, step Install & audit site dependencies: npm ci in site",
       "version": "0.0.1"
     }
   ],
