@@ -142,6 +142,14 @@ test("CLI strictly rejects unknown flags, unexpected arguments, and invalid nume
   assert.equal(badSwing.status, 2);
   assert.equal(JSON.parse(badSwing.stderr).code, "INVALID_FLAG_VALUE");
 
+  const missingBpm = runCli(["directive", "carbon-keys", "--bpm"]);
+  assert.equal(missingBpm.status, 2);
+  assert.match(missingBpm.stderr, /Error \[MISSING_FLAG_VALUE\]:/);
+
+  const missingChordJson = runCli(["directive", "carbon-keys", "--chord", "--json"]);
+  assert.equal(missingChordJson.status, 2);
+  assert.equal(JSON.parse(missingChordJson.stderr).code, "MISSING_FLAG_VALUE");
+
   // Library-level validation in toMusicalVoiceDirective()
   for (const invalidOpts of [
     { bpm: Number.NaN },

@@ -425,7 +425,7 @@ def render_themed_session(
         if fade_curve is not None:
             unplug_mix[-fo_n:] *= fade_curve
         unplug_wav = write_wav_stereo(out_dir / "master_unplugged_trio.wav", unplug_mix)
-        _encode_mp3(unplug_wav, out_dir / "master_unplugged_trio.mp3")
+        unplug_mp3_ok = bool(_encode_mp3(unplug_wav, out_dir / "master_unplugged_trio.mp3"))
 
         inst_mix, inst_report = mix_quartet(
             [
@@ -443,7 +443,7 @@ def render_themed_session(
         if fade_curve is not None:
             inst_mix[-fo_n:] *= fade_curve
         inst_wav = write_wav_stereo(out_dir / "master_instrumental.wav", inst_mix)
-        _encode_mp3(inst_wav, out_dir / "master_instrumental.mp3")
+        inst_mp3_ok = bool(_encode_mp3(inst_wav, out_dir / "master_instrumental.mp3"))
 
         master_mix, master_report = mix_quartet(
             flagship_stems,
@@ -455,7 +455,7 @@ def render_themed_session(
         if fade_curve is not None:
             master_mix[-fo_n:] *= fade_curve
         master_wav = write_wav_stereo(out_dir / "master_studio.wav", master_mix)
-        _encode_mp3(master_wav, out_dir / "master_studio.mp3")
+        master_mp3_ok = bool(_encode_mp3(master_wav, out_dir / "master_studio.mp3"))
     finally:
         reverb_cache.clear()
 
@@ -474,9 +474,9 @@ def render_themed_session(
         "artifacts": {
             "piano_midi": piano_mid.name,
             "quartet_midi": quartet_mid.name,
-            "master_studio_mp3": "master_studio.mp3",
-            "master_instrumental_mp3": "master_instrumental.mp3",
-            "master_unplugged_mp3": "master_unplugged_trio.mp3",
+            "master_studio_mp3": "master_studio.mp3" if master_mp3_ok else None,
+            "master_instrumental_mp3": "master_instrumental.mp3" if inst_mp3_ok else None,
+            "master_unplugged_mp3": "master_unplugged_trio.mp3" if unplug_mp3_ok else None,
         },
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

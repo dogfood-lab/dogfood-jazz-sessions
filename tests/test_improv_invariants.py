@@ -531,6 +531,7 @@ def test_node_cli_render_preserves_caller_cwd_for_relative_out(tmp_path) -> None
     """`dogfood-jazz render --out ./tmp-out` must resolve inside the caller working directory."""
     import os
     from pathlib import Path
+    import sys
 
     if not shutil.which("node"):
         pytest.skip("node not installed")
@@ -550,9 +551,19 @@ def test_node_cli_render_preserves_caller_cwd_for_relative_out(tmp_path) -> None
         encoding="utf-8",
     )
     fake_ffmpeg.chmod(0o755)
+    if os.name == "nt":
+        (bin_dir / "ffmpeg.cmd").write_text(
+            "@echo off\r\n"
+            "for %%a in (%*) do set \"last=%%~a\"\r\n"
+            "<nul set /p=\"ID3FAKE\" > \"%last%\"\r\n"
+            "exit /b 0\r\n",
+            encoding="utf-8",
+        )
 
+    py_dir = str(Path(sys.executable).parent)
     env = dict(os.environ)
-    env["PATH"] = f"{bin_dir}{os.pathsep}{env.get('PATH', '')}"
+    env["PATH"] = f"{bin_dir}{os.pathsep}{py_dir}{os.pathsep}{env.get('PATH', '')}"
+    env["PYTHON"] = sys.executable
 
     caller_dir = tmp_path / "caller"
     caller_dir.mkdir()

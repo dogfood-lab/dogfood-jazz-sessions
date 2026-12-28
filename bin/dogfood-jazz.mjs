@@ -62,24 +62,44 @@ function emitError(err, asJson) {
 }
 
 function parseSubcommandArgs(subcommand, args, options, { maxPositionals = 0 } = {}) {
+  const normalizedArgs = [];
+  for (let i = 0; i < args.length; i += 1) {
+    const token = args[i];
+    if (
+      token.startsWith("--") &&
+      !token.includes("=") &&
+      options[token.slice(2)]?.type === "string" &&
+      i + 1 < args.length &&
+      /^-(?:\d|\.\d)/.test(args[i + 1])
+    ) {
+      normalizedArgs.push(`${token}=${args[i + 1]}`);
+      i += 1;
+    } else {
+      normalizedArgs.push(token);
+    }
+  }
+
   let parsed;
   try {
     parsed = parseArgs({
-      args,
+      args: normalizedArgs,
       options,
       allowPositionals: true,
       strict: true,
     });
   } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
     const code =
       err?.code === "ERR_PARSE_ARGS_UNKNOWN_OPTION"
         ? "UNKNOWN_FLAG"
         : err?.code === "ERR_PARSE_ARGS_INVALID_OPTION_VALUE"
-          ? "INVALID_FLAG_VALUE"
+          ? /argument (missing|is ambiguous)/i.test(msg)
+            ? "MISSING_FLAG_VALUE"
+            : "INVALID_FLAG_VALUE"
           : "INVALID_ARGS";
     throw new JazzCliError(
       code,
-      err instanceof Error ? err.message : String(err),
+      msg,
       `Run \`dogfood-jazz --help\` for valid \`${subcommand}\` options.`,
       false,
       2,
@@ -303,7 +323,8 @@ function run(argv) {
     const pyCandidates = [];
     if (existsSync(winPy)) pyCandidates.push(winPy);
     if (existsSync(nixPy)) pyCandidates.push(nixPy);
-    pyCandidates.push("python3", "python");
+    if (process.platform !== "win32") pyCandidates.push("python3");
+    pyCandidates.push("python");
 
     let res;
     for (const pyBin of pyCandidates) {

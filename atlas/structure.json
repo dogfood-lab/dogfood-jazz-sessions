@@ -75,42 +75,32 @@
             {
               "in": "parseSubcommandArgs",
               "kind": "catch",
-              "line": 73
+              "line": 90
             },
             {
               "in": "parseSubcommandArgs",
               "kind": "throw",
-              "line": 80
+              "line": 100
             },
             {
               "in": "parseSubcommandArgs",
               "kind": "throw",
-              "line": 89
+              "line": 109
             },
             {
               "in": "parseNumericFlag",
               "kind": "throw",
-              "line": 103
+              "line": 123
             },
             {
               "in": "parseNumericFlag",
               "kind": "throw",
-              "line": 113
+              "line": 133
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 155
-            },
-            {
-              "in": "run",
-              "kind": "throw",
-              "line": 226
-            },
-            {
-              "in": "run",
-              "kind": "catch",
-              "line": 244
+              "line": 175
             },
             {
               "in": "run",
@@ -119,25 +109,35 @@
             },
             {
               "in": "run",
-              "kind": "throw",
-              "line": 289
+              "kind": "catch",
+              "line": 264
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 320
+              "line": 266
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 332
+              "line": 309
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 341
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 353
             },
             {
               "kind": "catch",
-              "line": 343
+              "line": 364
             }
           ],
-          "hash": "d052f9a2a9e93b6d8a70bebe70c0d6a985808dcf73321ea660e65af4db9ea057",
+          "hash": "5e62a4714cdcb73c5ef146b6eae3ed5776322092c791c708f5ee9b6a7111952c",
           "importsFiles": [
             "src/index.mjs"
           ],
@@ -160,7 +160,7 @@
               "calls": [
                 {
                   "branch": "cmd === \"--version\" || cmd === \"-v\"",
-                  "line": 163,
+                  "line": 183,
                   "name": "getPackageVersion",
                   "target": {
                     "file": "src/index.mjs"
@@ -168,7 +168,7 @@
                 },
                 {
                   "branch": "cmd === \"sessions\"",
-                  "line": 176,
+                  "line": 196,
                   "name": "listSessions",
                   "target": {
                     "file": "src/index.mjs"
@@ -176,21 +176,21 @@
                 },
                 {
                   "branch": "cmd === \"characters\"",
-                  "line": 202,
+                  "line": 222,
                   "name": "loadCharacterRoster",
                   "target": {
                     "file": "src/index.mjs"
                   }
                 },
                 {
-                  "line": 235,
+                  "line": 255,
                   "name": "getSession",
                   "target": {
                     "file": "src/index.mjs"
                   }
                 },
                 {
-                  "line": 248,
+                  "line": 268,
                   "name": "getCharacter",
                   "target": {
                     "file": "src/index.mjs"
@@ -198,7 +198,7 @@
                 },
                 {
                   "branch": "cmd === \"directive\"",
-                  "line": 281,
+                  "line": 301,
                   "name": "toMusicalVoiceDirective",
                   "target": {
                     "file": "src/index.mjs"
@@ -1166,7 +1166,7 @@
               "line": 661
             }
           ],
-          "hash": "f74e4a9744b89633631b12188d9f6c262c6e0aa2f1db50d18b52e9845b4dd4c7",
+          "hash": "afdeec57529ee9e211d38c97880cc8144673be8f578fc9fc5890767f187c31fc",
           "importsFiles": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/characters.py"
@@ -2536,7 +2536,7 @@
         {
           "entry": "runCli",
           "entryRule": 1,
-          "hash": "5e0ba446f333ceeefcefa266f10cfecefb7ad07f217899421c3559c78636db55",
+          "hash": "a8cdb65b51f687a1db29bca26075311f31b32a37110af37fc0d0d126357480ee",
           "importsFiles": [
             "src/index.mjs"
           ],
@@ -2573,7 +2573,7 @@
             "test_wake_up_two_horn_quintet_harmony_and_ci_fallback_dsp",
             "test_whitebox_svs_v4_1_boundary_hygiene_and_zero_phase_envelope_tilt"
           ],
-          "hash": "556cc4de2d32e6f35261e76c87a4c8001f19e9d6d3632743dfbd056da27e257d",
+          "hash": "390915c1106f933171a01131825779b35a3f9b25c12c270af5de1b5f026eda41",
           "importOrder": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/vocal_prosody.py",
@@ -3562,7 +3562,7 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "9374f1d0f430589305cf95d1ec38eab0da7a69ce",
+    "commit": "90efcf5835d2c91fd0653ceca47e66c3f630876f",
     "tracked": 165
   },
   "landings": [
