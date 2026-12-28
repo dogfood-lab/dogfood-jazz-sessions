@@ -51,11 +51,15 @@ jobs:
           npx --yes @dogfood-lab/atlas@1.29.0 check
 
   python:
-    name: Python 3.12 Improv & DSP Invariants
+    name: Python ${{ matrix.python-version }} Improv & DSP Invariants
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -63,17 +67,16 @@ jobs:
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
       - name: Install package with dev & DSP dependencies
-        run: |
-          uv venv --python 3.12 .venv
-          uv pip install --python .venv/bin/python -e ".[dev]"
+        run: uv sync --frozen --python ${{ matrix.python-version }} --extra dsp --extra dev
 
       - name: Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants
         run: .venv/bin/python -m pytest -v
 
       - name: Verify wheel packaging & console script
+        if: matrix.python-version == '3.12'
         run: |
           .venv/bin/dogfood-jazz-cli --help
           rm -rf /tmp/wheel-check

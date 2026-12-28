@@ -1,12 +1,24 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, dirname, join, resolve } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { resolvePythonBin } from "../bin/dogfood-jazz.mjs";
 import {
+  JazzCliError,
   getCharacter,
   getPackageVersion,
   getSession,
@@ -20,7 +32,8 @@ const CLI = join(ROOT, "bin", "dogfood-jazz.mjs");
 
 function runCli(args, options = {}) {
   return spawnSync(process.execPath, [CLI, ...args], {
-    cwd: ROOT,
+    cwd: options.cwd ?? ROOT,
+    env: options.env ?? process.env,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
     ...options,
@@ -208,36 +221,68 @@ test("CLI render delegates to src/dogfood_jazz_cli.py and handles missing render
     mkdirSync(join(tmpPkg, "bin"));
     mkdirSync(join(tmpPkg, "src"));
     const linkedCli = join(tmpPkg, "bin", "dogfood-jazz.mjs");
-    symlinkSync(CLI, linkedCli);
-    symlinkSync(join(ROOT, "src", "index.mjs"), join(tmpPkg, "src", "index.mjs"));
+    let usedSymlink = true;
+    const linkOrCopy = (src, dest) => {
+      try {
+        symlinkSync(src, dest);
+      } catch (err) {
+        if (process.platform === "win32" && err?.code === "EPERM") {
+          usedSymlink = false;
+          copyFileSync(src, dest);
+        } else {
+          throw err;
+        }
+      }
+    };
+    linkOrCopy(CLI, linkedCli);
+    linkOrCopy(join(ROOT, "src", "index.mjs"), join(tmpPkg, "src", "index.mjs"));
 
-    const runLinked = (args, env = process.env) =>
-      spawnSync(process.execPath, ["--preserve-symlinks-main", linkedCli, ...args], {
+    const runLinked = (args, env = process.env) => {
+      const nodeArgs = usedSymlink ? ["--preserve-symlinks-main", linkedCli, ...args] : [linkedCli, ...args];
+      return spawnSync(process.execPath, nodeArgs, {
         cwd: tmpPkg,
         env,
         encoding: "utf8",
         stdio: ["ignore", "pipe", "pipe"],
       });
+    };
 
     // 1. Missing src/dogfood_jazz_cli.py -> PYTHON_RENDERER_UNAVAILABLE (exit 1)
     const missingPy = runLinked(["render", "--session", "001", "--json"]);
     assert.equal(missingPy.status, 1);
     assert.equal(JSON.parse(missingPy.stderr).code, "PYTHON_RENDERER_UNAVAILABLE");
 
-    // 2. Present src/dogfood_jazz_cli.py without .venv -> delegates to `python` on PATH
-    writeFileSync(join(tmpPkg, "src", "dogfood_jazz_cli.py"), "# stub\n", "utf8");
+    // 2. Present src/dogfood_jazz_cli.py without .venv -> delegates to python3/python on PATH
+    writeFileSync(
+      join(tmpPkg, "src", "dogfood_jazz_cli.py"),
+      [
+        "import json, os, signal, sys",
+        'if len(sys.argv) > 1 and sys.argv[1] == "--list-characters":',
+        '    print(json.dumps({"delegated": True, "script": __file__, "pythonpath": os.environ.get("PYTHONPATH", "")}))',
+        "    raise SystemExit(0)",
+        'if len(sys.argv) > 1 and sys.argv[1] == "--kill-self":',
+        '    if hasattr(signal, "SIGTERM") and os.name != "nt":',
+        "        os.kill(os.getpid(), signal.SIGTERM)",
+        "    raise SystemExit(1)",
+        'sys.stderr.write(\'{"code":"MISSING_OUT_DIR"}\\n\')',
+        "raise SystemExit(2)",
+      ].join("\n") + "\n",
+      "utf8",
+    );
 
     // 2a. Missing python binary on PATH -> PYTHON_EXEC_FAILED (exit 1)
     const noPy = runLinked(["render", "--list-characters", "--json"], { PATH: "" });
     assert.equal(noPy.status, 1);
     assert.equal(JSON.parse(noPy.stderr).code, "PYTHON_EXEC_FAILED");
 
-    // 2b. Fast python shim verifies script path, PYTHONPATH, args, exit code 0, exit code 2, and signal null status
-    const shimPath = join(shimDir, "python");
-    writeFileSync(
-      shimPath,
+    // 2b. Fast python shim at BOTH python3 and python verifies script path, PYTHONPATH, args, exit codes, and signal null status
+    const posixShimBody =
       [
         "#!/bin/sh",
+        'if [ "$1" = "--version" ]; then',
+        '  echo "Python 3.12.0"',
+        "  exit 0",
+        "fi",
         'if [ "$2" = "--list-characters" ]; then',
         '  printf \'{"delegated":true,"script":"%s","pythonpath":"%s"}\\n\' "$1" "$PYTHONPATH"',
         "  exit 0",
@@ -247,18 +292,25 @@ test("CLI render delegates to src/dogfood_jazz_cli.py and handles missing render
         "fi",
         'printf \'{"code":"MISSING_OUT_DIR"}\\n\' >&2',
         "exit 2",
-      ].join("\n") + "\n",
-      "utf8",
-    );
-    chmodSync(shimPath, 0o755);
+      ].join("\n") + "\n";
 
+    for (const binName of ["python3", "python"]) {
+      const shimPath = join(shimDir, binName);
+      writeFileSync(shimPath, posixShimBody, "utf8");
+      chmodSync(shimPath, 0o755);
+      if (process.platform === "win32") {
+        writeFileSync(join(shimDir, `${binName}.cmd`), "@python %*\r\n", "utf8");
+      }
+    }
+
+    const { PYTHON: _ignoredPy, ...baseEnv } = process.env;
     const shimEnv = {
-      ...process.env,
+      ...baseEnv,
       PATH: `${shimDir}${delimiter}${process.env.PATH ?? ""}`,
     };
 
     const listRes = runLinked(["render", "--list-characters"], shimEnv);
-    assert.equal(listRes.status, 0);
+    assert.equal(listRes.status, 0, listRes.stderr);
     const delegated = JSON.parse(listRes.stdout);
     assert.equal(delegated.delegated, true);
     assert.ok(delegated.script.endsWith(join("src", "dogfood_jazz_cli.py")));
@@ -274,4 +326,180 @@ test("CLI render delegates to src/dogfood_jazz_cli.py and handles missing render
     rmSync(tmpPkg, { recursive: true, force: true });
     rmSync(shimDir, { recursive: true, force: true });
   }
+});
+
+test("resolvePythonBin honors PYTHON env override and falls back to python3 on POSIX", () => {
+  const probeEnv = { PATH: "/custom/shim" };
+  let capturedOpts;
+  const fromEnv = resolvePythonBin({
+    env: { PYTHON: "/custom/bin/python3.12" },
+    platform: "linux",
+    existsSyncFn: () => true,
+    spawnSyncFn: () => ({ status: 0 }),
+  });
+  assert.equal(fromEnv, "/custom/bin/python3.12");
+
+  const posixFallback = resolvePythonBin({
+    env: probeEnv,
+    platform: "linux",
+    existsSyncFn: () => false,
+    spawnSyncFn: (cmd, _args, opts) => {
+      capturedOpts = opts;
+      return { status: cmd === "python3" ? 0 : 1 };
+    },
+  });
+  assert.equal(posixFallback, "python3");
+  assert.equal(capturedOpts?.env, probeEnv);
+
+  const posixNoPython3 = resolvePythonBin({
+    env: {},
+    platform: "darwin",
+    existsSyncFn: () => false,
+    spawnSyncFn: () => ({ status: 1 }),
+  });
+  assert.equal(posixNoPython3, "python");
+
+  const winFallback = resolvePythonBin({
+    env: {},
+    platform: "win32",
+    existsSyncFn: () => false,
+    spawnSyncFn: () => {
+      throw new Error("should not probe python3 on win32");
+    },
+  });
+  assert.equal(winFallback, "python");
+});
+
+test("CLI strictly rejects unknown flags, unexpected arguments, and invalid numeric options with exit code 2", () => {
+  const bogus = runCli(["sessions", "--bogus-flag", "--json"]);
+  assert.equal(bogus.status, 2);
+  assert.equal(JSON.parse(bogus.stderr).code, "UNKNOWN_FLAG");
+
+  const extraPos = runCli(["sessions", "extra-arg", "--json"]);
+  assert.equal(extraPos.status, 2);
+  assert.equal(JSON.parse(extraPos.stderr).code, "UNEXPECTED_ARGUMENT");
+
+  const showExtra = runCli(["show", "001", "extra-arg", "--json"]);
+  assert.equal(showExtra.status, 2);
+  assert.equal(JSON.parse(showExtra.stderr).code, "UNEXPECTED_ARGUMENT");
+
+  const nanBpm = runCli(["directive", "carbon-keys", "--bpm", "notanumber", "--json"]);
+  assert.equal(nanBpm.status, 2);
+  assert.equal(JSON.parse(nanBpm.stderr).code, "INVALID_FLAG_VALUE");
+
+  const negBpm = runCli(["directive", "carbon-keys", "--bpm", "-50", "--swing", "999", "--json"]);
+  assert.equal(negBpm.status, 2);
+  assert.equal(JSON.parse(negBpm.stderr).code, "INVALID_FLAG_VALUE");
+
+  const eqBounds = runCli(["directive", "carbon-keys", "--bpm=-50", "--swing=999", "--json"]);
+  assert.equal(eqBounds.status, 2);
+  assert.equal(JSON.parse(eqBounds.stderr).code, "INVALID_FLAG_VALUE");
+
+  const badSwing = runCli(["directive", "carbon-keys", "--bpm", "90", "--swing", "1.5", "--json"]);
+  assert.equal(badSwing.status, 2);
+  assert.equal(JSON.parse(badSwing.stderr).code, "INVALID_FLAG_VALUE");
+
+  const missingBpm = runCli(["directive", "carbon-keys", "--bpm"]);
+  assert.equal(missingBpm.status, 2);
+  assert.match(missingBpm.stderr, /Error \[MISSING_FLAG_VALUE\]:/);
+
+  const missingChordJson = runCli(["directive", "carbon-keys", "--chord", "--json"]);
+  assert.equal(missingChordJson.status, 2);
+  assert.equal(JSON.parse(missingChordJson.stderr).code, "MISSING_FLAG_VALUE");
+
+  // Library-level validation in toMusicalVoiceDirective()
+  for (const invalidOpts of [
+    { bpm: Number.NaN },
+    { bpm: -50 },
+    { bpm: 29 },
+    { bpm: 301 },
+    { bpm: "notanumber" },
+    { swingScale: Number.NaN },
+    { swingScale: -0.1 },
+    { swingScale: 999 },
+    { swingScale: "bad" },
+  ]) {
+    assert.throws(
+      () => toMusicalVoiceDirective("carbon-keys", invalidOpts),
+      (err) => err instanceof JazzCliError && err.exitCode === 2 && err.code === "INVALID_OPTION_VALUE",
+    );
+  }
+
+  // Inclusive boundary values succeed
+  const minDirective = toMusicalVoiceDirective("carbon-keys", { bpm: 30, swingScale: 0 });
+  assert.equal(minDirective.bpm, 30);
+  assert.equal(minDirective.swingScale, 0);
+  const maxDirective = toMusicalVoiceDirective("carbon-keys", { bpm: 300, swingScale: 1 });
+  assert.equal(maxDirective.bpm, 300);
+  assert.equal(maxDirective.swingScale, 1);
+});
+
+test("show surfaces MANIFEST_PARSE_ERROR instead of UNKNOWN_CHARACTER on malformed manifest JSON", () => {
+  const badSessionDir = join(ROOT, "sessions", "999-test-malformed-manifest");
+  mkdirSync(badSessionDir, { recursive: true });
+  writeFileSync(join(badSessionDir, "manifest.json"), "{ invalid json", "utf8");
+  try {
+    assert.throws(
+      () => listSessions(),
+      (err) =>
+        err instanceof JazzCliError &&
+        err.code === "MANIFEST_PARSE_ERROR" &&
+        err.message.includes("999-test-malformed-manifest"),
+    );
+
+    const res = runCli(["show", "001", "--json"]);
+    assert.equal(res.status, 1);
+    const errObj = JSON.parse(res.stderr);
+    assert.equal(errObj.code, "MANIFEST_PARSE_ERROR");
+    assert.ok(errObj.message.includes("999-test-malformed-manifest"));
+  } finally {
+    rmSync(badSessionDir, { recursive: true, force: true });
+  }
+});
+
+test("render forwards --help to Python renderer and works from an external caller CWD", () => {
+  const callerCwd = mkdtempSync(join(tmpdir(), "dogfood-jazz-cwd-"));
+  try {
+    const help = runCli(["render", "--help"], { cwd: callerCwd });
+    assert.equal(help.status, 0, help.stderr);
+    assert.ok(help.stdout.includes("--list-characters"));
+    assert.ok(help.stdout.includes("--out OUT"));
+
+    const chars = runCli(["render", "--list-characters"], { cwd: callerCwd });
+    assert.equal(chars.status, 0, chars.stderr);
+    const parsed = JSON.parse(chars.stdout);
+    assert.equal(parsed.schema_version, "dogfood-jazz-character-roster/v1");
+  } finally {
+    rmSync(callerCwd, { recursive: true, force: true });
+  }
+});
+
+test("session 001-late-night-modal-ballad manifest references only artifacts present on disk", () => {
+  const sessionDir = join(ROOT, "sessions", "001-late-night-modal-ballad");
+  const manifest = JSON.parse(readFileSync(join(sessionDir, "manifest.json"), "utf8"));
+  assert.equal("trio_wav" in manifest.artifacts, false);
+  assert.equal("trio_pad_wav" in manifest.artifacts, false);
+  for (const [key, filename] of Object.entries(manifest.artifacts)) {
+    assert.equal(
+      existsSync(join(sessionDir, String(filename))),
+      true,
+      `Missing artifact ${key}: ${filename}`,
+    );
+  }
+});
+
+test("site media staging and session loader match 010 and higher three-digit session folders", () => {
+  const stageMediaSrc = readFileSync(join(ROOT, "site", "scripts", "stage-media.mjs"), "utf8");
+  const sessionsLibSrc = readFileSync(join(ROOT, "site", "src", "lib", "sessions.ts"), "utf8");
+
+  assert.equal(stageMediaSrc.includes("/^00[1-9]-/"), false);
+  assert.equal(sessionsLibSrc.includes("/^00[1-9]-/"), false);
+  assert.equal(stageMediaSrc.includes("/^\\d{3}-/"), true);
+  assert.equal(sessionsLibSrc.includes("/^\\d{3}-/"), true);
+
+  const pattern = /^\d{3}-/;
+  assert.equal(pattern.test("001-sodium-rain-on-fifth"), true);
+  assert.equal(pattern.test("010-new-track"), true);
+  assert.equal(pattern.test("123-future-session"), true);
+  assert.equal(pattern.test("notes"), false);
 });

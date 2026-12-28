@@ -82,7 +82,7 @@ const directive = toMusicalVoiceDirective('celeste-ribbon', {
 ## Python Studio Renderer CLI (`src/dogfood_jazz_cli.py`)
 
 ```bash
-PYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py [options]
+python src/dogfood_jazz_cli.py [options]
 ```
 
 | Flag | Default | Description |

@@ -88,22 +88,24 @@ def test_encode_mp3_absent_and_present_ffmpeg(tmp_path: Path) -> None:
     mp3_path = tmp_path / "out.mp3"
 
     with patch.object(cli.shutil, "which", return_value=None):
-        assert cli._encode_mp3(wav_path, mp3_path) is False
+        with pytest.raises(RuntimeError, match="ffmpeg executable not found"):
+            cli._encode_mp3(wav_path, mp3_path)
 
     with (
         patch.object(cli.shutil, "which", return_value="/usr/bin/ffmpeg"),
-        patch.object(cli.subprocess, "run", return_value=SimpleNamespace(returncode=0)) as mock_run,
+        patch.object(cli.subprocess, "run", return_value=SimpleNamespace(returncode=0, stderr="")) as mock_run,
     ):
-        assert cli._encode_mp3(wav_path, mp3_path) is True
+        assert cli._encode_mp3(wav_path, mp3_path) == mp3_path
         cmd = mock_run.call_args.args[0]
         assert cmd[0] == "/usr/bin/ffmpeg"
         assert str(wav_path) in cmd and str(mp3_path) in cmd
 
     with (
         patch.object(cli.shutil, "which", return_value="/usr/bin/ffmpeg"),
-        patch.object(cli.subprocess, "run", return_value=SimpleNamespace(returncode=1)),
+        patch.object(cli.subprocess, "run", return_value=SimpleNamespace(returncode=1, stderr="simulated codec failure")),
     ):
-        assert cli._encode_mp3(wav_path, mp3_path) is False
+        with pytest.raises(RuntimeError, match="simulated codec failure"):
+            cli._encode_mp3(wav_path, mp3_path)
 
 
 def test_cli_render_exception_returns_exit_code_1_json(

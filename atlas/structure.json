@@ -9,11 +9,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "b444090fb32c70e6db33ea41c1e38d2931387877089a496356ee8fe26ffcaec8",
+          "hash": "d773d60ed9571c3c9f7fb8c14b7af865b6a41d2c57a661290d36efdbbb89babe",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "209b8afcf53e415b7379e33963e85c88f0662db4faad517fb057f1699753f9a6",
+          "hash": "e6961d8cbf6c4ac6e9d50f5daae604e7b50a0882ac057f4bea1369d90603706b",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -21,7 +21,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "9d416edadb26b5ddc36727d8a9168bc9e664c4d4681d235b0afd1374e6f90cac",
+          "hash": "3e2ffc76be262d8bb0d8dc663779d3b6f9583b35da907945d2d96acbd0e05a82",
           "path": ".github/workflows/release.yml"
         }
       ],
@@ -71,43 +71,81 @@
         {
           "entry": "run",
           "entryRule": 1,
+          "exports": [
+            "resolvePythonBin"
+          ],
           "failurePaths": [
             {
-              "in": "parseFlag",
+              "in": "parseSubcommandArgs",
+              "kind": "catch",
+              "line": 90
+            },
+            {
+              "in": "parseSubcommandArgs",
               "kind": "throw",
-              "line": 67
+              "line": 100
+            },
+            {
+              "in": "parseSubcommandArgs",
+              "kind": "throw",
+              "line": 109
+            },
+            {
+              "in": "parseNumericFlag",
+              "kind": "throw",
+              "line": 123
+            },
+            {
+              "in": "parseNumericFlag",
+              "kind": "throw",
+              "line": 133
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 131
+              "line": 195
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 266
             },
             {
               "in": "run",
               "kind": "catch",
-              "line": 149
+              "line": 284
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 175
+              "line": 286
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 192
+              "line": 329
             },
             {
               "in": "run",
               "kind": "throw",
-              "line": 204
+              "line": 349
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 361
+            },
+            {
+              "in": "isDirectExecution",
+              "kind": "catch",
+              "line": 375
             },
             {
               "kind": "catch",
-              "line": 215
+              "line": 383
             }
           ],
-          "hash": "0157dbfd005b016af12f4778496f9d448c165d00eb0ae86fdefbc8eb7504e109",
+          "hash": "92d8307b7fde9ed9a814093f38300500708ec3cee05870cafb21fabff8af22a1",
           "importsFiles": [
             "src/index.mjs"
           ],
@@ -116,7 +154,7 @@
             {
               "calls": [
                 {
-                  "line": 54,
+                  "line": 55,
                   "name": "toJSON",
                   "target": null
                 }
@@ -129,8 +167,8 @@
             {
               "calls": [
                 {
-                  "branch": "argv.includes(\"--version\") || argv.includes(\"-v\")",
-                  "line": 85,
+                  "branch": "cmd === \"--version\" || cmd === \"-v\"",
+                  "line": 203,
                   "name": "getPackageVersion",
                   "target": {
                     "file": "src/index.mjs"
@@ -138,7 +176,7 @@
                 },
                 {
                   "branch": "cmd === \"sessions\"",
-                  "line": 93,
+                  "line": 216,
                   "name": "listSessions",
                   "target": {
                     "file": "src/index.mjs"
@@ -146,21 +184,21 @@
                 },
                 {
                   "branch": "cmd === \"characters\"",
-                  "line": 113,
+                  "line": 242,
                   "name": "loadCharacterRoster",
                   "target": {
                     "file": "src/index.mjs"
                   }
                 },
                 {
-                  "line": 140,
+                  "line": 275,
                   "name": "getSession",
                   "target": {
                     "file": "src/index.mjs"
                   }
                 },
                 {
-                  "line": 150,
+                  "line": 288,
                   "name": "getCharacter",
                   "target": {
                     "file": "src/index.mjs"
@@ -168,7 +206,7 @@
                 },
                 {
                   "branch": "cmd === \"directive\"",
-                  "line": 167,
+                  "line": 321,
                   "name": "toMusicalVoiceDirective",
                   "target": {
                     "file": "src/index.mjs"
@@ -195,7 +233,6 @@
         "pytest"
       ],
       "testedBy": 1,
-      "testedThroughSpawn": true,
       "unresolvedSites": 0
     },
     {
@@ -227,7 +264,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "a5814edd8e03569a19171f4e263726ae09c23be54e8fbb4bdf7b207d5a69d9f5",
+          "hash": "f956b8a94820f002db544c226705f330d1f787ea0223695600f335f1ded3345a",
           "path": "README.md"
         },
         {
@@ -251,8 +288,12 @@
           "path": "package.json"
         },
         {
-          "hash": "7ed4c62b895c61f1aafdce28b58603913b40d49dc065dfdb0c86b7dbf044102a",
+          "hash": "8938de41dd550115314ad8d40aea4d579c6a9186d94e8c39afa4aed55b788aeb",
           "path": "pyproject.toml"
+        },
+        {
+          "hash": "20a059438c3ab9f25793acec9b492aebf58b90566b469df517838aafd0ff3cc0",
+          "path": "uv.lock"
         }
       ],
       "globs": [
@@ -309,7 +350,7 @@
           "path": "sessions/001-late-night-modal-ballad/ab_trio_vs_pad.mp3"
         },
         {
-          "hash": "4b6108125535797612e2a91a3ba404a36652894f72b7d7c7467d73945c55803f",
+          "hash": "1735d12b3ebc1f726c0ebaf6a411348dc3b70db78d9268ed2694719abe3372c9",
           "path": "sessions/001-late-night-modal-ballad/manifest.json"
         },
         {
@@ -752,7 +793,7 @@
           "path": "site/public/favicon.svg"
         },
         {
-          "hash": "fba8af830e9e40b8fa9e4a3c6ce37c5787381c4c0ec976e70152e115da6a2616",
+          "hash": "e54a35721f8b15b79b6c8097b564ff359aca92dc7814829eee77a29588ce7a17",
           "path": "site/scripts/stage-media.mjs"
         },
         {
@@ -816,7 +857,7 @@
           "path": "site/src/content/docs/handbook/character-voices.md"
         },
         {
-          "hash": "d3e87857f0fd81ce90bcaef5b9bc5c2dc4db4c19b6a77f6679e33d57b958715e",
+          "hash": "1e5912eb48be62d79c0babf9702630784316c68532c198dc0d3a21a0bf1c1e55",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
@@ -824,7 +865,7 @@
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
-          "hash": "9fd973a6362c3327a062db1840026b6628b3b1ac7556e7f53dc0cd2547b7fe92",
+          "hash": "50569b59f6b8e262e89a72d6add926b1013c10cc40425fde192b86e5d4838f35",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
@@ -836,7 +877,7 @@
             "loadJazzCharacters",
             "loadJazzSessions"
           ],
-          "hash": "5139e2644aafaa9fa3bd98110c55e2865ec47452aff7eaf524fb46723d2a74ee",
+          "hash": "bf3cdc7611b7f1dea40fa4968f5b11c4f5f4020e55c226f1b5b1ec55b85f57d0",
           "path": "site/src/lib/sessions.ts"
         },
         {
@@ -1013,7 +1054,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "bf8142a0940d5f2a1775f1e3a64a7ce9172b1c2e885dd8cb2dc5f4a86ff3a936",
+          "hash": "93b51422a7a6f1a464d956fa972d2dbc200e790fb219b15c1182e0351b747218",
           "importNames": [
             {
               "form": "import",
@@ -1112,312 +1153,69 @@
           ],
           "failurePaths": [
             {
+              "in": "__getattr__",
+              "kind": "raise",
+              "line": 51
+            },
+            {
+              "in": "_encode_mp3",
+              "kind": "raise",
+              "line": 72
+            },
+            {
+              "in": "_encode_mp3",
+              "kind": "raise",
+              "line": 91
+            },
+            {
               "in": "main",
               "kind": "except",
-              "line": 611
+              "line": 645
             },
             {
               "kind": "raise",
-              "line": 627
+              "line": 661
             }
           ],
-          "hash": "deef881a8d34d003f8d8ae968fe257131cf4d01e6a5de6f6b509a664e0b92089",
+          "hash": "afdeec57529ee9e211d38c97880cc8144673be8f578fc9fc5890767f187c31fc",
           "importsFiles": [
             "src/jazz_improv/__init__.py",
-            "src/rhythm_dsp/__init__.py"
+            "src/rhythm_dsp/characters.py"
           ],
           "path": "src/dogfood_jazz_cli.py",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 77,
+                  "line": 107,
                   "name": "mkdir",
                   "target": null
                 },
                 {
-                  "line": 78,
+                  "line": 108,
                   "name": "compose_full_arrangement",
                   "target": {
                     "file": "src/jazz_improv/arrangement.py"
-                  }
-                },
-                {
-                  "line": 92,
-                  "name": "PianoNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  }
-                },
-                {
-                  "line": 112,
-                  "name": "BassNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/upright_bass.py"
-                  }
-                },
-                {
-                  "line": 120,
-                  "name": "DrumHit",
-                  "target": {
-                    "file": "src/rhythm_dsp/brushed_drums.py"
-                  }
-                },
-                {
-                  "line": 129,
-                  "name": "SalamanderGrandSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  }
-                },
-                {
-                  "line": 132,
-                  "name": "PianoNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  }
-                },
-                {
-                  "line": 136,
-                  "name": "GuitarNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/nylon_guitar.py"
-                  }
-                },
-                {
-                  "line": 144,
-                  "name": "render",
-                  "receiver": "SalamanderGrandSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  }
-                },
-                {
-                  "line": 145,
-                  "name": "render_nylon_guitar",
-                  "target": {
-                    "file": "src/rhythm_dsp/nylon_guitar.py"
-                  }
-                },
-                {
-                  "line": 148,
-                  "name": "render_warm_pad",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  }
-                },
-                {
-                  "line": 152,
-                  "name": "render",
-                  "receiver": "SalamanderGrandSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  }
-                },
-                {
-                  "line": 161,
-                  "name": "render_hammond_b3",
-                  "target": {
-                    "file": "src/rhythm_dsp/hammond_b3.py"
-                  }
-                },
-                {
-                  "line": 165,
-                  "name": "render",
-                  "receiver": "SalamanderGrandSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  }
-                },
-                {
-                  "line": 168,
-                  "name": "render_hammond_b3",
-                  "target": {
-                    "file": "src/rhythm_dsp/hammond_b3.py"
-                  }
-                },
-                {
-                  "line": 172,
-                  "name": "render",
-                  "receiver": "SalamanderGrandSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  }
-                },
-                {
-                  "line": 174,
-                  "name": "render_warm_pad",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  }
-                },
-                {
-                  "line": 183,
-                  "name": "HornSectionSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/horns.py"
-                  }
-                },
-                {
-                  "line": 186,
-                  "name": "HornNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/horns.py"
-                  }
-                },
-                {
-                  "line": 189,
-                  "name": "render_jazz_trumpet",
-                  "target": {
-                    "file": "src/rhythm_dsp/horns.py"
-                  }
-                },
-                {
-                  "line": 194,
-                  "name": "HornNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/horns.py"
-                  }
-                },
-                {
-                  "line": 197,
-                  "name": "render_tenor_sax",
-                  "target": {
-                    "file": "src/rhythm_dsp/horns.py"
-                  }
-                },
-                {
-                  "line": 201,
-                  "name": "render_upright_bass",
-                  "target": {
-                    "file": "src/rhythm_dsp/upright_bass.py"
-                  }
-                },
-                {
-                  "line": 219,
-                  "name": "render_brushed_drums",
-                  "target": {
-                    "file": "src/rhythm_dsp/brushed_drums.py"
                   }
                 }
               ],
               "exported": true,
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
-              "name": "render_themed_session",
-              "truncated": true
+              "name": "render_themed_session"
             },
             {
               "calls": [
                 {
-                  "line": 466,
+                  "line": 498,
                   "name": "mkdir",
                   "target": null
                 },
                 {
-                  "line": 467,
+                  "line": 499,
                   "name": "improvise_jazz",
                   "target": {
                     "file": "src/jazz_improv/engine.py"
-                  }
-                },
-                {
-                  "line": 475,
-                  "name": "PianoNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  }
-                },
-                {
-                  "line": 482,
-                  "name": "BassNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/upright_bass.py"
-                  }
-                },
-                {
-                  "line": 483,
-                  "name": "DrumHit",
-                  "target": {
-                    "file": "src/rhythm_dsp/brushed_drums.py"
-                  }
-                },
-                {
-                  "line": 486,
-                  "name": "SalamanderGrandSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  }
-                },
-                {
-                  "line": 488,
-                  "name": "render",
-                  "receiver": "SalamanderGrandSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  }
-                },
-                {
-                  "line": 491,
-                  "name": "render_upright_bass",
-                  "target": {
-                    "file": "src/rhythm_dsp/upright_bass.py"
-                  }
-                },
-                {
-                  "line": 492,
-                  "name": "render_brushed_drums",
-                  "target": {
-                    "file": "src/rhythm_dsp/brushed_drums.py"
-                  }
-                },
-                {
-                  "line": 498,
-                  "name": "StereoStem",
-                  "target": {
-                    "file": "src/rhythm_dsp/mixer.py"
-                  }
-                },
-                {
-                  "line": 496,
-                  "name": "mix_quartet",
-                  "target": {
-                    "file": "src/rhythm_dsp/mixer.py"
-                  }
-                },
-                {
-                  "line": 505,
-                  "name": "write_wav_stereo",
-                  "target": {
-                    "file": "src/rhythm_dsp/mixer.py"
-                  }
-                },
-                {
-                  "line": 509,
-                  "name": "render_warm_pad",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  }
-                },
-                {
-                  "line": 512,
-                  "name": "StereoStem",
-                  "target": {
-                    "file": "src/rhythm_dsp/mixer.py"
-                  }
-                },
-                {
-                  "line": 510,
-                  "name": "mix_quartet",
-                  "target": {
-                    "file": "src/rhythm_dsp/mixer.py"
-                  }
-                },
-                {
-                  "line": 521,
-                  "name": "write_wav_stereo",
-                  "target": {
-                    "file": "src/rhythm_dsp/mixer.py"
                   }
                 }
               ],
@@ -1429,7 +1227,7 @@
             {
               "calls": [
                 {
-                  "line": 535,
+                  "line": 567,
                   "name": "keys",
                   "target": {
                     "file": "src/jazz_improv/__init__.py"
@@ -1437,7 +1235,7 @@
                 },
                 {
                   "branch": "args.list_characters",
-                  "line": 549,
+                  "line": 583,
                   "name": "load_character_roster",
                   "target": {
                     "file": "src/rhythm_dsp/characters.py"
@@ -1445,7 +1243,7 @@
                 },
                 {
                   "branch": "args.session is not None",
-                  "line": 77,
+                  "line": 107,
                   "name": "mkdir",
                   "target": null,
                   "via": "render_themed_session"
@@ -1541,7 +1339,7 @@
                     }
                   ],
                   "innerTruncated": true,
-                  "line": 78,
+                  "line": 108,
                   "name": "compose_full_arrangement",
                   "target": {
                     "file": "src/jazz_improv/arrangement.py"
@@ -1549,215 +1347,110 @@
                   "via": "render_themed_session"
                 },
                 {
-                  "branch": "args.session is not None",
-                  "line": 92,
-                  "name": "PianoNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  },
-                  "via": "render_themed_session"
+                  "line": 498,
+                  "name": "mkdir",
+                  "target": null,
+                  "via": "render_session"
                 },
                 {
-                  "branch": "args.session is not None",
-                  "line": 112,
-                  "name": "BassNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/upright_bass.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 120,
-                  "name": "DrumHit",
-                  "target": {
-                    "file": "src/rhythm_dsp/brushed_drums.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 129,
-                  "name": "SalamanderGrandSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 132,
-                  "name": "PianoNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 136,
-                  "name": "GuitarNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/nylon_guitar.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 144,
-                  "name": "render",
-                  "receiver": "SalamanderGrandSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
                   "inner": [
                     {
-                      "line": 203,
-                      "name": "uniform",
-                      "target": null,
-                      "via": "_prepare_bossa_articulation"
+                      "line": 93,
+                      "name": "JazzPreset",
+                      "target": {
+                        "file": "src/jazz_improv/presets.py"
+                      }
                     },
                     {
-                      "line": 63,
-                      "name": "normal",
-                      "target": null,
-                      "via": "_synth_nylon_pluck"
+                      "line": 111,
+                      "name": "Mulberry32",
+                      "target": {
+                        "file": "src/jazz_improv/prng.py"
+                      }
                     },
                     {
-                      "line": 131,
-                      "name": "standard_normal",
-                      "target": null,
-                      "via": "_synth_nylon_pluck"
+                      "line": 112,
+                      "name": "parse_chord",
+                      "target": {
+                        "file": "src/jazz_improv/harmony_viterbi.py"
+                      }
+                    },
+                    {
+                      "line": 118,
+                      "name": "solve_viterbi_voicings",
+                      "target": {
+                        "file": "src/jazz_improv/harmony_viterbi.py"
+                      }
+                    },
+                    {
+                      "line": 119,
+                      "name": "generate_bass_line",
+                      "target": {
+                        "file": "src/jazz_improv/harmony_viterbi.py"
+                      }
+                    },
+                    {
+                      "line": 122,
+                      "name": "plan_phrase_structure",
+                      "target": {
+                        "file": "src/jazz_improv/rhythm_euclid.py"
+                      }
+                    },
+                    {
+                      "line": 123,
+                      "name": "schedule_comping_rhythm",
+                      "target": {
+                        "file": "src/jazz_improv/rhythm_euclid.py"
+                      }
+                    },
+                    {
+                      "line": 124,
+                      "name": "generate_drum_track",
+                      "target": {
+                        "file": "src/jazz_improv/rhythm_euclid.py"
+                      }
+                    },
+                    {
+                      "line": 127,
+                      "name": "generate_solo_melody",
+                      "target": {
+                        "file": "src/jazz_improv/melody_ir.py"
+                      }
+                    },
+                    {
+                      "line": 138,
+                      "name": "apply_solo_microtiming_and_dynamics",
+                      "target": {
+                        "file": "src/jazz_improv/microtiming.py"
+                      }
+                    },
+                    {
+                      "line": 146,
+                      "name": "apply_rhythm_microtiming",
+                      "target": {
+                        "file": "src/jazz_improv/microtiming.py"
+                      }
+                    },
+                    {
+                      "line": 162,
+                      "name": "compute_improv_metrics",
+                      "target": {
+                        "file": "src/jazz_improv/metrics.py"
+                      }
                     }
                   ],
-                  "line": 145,
-                  "name": "render_nylon_guitar",
+                  "line": 499,
+                  "name": "improvise_jazz",
                   "target": {
-                    "file": "src/rhythm_dsp/nylon_guitar.py"
+                    "file": "src/jazz_improv/engine.py"
                   },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 148,
-                  "name": "render_warm_pad",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 152,
-                  "name": "render",
-                  "receiver": "SalamanderGrandSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 161,
-                  "name": "render_hammond_b3",
-                  "target": {
-                    "file": "src/rhythm_dsp/hammond_b3.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 165,
-                  "name": "render",
-                  "receiver": "SalamanderGrandSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 168,
-                  "name": "render_hammond_b3",
-                  "target": {
-                    "file": "src/rhythm_dsp/hammond_b3.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 172,
-                  "name": "render",
-                  "receiver": "SalamanderGrandSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 174,
-                  "name": "render_warm_pad",
-                  "target": {
-                    "file": "src/rhythm_dsp/salamander_piano.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 183,
-                  "name": "HornSectionSampler",
-                  "target": {
-                    "file": "src/rhythm_dsp/horns.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 186,
-                  "name": "HornNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/horns.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 189,
-                  "name": "render_jazz_trumpet",
-                  "target": {
-                    "file": "src/rhythm_dsp/horns.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 194,
-                  "name": "HornNote",
-                  "target": {
-                    "file": "src/rhythm_dsp/horns.py"
-                  },
-                  "via": "render_themed_session"
-                },
-                {
-                  "branch": "args.session is not None",
-                  "line": 197,
-                  "name": "render_tenor_sax",
-                  "target": {
-                    "file": "src/rhythm_dsp/horns.py"
-                  },
-                  "via": "render_themed_session"
+                  "via": "render_session"
                 }
               ],
               "exported": true,
               "invokedAtTopLevel": true,
               "isDefaultExport": false,
-              "name": "main",
-              "truncated": true
+              "name": "main"
             }
           ]
         },
@@ -1791,17 +1484,37 @@
               "line": 77
             },
             {
-              "in": "getSession",
+              "in": "validateNumericOption",
               "kind": "throw",
-              "line": 186
+              "line": 93
+            },
+            {
+              "in": "validateNumericOption",
+              "kind": "throw",
+              "line": 103
+            },
+            {
+              "in": "listSessions",
+              "kind": "catch",
+              "line": 195
+            },
+            {
+              "in": "listSessions",
+              "kind": "throw",
+              "line": 196
             },
             {
               "in": "getSession",
               "kind": "throw",
-              "line": 203
+              "line": 240
+            },
+            {
+              "in": "getSession",
+              "kind": "throw",
+              "line": 257
             }
           ],
-          "hash": "0c028c16723f3eba05f59b2f79ec08abc67c7d91bcdd81f99eb7c6b98d174b17",
+          "hash": "52be17417a9bb50b7d1fddac28276835817e593946dd8c1766f7d8d103e572b4",
           "path": "src/index.mjs"
         },
         {
@@ -2638,179 +2351,25 @@
           "path": "src/jazz_improv/smf1.py"
         },
         {
-          "hash": "42d89b66f9a9f008bc2848f8b5ba83ad0811e57fb038914fa18a4c30c58d51be",
+          "failurePaths": [
+            {
+              "in": "__getattr__",
+              "kind": "raise",
+              "line": 59
+            }
+          ],
+          "hash": "ed10ee1b6d54d1376730d47bbfd1816462969cc9fc595c9c4a7239ca68c3776b",
           "importsFiles": [
-            "src/rhythm_dsp/brushed_drums.py",
-            "src/rhythm_dsp/characters.py",
-            "src/rhythm_dsp/hammond_b3.py",
-            "src/rhythm_dsp/horns.py",
-            "src/rhythm_dsp/mixer.py",
-            "src/rhythm_dsp/nylon_guitar.py",
-            "src/rhythm_dsp/salamander_piano.py",
-            "src/rhythm_dsp/upright_bass.py",
-            "src/rhythm_dsp/vocal_prosody.py"
+            "src/rhythm_dsp/characters.py"
           ],
           "path": "src/rhythm_dsp/__init__.py"
         },
         {
-          "entry": "render_brushed_drums",
-          "entryRule": 4,
           "exports": [
             "render_brushed_drums"
           ],
           "hash": "8dfa276bd7f8d59b090b0d9dcf6f43ab4a9e89345bb484865a45d482e69bdd03",
-          "path": "src/rhythm_dsp/brushed_drums.py",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 54,
-                  "name": "standard_normal",
-                  "target": null
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_pinkish_noise"
-            },
-            {
-              "calls": [
-                {
-                  "line": 77,
-                  "name": "standard_normal",
-                  "target": null
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_synth_feathered_kick"
-            },
-            {
-              "calls": [
-                {
-                  "line": 54,
-                  "name": "standard_normal",
-                  "target": null,
-                  "via": "_pinkish_noise"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_synth_hihat_chick"
-            },
-            {
-              "calls": [
-                {
-                  "line": 54,
-                  "name": "standard_normal",
-                  "target": null,
-                  "via": "_pinkish_noise"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_synth_side_stick"
-            },
-            {
-              "calls": [
-                {
-                  "line": 54,
-                  "name": "standard_normal",
-                  "target": null,
-                  "via": "_pinkish_noise"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_synth_snare_stick"
-            },
-            {
-              "calls": [
-                {
-                  "line": 54,
-                  "name": "standard_normal",
-                  "target": null,
-                  "via": "_pinkish_noise"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_synth_brush_tap"
-            },
-            {
-              "calls": [
-                {
-                  "line": 54,
-                  "name": "standard_normal",
-                  "target": null,
-                  "via": "_pinkish_noise"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_synth_brush_swish"
-            },
-            {
-              "calls": [
-                {
-                  "line": 54,
-                  "name": "standard_normal",
-                  "target": null,
-                  "via": "_pinkish_noise"
-                },
-                {
-                  "line": 231,
-                  "name": "uniform",
-                  "target": null
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_synth_ride_cymbal"
-            },
-            {
-              "calls": [
-                {
-                  "line": 54,
-                  "name": "standard_normal",
-                  "target": null,
-                  "via": "_pinkish_noise"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_synth_continuous_brush_stir"
-            },
-            {
-              "calls": [
-                {
-                  "line": 54,
-                  "name": "standard_normal",
-                  "target": null,
-                  "via": "_pinkish_noise"
-                },
-                {
-                  "line": 231,
-                  "name": "uniform",
-                  "target": null,
-                  "via": "_synth_ride_cymbal"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "render_brushed_drums"
-            }
-          ]
+          "path": "src/rhythm_dsp/brushed_drums.py"
         },
         {
           "exports": [
@@ -2858,36 +2417,7 @@
             "src/rhythm_dsp/upright_bass.py",
             "src/rhythm_dsp/vocal_prosody.py"
           ],
-          "path": "src/rhythm_dsp/horns.py",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 193,
-                  "name": "_peaking_biquad",
-                  "target": {
-                    "file": "src/rhythm_dsp/upright_bass.py"
-                  }
-                },
-                {
-                  "line": 199,
-                  "name": "standard_normal",
-                  "target": null
-                },
-                {
-                  "line": 201,
-                  "name": "_peaking_biquad",
-                  "target": {
-                    "file": "src/rhythm_dsp/upright_bass.py"
-                  }
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_synth_fallback_horn_note"
-            }
-          ]
+          "path": "src/rhythm_dsp/horns.py"
         },
         {
           "exports": [
@@ -2901,72 +2431,11 @@
           "path": "src/rhythm_dsp/mixer.py"
         },
         {
-          "entry": "render_nylon_guitar",
-          "entryRule": 4,
           "exports": [
             "render_nylon_guitar"
           ],
           "hash": "606f3d96734f7cc4378c4732012acc80321201012b3bb66e98f2103e6a032c1e",
-          "path": "src/rhythm_dsp/nylon_guitar.py",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 63,
-                  "name": "normal",
-                  "target": null
-                },
-                {
-                  "line": 131,
-                  "name": "standard_normal",
-                  "target": null
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_synth_nylon_pluck"
-            },
-            {
-              "calls": [
-                {
-                  "line": 203,
-                  "name": "uniform",
-                  "target": null
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_prepare_bossa_articulation"
-            },
-            {
-              "calls": [
-                {
-                  "line": 203,
-                  "name": "uniform",
-                  "target": null,
-                  "via": "_prepare_bossa_articulation"
-                },
-                {
-                  "line": 63,
-                  "name": "normal",
-                  "target": null,
-                  "via": "_synth_nylon_pluck"
-                },
-                {
-                  "line": 131,
-                  "name": "standard_normal",
-                  "target": null,
-                  "via": "_synth_nylon_pluck"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "render_nylon_guitar"
-            }
-          ]
+          "path": "src/rhythm_dsp/nylon_guitar.py"
         },
         {
           "exports": [
@@ -3004,67 +2473,11 @@
           "path": "src/rhythm_dsp/salamander_piano.py"
         },
         {
-          "entry": "render_upright_bass",
-          "entryRule": 4,
           "exports": [
             "render_upright_bass"
           ],
           "hash": "fe702a6e079ce350c790918cd8c0148434a46b24960ba99bbe2f3f510ac85da4",
-          "path": "src/rhythm_dsp/upright_bass.py",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 71,
-                  "name": "standard_normal",
-                  "target": null
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_waveguide_pluck"
-            },
-            {
-              "calls": [
-                {
-                  "line": 123,
-                  "name": "normal",
-                  "target": null
-                },
-                {
-                  "line": 71,
-                  "name": "standard_normal",
-                  "target": null,
-                  "via": "_waveguide_pluck"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_synth_single_pluck"
-            },
-            {
-              "calls": [
-                {
-                  "line": 123,
-                  "name": "normal",
-                  "target": null,
-                  "via": "_synth_single_pluck"
-                },
-                {
-                  "line": 71,
-                  "name": "standard_normal",
-                  "target": null,
-                  "via": "_waveguide_pluck"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "render_upright_bass"
-            }
-          ]
+          "path": "src/rhythm_dsp/upright_bass.py"
         },
         {
           "exports": [
@@ -3079,7 +2492,19 @@
             "verify_whitebox_svs_boundary_hygiene",
             "yin_pitch_track"
           ],
-          "hash": "f3eaea3c0214bad9d495fdbf3f80d600f0560115111b00c998f43994767ceb49",
+          "failurePaths": [
+            {
+              "in": "__init__",
+              "kind": "except",
+              "line": 607
+            },
+            {
+              "in": "__init__",
+              "kind": "raise",
+              "line": 608
+            }
+          ],
+          "hash": "16add970d3810d522285921d33df840e1e10b87458afc9fccc7bd118127806d5",
           "importsFiles": [
             "src/rhythm_dsp/characters.py"
           ],
@@ -3094,14 +2519,14 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 7,
+          "reads": 9,
           "where": [
             "caller"
           ],
           "writes": 7
         }
       ],
-      "outsideReads": 7,
+      "outsideReads": 9,
       "outsideWrites": 7,
       "role": "code",
       "testRunners": [
@@ -3109,7 +2534,19 @@
         "pytest"
       ],
       "testedBy": 7,
-      "unresolvedSites": 0
+      "unresolvedNamed": [
+        {
+          "path": "src/dogfood_jazz_cli.py",
+          "specifier": null,
+          "why": "dynamic"
+        },
+        {
+          "path": "src/rhythm_dsp/__init__.py",
+          "specifier": null,
+          "why": "dynamic"
+        }
+      ],
+      "unresolvedSites": 2
     },
     {
       "dynamicReads": 0,
@@ -3135,11 +2572,14 @@
         {
           "entry": "runCli",
           "entryRule": 1,
-          "hash": "f720cc78d9f8618c1db570083b01f726b386306e0ab5317a33f0fa804215f8b9",
+          "hash": "87693b11608b8f1f631401e02af4125e53699b554d8e63f919374f597682b910",
           "importsFiles": [
+            "bin/dogfood-jazz.mjs",
             "src/index.mjs"
           ],
           "names": [
+            "site/scripts/stage-media.mjs",
+            "site/src/lib/sessions.ts",
             "src/dogfood_jazz_cli.py"
           ],
           "path": "tests/node-cli.test.mjs",
@@ -3158,7 +2598,7 @@
             "test_cli_render_exception_returns_exit_code_1_json",
             "test_encode_mp3_absent_and_present_ffmpeg"
           ],
-          "hash": "41ffb9b20a05a5ecba312d703aaa2f6b6b89bd9b522c4cb81b18970e54f16faf",
+          "hash": "97f803a7962c0f11f49842f71c7aeeb47f2dd064810a8ac7042ee6efbe960110",
           "importsFiles": [
             "src/dogfood_jazz_cli.py",
             "src/rhythm_dsp/salamander_piano.py"
@@ -3190,12 +2630,16 @@
             "test_amber_on_the_ledger_session_009_nocturne_and_pat045_release_gate",
             "test_character_roster_off_mic_vs_lead_vocalist_recipes",
             "test_crescent_city_minor_plagal_and_hammond_b3_chorale",
+            "test_default_kokoro_paths_cross_platform",
+            "test_encode_mp3_raises_and_propagates_ffmpeg_errors",
             "test_factor_oracle_anti_loop_and_recall",
             "test_five_seed_invariants_across_all_presets",
             "test_full_7_section_themed_arrangements",
             "test_kth_microtiming_equations_match_blueprint",
             "test_mulberry32_matches_javascript_bit_exact",
+            "test_node_cli_render_preserves_caller_cwd_for_relative_out",
             "test_public_domain_christmas_carol_heads_and_seeded_factor_oracle",
+            "test_python_cli_help_and_list_characters_run_without_numpy_or_scipy",
             "test_ribbon_eq_and_sub400ms_vad_lufs_parity",
             "test_rotated_euclidean_claves",
             "test_scale_aware_enclosure_avoids_major3rd_clash",
@@ -3204,18 +2648,23 @@
             "test_wake_up_two_horn_quintet_harmony_and_ci_fallback_dsp",
             "test_whitebox_svs_v4_1_boundary_hygiene_and_zero_phase_envelope_tilt"
           ],
-          "hash": "48c2796eaff559d3035a0f66ce5234c29321ccb5c07fc5a051e1e6c251bc3f54",
+          "hash": "2675a64d803ab4e3bff3858799b1076feeb7f74ed54112b4625e1da198caf267",
           "importOrder": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/vocal_prosody.py",
             "src/rhythm_dsp/__init__.py",
-            "src/rhythm_dsp/salamander_piano.py"
+            "src/rhythm_dsp/salamander_piano.py",
+            "src/dogfood_jazz_cli.py"
           ],
           "importsFiles": [
+            "src/dogfood_jazz_cli.py",
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/__init__.py",
             "src/rhythm_dsp/salamander_piano.py",
             "src/rhythm_dsp/vocal_prosody.py"
+          ],
+          "names": [
+            "bin/dogfood-jazz.mjs"
           ],
           "path": "tests/test_improv_invariants.py",
           "pytestStyle": true,
@@ -3459,12 +2908,21 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 26
+          "files": 23
         },
         {
           "boundary": "tests",
           "depth": 0,
           "files": 7
+        },
+        {
+          "boundary": "bin",
+          "depth": 1,
+          "enters": {
+            "file": "bin/dogfood-jazz.mjs",
+            "from": "tests/node-cli.test.mjs"
+          },
+          "files": 1
         }
       ],
       "readers": [],
@@ -3562,9 +3020,25 @@
           "manifest": "pyproject.toml",
           "requires": ">=3.11",
           "rule": "D1-python",
+          "step": "Install package with dev & DSP dependencies",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        },
+        {
+          "job": "python",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
           "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants",
           "tool": "python pytest",
           "why": "no setup-python step before it"
+        }
+      ],
+      "unresolvedExpressions": [
+        {
+          "adds": "words",
+          "job": "python",
+          "step": "Install package with dev & DSP dependencies"
         }
       ],
       "untrackedLandings": [
@@ -3931,13 +3405,22 @@
           "files": 7
         },
         {
+          "boundary": "bin",
+          "depth": 1,
+          "enters": {
+            "file": "bin/dogfood-jazz.mjs",
+            "from": "tests/node-cli.test.mjs"
+          },
+          "files": 1
+        },
+        {
           "boundary": "src",
           "depth": 1,
           "enters": {
             "file": "src/rhythm_dsp/salamander_piano.py",
             "from": "tests/conftest.py"
           },
-          "files": 26
+          "files": 23
         }
       ],
       "readers": [],
@@ -4020,7 +3503,7 @@
           "requires": ">=3.11",
           "rule": "D1-python",
           "step": "Run full Node & Python pre-publish verification",
-          "tool": "python pytest",
+          "tool": "uv sync",
           "why": "no setup-python step before it"
         }
       ],
@@ -4145,7 +3628,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 25
+          "files": 16
         }
       ],
       "readers": [],
@@ -4183,13 +3666,19 @@
       "from": "tests",
       "fromTests": true,
       "kind": "file",
+      "to": "bin"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
       "to": "src"
     }
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "f0ff8dd1f85223f09c025db789d41bae4af4e552",
-    "tracked": 168
+    "commit": "ef9bb2b6e6a5104767beff2e9d9622a6aa529f29",
+    "tracked": 169
   },
   "landings": [
     {
@@ -4316,6 +3805,18 @@
         }
       ],
       "target": "sessions",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/node-cli.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "sessions/001-late-night-modal-ballad/manifest.json",
       "writers": []
     },
     {
@@ -4909,6 +4410,18 @@
     {
       "readers": [
         {
+          "by": "tests/node-cli.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/scripts/stage-media.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -4926,6 +4439,18 @@
         }
       ],
       "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/node-cli.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/lib/sessions.ts",
       "writers": []
     },
     {
