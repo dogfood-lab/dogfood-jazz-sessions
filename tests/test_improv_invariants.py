@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 import shutil
 import subprocess
+import sys
 import pytest
 
 from jazz_improv import (
@@ -418,3 +420,36 @@ def test_amber_on_the_ledger_session_009_nocturne_and_pat045_release_gate() -> N
     src = inspect.getsource(SalamanderGrandSampler.render)
     assert "note.duration_sec >= 1.35" in src
     assert "r_gain = 0.006" in src
+
+
+def test_default_kokoro_paths_cross_platform(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    from rhythm_dsp.vocal_prosody import JazzVocalSynthesizer, default_kokoro_paths
+
+    # 1. Explicit KOKORO_MODEL_DIR override takes precedence
+    custom_dir = tmp_path / "custom-kokoro"
+    monkeypatch.setenv("KOKORO_MODEL_DIR", str(custom_dir))
+    model_path, voices_path = default_kokoro_paths()
+    assert model_path == custom_dir / "kokoro-v1.0.onnx"
+    assert voices_path == custom_dir / "voices-v1.0.bin"
+
+    # 2. Without KOKORO_MODEL_DIR, falls back to XDG_CACHE_HOME/kokoro (no hardcoded Windows drive letters)
+    monkeypatch.delenv("KOKORO_MODEL_DIR", raising=False)
+    xdg_dir = tmp_path / "xdg-cache"
+    monkeypatch.setenv("XDG_CACHE_HOME", str(xdg_dir))
+    model_path, voices_path = default_kokoro_paths()
+    assert not str(model_path).startswith(("E:", "e:"))
+    assert model_path.name == "kokoro-v1.0.onnx"
+    assert voices_path.name == "voices-v1.0.bin"
+    repo_cache = Path(__file__).resolve().parents[1] / ".cache" / "kokoro"
+    if not repo_cache.exists():
+        assert model_path == xdg_dir / "kokoro" / "kokoro-v1.0.onnx"
+        assert voices_path == xdg_dir / "kokoro" / "voices-v1.0.bin"
+
+    # 3. Missing kokoro_onnx raises actionable ImportError pointing to .[vocals] or --no-vocals
+    monkeypatch.setitem(sys.modules, "kokoro_onnx", None)
+    with pytest.raises(ImportError) as exc_info:
+        JazzVocalSynthesizer()
+    msg = str(exc_info.value)
+    assert ".[vocals]" in msg
+    assert "--no-vocals" in msg
+

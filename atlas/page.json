@@ -21,6 +21,16 @@
       "partLabel": "src"
     },
     {
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "bin",
+      "partLabel": "bin"
+    },
+    {
       "doors": 2,
       "importedBy": [],
       "importedByTests": [],
@@ -31,63 +41,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 2,
       "assigned": 0,
-      "changed": 9,
+      "changed": 15,
       "moved": 0,
-      "parts": 3,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "Deploy site to GitHub Pages's push trigger now also names `roster/**` and `sessions/**`.",
+        "kind": "import-added",
+        "sentence": "tests now imports bin.",
         "subjects": [
-          ".github/workflows/pages.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Deploy site to GitHub Pages now also runs site/scripts/stage-media.mjs.",
-        "subjects": [
-          ".github/workflows/pages.yml",
-          "site/scripts/stage-media.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/public/media is now written by site/scripts/stage-media.mjs.",
-        "subjects": [
-          "site/public/media",
-          "site/scripts/stage-media.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/public/media/* is now written by site/scripts/stage-media.mjs.",
-        "subjects": [
-          "site/public/media/*",
-          "site/scripts/stage-media.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "sessions/ is now also read by site/scripts/stage-media.mjs.",
-        "subjects": [
-          "sessions/",
-          "site/scripts/stage-media.mjs"
+          "tests",
+          "bin"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "4 files added and 9 changed content, across 3 parts.",
+        "sentence": "2 files added and 15 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "24f7c489ec2d134da20fdb89770d5fad315b24c9",
-      "generatedAt": "2026-12-28T00:02:59.275Z"
+      "commit": "bc00a5078999fca75ba7276ef8a7773c96fc3a79",
+      "generatedAt": "2026-12-28T17:29:50.836Z"
     },
     "unchanged": false
   },
@@ -110,7 +89,7 @@
     {
       "a": "src/dogfood_jazz_cli.py",
       "b": "src/rhythm_dsp/__init__.py",
-      "either": 8,
+      "either": 9,
       "partLabels": [
         "src",
         "src"
@@ -125,7 +104,7 @@
     {
       "a": "src/dogfood_jazz_cli.py",
       "b": "tests/test_improv_invariants.py",
-      "either": 8,
+      "either": 9,
       "partLabels": [
         "src",
         "tests"
@@ -143,9 +122,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "bc00a5078999fca75ba7276ef8a7773c96fc3a79",
+  "commit": "84ddf35ed8a08046d7cf15241bf55bebf53c7d57",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (26 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.",
+  "derived": "9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 5 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
     {
       "checks": [],
@@ -160,12 +139,17 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 2
+          "files": 4
+        },
+        {
+          "boundary": "bin",
+          "depth": 1,
+          "files": 1
         },
         {
           "boundary": "src",
           "depth": 1,
-          "files": 25
+          "files": 26
         }
       ],
       "runs": [
@@ -195,12 +179,17 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 2
+          "files": 4
+        },
+        {
+          "boundary": "bin",
+          "depth": 1,
+          "files": 1
         },
         {
           "boundary": "src",
           "depth": 1,
-          "files": 25
+          "files": 26
         }
       ],
       "runs": [
@@ -317,6 +306,16 @@
   "duplicatesNote": [],
   "edges": [
     {
+      "from": "bin",
+      "fromTests": false,
+      "to": "src"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "to": "bin"
+    },
+    {
       "from": "tests",
       "fromTests": true,
       "to": "src"
@@ -324,7 +323,7 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-28T17:29:50.836Z",
+  "generatedAt": "2026-12-28T21:13:02.929Z",
   "limits": [
     "2 reads use paths built at run time and are not named here.",
     "2 writes go to places this repository does not track, so they are not listed as generated.",
@@ -349,9 +348,6 @@
   "readers": [],
   "repo": "dogfood-lab/dogfood-jazz-sessions",
   "sequences": [],
-  "spawnTested": [
-    "bin"
-  ],
   "startDoor": "package.json#dogfood-jazz",
   "startHere": [
     "bin/dogfood-jazz.mjs",
@@ -360,10 +356,10 @@
   "startReason": "This path follows dogfood-jazz (a command people run) from its entry, since CI runs only tests.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 2,
+  "testFiles": 4,
   "testedBy": {
     "bin": 1,
-    "src": 2
+    "src": 4
   },
   "testedCodeParts": 2,
   "unnamedWrites": 0,
@@ -371,8 +367,6 @@
   "unreadFiles": 0,
   "unreadNote": [],
   "untested": [],
-  "untestedNote": [
-    "bin is touched by tests only through a spawn: a test runs its files as a child process."
-  ],
+  "untestedNote": [],
   "written": 0
 }

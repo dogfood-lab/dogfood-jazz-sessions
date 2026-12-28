@@ -1,19 +1,15 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2026-12-28 from commit bc00a50 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit 84ddf35 by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly Python (26 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
+9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 5 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-28 (24f7c48)
+## What changed since 2026-12-28 (bc00a50)
 
-- Deploy site to GitHub Pages's push trigger now also names `roster/**` and `sessions/**`.
-- Deploy site to GitHub Pages now also runs site/scripts/stage-media.mjs.
-- site/public/media is now written by site/scripts/stage-media.mjs.
-- site/public/media/* is now written by site/scripts/stage-media.mjs.
-- sessions/ is now also read by site/scripts/stage-media.mjs.
-- 4 files added and 9 changed content, across 3 parts.
+- tests now imports bin.
+- 2 files added and 15 changed content, across 5 parts.
 
 ## What comes in
 
@@ -26,7 +22,7 @@ Mapped at 2026-12-28 from commit bc00a50 by Atlas 1.29.0.
 ## What happens through CI
 
 1. The workflow runs tests/node-cli.test.mjs and tests/ in tests.
-2. That reaches src (25 files).
+2. That reaches bin (1 file) and src (26 files).
 
 ## Who reads the results
 
@@ -34,7 +30,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Release** runs tests/node-cli.test.mjs and tests/, reaches src, publishes to npm, creates a GitHub release, and uploads *.tgz and SHA256SUMS to the release.
+**Release** runs tests/node-cli.test.mjs and tests/, reaches bin and src, publishes to npm, creates a GitHub release, and uploads *.tgz and SHA256SUMS to the release.
 
 **Deploy site to GitHub Pages** runs site/scripts/stage-media.mjs, site/astro.config.mjs and site/src/, writes to site/public/media/, which is not tracked, and deploys the site.
 
@@ -45,13 +41,14 @@ CI writes nothing this map can see.
 ## What breaks what
 
 - **src** is imported by 1 part (bin), and by 1 more only from tests; it sits on the path of 4 doors.
+- **bin** is imported only from tests, by 1 part (tests), and sits on the path of 3 doors.
 - **tests** is imported by no other part and sits on the path of 2 doors.
 
 ## What tends to change together
 
 - **src/rhythm_dsp/__init__.py** and **tests/test_improv_invariants.py** changed together in 5 of 7 commits, and the tests part imports the src part.
-- **src/dogfood_jazz_cli.py** and **src/rhythm_dsp/__init__.py** changed together in 5 of 8 commits, inside the src part.
-- **src/dogfood_jazz_cli.py** and **tests/test_improv_invariants.py** changed together in 5 of 8 commits, and the tests part imports the src part.
+- **src/dogfood_jazz_cli.py** and **src/rhythm_dsp/__init__.py** changed together in 5 of 9 commits, inside the src part.
+- **src/dogfood_jazz_cli.py** and **tests/test_improv_invariants.py** changed together in 5 of 9 commits, and the tests part imports the src part.
 
 Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
@@ -59,9 +56,7 @@ Window: 180 days; a pair counts from 3 shared commits, since the window holds fe
 
 ## What no test touches
 
-Every code part is touched by at least one test.
-
-bin is touched by tests only through a spawn: a test runs its files as a child process.
+Every code part is imported by at least one test.
 
 ## Written but never read
 

@@ -4,6 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { resolvePythonBin } from "../bin/dogfood-jazz.mjs";
 import {
   getCharacter,
   getPackageVersion,
@@ -107,4 +108,40 @@ test("shipped CLI binary satisfies --version, --help, JSON commands, and structu
   assert.equal(errObj.code, "UNKNOWN_COMMAND");
   assert.equal(typeof errObj.hint, "string");
   assert.equal(errObj.retryable, false);
+});
+
+test("resolvePythonBin honors PYTHON env override and falls back to python3 on POSIX", () => {
+  const fromEnv = resolvePythonBin({
+    env: { PYTHON: "/custom/bin/python3.12" },
+    platform: "linux",
+    existsSyncFn: () => true,
+    spawnSyncFn: () => ({ status: 0 }),
+  });
+  assert.equal(fromEnv, "/custom/bin/python3.12");
+
+  const posixFallback = resolvePythonBin({
+    env: {},
+    platform: "linux",
+    existsSyncFn: () => false,
+    spawnSyncFn: (cmd) => ({ status: cmd === "python3" ? 0 : 1 }),
+  });
+  assert.equal(posixFallback, "python3");
+
+  const posixNoPython3 = resolvePythonBin({
+    env: {},
+    platform: "darwin",
+    existsSyncFn: () => false,
+    spawnSyncFn: () => ({ status: 1 }),
+  });
+  assert.equal(posixNoPython3, "python");
+
+  const winFallback = resolvePythonBin({
+    env: {},
+    platform: "win32",
+    existsSyncFn: () => false,
+    spawnSyncFn: () => {
+      throw new Error("should not probe python3 on win32");
+    },
+  });
+  assert.equal(winFallback, "python");
 });

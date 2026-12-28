@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -73,6 +73,26 @@ function parseFlag(args, flag, fallback) {
     );
   }
   return args[idx + 1];
+}
+
+export function resolvePythonBin({
+  env = process.env,
+  platform = process.platform,
+  pkgRoot = PKG_ROOT,
+  existsSyncFn = existsSync,
+  spawnSyncFn = spawnSync,
+} = {}) {
+  const envPy = env.PYTHON?.trim();
+  if (envPy) return envPy;
+  const winPy = join(pkgRoot, ".venv", "Scripts", "python.exe");
+  const nixPy = join(pkgRoot, ".venv", "bin", "python");
+  if (existsSyncFn(winPy)) return winPy;
+  if (existsSyncFn(nixPy)) return nixPy;
+  if (platform !== "win32") {
+    const probe = spawnSyncFn("python3", ["--version"], { stdio: "ignore", shell: false });
+    if (probe.status === 0) return "python3";
+  }
+  return "python";
 }
 
 function run(argv) {
@@ -180,19 +200,18 @@ function run(argv) {
         1,
       );
     }
-    const winPy = join(PKG_ROOT, ".venv", "Scripts", "python.exe");
-    const nixPy = join(PKG_ROOT, ".venv", "bin", "python");
-    const pyBin = existsSync(winPy) ? winPy : existsSync(nixPy) ? nixPy : "python";
+    const pyBin = resolvePythonBin();
     const res = spawnSync(pyBin, [pyScript, ...argv.slice(1)], {
       cwd: PKG_ROOT,
       env: { ...process.env, PYTHONPATH: join(PKG_ROOT, "src") },
       stdio: "inherit",
+      shell: false,
     });
     if (res.error) {
       throw new JazzCliError(
         "PYTHON_EXEC_FAILED",
         res.error.message,
-        "Create the Python 3.12 virtualenv (`uv venv --python 3.12 .venv`) before calling `dogfood-jazz render`.",
+        'Create the Python 3.12 virtualenv (`uv venv --python 3.12 .venv` and `uv pip install -e ".[dsp,vocals]"`) before calling `dogfood-jazz render`.',
         false,
         1,
       );
@@ -210,8 +229,20 @@ function run(argv) {
   );
 }
 
-try {
-  run(process.argv.slice(2));
-} catch (err) {
-  emitError(err, process.argv.includes("--json"));
+function isDirectExecution() {
+  if (!process.argv[1]) return false;
+  const selfPath = fileURLToPath(import.meta.url);
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(selfPath);
+  } catch {
+    return resolve(process.argv[1]) === resolve(selfPath);
+  }
+}
+
+if (isDirectExecution()) {
+  try {
+    run(process.argv.slice(2));
+  } catch (err) {
+    emitError(err, process.argv.includes("--json"));
+  }
 }
