@@ -10,45 +10,68 @@ import shutil
 import subprocess
 import sys
 
-import numpy as np
-
 from jazz_improv import (
     PRESETS,
     THEMED_SESSIONS,
     compose_full_arrangement,
     improvise_jazz,
 )
-from rhythm_dsp import (
-    BassNote,
-    DrumHit,
-    GuitarNote,
-    HornNote,
-    HornSectionSampler,
-    JazzVocalSynthesizer,
-    PianoNote,
-    SalamanderGrandSampler,
-    StereoStem,
-    VocalCueReceipt,
-    VocalCueSpec,
-    apply_vocal_midrange_duck,
-    load_character_roster,
-    mix_quartet,
-    render_brushed_drums,
-    render_hammond_b3,
-    render_jazz_trumpet,
-    render_nylon_guitar,
-    render_tenor_sax,
-    render_upright_bass,
-    render_warm_pad,
-    resolve_character_voice,
-    write_wav_stereo,
-)
+
+_LAZY_DSP_ATTRS: dict[str, tuple[str, str | None]] = {
+    "np": ("numpy", None),
+    "BassNote": ("rhythm_dsp", "BassNote"),
+    "DrumHit": ("rhythm_dsp", "DrumHit"),
+    "GuitarNote": ("rhythm_dsp", "GuitarNote"),
+    "HornNote": ("rhythm_dsp", "HornNote"),
+    "HornSectionSampler": ("rhythm_dsp", "HornSectionSampler"),
+    "JazzVocalSynthesizer": ("rhythm_dsp", "JazzVocalSynthesizer"),
+    "PianoNote": ("rhythm_dsp", "PianoNote"),
+    "SalamanderGrandSampler": ("rhythm_dsp", "SalamanderGrandSampler"),
+    "StereoStem": ("rhythm_dsp", "StereoStem"),
+    "VocalCueReceipt": ("rhythm_dsp", "VocalCueReceipt"),
+    "VocalCueSpec": ("rhythm_dsp", "VocalCueSpec"),
+    "apply_vocal_midrange_duck": ("rhythm_dsp", "apply_vocal_midrange_duck"),
+    "load_character_roster": ("rhythm_dsp.characters", "load_character_roster"),
+    "mix_quartet": ("rhythm_dsp", "mix_quartet"),
+    "render_brushed_drums": ("rhythm_dsp", "render_brushed_drums"),
+    "render_hammond_b3": ("rhythm_dsp", "render_hammond_b3"),
+    "render_jazz_trumpet": ("rhythm_dsp", "render_jazz_trumpet"),
+    "render_nylon_guitar": ("rhythm_dsp", "render_nylon_guitar"),
+    "render_tenor_sax": ("rhythm_dsp", "render_tenor_sax"),
+    "render_upright_bass": ("rhythm_dsp", "render_upright_bass"),
+    "render_warm_pad": ("rhythm_dsp", "render_warm_pad"),
+    "resolve_character_voice": ("rhythm_dsp.characters", "resolve_character_voice"),
+    "write_wav_stereo": ("rhythm_dsp", "write_wav_stereo"),
+}
 
 
-def _encode_mp3(wav_path: Path, mp3_path: Path) -> bool:
+def __getattr__(name: str) -> object:
+    spec = _LAZY_DSP_ATTRS.get(name)
+    if spec is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    from importlib import import_module
+
+    module_name, attr_name = spec
+    mod = import_module(module_name)
+    value = mod if attr_name is None else getattr(mod, attr_name)
+    globals()[name] = value
+    return value
+
+
+def _ensure_dsp_imports() -> None:
+    """Populate lazy DSP symbols in module globals without overwriting patched attributes."""
+    g = globals()
+    for name in _LAZY_DSP_ATTRS:
+        if name not in g:
+            __getattr__(name)
+
+
+def _encode_mp3(wav_path: Path, mp3_path: Path) -> Path:
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
-        return False
+        raise RuntimeError(
+            f"ffmpeg executable not found in PATH while encoding {wav_path} -> {mp3_path}"
+        )
     cmd = [
         ffmpeg,
         "-y",
@@ -63,7 +86,12 @@ def _encode_mp3(wav_path: Path, mp3_path: Path) -> bool:
         str(mp3_path),
     ]
     res = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True)
-    return res.returncode == 0
+    if res.returncode != 0:
+        stderr = (res.stderr or "").strip() or "(no stderr output)"
+        raise RuntimeError(
+            f"ffmpeg exited with status {res.returncode} while encoding {wav_path} -> {mp3_path}: {stderr}"
+        )
+    return mp3_path
 
 
 def render_themed_session(
@@ -74,6 +102,8 @@ def render_themed_session(
     write_stems: bool = True,
 ) -> dict[str, object]:
     """Render a full 3.5-4.5 minute 7-section themed composition with 3D club stage & Kokoro vocals."""
+    _ensure_dsp_imports()
+
     out_dir.mkdir(parents=True, exist_ok=True)
     arr = compose_full_arrangement(session_key=session_key, seed_override=seed)
     style = arr.preset.style
@@ -395,7 +425,7 @@ def render_themed_session(
         if fade_curve is not None:
             unplug_mix[-fo_n:] *= fade_curve
         unplug_wav = write_wav_stereo(out_dir / "master_unplugged_trio.wav", unplug_mix)
-        unplug_mp3_ok = _encode_mp3(unplug_wav, out_dir / "master_unplugged_trio.mp3")
+        unplug_mp3_ok = bool(_encode_mp3(unplug_wav, out_dir / "master_unplugged_trio.mp3"))
 
         inst_mix, inst_report = mix_quartet(
             [
@@ -413,7 +443,7 @@ def render_themed_session(
         if fade_curve is not None:
             inst_mix[-fo_n:] *= fade_curve
         inst_wav = write_wav_stereo(out_dir / "master_instrumental.wav", inst_mix)
-        inst_mp3_ok = _encode_mp3(inst_wav, out_dir / "master_instrumental.mp3")
+        inst_mp3_ok = bool(_encode_mp3(inst_wav, out_dir / "master_instrumental.mp3"))
 
         master_mix, master_report = mix_quartet(
             flagship_stems,
@@ -425,7 +455,7 @@ def render_themed_session(
         if fade_curve is not None:
             master_mix[-fo_n:] *= fade_curve
         master_wav = write_wav_stereo(out_dir / "master_studio.wav", master_mix)
-        master_mp3_ok = _encode_mp3(master_wav, out_dir / "master_studio.mp3")
+        master_mp3_ok = bool(_encode_mp3(master_wav, out_dir / "master_studio.mp3"))
     finally:
         reverb_cache.clear()
 
@@ -463,6 +493,8 @@ def render_session(
     write_stems: bool = True,
 ) -> dict[str, object]:
     """Short-form preset take renderer (kept for quick A/B prototyping)."""
+    _ensure_dsp_imports()
+
     out_dir.mkdir(parents=True, exist_ok=True)
     take = improvise_jazz(preset_id, seed=seed, choruses=choruses, bpm=bpm)
 
@@ -546,6 +578,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.list_characters:
+        from rhythm_dsp.characters import load_character_roster
+
         by_id, _, ethos = load_character_roster()
         print(
             json.dumps(

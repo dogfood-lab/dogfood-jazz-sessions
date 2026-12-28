@@ -453,3 +453,179 @@ def test_default_kokoro_paths_cross_platform(monkeypatch: pytest.MonkeyPatch, tm
     assert ".[vocals]" in msg
     assert "--no-vocals" in msg
 
+
+def test_python_cli_help_and_list_characters_run_without_numpy_or_scipy() -> None:
+    """`dogfood_jazz_cli.py --help` and `--list-characters` must succeed with stdlib only."""
+    import json
+    from pathlib import Path
+    import sys
+
+    repo_root = Path(__file__).resolve().parents[1]
+    src_dir = str(repo_root / "src")
+
+    # Block numpy and scipy imports via a meta_path hook to prove stdlib-only execution
+    blocker = (
+        "import sys\n"
+        "class _BlockDSP:\n"
+        "    def find_spec(self, fullname, path, target=None):\n"
+        "        root = fullname.split('.')[0]\n"
+        "        if root in ('numpy', 'scipy'):\n"
+        "            raise ModuleNotFoundError(f'Blocked DSP dependency: {fullname}')\n"
+        "        return None\n"
+        "sys.meta_path.insert(0, _BlockDSP())\n"
+        f"sys.path.insert(0, {src_dir!r})\n"
+        "import dogfood_jazz_cli\n"
+        "raise SystemExit(dogfood_jazz_cli.main(sys.argv[1:]))\n"
+    )
+
+    help_res = subprocess.run(
+        [sys.executable, "-c", blocker, "--help"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert help_res.returncode == 0, help_res.stderr
+    assert "--list-characters" in help_res.stdout
+    assert "--out OUT" in help_res.stdout
+
+    list_res = subprocess.run(
+        [sys.executable, "-c", blocker, "--list-characters"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert list_res.returncode == 0, list_res.stderr
+    payload = json.loads(list_res.stdout)
+    assert payload["schema_version"] == "dogfood-jazz-character-roster/v1"
+    assert any(c["id"] == "carbon-keys" for c in payload["characters"])
+
+
+def test_encode_mp3_raises_and_propagates_ffmpeg_errors(tmp_path, monkeypatch) -> None:
+    """Missing or failing ffmpeg must raise RuntimeError and exit 1 with stderr details."""
+    import json
+    from pathlib import Path
+    import dogfood_jazz_cli
+
+    wav_path = tmp_path / "dummy.wav"
+    mp3_path = tmp_path / "dummy.mp3"
+    wav_path.write_bytes(b"RIFF")
+
+    # 1. Missing ffmpeg executable
+    monkeypatch.setattr(dogfood_jazz_cli.shutil, "which", lambda _name: None)
+    with pytest.raises(RuntimeError, match="ffmpeg executable not found"):
+        dogfood_jazz_cli._encode_mp3(wav_path, mp3_path)
+
+    # 2. Failing ffmpeg process with stderr details
+    monkeypatch.setattr(dogfood_jazz_cli.shutil, "which", lambda _name: "/usr/bin/ffmpeg")
+
+    def fake_run(*_args, **_kwargs):
+        return subprocess.CompletedProcess(
+            args=["/usr/bin/ffmpeg"],
+            returncode=1,
+            stdout="",
+            stderr="Encoder libmp3lame failed: simulated codec error",
+        )
+
+    monkeypatch.setattr(dogfood_jazz_cli.subprocess, "run", fake_run)
+    with pytest.raises(RuntimeError, match="simulated codec error") as exc_info:
+        dogfood_jazz_cli._encode_mp3(wav_path, mp3_path)
+    assert "status 1" in str(exc_info.value)
+
+    # 3. main() catches and exits 1 with structured JSON containing ffmpeg stderr
+    def fake_render_session(*_args, **_kwargs):
+        dogfood_jazz_cli._encode_mp3(wav_path, mp3_path)
+
+    monkeypatch.setattr(dogfood_jazz_cli, "render_session", fake_render_session)
+    import io
+    import contextlib
+
+    err_buf = io.StringIO()
+    with contextlib.redirect_stderr(err_buf):
+        rc = dogfood_jazz_cli.main(["--preset", "modal_ballad", "--out", str(tmp_path / "out")])
+    assert rc == 1
+    err_payload = json.loads(err_buf.getvalue())
+    assert err_payload["code"] == "RENDER_FAILED"
+    assert "simulated codec error" in err_payload["message"]
+
+    # 4. render_themed_session path also propagates through main() with exit code 1
+    def fake_render_themed(*_args, **_kwargs):
+        dogfood_jazz_cli._encode_mp3(wav_path, mp3_path)
+
+    monkeypatch.setattr(dogfood_jazz_cli, "render_themed_session", fake_render_themed)
+    err_buf2 = io.StringIO()
+    with contextlib.redirect_stderr(err_buf2):
+        rc2 = dogfood_jazz_cli.main(["--session", "001", "--out", str(tmp_path / "out2")])
+    assert rc2 == 1
+    err_payload2 = json.loads(err_buf2.getvalue())
+    assert err_payload2["code"] == "RENDER_FAILED"
+    assert "simulated codec error" in err_payload2["message"]
+
+
+def test_node_cli_render_preserves_caller_cwd_for_relative_out(tmp_path) -> None:
+    """`dogfood-jazz render --out ./tmp-out` must resolve inside the caller working directory."""
+    import os
+    from pathlib import Path
+    import sys
+
+    if not shutil.which("node"):
+        pytest.skip("node not installed")
+
+    repo_root = Path(__file__).resolve().parents[1]
+    cli = repo_root / "bin" / "dogfood-jazz.mjs"
+
+    # Provide a tiny fake ffmpeg in PATH so this test runs deterministically even without system ffmpeg
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    fake_ffmpeg = bin_dir / "ffmpeg"
+    fake_ffmpeg.write_text(
+        "#!/bin/sh\n"
+        "for last; do :; done\n"
+        "printf 'ID3FAKE' > \"$last\"\n"
+        "exit 0\n",
+        encoding="utf-8",
+    )
+    fake_ffmpeg.chmod(0o755)
+    if os.name == "nt":
+        (bin_dir / "ffmpeg.cmd").write_text(
+            "@echo off\r\n"
+            "for %%a in (%*) do set \"last=%%~a\"\r\n"
+            "<nul set /p=\"ID3FAKE\" > \"%last%\"\r\n"
+            "exit /b 0\r\n",
+            encoding="utf-8",
+        )
+
+    py_dir = str(Path(sys.executable).parent)
+    env = dict(os.environ)
+    env["PATH"] = f"{bin_dir}{os.pathsep}{py_dir}{os.pathsep}{env.get('PATH', '')}"
+    env["PYTHON"] = sys.executable
+
+    caller_dir = tmp_path / "caller"
+    caller_dir.mkdir()
+    res = subprocess.run(
+        [
+            "node",
+            str(cli),
+            "render",
+            "--preset",
+            "modal_ballad",
+            "--choruses",
+            "1",
+            "--no-pad",
+            "--no-stems",
+            "--out",
+            "./tmp-out",
+        ],
+        cwd=str(caller_dir),
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    # In headless CI without Salamander SFZ cache, MIDI files are still written to out_dir before sampler init
+    assert res.returncode == 0 or "Salamander SFZ not found" in res.stderr, (
+        f"stdout={res.stdout}\nstderr={res.stderr}"
+    )
+    assert (caller_dir / "tmp-out" / "modal_ballad_piano.mid").exists()
+    assert (caller_dir / "tmp-out" / "modal_ballad_quartet.mid").exists()
+    assert not (repo_root / "tmp-out").exists()
+

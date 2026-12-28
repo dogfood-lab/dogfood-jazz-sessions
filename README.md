@@ -102,7 +102,7 @@ python src/dogfood_jazz_cli.py \
 
 **External prerequisites for full audio rendering:**
 
-- **`ffmpeg` (with `libmp3lame`)** on `PATH` — required to encode `256 kbps` `.mp3` masters alongside lossless `.wav` outputs (WAV rendering still succeeds without `ffmpeg`).
+- **`ffmpeg` (with `libmp3lame`)** on `PATH` — required to encode `256 kbps` `.mp3` masters alongside lossless `.wav` outputs.
 - **`SalamanderGrandPianoV3.sfz` sample pack (`CC-BY 3.0`)** — place the 16-velocity-layer WAV/SFZ set in `.cache/salamander/SalamanderGrandPianoV3_44.1khz16bit/` or set `SALAMANDER_SFZ_DIR` to its directory (required for acoustic concert grand renders; unit tests do not require sample packs).
 - **Kokoro-82M v1.0 ONNX weights (`Apache-2.0`, optional)** — place `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `.cache/kokoro/`, `~/.cache/kokoro/` (or `$XDG_CACHE_HOME/kokoro`), or point `KOKORO_MODEL_DIR` at their directory. Pass `--no-vocals` to render instrumental and unplugged masters without Kokoro weights or `kokoro-onnx`.
 

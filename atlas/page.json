@@ -49,80 +49,74 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 0,
+      "changed": 10,
       "moved": 0,
-      "parts": 1,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs src/dogfood_jazz_cli.py and tests/.",
+        "kind": "landing",
+        "sentence": "sessions/001-late-night-modal-ballad/manifest.json is now read by tests/node-cli.test.mjs.",
         "subjects": [
-          ".github/workflows/ci.yml",
-          "src/dogfood_jazz_cli.py",
-          "tests/"
+          "sessions/001-late-night-modal-ballad/manifest.json",
+          "tests/node-cli.test.mjs"
         ]
       },
       {
-        "kind": "door",
-        "sentence": "CI no longer runs tests/test_improv_invariants.py, tests/test_mixer_optimizations.py and tests/test_salamander_piano.py.",
+        "kind": "landing",
+        "sentence": "site/scripts/stage-media.mjs is now read by tests/node-cli.test.mjs.",
         "subjects": [
-          ".github/workflows/ci.yml",
-          "tests/test_improv_invariants.py",
-          "tests/test_mixer_optimizations.py",
-          "tests/test_salamander_piano.py"
+          "site/scripts/stage-media.mjs",
+          "tests/node-cli.test.mjs"
         ]
       },
       {
-        "kind": "door",
-        "sentence": "Release now also runs tests/.",
+        "kind": "landing",
+        "sentence": "site/src/lib/sessions.ts is now read by tests/node-cli.test.mjs.",
         "subjects": [
-          ".github/workflows/release.yml",
-          "tests/"
+          "site/src/lib/sessions.ts",
+          "tests/node-cli.test.mjs"
         ]
       },
       {
-        "kind": "door",
-        "sentence": "And 2 more changes to doors.",
+        "kind": "sequence",
+        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `mkdir`, before `improvise_jazz`.",
+        "subjects": [
+          "src/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `improvise_jazz`, after `mkdir`.",
+        "subjects": [
+          "src/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "In src/dogfood_jazz_cli.py, `main` lost a step, `PianoNote`.",
+        "subjects": [
+          "src/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "sequence",
+        "sentence": "And 19 more changes to the order of work.",
         "subjects": []
       },
       {
-        "kind": "landing",
-        "sentence": "LICENSE is now read by pyproject.toml.",
-        "subjects": [
-          "LICENSE",
-          "pyproject.toml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "README.md is now read by pyproject.toml.",
-        "subjects": [
-          "README.md",
-          "pyproject.toml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "pyproject.toml is now read by .github/workflows/release.yml.",
-        "subjects": [
-          "pyproject.toml",
-          ".github/workflows/release.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added, across 1 part.",
+        "sentence": "10 files changed content, across 6 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "b6fc8256ba6bdc3b8cc76aa3667c3e400334f741",
-      "generatedAt": "2026-12-28T22:26:21.589Z"
+      "commit": "e4c52f5deab8e87ed1c4603c114fff1f405fa188",
+      "generatedAt": "2026-12-28T22:30:33.417Z"
     },
     "unchanged": false
   },
@@ -208,7 +202,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "e4c52f5deab8e87ed1c4603c114fff1f405fa188",
+  "commit": "0f04bf3f69c84776131838fde91c9c2aa252f670",
   "defaultBranch": "main",
   "derived": "9 parts, mostly Python (28 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
@@ -230,7 +224,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 26
+          "files": 21
         },
         {
           "boundary": "tests",
@@ -285,7 +279,7 @@
         {
           "boundary": "src",
           "depth": 1,
-          "files": 26
+          "files": 21
         }
       ],
       "runs": [
@@ -410,7 +404,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 25
+          "files": 16
         }
       ],
       "runs": [
@@ -445,11 +439,12 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-28T22:30:33.417Z",
+  "generatedAt": "2026-12-28T22:34:23.633Z",
   "limits": [
+    "2 imports could not be resolved: `src/dogfood_jazz_cli.py` imports a path built at run time; `src/rhythm_dsp/__init__.py` imports a path built at run time.",
     "2 reads use paths built at run time and are not named here.",
     "2 writes go to places this repository does not track, so they are not listed as generated.",
-    "7 writes and 7 reads go to a path their caller passes, not to this repository.",
+    "7 writes and 9 reads go to a path their caller passes, not to this repository.",
     "11 reads go to the directory the command is run in (roster/ and sessions/), not to this repository.",
     "1 command is built at run time and not followed.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
@@ -469,17 +464,200 @@
   "parts": 9,
   "readers": [],
   "repo": "dogfood-lab/dogfood-jazz-sessions",
-  "sequences": [],
+  "sequences": [
+    {
+      "alternatives": [
+        {
+          "steps": [
+            {
+              "name": "load_character_roster",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`load_character_roster`"
+            }
+          ],
+          "when": "args.list_characters"
+        },
+        {
+          "steps": [
+            {
+              "name": "compose_full_arrangement",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`compose_full_arrangement`"
+            }
+          ],
+          "when": "args.session is not None"
+        }
+      ],
+      "entry": "main",
+      "file": "src/dogfood_jazz_cli.py",
+      "inner": [
+        {
+          "file": "src/jazz_improv/arrangement.py",
+          "name": "compose_full_arrangement",
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`compose_full_arrangement`",
+          "steps": [
+            {
+              "name": "Mulberry32",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`Mulberry32`"
+            },
+            {
+              "name": "parse_chord",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`parse_chord`"
+            },
+            {
+              "name": "solve_viterbi_voicings",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`solve_viterbi_voicings`"
+            },
+            {
+              "name": "build_amber_head",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`build_amber_head`"
+            },
+            {
+              "name": "SoloNoteEvent",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`SoloNoteEvent`"
+            },
+            {
+              "name": "plan_phrase_structure",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`plan_phrase_structure`"
+            },
+            {
+              "name": "generate_solo_melody",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`generate_solo_melody`"
+            },
+            {
+              "name": "SoloNoteEvent",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`SoloNoteEvent`"
+            },
+            {
+              "name": "plan_phrase_structure",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`plan_phrase_structure`"
+            },
+            {
+              "name": "generate_solo_melody",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`generate_solo_melody`"
+            },
+            {
+              "name": "build_trumpet_background_pads",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`build_trumpet_background_pads`"
+            },
+            {
+              "name": "plan_phrase_structure",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`plan_phrase_structure`"
+            }
+          ]
+        },
+        {
+          "file": "src/jazz_improv/engine.py",
+          "name": "improvise_jazz",
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`improvise_jazz`",
+          "steps": [
+            {
+              "name": "JazzPreset",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`JazzPreset`"
+            },
+            {
+              "name": "Mulberry32",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`Mulberry32`"
+            },
+            {
+              "count": 3,
+              "name": null,
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`harmony_viterbi.py`"
+            },
+            {
+              "count": 3,
+              "name": null,
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`rhythm_euclid.py`"
+            },
+            {
+              "name": "generate_solo_melody",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`generate_solo_melody`"
+            },
+            {
+              "name": "apply_solo_microtiming_and_dynamics",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`apply_solo_microtiming_and_dynamics`"
+            },
+            {
+              "name": "apply_rhythm_microtiming",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`apply_rhythm_microtiming`"
+            },
+            {
+              "name": "compute_improv_metrics",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`compute_improv_metrics`"
+            }
+          ]
+        }
+      ],
+      "part": "src",
+      "partLabel": "src",
+      "phrase": "`main`",
+      "steps": [
+        {
+          "name": "keys",
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`keys`"
+        },
+        {
+          "name": "improvise_jazz",
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`improvise_jazz`"
+        }
+      ]
+    }
+  ],
   "startBeside": [
     {
       "files": [
-        "src/rhythm_dsp/characters.py",
-        "src/rhythm_dsp/salamander_piano.py",
-        "src/rhythm_dsp/upright_bass.py",
-        "src/rhythm_dsp/brushed_drums.py",
-        "src/rhythm_dsp/nylon_guitar.py",
-        "src/rhythm_dsp/hammond_b3.py",
-        "src/rhythm_dsp/horns.py"
+        "src/jazz_improv/engine.py",
+        "src/rhythm_dsp/characters.py"
       ],
       "from": "src/dogfood_jazz_cli.py"
     },

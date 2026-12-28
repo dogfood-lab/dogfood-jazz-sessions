@@ -83,15 +83,53 @@ export function getCharacter(idOrAlias) {
   );
 }
 
+function validateNumericOption(raw, { name, min, max, fallback }) {
+  if (raw === undefined) return fallback;
+  if (
+    typeof raw === "boolean" ||
+    raw === null ||
+    (typeof raw === "string" && raw.trim() === "")
+  ) {
+    throw new JazzCliError(
+      "INVALID_OPTION_VALUE",
+      `Invalid ${name} value '${raw}'. Expected a finite number between ${min} and ${max}.`,
+      `Pass a finite number between ${min} and ${max} for ${name}.`,
+      false,
+      2,
+    );
+  }
+  const n = typeof raw === "number" ? raw : Number(raw);
+  if (!Number.isFinite(n) || n < min || n > max) {
+    throw new JazzCliError(
+      "INVALID_OPTION_VALUE",
+      `Invalid ${name} value '${raw}'. Expected a finite number between ${min} and ${max}.`,
+      `Pass a finite number between ${min} and ${max} for ${name}.`,
+      false,
+      2,
+    );
+  }
+  return n;
+}
+
 /**
  * Compile a saved character recipe into a `@mcptoolshop/voice-soundboard-core@^1.3.0`
  * `MusicalVoiceDirective` v1 payload.
  */
 export function toMusicalVoiceDirective(idOrAlias, options = {}) {
   const ch = getCharacter(idOrAlias);
-  const bpm = Number.isFinite(options.bpm) ? Number(options.bpm) : 82;
+  const bpm = validateNumericOption(options.bpm, {
+    name: "bpm",
+    min: 30,
+    max: 300,
+    fallback: 82,
+  });
   const chord = options.chord ? String(options.chord) : "Dm9";
-  const swingScale = Number.isFinite(options.swingScale) ? Number(options.swingScale) : 0.75;
+  const swingScale = validateNumericOption(options.swingScale, {
+    name: "swingScale",
+    min: 0,
+    max: 1,
+    fallback: 0.75,
+  });
   const validArchetypes = new Set([
     "midnight_aside",
     "bandstand_affirm",
@@ -151,8 +189,24 @@ export function listSessions() {
   for (const slug of entries) {
     const manifestPath = join(sessionsRoot, slug, "manifest.json");
     if (!existsSync(manifestPath)) continue;
-    const raw = JSON.parse(readFileSync(manifestPath, "utf8"));
+    let raw;
+    try {
+      raw = JSON.parse(readFileSync(manifestPath, "utf8"));
+    } catch (err) {
+      throw new JazzCliError(
+        "MANIFEST_PARSE_ERROR",
+        `Failed to parse session manifest at ${manifestPath}: ${err instanceof Error ? err.message : String(err)}`,
+        `Verify the JSON syntax in ${manifestPath}.`,
+        false,
+        1,
+      );
+    }
     if (!raw.theme || !raw.theme.session_number) continue;
+    const artifacts = raw.artifacts ?? {};
+    const artifactUrl = (filename) =>
+      typeof filename === "string" && filename.length > 0
+        ? `${RAW_BASE}/sessions/${slug}/${filename}`
+        : null;
     out.push({
       sessionNumber: raw.theme.session_number,
       slug: raw.theme.slug,
@@ -169,10 +223,10 @@ export function listSessions() {
       vocalCues: raw.vocal_cues.length,
       bassFeatureSoloNotes: raw.bass_feature_solo_notes,
       urls: {
-        masterStudioMp3: `${RAW_BASE}/sessions/${slug}/master_studio.mp3`,
-        masterInstrumentalMp3: `${RAW_BASE}/sessions/${slug}/master_instrumental.mp3`,
-        masterUnpluggedMp3: `${RAW_BASE}/sessions/${slug}/master_unplugged_trio.mp3`,
-        quartetMidi: `${RAW_BASE}/sessions/${slug}/${raw.artifacts.quartet_midi}`,
+        masterStudioMp3: artifactUrl(artifacts.master_studio_mp3),
+        masterInstrumentalMp3: artifactUrl(artifacts.master_instrumental_mp3),
+        masterUnpluggedMp3: artifactUrl(artifacts.master_unplugged_mp3),
+        quartetMidi: artifactUrl(artifacts.quartet_midi),
       },
       manifest: raw,
     });
