@@ -17,7 +17,7 @@
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "84c3615a5fac1c9acf6d74a21892aa68c1eae04d9cd5e31916e58e051361be8c",
+          "hash": "dd29661ab48a19385a8794d0859c1303593b518af5a34ea53de90548f8eab5af",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -207,7 +207,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "016b546b3ff459e94a7170ed29d1d304a7421e6e3a1aaf38428f7c1eeef923cd",
+          "hash": "e8efc786dee49aff76e3d746ee246262abbb6b2a8e0e1f1db1e347f3976e1ca9",
           "path": ".gitignore"
         },
         {
@@ -215,7 +215,7 @@
           "path": "AGENTS.md"
         },
         {
-          "hash": "3014ef7cb6123a57ca86429af5e4e1c0244b7127b47653d2d6325cc61ac73b43",
+          "hash": "afe09ae9a7ed85c7f17aa99f8a80bf9c5aa5d32e1e41104032d237b7bf959e39",
           "path": "CHANGELOG.md"
         },
         {
@@ -239,15 +239,15 @@
           "path": "SHIP_GATE.md"
         },
         {
-          "hash": "b65f92b56262854ff123dfe1531f341d2dc65d8b626fecae577fe35c447112af",
+          "hash": "50db7ede5b544e2a95c898727189381df636a9d469f7a0c4fd92bf7ef56a45f4",
           "path": "package-lock.json"
         },
         {
-          "hash": "76ed2bcab4b9c607188c09e291699d0d2b924acabab746c5106bdcdb6cd307a2",
+          "hash": "2cbb87270ee8f7e1be05d34d5ecbad522948e19e81e09be0b0e6bac06caae12d",
           "path": "package.json"
         },
         {
-          "hash": "d002cbc1f1ab17dc768fdd9eba37e9d0bc5065004a1a47a7387231d60bab2279",
+          "hash": "1669f21a5f13fd2c79c250bdea495c6607a5566471617358381ac263002e0b7c",
           "path": "pyproject.toml"
         }
       ],
@@ -740,7 +740,7 @@
           "path": "site/package-lock.json"
         },
         {
-          "hash": "ee91627456bce453263cc199f9e8abd7c5661575b9be7335757877e8d641d994",
+          "hash": "0533f9f64ae0a3f003ba81bc60f69d028bb56f92987a16ea514ab07b493fe825",
           "path": "site/package.json"
         },
         {
@@ -748,8 +748,19 @@
           "path": "site/public/favicon.svg"
         },
         {
+          "hash": "fba8af830e9e40b8fa9e4a3c6ce37c5787381c4c0ec976e70152e115da6a2616",
+          "path": "site/scripts/stage-media.mjs"
+        },
+        {
           "hash": "1773b8dde82b6beddcda7897a8f1c60a839bb9da05b9147ebb6dc82eb166966b",
           "path": "site/src/assets/logo.png"
+        },
+        {
+          "hash": "aed575c6a9d2f36dd7a81c7d3d29366676cc9fd058a34e3f03e34024d200a4eb",
+          "importsFiles": [
+            "site/src/lib/sessions.ts"
+          ],
+          "path": "site/src/components/JazzListeningRoom.astro"
         },
         {
           "constantOnly": true,
@@ -817,6 +828,14 @@
           "path": "site/src/content/docs/handbook/security.md"
         },
         {
+          "exports": [
+            "loadJazzCharacters",
+            "loadJazzSessions"
+          ],
+          "hash": "5139e2644aafaa9fa3bd98110c55e2865ec47452aff7eaf524fb46723d2a74ee",
+          "path": "site/src/lib/sessions.ts"
+        },
+        {
           "hash": "2bbd9711ad49b822280200bf467027d242e18bb1efabc0ac90a058469b775954",
           "importNames": [
             {
@@ -849,7 +868,7 @@
           "path": "site/src/pages/404.astro"
         },
         {
-          "hash": "5cf12e5a786b60d83ce4574db2f250dd8d0d5afab0b0a2b2c320179a6e331de2",
+          "hash": "00999163bc2bc93243801a229d23a1ecc4e4fbeca85d44abd951df35c531fd28",
           "importNames": [
             {
               "form": "import",
@@ -938,9 +957,11 @@
           ],
           "importOrder": [
             "site/src/styles/global.css",
+            "site/src/components/JazzListeningRoom.astro",
             "site/src/site-config.ts"
           ],
           "importsFiles": [
+            "site/src/components/JazzListeningRoom.astro",
             "site/src/site-config.ts",
             "site/src/styles/global.css"
           ],
@@ -953,8 +974,42 @@
           "path": "site/src/pages/index.astro"
         },
         {
+          "hash": "0b91c4c665cb18787d3dc9ba788d6f6bd7b267a2c5fc65dba2c38f03912e7f9c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/BaseLayout.astro",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "site/src/styles/global.css",
+            "site/src/components/JazzListeningRoom.astro",
+            "site/src/site-config.ts"
+          ],
+          "importsFiles": [
+            "site/src/components/JazzListeningRoom.astro",
+            "site/src/site-config.ts",
+            "site/src/styles/global.css"
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
+          "path": "site/src/pages/listen.astro"
+        },
+        {
           "constantOnly": true,
-          "hash": "7ea82efdd33ff2f702ed5112910f5775b13e2be681a6f7b14f6753817b19fa91",
+          "hash": "bf8142a0940d5f2a1775f1e3a64a7ce9172b1c2e885dd8cb2dc5f4a86ff3a936",
           "importNames": [
             {
               "form": "import",
@@ -997,6 +1052,37 @@
       "importConfidence": "full",
       "name": "site",
       "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 1,
+          "where": [
+            "cwd:roster"
+          ],
+          "writes": 0
+        },
+        {
+          "reads": 1,
+          "where": [
+            "cwd:roster/"
+          ],
+          "writes": 0
+        },
+        {
+          "reads": 2,
+          "where": [
+            "cwd:sessions"
+          ],
+          "writes": 0
+        },
+        {
+          "reads": 7,
+          "where": [
+            "cwd:sessions/"
+          ],
+          "writes": 0
+        }
+      ],
+      "outsideReads": 11,
       "role": "site",
       "testedBy": 0,
       "unresolvedSites": 0
@@ -1952,7 +2038,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 6
+          "files": 10
         }
       ],
       "readers": [],
@@ -1965,6 +2051,11 @@
           "via": "astro build"
         },
         {
+          "job": "build",
+          "path": "site/scripts/stage-media.mjs",
+          "runKind": "executes"
+        },
+        {
           "directory": true,
           "job": "build",
           "matched": true,
@@ -1973,7 +2064,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 2,
+      "runsCount": 3,
       "secrets": [],
       "sends": {
         "deploysPages": true,
@@ -1994,12 +2085,17 @@
           "event": "push",
           "paths": [
             ".github/workflows/pages.yml",
+            "roster/**",
+            "sessions/**",
             "site/**"
           ]
         },
         {
           "event": "workflow_dispatch"
         }
+      ],
+      "untrackedLandings": [
+        "site/public/media/"
       ],
       "uses": [
         "actions/checkout",
@@ -2376,8 +2472,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "24f7c489ec2d134da20fdb89770d5fad315b24c9",
-    "tracked": 158
+    "commit": "bc00a5078999fca75ba7276ef8a7773c96fc3a79",
+    "tracked": 162
   },
   "landings": [
     {
@@ -2466,6 +2562,16 @@
     },
     {
       "readers": [
+        {
+          "by": "site/scripts/stage-media.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "site/scripts/stage-media.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
         {
           "by": "src/index.mjs",
           "call": "existsSync",
@@ -3052,6 +3158,28 @@
       "writers": []
     },
     {
+      "readers": [],
+      "target": "site/public/media",
+      "tracked": false,
+      "writers": [
+        {
+          "by": "site/scripts/stage-media.mjs",
+          "confidence": "ast"
+        }
+      ]
+    },
+    {
+      "readers": [],
+      "target": "site/public/media/*",
+      "tracked": false,
+      "writers": [
+        {
+          "by": "site/scripts/stage-media.mjs",
+          "confidence": "ast"
+        }
+      ]
+    },
+    {
       "readers": [
         {
           "by": "site/astro.config.mjs",
@@ -3091,7 +3219,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "0.2.1"
+      "version": "0.3.0"
     },
     {
       "name": "site",
@@ -3166,7 +3294,7 @@
       "name": "@dogfood-lab/dogfood-jazz-sessions",
       "purl": "pkg:npm/%40dogfood-lab/dogfood-jazz-sessions",
       "repository": "https://github.com/dogfood-lab/dogfood-jazz-sessions",
-      "version": "0.2.1"
+      "version": "0.3.0"
     }
   ],
   "submodules": [],

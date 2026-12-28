@@ -1,0 +1,1277 @@
+---
+import { loadJazzCharacters, loadJazzSessions } from '../lib/sessions';
+
+interface Props {
+  mode?: 'embedded' | 'full';
+  defaultSession?: string;
+}
+
+const { mode = 'embedded', defaultSession = '009' } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const sessions = loadJazzSessions(base);
+const characters = loadJazzCharacters();
+const initial = sessions.find((s) => s.number === defaultSession) ?? sessions[sessions.length - 1];
+const uid = mode === 'full' ? 'jlr-full' : 'jlr-home';
+
+function fmtTime(sec: number): string {
+  const s = Math.max(0, Math.round(sec));
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${m}:${String(rem).padStart(2, '0')}`;
+}
+---
+
+<div
+  class:list={['jlr-shell', mode === 'full' ? 'jlr-full' : 'jlr-embedded']}
+  data-jlr-root={uid}
+  data-initial-session={initial?.number ?? '009'}
+>
+  <script type="application/json" data-jlr-sessions set:html={JSON.stringify(sessions)} />
+
+  <div class="jlr-grid">
+    <aside class="jlr-rail" aria-label="Album sessions">
+      <div class="jlr-rail-head">
+        <span class="jlr-kicker">STUDIO SLATE · {sessions.length} MASTERS</span>
+        {mode === 'embedded' && (
+          <a class="jlr-expand-link" href={`${base}listen/`}>
+            Full Room →
+          </a>
+        )}
+      </div>
+
+      <div class="jlr-track-list" role="list">
+        {sessions.map((s) => {
+          const active = s.number === initial?.number;
+          return (
+            <button
+              type="button"
+              role="listitem"
+              class:list={['jlr-track-btn', active && 'is-active']}
+              data-session-btn={s.number}
+              aria-pressed={active ? 'true' : 'false'}
+            >
+              <span class="jlr-track-num">{s.number}</span>
+              <span class="jlr-track-meta">
+                <span class="jlr-track-title">{s.title}</span>
+                <span class="jlr-track-sub">
+                  {s.keyLabel} · {Math.round(s.bpm)} BPM · {fmtTime(s.durationSec)}
+                </span>
+              </span>
+              <span class="jlr-track-dot" aria-hidden="true"></span>
+            </button>
+          );
+        })}
+      </div>
+    </aside>
+
+    {initial && (
+      <div class="jlr-deck">
+        <div class="jlr-deck-top">
+          <div class="jlr-title-block">
+            <div class="jlr-badges-row">
+              <span class="jlr-pill jlr-pill-amber" data-jlr-number>SESSION {initial.number}</span>
+              <span class="jlr-pill" data-jlr-key>{initial.keyLabel}</span>
+              <span class="jlr-pill" data-jlr-bpm>{Math.round(initial.bpm)} BPM · {initial.totalBars} bars</span>
+              <span class="jlr-pill" data-jlr-seed>seed {initial.seed}</span>
+            </div>
+            {mode === 'full' ? (
+              <h2 class="jlr-now-title" data-jlr-title>{initial.title}</h2>
+            ) : (
+              <h3 class="jlr-now-title" data-jlr-title>{initial.title}</h3>
+            )}
+            <p class="jlr-composer" data-jlr-composer>{initial.composer}</p>
+          </div>
+
+          <div class="jlr-mix-switch" role="group" aria-label="Audio mix selection">
+            <button type="button" class="jlr-mix-btn is-active" data-mix-btn="studio" aria-pressed="true">
+              Studio Master
+            </button>
+            <button
+              type="button"
+              class="jlr-mix-btn"
+              data-mix-btn="instrumental"
+              aria-pressed="false"
+              disabled={!initial.mixes.instrumental}
+            >
+              Instrumental
+            </button>
+            <button
+              type="button"
+              class="jlr-mix-btn"
+              data-mix-btn="unplugged"
+              aria-pressed="false"
+              disabled={!initial.mixes.unplugged}
+            >
+              Unplugged Trio
+            </button>
+          </div>
+        </div>
+
+        <div class="jlr-transport">
+          <audio
+            data-jlr-audio
+            preload="metadata"
+            src={initial.mixes.studio}
+            aria-label={`Audio player for Session ${initial.number}: ${initial.title}`}
+          />
+
+          <div class="jlr-transport-controls">
+            <button
+              type="button"
+              class="jlr-play-btn"
+              data-jlr-play
+              aria-label="Play session"
+            >
+              <span data-jlr-play-icon aria-hidden="true">▶</span>
+              <span data-jlr-play-label>Play</span>
+            </button>
+
+            <button type="button" class="jlr-step-btn" data-jlr-skip="-15" aria-label="Skip back 15 seconds">
+              -15s
+            </button>
+            <button type="button" class="jlr-step-btn" data-jlr-skip="15" aria-label="Skip forward 15 seconds">
+              +15s
+            </button>
+
+            <div class="jlr-scrubber-wrap">
+              <input
+                type="range"
+                class="jlr-scrubber"
+                data-jlr-seek
+                min="0"
+                max={String(Math.round(initial.durationSec))}
+                step="0.1"
+                value="0"
+                aria-label="Seek audio position"
+              />
+              <div class="jlr-time-row">
+                <span data-jlr-cur>0:00</span>
+                <span class="jlr-mix-caption" data-jlr-mix-caption>Studio Master · 44.1 kHz</span>
+                <span data-jlr-dur>{fmtTime(initial.durationSec)}</span>
+              </div>
+            </div>
+
+            <div class="jlr-vol-wrap">
+              <button type="button" class="jlr-step-btn" data-jlr-mute aria-label="Mute or unmute audio" aria-pressed="false">
+                Vol
+              </button>
+              <input
+                type="range"
+                class="jlr-vol"
+                data-jlr-vol
+                min="0"
+                max="1"
+                step="0.02"
+                value="0.92"
+                aria-label="Playback volume"
+              />
+            </div>
+          </div>
+
+          <div class="jlr-chapters" data-jlr-chapters aria-label="Movement chapter markers">
+            {initial.sections.map((sec) => (
+              <button
+                type="button"
+                class="jlr-chapter-btn"
+                data-seek-sec={String(sec.start_sec)}
+              >
+                <span class="jlr-chapter-time">{fmtTime(sec.start_sec)}</span>
+                <span class="jlr-chapter-label">{sec.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="jlr-telemetry" data-jlr-telemetry aria-label="Verified audio and harmony telemetry">
+          <div class="jlr-stat">
+            <span class="jlr-stat-label">Integrated</span>
+            <strong class="jlr-stat-val" data-stat="lufs">{initial.lufs.toFixed(2)} LUFS</strong>
+          </div>
+          <div class="jlr-stat">
+            <span class="jlr-stat-label">Peak / Crest</span>
+            <strong class="jlr-stat-val" data-stat="crest">{initial.peakDbfs.toFixed(2)} dBFS · {initial.crestDb.toFixed(1)} dB</strong>
+          </div>
+          <div class="jlr-stat">
+            <span class="jlr-stat-label">Clipped Samples</span>
+            <strong class="jlr-stat-val jlr-stat-good" data-stat="clips">{initial.clippedSamples} clips</strong>
+          </div>
+          <div class="jlr-stat">
+            <span class="jlr-stat-label">Strong-Beat Consonance</span>
+            <strong class="jlr-stat-val jlr-stat-good" data-stat="consonance">{initial.strongBeatConsonancePct.toFixed(1)}% · {initial.avoidNotes} avoid</strong>
+          </div>
+          <div class="jlr-stat">
+            <span class="jlr-stat-label">Factor Oracle Recalls</span>
+            <strong class="jlr-stat-val" data-stat="recalls">{initial.motifRecalls} / {initial.soloNoteCount} solo notes</strong>
+          </div>
+          <div class="jlr-stat">
+            <span class="jlr-stat-label">Ensemble Features</span>
+            <strong class="jlr-stat-val" data-stat="ensemble">
+              {initial.trumpetNotes > 0
+                ? `Tpt ${initial.trumpetNotes} · T.Sax ${initial.tenorNotes} · Bass ${initial.bassSoloNotes}`
+                : `Bass feature ${initial.bassSoloNotes} notes · Rest ${(initial.restDensity * 100).toFixed(0)}%`}
+            </strong>
+          </div>
+        </div>
+
+        <div class="jlr-inspector">
+          <div class="jlr-tabs" role="tablist" aria-label="Session visual and liner note views">
+            <button
+              type="button"
+              role="tab"
+              id={`${uid}-tab-spec`}
+              class="jlr-tab is-active"
+              aria-selected="true"
+              aria-controls={`${uid}-panel-spec`}
+              data-jlr-tab="spec"
+            >
+              Magma CQT Spectrogram
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id={`${uid}-tab-roll`}
+              class="jlr-tab"
+              aria-selected="false"
+              aria-controls={`${uid}-panel-roll`}
+              data-jlr-tab="roll"
+            >
+              Piano Roll SVG
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id={`${uid}-tab-notes`}
+              class="jlr-tab"
+              aria-selected="false"
+              aria-controls={`${uid}-panel-notes`}
+              data-jlr-tab="notes"
+            >
+              Liner Notes &amp; Bandstand Cues
+            </button>
+          </div>
+
+          <div
+            id={`${uid}-panel-spec`}
+            role="tabpanel"
+            aria-labelledby={`${uid}-tab-spec`}
+            class="jlr-panel"
+            data-jlr-panel="spec"
+          >
+            <div class="jlr-spec-stage" data-jlr-spec-stage>
+              {initial.spectrogram && (
+                <img
+                  src={initial.spectrogram}
+                  alt={`Magma CQT spectrogram of Session ${initial.number}: ${initial.title}`}
+                  class="jlr-spec-img"
+                  data-jlr-spec-img
+                  loading="lazy"
+                />
+              )}
+              <div class="jlr-playhead" data-jlr-playhead aria-hidden="true"></div>
+            </div>
+            <p class="jlr-panel-hint">
+              Click anywhere on the spectrogram to seek directly to that moment in the 7-movement arrangement.
+            </p>
+          </div>
+
+          <div
+            id={`${uid}-panel-roll`}
+            role="tabpanel"
+            aria-labelledby={`${uid}-tab-roll`}
+            class="jlr-panel"
+            data-jlr-panel="roll"
+            hidden
+          >
+            <div class="jlr-roll-stage">
+              {initial.pianoRoll && (
+                <img
+                  src={initial.pianoRoll}
+                  alt={`Symbolic MIDI piano roll for Session ${initial.number}: ${initial.title}`}
+                  class="jlr-roll-img"
+                  data-jlr-roll-img
+                  loading="lazy"
+                />
+              )}
+            </div>
+          </div>
+
+          <div
+            id={`${uid}-panel-notes`}
+            role="tabpanel"
+            aria-labelledby={`${uid}-tab-notes`}
+            class="jlr-panel"
+            data-jlr-panel="notes"
+            hidden
+          >
+            <p class="jlr-story" data-jlr-story>{initial.story}</p>
+            <div class="jlr-progression" data-jlr-progression>
+              {initial.progression.map((ch) => (
+                <span class="jlr-chord-chip">{ch}</span>
+              ))}
+            </div>
+            <div class="jlr-cues-block">
+              <span class="jlr-kicker">VOID-MLU BANDSTAND &amp; VOCAL CUES (CLICK TO JUMP)</span>
+              <div class="jlr-cues-list" data-jlr-cues>
+                {initial.vocalCues.map((cue) => (
+                  <button
+                    type="button"
+                    class="jlr-cue-btn"
+                    data-seek-sec={String(cue.wav_start_sec)}
+                  >
+                    <span class="jlr-cue-time">{fmtTime(cue.wav_start_sec)}</span>
+                    <span class="jlr-cue-who">{cue.character_name}</span>
+                    <span class="jlr-cue-line">“{cue.text}”</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
+
+  {mode === 'full' && (
+    <section class="jlr-roster" aria-labelledby={`${uid}-roster-heading`}>
+      <div class="jlr-roster-head">
+        <h2 id={`${uid}-roster-heading`}>Bandstand &amp; Featured Vocalist Roster ({characters.length} Voices)</h2>
+        <p>
+          Instrumentalists stay off-mic at 48–56 cm with 0 dB ducking; billed Featured Vocalists step up to the vintage RCA 44-BX ribbon mic.
+        </p>
+      </div>
+      <div class="jlr-roster-grid">
+        {characters.map((ch) => (
+          <article class="jlr-char-card">
+            <div class="jlr-char-top">
+              <h3>{ch.name}</h3>
+              <span class:list={['jlr-pill', ch.mic_mode === 'in_the_mic_lead_vocalist' && 'jlr-pill-amber']}>
+                {ch.mic_mode === 'in_the_mic_lead_vocalist' ? 'In-the-Mic Ribbon' : 'Off-Mic Bandstand'}
+              </span>
+            </div>
+            <p class="jlr-char-role">{ch.role}</p>
+            <p class="jlr-char-desc">{ch.personality}</p>
+            <p class="jlr-char-specs">
+              {ch.acoustics.mic_distance_cm} cm · pan {ch.acoustics.pan_deg > 0 ? `+${ch.acoustics.pan_deg}°` : `${ch.acoustics.pan_deg}°`} · {ch.acoustics.target_lufs} LUFS · duck {ch.acoustics.duck_comp_db} dB
+            </p>
+            <code class="jlr-char-cmd">npx @dogfood-lab/dogfood-jazz-sessions directive {ch.id}</code>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-jlr-root]').forEach((root) => {
+    const dataEl = root.querySelector<HTMLScriptElement>('script[data-jlr-sessions]');
+    if (!dataEl?.textContent) return;
+    const sessions = JSON.parse(dataEl.textContent) as Array<{
+      number: string;
+      slug: string;
+      title: string;
+      composer: string;
+      story: string;
+      keyLabel: string;
+      bpm: number;
+      totalBars: number;
+      seed: number;
+      progression: string[];
+      durationSec: number;
+      lufs: number;
+      peakDbfs: number;
+      crestDb: number;
+      clippedSamples: number;
+      strongBeatConsonancePct: number;
+      avoidNotes: number;
+      soloNoteCount: number;
+      motifRecalls: number;
+      restDensity: number;
+      bassSoloNotes: number;
+      trumpetNotes: number;
+      tenorNotes: number;
+      sections: Array<{ label: string; start_sec: number }>;
+      vocalCues: Array<{ character_name: string; text: string; wav_start_sec: number }>;
+      mixes: { studio: string; instrumental: string | null; unplugged: string | null };
+      spectrogram: string | null;
+      pianoRoll: string | null;
+    }>;
+
+    const audio = root.querySelector<HTMLAudioElement>('[data-jlr-audio]');
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-jlr-play]');
+    const playIcon = root.querySelector<HTMLElement>('[data-jlr-play-icon]');
+    const playLabel = root.querySelector<HTMLElement>('[data-jlr-play-label]');
+    const seekInput = root.querySelector<HTMLInputElement>('[data-jlr-seek]');
+    const curEl = root.querySelector<HTMLElement>('[data-jlr-cur]');
+    const durEl = root.querySelector<HTMLElement>('[data-jlr-dur]');
+    const mixCapEl = root.querySelector<HTMLElement>('[data-jlr-mix-caption]');
+    const muteBtn = root.querySelector<HTMLButtonElement>('[data-jlr-mute]');
+    const volInput = root.querySelector<HTMLInputElement>('[data-jlr-vol]');
+    const playhead = root.querySelector<HTMLElement>('[data-jlr-playhead]');
+    const specStage = root.querySelector<HTMLElement>('[data-jlr-spec-stage]');
+    if (!audio || !playBtn || !seekInput) return;
+
+    const MIX_LABELS: Record<'studio' | 'instrumental' | 'unplugged', string> = {
+      studio: 'Studio Master · 44.1 kHz',
+      instrumental: 'Instrumental Master · 44.1 kHz',
+      unplugged: 'Unplugged Trio · 44.1 kHz',
+    };
+
+    const fmtTime = (sec: number): string => {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      return `${m}:${String(s % 60).padStart(2, '0')}`;
+    };
+
+    let currentSession = sessions.find((s) => s.number === root.dataset.initialSession) ?? sessions[0];
+    let currentMix: 'studio' | 'instrumental' | 'unplugged' = 'studio';
+
+    const syncPlayUi = () => {
+      const playing = !audio.paused && !audio.ended;
+      if (playIcon) playIcon.textContent = playing ? '❚❚' : '▶';
+      if (playLabel) playLabel.textContent = playing ? 'Pause' : 'Play';
+      playBtn.setAttribute('aria-label', playing ? 'Pause session' : 'Play session');
+    };
+
+    const bindSeekButtons = (container: Element | null) => {
+      container?.querySelectorAll<HTMLButtonElement>('[data-seek-sec]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = Number(btn.dataset.seekSec ?? '0');
+          if (Number.isFinite(t)) {
+            audio.currentTime = t;
+            audio.play().catch(() => {});
+          }
+        });
+      });
+    };
+
+    const renderSession = (session: typeof currentSession, autoplay = false) => {
+      currentSession = session;
+      if (!session.mixes[currentMix]) currentMix = 'studio';
+
+      root.querySelectorAll<HTMLButtonElement>('[data-session-btn]').forEach((b) => {
+        const active = b.dataset.sessionBtn === session.number;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const setText = (sel: string, txt: string) => {
+        const el = root.querySelector<HTMLElement>(sel);
+        if (el) el.textContent = txt;
+      };
+      setText('[data-jlr-number]', `SESSION ${session.number}`);
+      setText('[data-jlr-key]', session.keyLabel);
+      setText('[data-jlr-bpm]', `${Math.round(session.bpm)} BPM · ${session.totalBars} bars`);
+      setText('[data-jlr-seed]', `seed ${session.seed}`);
+      setText('[data-jlr-title]', session.title);
+      setText('[data-jlr-composer]', session.composer);
+      setText('[data-stat="lufs"]', `${session.lufs.toFixed(2)} LUFS`);
+      setText('[data-stat="crest"]', `${session.peakDbfs.toFixed(2)} dBFS · ${session.crestDb.toFixed(1)} dB`);
+      setText('[data-stat="clips"]', `${session.clippedSamples} clips`);
+      setText('[data-stat="consonance"]', `${session.strongBeatConsonancePct.toFixed(1)}% · ${session.avoidNotes} avoid`);
+      setText('[data-stat="recalls"]', `${session.motifRecalls} / ${session.soloNoteCount} solo notes`);
+      setText(
+        '[data-stat="ensemble"]',
+        session.trumpetNotes > 0
+          ? `Tpt ${session.trumpetNotes} · T.Sax ${session.tenorNotes} · Bass ${session.bassSoloNotes}`
+          : `Bass feature ${session.bassSoloNotes} notes · Rest ${(session.restDensity * 100).toFixed(0)}%`,
+      );
+      setText('[data-jlr-story]', session.story);
+
+      const specImg = root.querySelector<HTMLImageElement>('[data-jlr-spec-img]');
+      if (specImg && session.spectrogram) {
+        specImg.src = session.spectrogram;
+        specImg.alt = `Magma CQT spectrogram of Session ${session.number}: ${session.title}`;
+      }
+      const rollImg = root.querySelector<HTMLImageElement>('[data-jlr-roll-img]');
+      if (rollImg && session.pianoRoll) {
+        rollImg.src = session.pianoRoll;
+        rollImg.alt = `Symbolic MIDI piano roll for Session ${session.number}: ${session.title}`;
+      }
+
+      const chaptersEl = root.querySelector<HTMLElement>('[data-jlr-chapters]');
+      if (chaptersEl) {
+        chaptersEl.innerHTML = '';
+        for (const sec of session.sections) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'jlr-chapter-btn';
+          b.dataset.seekSec = String(sec.start_sec);
+          const tSpan = document.createElement('span');
+          tSpan.className = 'jlr-chapter-time';
+          tSpan.textContent = fmtTime(sec.start_sec);
+          const lSpan = document.createElement('span');
+          lSpan.className = 'jlr-chapter-label';
+          lSpan.textContent = sec.label;
+          b.append(tSpan, lSpan);
+          chaptersEl.append(b);
+        }
+        bindSeekButtons(chaptersEl);
+      }
+
+      const progEl = root.querySelector<HTMLElement>('[data-jlr-progression]');
+      if (progEl) {
+        progEl.innerHTML = '';
+        for (const ch of session.progression) {
+          const sp = document.createElement('span');
+          sp.className = 'jlr-chord-chip';
+          sp.textContent = ch;
+          progEl.append(sp);
+        }
+      }
+
+      const cuesEl = root.querySelector<HTMLElement>('[data-jlr-cues]');
+      if (cuesEl) {
+        cuesEl.innerHTML = '';
+        for (const cue of session.vocalCues) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'jlr-cue-btn';
+          b.dataset.seekSec = String(cue.wav_start_sec);
+          const t = document.createElement('span');
+          t.className = 'jlr-cue-time';
+          t.textContent = fmtTime(cue.wav_start_sec);
+          const w = document.createElement('span');
+          w.className = 'jlr-cue-who';
+          w.textContent = cue.character_name;
+          const l = document.createElement('span');
+          l.className = 'jlr-cue-line';
+          l.textContent = `“${cue.text}”`;
+          b.append(t, w, l);
+          cuesEl.append(b);
+        }
+        bindSeekButtons(cuesEl);
+      }
+
+      root.querySelectorAll<HTMLButtonElement>('[data-mix-btn]').forEach((mb) => {
+        const key = mb.dataset.mixBtn as 'studio' | 'instrumental' | 'unplugged';
+        const avail = Boolean(session.mixes[key]);
+        mb.disabled = !avail;
+        const active = key === currentMix;
+        mb.classList.toggle('is-active', active);
+        mb.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const src = session.mixes[currentMix] ?? session.mixes.studio;
+      audio.src = src;
+      audio.setAttribute('aria-label', `Audio player for Session ${session.number}: ${session.title}`);
+      seekInput.max = String(Math.max(1, Math.round(session.durationSec)));
+      seekInput.value = '0';
+      if (curEl) curEl.textContent = '0:00';
+      if (durEl) durEl.textContent = fmtTime(session.durationSec);
+      if (mixCapEl) mixCapEl.textContent = MIX_LABELS[currentMix];
+      if (playhead) playhead.style.left = '0%';
+
+      if (autoplay) {
+        audio.play().catch(() => {});
+      } else {
+        syncPlayUi();
+      }
+    };
+
+    // Deep link support (?session=001..009)
+    const params = new URLSearchParams(window.location.search);
+    const qSession = params.get('session');
+    if (qSession) {
+      const matched = sessions.find((s) => s.number === qSession || s.slug === qSession);
+      if (matched && matched.number !== currentSession.number) {
+        renderSession(matched, false);
+      }
+    }
+
+    bindSeekButtons(root.querySelector('[data-jlr-chapters]'));
+    bindSeekButtons(root.querySelector('[data-jlr-cues]'));
+
+    root.querySelectorAll<HTMLButtonElement>('[data-session-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const found = sessions.find((s) => s.number === btn.dataset.sessionBtn);
+        if (!found) return;
+        const wasPlaying = !audio.paused;
+        renderSession(found, wasPlaying);
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('session', found.number);
+          window.history.replaceState({}, '', url);
+        } catch {}
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-mix-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.mixBtn as 'studio' | 'instrumental' | 'unplugged';
+        const nextUrl = currentSession.mixes[key];
+        if (!nextUrl || key === currentMix) return;
+        const pos = audio.currentTime;
+        const wasPlaying = !audio.paused;
+        currentMix = key;
+        root.querySelectorAll<HTMLButtonElement>('[data-mix-btn]').forEach((b) => {
+          const active = b.dataset.mixBtn === key;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        if (mixCapEl) mixCapEl.textContent = MIX_LABELS[key];
+        audio.src = nextUrl;
+        audio.addEventListener(
+          'loadedmetadata',
+          () => {
+            audio.currentTime = Math.min(pos, audio.duration || pos);
+            if (wasPlaying) audio.play().catch(() => {});
+          },
+          { once: true },
+        );
+      });
+    });
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-jlr-skip]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const delta = Number(btn.dataset.jlrSkip ?? '0');
+        const dur = Number.isFinite(audio.duration) ? audio.duration : currentSession.durationSec;
+        audio.currentTime = Math.max(0, Math.min(dur, audio.currentTime + delta));
+      });
+    });
+
+    seekInput.addEventListener('input', () => {
+      audio.currentTime = Number(seekInput.value);
+    });
+
+    if (volInput) {
+      audio.volume = Number(volInput.value);
+      volInput.addEventListener('input', () => {
+        audio.volume = Number(volInput.value);
+        if (audio.muted && audio.volume > 0) {
+          audio.muted = false;
+          muteBtn?.setAttribute('aria-pressed', 'false');
+        }
+      });
+    }
+
+    muteBtn?.addEventListener('click', () => {
+      audio.muted = !audio.muted;
+      muteBtn.setAttribute('aria-pressed', audio.muted ? 'true' : 'false');
+      muteBtn.textContent = audio.muted ? 'Muted' : 'Vol';
+    });
+
+    specStage?.addEventListener('click', (ev) => {
+      const rect = specStage.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const frac = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : currentSession.durationSec;
+      audio.currentTime = frac * dur;
+      audio.play().catch(() => {});
+    });
+
+    audio.addEventListener('play', syncPlayUi);
+    audio.addEventListener('pause', syncPlayUi);
+    audio.addEventListener('ended', syncPlayUi);
+    audio.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        seekInput.max = String(audio.duration);
+        if (durEl) durEl.textContent = fmtTime(audio.duration);
+      }
+    });
+    audio.addEventListener('timeupdate', () => {
+      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : currentSession.durationSec;
+      seekInput.value = String(audio.currentTime);
+      if (curEl) curEl.textContent = fmtTime(audio.currentTime);
+      if (playhead && dur > 0) {
+        playhead.style.left = `${Math.min(100, (audio.currentTime / dur) * 100)}%`;
+      }
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-jlr-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.jlrTab;
+        root.querySelectorAll<HTMLButtonElement>('[data-jlr-tab]').forEach((t) => {
+          const active = t.dataset.jlrTab === key;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        root.querySelectorAll<HTMLElement>('[data-jlr-panel]').forEach((p) => {
+          p.hidden = p.dataset.jlrPanel !== key;
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .jlr-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    color: #f8fafc;
+    font-family: inherit;
+  }
+
+  .jlr-grid {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .jlr-rail,
+  .jlr-deck,
+  .jlr-char-card {
+    background: #11141d;
+    border: 1px solid #262c3d;
+    border-radius: 14px;
+  }
+
+  .jlr-rail {
+    padding: 1rem;
+  }
+
+  .jlr-rail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .jlr-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #fbbf24;
+    text-transform: uppercase;
+  }
+
+  .jlr-expand-link {
+    font-size: 0.78rem;
+    color: #fde68a;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .jlr-track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .jlr-track-btn {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 8px;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.7rem;
+    border-radius: 10px;
+    border: 1px solid #23293a;
+    background: #161a26;
+    color: #f8fafc;
+    cursor: pointer;
+    transition: border-color 140ms ease, background 140ms ease;
+  }
+
+  .jlr-track-btn:hover {
+    border-color: #f59e0b;
+    background: #1c2231;
+  }
+
+  .jlr-track-btn.is-active {
+    border-color: #f59e0b;
+    background: #231e14;
+  }
+
+  .jlr-track-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fbbf24;
+  }
+
+  .jlr-track-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .jlr-track-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .jlr-track-sub {
+    font-size: 0.74rem;
+    color: #cbd5e1;
+  }
+
+  .jlr-track-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: transparent;
+  }
+
+  .jlr-track-btn.is-active .jlr-track-dot {
+    background: #f59e0b;
+  }
+
+  .jlr-deck {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .jlr-deck-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .jlr-badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .jlr-pill {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: #1e2433;
+    border: 1px solid #333c54;
+    color: #e2e8f0;
+  }
+
+  .jlr-pill-amber {
+    background: #2d220e;
+    border-color: #b45309;
+    color: #fde68a;
+  }
+
+  .jlr-now-title {
+    margin: 0;
+    font-size: 1.55rem;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  .jlr-composer {
+    margin: 0.3rem 0 0;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+  }
+
+  .jlr-mix-switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    background: #0c0f16;
+    border: 1px solid #262c3d;
+    border-radius: 10px;
+    padding: 0.25rem;
+  }
+
+  .jlr-mix-btn {
+    padding: 0.42rem 0.75rem;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .jlr-mix-btn.is-active {
+    background: #f59e0b;
+    color: #0b0d12;
+  }
+
+  .jlr-mix-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .jlr-transport {
+    background: #0c0f16;
+    border: 1px solid #262c3d;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .jlr-transport-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .jlr-play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.05rem;
+    border: 0;
+    border-radius: 999px;
+    background: #f59e0b;
+    color: #0b0d12;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .jlr-play-btn:hover {
+    background: #fbbf24;
+  }
+
+  .jlr-step-btn {
+    padding: 0.42rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid #333c54;
+    background: #171c29;
+    color: #f8fafc;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .jlr-scrubber-wrap {
+    flex: 1 1 240px;
+    min-width: 180px;
+  }
+
+  .jlr-scrubber,
+  .jlr-vol {
+    width: 100%;
+    accent-color: #f59e0b;
+    cursor: pointer;
+  }
+
+  .jlr-time-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    margin-top: 0.2rem;
+  }
+
+  .jlr-mix-caption {
+    font-family: inherit;
+    color: #fde68a;
+  }
+
+  .jlr-vol-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: 130px;
+  }
+
+  .jlr-chapters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .jlr-chapter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.55rem;
+    border-radius: 7px;
+    border: 1px solid #293146;
+    background: #151926;
+    color: #e2e8f0;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  .jlr-chapter-btn:hover {
+    border-color: #f59e0b;
+    color: #ffffff;
+  }
+
+  .jlr-chapter-time {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fbbf24;
+  }
+
+  .jlr-telemetry {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .jlr-stat {
+    background: #151926;
+    border: 1px solid #262c3d;
+    border-radius: 10px;
+    padding: 0.6rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .jlr-stat-label {
+    font-size: 0.72rem;
+    color: #cbd5e1;
+  }
+
+  .jlr-stat-val {
+    font-size: 0.86rem;
+    color: #f8fafc;
+  }
+
+  .jlr-stat-good {
+    color: #6ee7b7;
+  }
+
+  .jlr-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    border-bottom: 1px solid #262c3d;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .jlr-tab {
+    padding: 0.45rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #2c344a;
+    background: #161a26;
+    color: #cbd5e1;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .jlr-tab.is-active {
+    background: #2d220e;
+    border-color: #f59e0b;
+    color: #fde68a;
+  }
+
+  .jlr-spec-stage {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #262c3d;
+    background: #06050e;
+    cursor: pointer;
+  }
+
+  .jlr-spec-img,
+  .jlr-roll-img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .jlr-playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0%;
+    width: 2px;
+    background: #fbbf24;
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
+    pointer-events: none;
+  }
+
+  .jlr-panel-hint {
+    margin: 0.5rem 0 0;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+  }
+
+  .jlr-roll-stage {
+    border-radius: 10px;
+    overflow: auto;
+    border: 1px solid #262c3d;
+    background: #0c0f16;
+  }
+
+  .jlr-story {
+    margin: 0 0 0.85rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+  }
+
+  .jlr-progression {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .jlr-chord-chip {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
+    background: #1b2030;
+    border: 1px solid #323b54;
+    color: #fde68a;
+  }
+
+  .jlr-cues-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .jlr-cues-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .jlr-cue-btn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    text-align: left;
+    padding: 0.5rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid #262c3d;
+    background: #151926;
+    color: #f8fafc;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .jlr-cue-btn:hover {
+    border-color: #f59e0b;
+  }
+
+  .jlr-cue-time {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fbbf24;
+    font-size: 0.78rem;
+  }
+
+  .jlr-cue-who {
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+
+  .jlr-cue-line {
+    color: #cbd5e1;
+    font-style: italic;
+  }
+
+  .jlr-roster {
+    margin-top: 2.25rem;
+  }
+
+  .jlr-roster-head h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.4rem;
+    color: #ffffff;
+  }
+
+  .jlr-roster-head p {
+    margin: 0 0 1.2rem;
+    color: #cbd5e1;
+    font-size: 0.92rem;
+  }
+
+  .jlr-roster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+  }
+
+  .jlr-char-card {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .jlr-char-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .jlr-char-top h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #ffffff;
+  }
+
+  .jlr-char-role {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #fde68a;
+  }
+
+  .jlr-char-desc {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+  }
+
+  .jlr-char-specs {
+    margin: 0.2rem 0 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.74rem;
+    color: #cbd5e1;
+  }
+
+  .jlr-char-cmd {
+    display: block;
+    margin-top: auto;
+    padding: 0.4rem 0.55rem;
+    border-radius: 6px;
+    background: #0c0f16;
+    border: 1px solid #262c3d;
+    color: #e2e8f0;
+    font-size: 0.72rem;
+    overflow-x: auto;
+  }
+
+  .jlr-shell button:focus-visible,
+  .jlr-shell a:focus-visible,
+  .jlr-shell input:focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 860px) {
+    .jlr-grid {
+      grid-template-columns: 1fr;
+    }
+    .jlr-telemetry {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

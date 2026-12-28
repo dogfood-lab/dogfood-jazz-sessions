@@ -12,6 +12,7 @@ export const config: SiteConfig = {
   packageLabel: 'npm',
   npmUrl: 'https://www.npmjs.com/package/@dogfood-lab/dogfood-jazz-sessions',
   nav: [
+    { href: 'listen/', label: 'Listening Room' },
     { href: '#sessions', label: 'Sessions' },
     { href: '#architecture', label: '5-Layer Engine' },
     { href: '#characters', label: 'Characters' },
@@ -25,7 +26,7 @@ export const config: SiteConfig = {
     headlineAccent: 'played in a 336 m³ room.',
     description:
       'A zero-dependency 5-layer jazz composition engine, physically modeled acoustic rhythm section, 16-velocity-layer Yamaha C5 Concert Grand + Velvet Midnight Pad, and saved off-mic / in-the-mic vocal character recipes powered by <code>@mcptoolshop/ai-jam-sessions</code> and <code>@mcptoolshop/voice-soundboard-mcp</code>.',
-    primaryCta: { href: '#sessions', label: 'Explore the Sessions' },
+    primaryCta: { href: '#listen', label: 'Enter Listening Room' },
     secondaryCta: { href: 'handbook/', label: 'Read the Handbook' },
     previews: [
       { label: 'Inspect Album Slate', code: 'npx @dogfood-lab/dogfood-jazz-sessions sessions' },

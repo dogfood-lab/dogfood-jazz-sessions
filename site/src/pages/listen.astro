@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import BaseLayout from '@mcptoolshop/site-theme/components/BaseLayout.astro';
+import JazzListeningRoom from '../components/JazzListeningRoom.astro';
+import { config } from '../site-config';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const nav = [
+  { href: base, label: 'Overview' },
+  { href: `${base}listen/`, label: 'Listening Room' },
+  { href: `${base}#architecture`, label: '5-Layer Engine' },
+  { href: `${base}#usage`, label: 'CLI & API' },
+];
+---
+
+<BaseLayout
+  title="Listening Room — dogfood-jazz-sessions"
+  description="Stream all nine 4+ minute offline studio masters (001–009) with 3-mix A/B switching, live CQT spectrograms, piano rolls, movement chapters, and bandstand cues."
+  logoBadge={config.logoBadge}
+  brandName={config.brandName}
+  handbookUrl={`${base}handbook/`}
+  handbookLabel={config.handbookLabel}
+  repoUrl={config.repoUrl}
+  packageUrl={config.packageUrl}
+  packageLabel={config.packageLabel}
+  npmUrl={config.npmUrl}
+  footerText={config.footerText}
+  nav={nav}
+>
+  <main class="listen-page">
+    <header class="listen-hero">
+      <p class="listen-eyebrow">336 m³ WOOD-PANELED STUDIO · 100% OFFLINE CPU MASTERS · 0 CLIPPED SAMPLES</p>
+      <h1>Jazz Listening Room</h1>
+      <p class="listen-lead">
+        Audition all nine deterministic sessions (<code>001</code>–<code>009</code>), switch seamlessly between{' '}
+        <strong>Studio Master</strong>, <strong>Instrumental</strong>, and <strong>Unplugged Trio</strong> mixes without
+        losing your playhead, jump across 7-movement chapter markers, and inspect live Magma CQT spectrograms and MIDI piano rolls.
+      </p>
+    </header>
+
+    <JazzListeningRoom mode="full" defaultSession="009" />
+  </main>
+</BaseLayout>
+
+<style>
+  .listen-page {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  .listen-hero {
+    max-width: 820px;
+    margin: 0 auto 2rem;
+    text-align: center;
+  }
+
+  .listen-eyebrow {
+    margin: 0 0 0.65rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: #fbbf24;
+    text-transform: uppercase;
+  }
+
+  .listen-hero h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    color: #ffffff;
+  }
+
+  .listen-lead {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: #cbd5e1;
+  }
+</style>

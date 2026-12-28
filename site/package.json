@@ -4,8 +4,9 @@
   "private": true,
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "stage": "node scripts/stage-media.mjs",
+    "dev": "node scripts/stage-media.mjs && astro dev",
+    "build": "node scripts/stage-media.mjs && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
