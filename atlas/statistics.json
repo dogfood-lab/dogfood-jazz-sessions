@@ -49,7 +49,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "bin",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 4,
       "rebaseline": null
     },
     {
@@ -113,7 +113,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 5,
       "rebaseline": null
     },
     {
@@ -128,12 +128,12 @@
           "bin"
         ]
       },
-      "cohesion": 0.304348,
+      "cohesion": 0.307692,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 10,
+      "qualifyingSourceCommits": 11,
       "rebaseline": null
     },
     {
@@ -151,7 +151,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 8,
+      "qualifyingSourceCommits": 9,
       "rebaseline": null
     }
   ],
@@ -164,8 +164,8 @@
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 4,
-        "lines": 110,
+        "commits": 6,
+        "lines": 310,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -174,14 +174,19 @@
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 2,
-        "lines": 161,
+        "commits": 3,
+        "lines": 165,
         "path": ".github/workflows/release.yml"
       },
       {
         "commits": 4,
         "lines": 32,
         "path": ".gitignore"
+      },
+      {
+        "commits": 2,
+        "lines": 2,
+        "path": ".nvmrc"
       },
       {
         "commits": 1,
@@ -224,8 +229,8 @@
         "path": "assets/logo.jpg"
       },
       {
-        "commits": 10,
-        "lines": 246,
+        "commits": 12,
+        "lines": 346,
         "path": "atlas/README.md"
       },
       {
@@ -234,23 +239,23 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 10,
-        "lines": 807,
+        "commits": 12,
+        "lines": 1216,
         "path": "atlas/page.json"
       },
       {
-        "commits": 10,
-        "lines": 2103,
+        "commits": 12,
+        "lines": 2439,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 10,
-        "lines": 5531,
+        "commits": 12,
+        "lines": 6870,
         "path": "atlas/structure.json"
       },
       {
-        "commits": 5,
-        "lines": 225,
+        "commits": 6,
+        "lines": 419,
         "path": "bin/dogfood-jazz.mjs"
       },
       {
@@ -264,8 +269,8 @@
         "path": "package.json"
       },
       {
-        "commits": 5,
-        "lines": 38,
+        "commits": 7,
+        "lines": 57,
         "path": "pyproject.toml"
       },
       {
@@ -289,8 +294,8 @@
         "path": "sessions/001-late-night-modal-ballad/ab_trio_vs_pad.mp3"
       },
       {
-        "commits": 2,
-        "lines": 153,
+        "commits": 3,
+        "lines": 155,
         "path": "sessions/001-late-night-modal-ballad/manifest.json"
       },
       {
@@ -739,13 +744,13 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 2,
-        "lines": 6377,
+        "commits": 4,
+        "lines": 6383,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 3,
-        "lines": 31,
+        "commits": 5,
+        "lines": 37,
         "path": "site/package.json"
       },
       {
@@ -754,8 +759,8 @@
         "path": "site/public/favicon.svg"
       },
       {
-        "commits": 1,
-        "lines": 48,
+        "commits": 2,
+        "lines": 50,
         "path": "site/scripts/stage-media.mjs"
       },
       {
@@ -809,8 +814,8 @@
         "path": "site/src/content/docs/handbook/security.md"
       },
       {
-        "commits": 1,
-        "lines": 181,
+        "commits": 2,
+        "lines": 183,
         "path": "site/src/lib/sessions.ts"
       },
       {
@@ -849,8 +854,8 @@
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 10,
-        "lines": 1333,
+        "commits": 11,
+        "lines": 1441,
         "path": "src/dogfood_jazz_cli.py"
       },
       {
@@ -859,8 +864,8 @@
         "path": "src/index.d.ts"
       },
       {
-        "commits": 2,
-        "lines": 226,
+        "commits": 3,
+        "lines": 294,
         "path": "src/index.mjs"
       },
       {
@@ -934,8 +939,8 @@
         "path": "src/jazz_improv/smf1.py"
       },
       {
-        "commits": 7,
-        "lines": 96,
+        "commits": 8,
+        "lines": 196,
         "path": "src/rhythm_dsp/__init__.py"
       },
       {
@@ -984,13 +989,13 @@
         "path": "src/rhythm_dsp/vocal_prosody.py"
       },
       {
-        "commits": 5,
-        "lines": 138,
+        "commits": 6,
+        "lines": 272,
         "path": "tests/node-cli.test.mjs"
       },
       {
-        "commits": 8,
-        "lines": 446,
+        "commits": 9,
+        "lines": 612,
         "path": "tests/test_improv_invariants.py"
       },
       {
@@ -1009,9 +1014,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-28T22:23:23.033Z",
+  "generatedAt": "2026-12-28T22:29:54.606Z",
   "generatedFrom": {
-    "commit": "3db414d02071d8478cd1a385992793eb037f3b2a"
+    "commit": "90efcf5835d2c91fd0653ceca47e66c3f630876f"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1032,90 +1037,90 @@
     {
       "a": "README.md",
       "b": "src/dogfood_jazz_cli.py",
-      "either": 10,
+      "either": 11,
       "shared": 6,
-      "strength": 0.6
+      "strength": 0.545455
     },
     {
       "a": "README.md",
       "b": "src/rhythm_dsp/__init__.py",
-      "either": 9,
+      "either": 10,
       "shared": 5,
-      "strength": 0.555556
+      "strength": 0.5
     },
     {
       "a": "README.md",
       "b": "tests/test_improv_invariants.py",
-      "either": 9,
+      "either": 10,
       "shared": 5,
-      "strength": 0.555556
+      "strength": 0.5
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "src/dogfood_jazz_cli.py",
       "b": "src/rhythm_dsp/__init__.py",
-      "either": 9,
-      "shared": 5,
-      "strength": 0.555556
+      "either": 10,
+      "shared": 6,
+      "strength": 0.6
     },
     {
       "a": "src/dogfood_jazz_cli.py",
       "b": "tests/test_improv_invariants.py",
-      "either": 9,
-      "shared": 5,
-      "strength": 0.555556
+      "either": 10,
+      "shared": 6,
+      "strength": 0.6
     },
     {
       "a": "src/rhythm_dsp/__init__.py",
       "b": "tests/test_improv_invariants.py",
-      "either": 7,
-      "shared": 5,
-      "strength": 0.714286
+      "either": 8,
+      "shared": 6,
+      "strength": 0.75
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 43,
+    "appliedChangesetLimit": 42.5,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -1124,16 +1129,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-28T21:07:51Z",
-    "inScopeFiles": 172,
+    "headDate": "2026-12-28T22:27:10Z",
+    "inScopeFiles": 170,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 20,
+    "qualifyingCommits": 24,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-01T21:07:51.000Z",
+    "since": "2026-07-01T22:27:10.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

@@ -92,7 +92,7 @@ export function loadJazzSessions(baseUrl: string): JazzSessionTrack[] {
     .filter(
       (d) =>
         d.isDirectory() &&
-        /^00[1-9]-/.test(d.name) &&
+        /^\d{3}-/.test(d.name) &&
         existsSync(join(sessionsDir, d.name, 'manifest.json')) &&
         existsSync(join(sessionsDir, d.name, 'master_studio.mp3')),
     )
