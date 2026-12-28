@@ -283,126 +283,151 @@ def render_themed_session(
         piano_combined_ducked = piano_combined_inst
         ducked_pad = pad_audio
 
-    if write_stems:
-        stems_dir = out_dir / "stems"
-        stems_dir.mkdir(exist_ok=True)
-        vocal_sum = np.zeros((n_total, 2), dtype=np.float64)
-        for c_bus, _ in vocal_buses_by_char.values():
-            vocal_sum += c_bus
-        for s_name, s_aud, s_rev, s_pd in (
-            ("piano", piano_combined_inst, 0.21, 9.1),
-            ("trumpet", trumpet_audio, 0.24, 11.4),
-            ("tenor_sax", tenor_sax_audio, 0.25, 11.4),
-            (pad_stem_label, pad_audio, 0.36, 9.1),
-            ("bass", bass_full_audio, 0.08, 12.6),
-            ("drums", drums_audio, 0.17, 7.8),
-            ("vocals", vocal_sum, 0.52, 10.5),
-        ):
-            if float(np.max(np.abs(s_aud))) > 1e-7:
-                sm, _ = mix_quartet([StereoStem(s_name, s_aud, 0.0, s_rev, s_pd)], target_lufs=-19.0)
-                write_wav_stereo(stems_dir / f"{s_name}.wav", sm)
-
-    # 5. Master Primary Flagship Cut (Acoustic Trio/Quintet + Velvet Pad / Hammond B3 Chorale + Character Vocals!)
-    drum_gain_db = -6.0 if is_amber else (-5.8 if has_horns else -6.8)
-    drum_rev = 0.18 if is_amber else 0.17
-    bass_gain_db = -2.6 if has_horns else -3.0
-    piano_gain_db = -0.4 if is_amber else (-0.5 if has_horns else 0.0)
-    piano_rev = 0.22 if is_amber else 0.21
-    pad_rev = 0.38 if is_amber else 0.36
-    mix_target_lufs = -16.5 if is_amber else -16.0
     mix_rt60 = 0.82 if is_amber else 0.78
-    horn_stems: list[StereoStem] = []
-    if has_horns:
-        if float(np.max(np.abs(trumpet_audio))) > 1e-7:
-            horn_stems.append(
-                StereoStem(
-                    "trumpet",
-                    trumpet_audio,
-                    gain_db=-1.0 if is_amber else -1.2,
-                    reverb_send=0.25 if is_amber else 0.24,
-                    predelay_ms=11.4,
-                )
-            )
-        if float(np.max(np.abs(tenor_sax_audio))) > 1e-7:
-            horn_stems.append(
-                StereoStem(
-                    "tenor_sax",
-                    tenor_sax_audio,
-                    gain_db=-0.8 if is_amber else -1.0,
-                    reverb_send=0.26 if is_amber else 0.25,
-                    predelay_ms=11.4,
-                )
-            )
+    stem_reverb_rt60 = 0.78
+    reverb_cache: dict[object, object] = {}
 
-    flagship_stems = [
-        StereoStem("piano", piano_combined_ducked, gain_db=piano_gain_db, reverb_send=piano_rev, predelay_ms=9.1),
-        *horn_stems,
-        StereoStem(pad_stem_label, ducked_pad, gain_db=pad_gain_db, reverb_send=pad_rev, predelay_ms=9.5),
-        StereoStem("bass", bass_full_audio, gain_db=bass_gain_db, reverb_send=0.08, predelay_ms=12.6),
-        StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=drum_rev, predelay_ms=7.8),
-    ]
-    if with_vocals and vocal_receipts:
-        for char_id, (char_bus, char_cfg) in vocal_buses_by_char.items():
-            if float(np.max(np.abs(char_bus))) > 1e-7:
-                flagship_stems.append(
+    try:
+        if write_stems:
+            stems_dir = out_dir / "stems"
+            stems_dir.mkdir(exist_ok=True)
+            if len(vocal_buses_by_char) == 1:
+                vocal_sum = next(iter(vocal_buses_by_char.values()))[0]
+            else:
+                vocal_sum = np.zeros((n_total, 2), dtype=np.float64)
+                for c_bus, _ in vocal_buses_by_char.values():
+                    vocal_sum += c_bus
+            cache_stems = stem_reverb_rt60 == mix_rt60
+            for s_name, s_aud, s_rev, s_pd in (
+                ("piano", piano_combined_inst, 0.21, 9.1),
+                ("trumpet", trumpet_audio, 0.24, 11.4),
+                ("tenor_sax", tenor_sax_audio, 0.25, 11.4),
+                (pad_stem_label, pad_audio, 0.36, 9.1),
+                ("bass", bass_full_audio, 0.08, 12.6),
+                ("drums", drums_audio, 0.17, 7.8),
+                ("vocals", vocal_sum, 0.52, 10.5),
+            ):
+                if float(np.max(np.abs(s_aud))) > 1e-7:
+                    use_cache = reverb_cache if (cache_stems and (s_name != "vocals" or len(vocal_buses_by_char) == 1)) else None
+                    sm, _ = mix_quartet(
+                        [StereoStem(s_name, s_aud, 0.0, s_rev, s_pd)],
+                        target_lufs=-19.0,
+                        reverb_rt60=stem_reverb_rt60,
+                        reverb_cache=use_cache,
+                        compute_report=False,
+                    )
+                    write_wav_stereo(stems_dir / f"{s_name}.wav", sm)
+
+        # 5. Master Primary Flagship Cut (Acoustic Trio/Quintet + Velvet Pad / Hammond B3 Chorale + Character Vocals!)
+        drum_gain_db = -6.0 if is_amber else (-5.8 if has_horns else -6.8)
+        drum_rev = 0.18 if is_amber else 0.17
+        bass_gain_db = -2.6 if has_horns else -3.0
+        piano_gain_db = -0.4 if is_amber else (-0.5 if has_horns else 0.0)
+        piano_rev = 0.22 if is_amber else 0.21
+        pad_rev = 0.38 if is_amber else 0.36
+        mix_target_lufs = -16.5 if is_amber else -16.0
+        horn_stems: list[StereoStem] = []
+        if has_horns:
+            if float(np.max(np.abs(trumpet_audio))) > 1e-7:
+                horn_stems.append(
                     StereoStem(
-                        f"vocal_{char_id}",
-                        char_bus,
-                        gain_db=float(char_cfg.direct_gain_db),
-                        reverb_send=float(char_cfg.reverb_send),
-                        predelay_ms=float(char_cfg.predelay_ms),
+                        "trumpet",
+                        trumpet_audio,
+                        gain_db=-1.0 if is_amber else -1.2,
+                        reverb_send=0.25 if is_amber else 0.24,
+                        predelay_ms=11.4,
+                    )
+                )
+            if float(np.max(np.abs(tenor_sax_audio))) > 1e-7:
+                horn_stems.append(
+                    StereoStem(
+                        "tenor_sax",
+                        tenor_sax_audio,
+                        gain_db=-0.8 if is_amber else -1.0,
+                        reverb_send=0.26 if is_amber else 0.25,
+                        predelay_ms=11.4,
                     )
                 )
 
-    master_mix, master_report = mix_quartet(
-        flagship_stems,
-        target_lufs=mix_target_lufs,
-        ceiling_dbfs=-1.2,
-        reverb_rt60=mix_rt60,
-    )
-    # Smooth studio fade-out at the end of the Coda tail
-    fade_sec = 2.6 if is_amber else 2.4
-    fo_n = min(len(master_mix) // 6, int(fade_sec * sr))
-    if fo_n > 10:
-        fade_curve = (0.5 * (1.0 + np.cos(np.pi * np.arange(fo_n) / fo_n)))[:, None]
-        master_mix[-fo_n:] *= fade_curve
-
-    master_wav = write_wav_stereo(out_dir / "master_studio.wav", master_mix)
-    master_mp3_ok = _encode_mp3(master_wav, out_dir / "master_studio.mp3")
-
-    # Also write Instrumental Studio Master & Pure Unplugged Acoustic Trio/Quintet B-Side!
-    inst_mix, inst_report = mix_quartet(
-        [
-            StereoStem("piano", piano_combined_inst, gain_db=piano_gain_db, reverb_send=piano_rev, predelay_ms=9.1),
+        flagship_stems = [
+            StereoStem("piano", piano_combined_ducked, gain_db=piano_gain_db, reverb_send=piano_rev, predelay_ms=9.1),
             *horn_stems,
-            StereoStem(pad_stem_label, pad_audio, gain_db=pad_gain_db, reverb_send=pad_rev, predelay_ms=9.5),
+            StereoStem(pad_stem_label, ducked_pad, gain_db=pad_gain_db, reverb_send=pad_rev, predelay_ms=9.5),
             StereoStem("bass", bass_full_audio, gain_db=bass_gain_db, reverb_send=0.08, predelay_ms=12.6),
             StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=drum_rev, predelay_ms=7.8),
-        ],
-        target_lufs=mix_target_lufs,
-        ceiling_dbfs=-1.2,
-        reverb_rt60=mix_rt60,
-    )
-    if fo_n > 10:
-        inst_mix[-fo_n:] *= fade_curve
-    inst_wav = write_wav_stereo(out_dir / "master_instrumental.wav", inst_mix)
-    inst_mp3_ok = _encode_mp3(inst_wav, out_dir / "master_instrumental.mp3")
+        ]
+        if with_vocals and vocal_receipts:
+            for char_id, (char_bus, char_cfg) in vocal_buses_by_char.items():
+                if float(np.max(np.abs(char_bus))) > 1e-7:
+                    flagship_stems.append(
+                        StereoStem(
+                            f"vocal_{char_id}",
+                            char_bus,
+                            gain_db=float(char_cfg.direct_gain_db),
+                            reverb_send=float(char_cfg.reverb_send),
+                            predelay_ms=float(char_cfg.predelay_ms),
+                        )
+                    )
 
-    unplug_mix, unplug_report = mix_quartet(
-        [
-            StereoStem("piano", piano_combined_inst, gain_db=piano_gain_db, reverb_send=piano_rev, predelay_ms=9.1),
-            *horn_stems,
-            StereoStem("bass", bass_full_audio, gain_db=bass_gain_db, reverb_send=0.08, predelay_ms=12.6),
-            StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=drum_rev, predelay_ms=7.8),
-        ],
-        target_lufs=mix_target_lufs,
-        ceiling_dbfs=-1.2,
-        reverb_rt60=mix_rt60,
-    )
-    if fo_n > 10:
-        unplug_mix[-fo_n:] *= fade_curve
-    unplug_wav = write_wav_stereo(out_dir / "master_unplugged_trio.wav", unplug_mix)
-    unplug_mp3_ok = _encode_mp3(unplug_wav, out_dir / "master_unplugged_trio.mp3")
+        # Smooth studio fade-out at the end of the Coda tail
+        fade_sec = 2.6 if is_amber else 2.4
+        fo_n = min(n_total // 6, int(fade_sec * sr))
+        fade_curve = (
+            (0.5 * (1.0 + np.cos(np.pi * np.arange(fo_n) / fo_n)))[:, None]
+            if fo_n > 10
+            else None
+        )
+
+        # Render Unplugged -> Instrumental -> Studio so shared sub-bus wet tails reuse cleanly
+        # even when write_stems=False or mix_rt60 differs from stem_reverb_rt60.
+        unplug_mix, unplug_report = mix_quartet(
+            [
+                StereoStem("piano", piano_combined_inst, gain_db=piano_gain_db, reverb_send=piano_rev, predelay_ms=9.1),
+                *horn_stems,
+                StereoStem("bass", bass_full_audio, gain_db=bass_gain_db, reverb_send=0.08, predelay_ms=12.6),
+                StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=drum_rev, predelay_ms=7.8),
+            ],
+            target_lufs=mix_target_lufs,
+            ceiling_dbfs=-1.2,
+            reverb_rt60=mix_rt60,
+            reverb_cache=reverb_cache,
+        )
+        if fade_curve is not None:
+            unplug_mix[-fo_n:] *= fade_curve
+        unplug_wav = write_wav_stereo(out_dir / "master_unplugged_trio.wav", unplug_mix)
+        unplug_mp3_ok = _encode_mp3(unplug_wav, out_dir / "master_unplugged_trio.mp3")
+
+        inst_mix, inst_report = mix_quartet(
+            [
+                StereoStem("piano", piano_combined_inst, gain_db=piano_gain_db, reverb_send=piano_rev, predelay_ms=9.1),
+                *horn_stems,
+                StereoStem(pad_stem_label, pad_audio, gain_db=pad_gain_db, reverb_send=pad_rev, predelay_ms=9.5),
+                StereoStem("bass", bass_full_audio, gain_db=bass_gain_db, reverb_send=0.08, predelay_ms=12.6),
+                StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=drum_rev, predelay_ms=7.8),
+            ],
+            target_lufs=mix_target_lufs,
+            ceiling_dbfs=-1.2,
+            reverb_rt60=mix_rt60,
+            reverb_cache=reverb_cache,
+        )
+        if fade_curve is not None:
+            inst_mix[-fo_n:] *= fade_curve
+        inst_wav = write_wav_stereo(out_dir / "master_instrumental.wav", inst_mix)
+        inst_mp3_ok = _encode_mp3(inst_wav, out_dir / "master_instrumental.mp3")
+
+        master_mix, master_report = mix_quartet(
+            flagship_stems,
+            target_lufs=mix_target_lufs,
+            ceiling_dbfs=-1.2,
+            reverb_rt60=mix_rt60,
+            reverb_cache=reverb_cache,
+        )
+        if fade_curve is not None:
+            master_mix[-fo_n:] *= fade_curve
+        master_wav = write_wav_stereo(out_dir / "master_studio.wav", master_mix)
+        master_mp3_ok = _encode_mp3(master_wav, out_dir / "master_studio.mp3")
+    finally:
+        reverb_cache.clear()
 
     manifest: dict[str, object] = {
         "theme": asdict(arr.theme),
@@ -466,30 +491,37 @@ def render_session(
     bass_audio = render_upright_bass(bass_notes, dur, seed=take.preset.seed)
     drums_audio = render_brushed_drums(drum_hits, dur, bpm=take.preset.bpm, seed=take.preset.seed)
 
-    trio_mix, trio_report = mix_quartet(
-        [
-            StereoStem("piano", piano_audio, 0.0, 0.21, 9.1),
-            StereoStem("bass", bass_audio, -3.2, 0.08, 12.6),
-            StereoStem("drums", drums_audio, -6.8, 0.17, 7.8),
-        ],
-        target_lufs=-16.0,
-    )
-    trio_wav = write_wav_stereo(out_dir / "mix_trio.wav", trio_mix)
-    _encode_mp3(trio_wav, out_dir / "mix_trio.mp3")
-
-    if include_pad_ab:
-        pad_audio = render_warm_pad(comp_piano_notes, dur)
-        pad_mix, _ = mix_quartet(
+    reverb_cache: dict[object, object] = {}
+    try:
+        trio_mix, trio_report = mix_quartet(
             [
                 StereoStem("piano", piano_audio, 0.0, 0.21, 9.1),
-                StereoStem("pad", pad_audio, 4.0, 0.36, 9.1),
                 StereoStem("bass", bass_audio, -3.2, 0.08, 12.6),
                 StereoStem("drums", drums_audio, -6.8, 0.17, 7.8),
             ],
             target_lufs=-16.0,
+            reverb_cache=reverb_cache,
         )
-        pad_wav = write_wav_stereo(out_dir / "mix_trio_pad.wav", pad_mix)
-        _encode_mp3(pad_wav, out_dir / "mix_trio_pad.mp3")
+        trio_wav = write_wav_stereo(out_dir / "mix_trio.wav", trio_mix)
+        _encode_mp3(trio_wav, out_dir / "mix_trio.mp3")
+
+        if include_pad_ab:
+            pad_audio = render_warm_pad(comp_piano_notes, dur)
+            pad_mix, _ = mix_quartet(
+                [
+                    StereoStem("piano", piano_audio, 0.0, 0.21, 9.1),
+                    StereoStem("pad", pad_audio, 4.0, 0.36, 9.1),
+                    StereoStem("bass", bass_audio, -3.2, 0.08, 12.6),
+                    StereoStem("drums", drums_audio, -6.8, 0.17, 7.8),
+                ],
+                target_lufs=-16.0,
+                reverb_cache=reverb_cache,
+                compute_report=False,
+            )
+            pad_wav = write_wav_stereo(out_dir / "mix_trio_pad.wav", pad_mix)
+            _encode_mp3(pad_wav, out_dir / "mix_trio_pad.mp3")
+    finally:
+        reverb_cache.clear()
 
     manifest = {"preset": asdict(take.preset), "metrics": take.metrics.to_dict(), "audio_trio": asdict(trio_report)}
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
