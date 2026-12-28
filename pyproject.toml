@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68,<85"]
+requires = ["setuptools>=77.0.3,<82"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "dogfood-jazz-sessions"
 version = "0.3.0"
 description = "Algorithmic jazz improvisation lab, acoustic rhythm-section DSP, and curated audio showcases"
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = []
 
