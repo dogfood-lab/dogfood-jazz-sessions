@@ -1,0 +1,280 @@
+{
+  "theme": {
+    "session_number": "009",
+    "slug": "009-amber-on-the-ledger",
+    "title": "Amber on the Ledger (417)",
+    "composer": "The Publisher & Archivist (Antigravity) \u00b7 mcp-tool-shop",
+    "preset_id": "amber_on_the_ledger",
+    "seed": 20261227,
+    "story": "6:25 PM after an 8-repo sprint and 417 of 400 Stitch credits spent to the last drop \u2014 warm forge-amber desk lamp glowing over a clean closed ledger. A late-night C Minor / Eb Major nocturnal quintet opens with Marcus (Trumpet) and Coleman (Tenor Saxophone) stating a lyrical 4-1-7 twilight motif over Concert Grand quartals, a breathing Hammond B3 Chorale, Ray's singing upright bass solo, wire brushes, and Celeste closing the evening into the vintage RCA 44-BX ribbon mic.",
+    "vocal_script": [
+      [
+        "intro",
+        "celeste-ribbon",
+        "Four seventeen on the clock, let the amber settle."
+      ],
+      [
+        "piano_solo_1_end",
+        "ray-wood",
+        "Clean ledger, right in the pocket."
+      ],
+      [
+        "bass_feature_start",
+        "marcus-brass",
+        "Walk it home, Ray."
+      ],
+      [
+        "head_out_start",
+        "carbon-keys",
+        "Eight for eight, bring it home."
+      ],
+      [
+        "coda",
+        "celeste-ribbon",
+        "Amber on the ledger, good night."
+      ]
+    ]
+  },
+  "preset": {
+    "preset_id": "amber_on_the_ledger",
+    "title": "Amber on the Ledger (417) \u2014 Midnight Nocturne Quintet",
+    "style": "modal_ballad",
+    "key_label": "C Minor / Eb Major",
+    "progression": [
+      "Cm9",
+      "Fm9",
+      "Bb13",
+      "Ebmaj9",
+      "Abmaj7#11",
+      "Dm7b5",
+      "G7alt",
+      "Cm9",
+      "Ebmaj7#11",
+      "Abmaj7#11",
+      "Dm7b5",
+      "G7alt"
+    ],
+    "choruses": 1,
+    "bpm": 94.0,
+    "swing_scale": 0.72,
+    "solo_delay_ms": 20.0,
+    "tau": 0.78,
+    "enclosure_prob": 0.34,
+    "motif_recall_prob": 0.54,
+    "rest_density": 0.38,
+    "seed": 20261227,
+    "ppqn": 480
+  },
+  "sections": [
+    {
+      "name": "intro",
+      "label": "I. Intro (Midnight Desk Lamp)",
+      "start_bar": 0,
+      "end_bar": 4,
+      "start_sec": 0.0,
+      "end_sec": 10.21
+    },
+    {
+      "name": "head_in",
+      "label": "II. Head In (Two-Horn Nocturne)",
+      "start_bar": 4,
+      "end_bar": 16,
+      "start_sec": 10.21,
+      "end_sec": 40.85
+    },
+    {
+      "name": "piano_solo_1",
+      "label": "III. Concert Grand Piano Solo",
+      "start_bar": 16,
+      "end_bar": 40,
+      "start_sec": 40.85,
+      "end_sec": 102.13
+    },
+    {
+      "name": "piano_solo_2",
+      "label": "IV. Tenor Saxophone Solo & Trumpet Pads",
+      "start_bar": 40,
+      "end_bar": 64,
+      "start_sec": 102.13,
+      "end_sec": 163.4
+    },
+    {
+      "name": "bass_feature",
+      "label": "V. Upright Double-Bass Feature Solo",
+      "start_bar": 64,
+      "end_bar": 76,
+      "start_sec": 163.4,
+      "end_sec": 194.04
+    },
+    {
+      "name": "head_out",
+      "label": "VI. Head Out (Full Quintet Reunion)",
+      "start_bar": 76,
+      "end_bar": 88,
+      "start_sec": 194.04,
+      "end_sec": 224.68
+    },
+    {
+      "name": "coda",
+      "label": "VII. Rubato Amber Coda",
+      "start_bar": 88,
+      "end_bar": 92,
+      "start_sec": 224.68,
+      "end_sec": 234.89
+    }
+  ],
+  "metrics": {
+    "seed": 20261227,
+    "style": "modal_ballad",
+    "bpm": 94.0,
+    "total_bars": 92,
+    "solo_note_count": 196,
+    "phrase_count": 196,
+    "realized_rest_density": 0.47,
+    "strong_beat_guide_or_chord_rate": 0.737,
+    "strong_beat_guide_or_tension_rate": 1.0,
+    "sustained_avoid_note_count": 0,
+    "mean_melodic_interval_st": 2.44,
+    "pitch_class_entropy_bits": 3.103,
+    "motif_recall_notes": 66,
+    "enclosure_approach_notes": 7,
+    "viterbi_total_l1": 1146,
+    "grid_bur": 2.195,
+    "solo_effective_bur": 1.904,
+    "bossa_playable_voicing_rate": null
+  },
+  "bass_feature_solo_notes": 30,
+  "trumpet_notes": 95,
+  "tenor_sax_notes": 143,
+  "vocal_cues": [
+    {
+      "cue_id": "cue_01_intro",
+      "archetype": "celeste-ribbon",
+      "text": "Four seventeen on the clock, let the amber settle.",
+      "anchor_sec": 3.216,
+      "wav_start_sec": 3.058,
+      "wav_end_sec": 6.625,
+      "duration_sec": 3.566,
+      "onset_ms": 31.93,
+      "pcenter_ms": 157.69,
+      "preroll_ms": 157.69,
+      "voiced_median_hz_before": 179.58,
+      "target_pitch_hz": 174.61,
+      "applied_shift_st": -0.33,
+      "staged_lufs": -20.8,
+      "peak_dbfs": -5.21,
+      "predelay_ms": 14.4,
+      "duck_comp_db": -1.2,
+      "character_id": "celeste-ribbon",
+      "character_name": "Celeste",
+      "role": "Featured Jazz Alto Vocalist",
+      "mic_mode": "in_the_mic_lead_vocalist"
+    },
+    {
+      "cue_id": "cue_02_piano_solo_1_end",
+      "archetype": "ray-wood",
+      "text": "Clean ledger, right in the pocket.",
+      "anchor_sec": 98.944,
+      "wav_start_sec": 98.812,
+      "wav_end_sec": 100.701,
+      "duration_sec": 1.889,
+      "onset_ms": 20.95,
+      "pcenter_ms": 131.75,
+      "preroll_ms": 131.75,
+      "voiced_median_hz_before": 96.15,
+      "target_pitch_hz": 98.0,
+      "applied_shift_st": 0.126,
+      "staged_lufs": -25.5,
+      "peak_dbfs": -10.17,
+      "predelay_ms": 9.2,
+      "duck_comp_db": 0.0,
+      "character_id": "ray-wood",
+      "character_name": "Ray",
+      "role": "Upright Double Bassist",
+      "mic_mode": "off_mic_bandstand"
+    },
+    {
+      "cue_id": "cue_03_bass_feature_start",
+      "archetype": "marcus-brass",
+      "text": "Walk it home, Ray.",
+      "anchor_sec": 161.499,
+      "wav_start_sec": 161.362,
+      "wav_end_sec": 162.719,
+      "duration_sec": 1.357,
+      "onset_ms": 28.93,
+      "pcenter_ms": 137.73,
+      "preroll_ms": 137.73,
+      "voiced_median_hz_before": 117.32,
+      "target_pitch_hz": 116.54,
+      "applied_shift_st": -0.048,
+      "staged_lufs": -24.8,
+      "peak_dbfs": -5.7,
+      "predelay_ms": 11.4,
+      "duck_comp_db": 0.0,
+      "character_id": "marcus-brass",
+      "character_name": "Marcus",
+      "role": "Frontline Jazz Trumpeter",
+      "mic_mode": "off_mic_bandstand"
+    },
+    {
+      "cue_id": "cue_05_coda",
+      "archetype": "celeste-ribbon",
+      "text": "Amber on the ledger, good night.",
+      "anchor_sec": 233.003,
+      "wav_start_sec": 232.818,
+      "wav_end_sec": 235.024,
+      "duration_sec": 2.205,
+      "onset_ms": 61.86,
+      "pcenter_ms": 185.0,
+      "preroll_ms": 185.0,
+      "voiced_median_hz_before": 173.12,
+      "target_pitch_hz": 155.56,
+      "applied_shift_st": -1.259,
+      "staged_lufs": -20.8,
+      "peak_dbfs": -4.66,
+      "predelay_ms": 14.4,
+      "duck_comp_db": -1.2,
+      "character_id": "celeste-ribbon",
+      "character_name": "Celeste",
+      "role": "Featured Jazz Alto Vocalist",
+      "mic_mode": "in_the_mic_lead_vocalist"
+    }
+  ],
+  "audio_master_studio": {
+    "duration_sec": 241.388,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -20.51,
+    "lufs_integrated": -18.15,
+    "crest_db": 19.25,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_instrumental": {
+    "duration_sec": 241.388,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -20.52,
+    "lufs_integrated": -18.14,
+    "crest_db": 19.26,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "audio_master_unplugged": {
+    "duration_sec": 241.388,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -20.98,
+    "lufs_integrated": -18.44,
+    "crest_db": 19.72,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "artifacts": {
+    "piano_midi": "009-amber-on-the-ledger_piano.mid",
+    "quartet_midi": "009-amber-on-the-ledger_quartet.mid",
+    "master_studio_mp3": "master_studio.mp3",
+    "master_instrumental_mp3": "master_instrumental.mp3",
+    "master_unplugged_mp3": "master_unplugged_trio.mp3"
+  }
+}

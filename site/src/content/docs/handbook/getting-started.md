@@ -21,14 +21,17 @@ cd dogfood-jazz-sessions
 # Run the Node CLI verification suite
 npm test
 
-# List the 8-session studio slate
+# List the 9-session studio slate
 node bin/dogfood-jazz.mjs sessions
+
+# Inspect Session 009 ("Amber on the Ledger (417)")
+node bin/dogfood-jazz.mjs show 009
 
 # Inspect the saved Bandstand & Featured Vocalist character roster
 node bin/dogfood-jazz.mjs characters
 
 # Export a @mcptoolshop/voice-soundboard-core MusicalVoiceDirective v1 payload
-node bin/dogfood-jazz.mjs directive celeste-ribbon --bpm 82 --chord Dm9
+node bin/dogfood-jazz.mjs directive celeste-ribbon --bpm 94 --chord Cm9
 ```
 
 Example output from `node bin/dogfood-jazz.mjs sessions`:
@@ -42,6 +45,7 @@ Example output from `node bin/dogfood-jazz.mjs sessions`:
 006  God Rest Ye Merry, Gentlemen (F Minor / Ab Major, 136 BPM, 4:34) — -16.63 LUFS, 0 clips
 007  Silent Night (Eb Major / C Minor, 58 BPM, 4:32) — -19.96 LUFS, 0 clips
 008  Wake Up (G Minor / Bb Major, 124 BPM, 4:22) — -16 LUFS, 0 clips
+009  Amber on the Ledger (417) (C Minor / Eb Major, 94 BPM, 4:01) — -18.15 LUFS, 0 clips
 ```
 
 ## 2. Set Up the Local Python 3.12 DSP Studio
@@ -58,10 +62,10 @@ uv pip install --python .venv/Scripts/python.exe numpy scipy pytest kokoro-onnx
 uv pip install --python .venv/bin/python numpy scipy pytest kokoro-onnx
 ```
 
-Run the 60-test music-theory, PRNG parity, SMF-1 MIDI, two-horn quintet harmony, Public-Domain carol head, Hammond B3 Chorale, character-roster, and ribbon-EQ invariant suite (`~2.1 s`, no sample packs required):
+Run the 68-test music-theory, PRNG parity, SMF-1 MIDI, two-horn quintet harmony, Public-Domain carol head, Hammond B3 Chorale, PAT-045 SFZ damper-release gate, character-roster, and ribbon-EQ invariant suite (`~2.0 s`, no sample packs required):
 
 ```bash
-.venv/Scripts/python.exe -m pytest -v
+PYTHONPATH=src .venv/Scripts/python.exe -m pytest -v
 ```
 
 ## 3. Local Acoustic Assets (Never Redistributed in Git)
@@ -80,13 +84,13 @@ Full audio rendering uses three open-licensed local asset directories (all exclu
 ## 4. Render a Full 7-Movement Studio Session
 
 ```bash
-# Render Session 001 ("Sodium Rain on Fifth", ~4m 37s) via the Node CLI bridge
-node bin/dogfood-jazz.mjs render --session 001 --out sessions/001-sodium-rain-on-fifth --no-stems
+# Render Session 009 ("Amber on the Ledger (417)", ~4m 01s) via the Node CLI bridge
+node bin/dogfood-jazz.mjs render --session 009 --out sessions/009-amber-on-the-ledger --no-stems
 
 # Or invoke the Python renderer directly
 PYTHONPATH=src .venv/Scripts/python.exe src/dogfood_jazz_cli.py \
-  --session 003 \
-  --out sessions/003-salt-air-and-nylon \
+  --session 009 \
+  --out sessions/009-amber-on-the-ledger \
   --no-stems
 ```
 
@@ -98,4 +102,4 @@ Every themed render writes three distinct masters plus deterministic MIDI and au
 - `<slug>_piano.mid` & `<slug>_quartet.mid` — 480 PPQN Standard MIDI File Format 1 scores
 - `manifest.json` — Seed, 7-section bar/second markers, MIR metrics, per-cue P-center/TD-PSOLA receipts, and BS.1770-4 LUFS reports
 
-Return to the [landing page](/dogfood-jazz-sessions/) or continue to [The Inaugural Studio Slate](../album-sessions/).
+Return to the [landing page](/dogfood-jazz-sessions/) or continue to [The Studio Slate (`001`–`009`)](../album-sessions/).

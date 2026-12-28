@@ -124,6 +124,8 @@ def render_themed_session(
     # 3. Synthesize Primary Lead/Comping Instruments:
     #    - Modal Ballad & Bebop: 16-velocity-layer Yamaha C5 Salamander Concert Grand
     #    - Euclidean Bossa ('Salt Air & Nylon'): Jobim Concert Grand melody + Gilberto Spanish Nylon-String batida comping!
+    #    - Nocturnal Two-Horn Quintet ('Amber on the Ledger', 009): Salamander Concert Grand + Two-Horn Frontline + Hammond B3 Chorale glow!
+    is_amber = arr.preset.preset_id == "amber_on_the_ledger"
     sampler = SalamanderGrandSampler()
     if style == "euclidean_bossa":
         solo_bossa_piano = [
@@ -159,6 +161,13 @@ def render_themed_session(
         pad_audio = render_hammond_b3(comp_piano_notes, dur, seed=arr.theme.seed)
         pad_gain_db = 2.4
         pad_stem_label = "hammond_b3_chorale"
+    elif is_amber:
+        piano_solo_audio = sampler.render(solo_piano_notes, dur, warmth_tilt_hz=8000.0)
+        piano_comp_audio = sampler.render(comp_piano_notes, dur, warmth_tilt_hz=6600.0)
+        # Warm breathing Hammond B3 Chorale glow tucked softly beneath the nocturnal quintet
+        pad_audio = render_hammond_b3(comp_piano_notes, dur, seed=arr.theme.seed)
+        pad_gain_db = -3.0
+        pad_stem_label = "hammond_b3_chorale"
     else:
         piano_solo_audio = sampler.render(solo_piano_notes, dur, warmth_tilt_hz=8400.0)
         piano_comp_audio = sampler.render(comp_piano_notes, dur, warmth_tilt_hz=6800.0)
@@ -178,7 +187,7 @@ def render_themed_session(
                 for e in arr.trumpet_timed
             ]
             trumpet_audio = render_jazz_trumpet(
-                trp_notes, dur, sr=sr, seed=arr.theme.seed, pan=-0.24, sampler=horn_sampler
+                trp_notes, dur, sr=sr, seed=arr.theme.seed, pan=-0.22 if is_amber else -0.24, sampler=horn_sampler
             )
         if arr.tenor_sax_timed:
             ten_notes = [
@@ -186,7 +195,7 @@ def render_themed_session(
                 for e in arr.tenor_sax_timed
             ]
             tenor_sax_audio = render_tenor_sax(
-                ten_notes, dur, sr=sr, seed=arr.theme.seed + 17, pan=0.24, sampler=horn_sampler
+                ten_notes, dur, sr=sr, seed=arr.theme.seed + 17, pan=0.22 if is_amber else 0.24, sampler=horn_sampler
             )
 
     bass_acc_audio = render_upright_bass(bass_acc_notes, dur, seed=arr.theme.seed, pan=-0.12)
@@ -195,12 +204,16 @@ def render_themed_session(
     bass_full_audio = bass_acc_audio + bass_solo_audio * (10.0 ** (3.2 / 20.0))
 
     stir = (
-        0.006
-        if has_horns
+        0.018
+        if is_amber
         else (
-            0.013
-            if style == "gospel_ballad"
-            else (0.028 if style == "modal_ballad" else (0.012 if style == "bebop_swing" else 0.010))
+            0.006
+            if has_horns
+            else (
+                0.013
+                if style == "gospel_ballad"
+                else (0.028 if style == "modal_ballad" else (0.012 if style == "bebop_swing" else 0.010))
+            )
         )
     )
     drums_audio = render_brushed_drums(
@@ -290,21 +303,43 @@ def render_themed_session(
                 write_wav_stereo(stems_dir / f"{s_name}.wav", sm)
 
     # 5. Master Primary Flagship Cut (Acoustic Trio/Quintet + Velvet Pad / Hammond B3 Chorale + Character Vocals!)
-    drum_gain_db = -5.8 if has_horns else -6.8
+    drum_gain_db = -6.0 if is_amber else (-5.8 if has_horns else -6.8)
+    drum_rev = 0.18 if is_amber else 0.17
     bass_gain_db = -2.6 if has_horns else -3.0
+    piano_gain_db = -0.4 if is_amber else (-0.5 if has_horns else 0.0)
+    piano_rev = 0.22 if is_amber else 0.21
+    pad_rev = 0.38 if is_amber else 0.36
+    mix_target_lufs = -16.5 if is_amber else -16.0
+    mix_rt60 = 0.82 if is_amber else 0.78
     horn_stems: list[StereoStem] = []
     if has_horns:
         if float(np.max(np.abs(trumpet_audio))) > 1e-7:
-            horn_stems.append(StereoStem("trumpet", trumpet_audio, gain_db=-1.2, reverb_send=0.24, predelay_ms=11.4))
+            horn_stems.append(
+                StereoStem(
+                    "trumpet",
+                    trumpet_audio,
+                    gain_db=-1.0 if is_amber else -1.2,
+                    reverb_send=0.25 if is_amber else 0.24,
+                    predelay_ms=11.4,
+                )
+            )
         if float(np.max(np.abs(tenor_sax_audio))) > 1e-7:
-            horn_stems.append(StereoStem("tenor_sax", tenor_sax_audio, gain_db=-1.0, reverb_send=0.25, predelay_ms=11.4))
+            horn_stems.append(
+                StereoStem(
+                    "tenor_sax",
+                    tenor_sax_audio,
+                    gain_db=-0.8 if is_amber else -1.0,
+                    reverb_send=0.26 if is_amber else 0.25,
+                    predelay_ms=11.4,
+                )
+            )
 
     flagship_stems = [
-        StereoStem("piano", piano_combined_ducked, gain_db=-0.5 if has_horns else 0.0, reverb_send=0.21, predelay_ms=9.1),
+        StereoStem("piano", piano_combined_ducked, gain_db=piano_gain_db, reverb_send=piano_rev, predelay_ms=9.1),
         *horn_stems,
-        StereoStem(pad_stem_label, ducked_pad, gain_db=pad_gain_db, reverb_send=0.36, predelay_ms=9.5),
+        StereoStem(pad_stem_label, ducked_pad, gain_db=pad_gain_db, reverb_send=pad_rev, predelay_ms=9.5),
         StereoStem("bass", bass_full_audio, gain_db=bass_gain_db, reverb_send=0.08, predelay_ms=12.6),
-        StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=0.17, predelay_ms=7.8),
+        StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=drum_rev, predelay_ms=7.8),
     ]
     if with_vocals and vocal_receipts:
         for char_id, (char_bus, char_cfg) in vocal_buses_by_char.items():
@@ -321,12 +356,13 @@ def render_themed_session(
 
     master_mix, master_report = mix_quartet(
         flagship_stems,
-        target_lufs=-16.0,
+        target_lufs=mix_target_lufs,
         ceiling_dbfs=-1.2,
-        reverb_rt60=0.78,
+        reverb_rt60=mix_rt60,
     )
-    # Smooth 2.4-second studio fade-out at the end of the Coda tail
-    fo_n = min(len(master_mix) // 6, int(2.4 * sr))
+    # Smooth studio fade-out at the end of the Coda tail
+    fade_sec = 2.6 if is_amber else 2.4
+    fo_n = min(len(master_mix) // 6, int(fade_sec * sr))
     if fo_n > 10:
         fade_curve = (0.5 * (1.0 + np.cos(np.pi * np.arange(fo_n) / fo_n)))[:, None]
         master_mix[-fo_n:] *= fade_curve
@@ -337,15 +373,15 @@ def render_themed_session(
     # Also write Instrumental Studio Master & Pure Unplugged Acoustic Trio/Quintet B-Side!
     inst_mix, inst_report = mix_quartet(
         [
-            StereoStem("piano", piano_combined_inst, gain_db=-0.5 if has_horns else 0.0, reverb_send=0.21, predelay_ms=9.1),
+            StereoStem("piano", piano_combined_inst, gain_db=piano_gain_db, reverb_send=piano_rev, predelay_ms=9.1),
             *horn_stems,
-            StereoStem(pad_stem_label, pad_audio, gain_db=pad_gain_db, reverb_send=0.36, predelay_ms=9.5),
+            StereoStem(pad_stem_label, pad_audio, gain_db=pad_gain_db, reverb_send=pad_rev, predelay_ms=9.5),
             StereoStem("bass", bass_full_audio, gain_db=bass_gain_db, reverb_send=0.08, predelay_ms=12.6),
-            StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=0.17, predelay_ms=7.8),
+            StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=drum_rev, predelay_ms=7.8),
         ],
-        target_lufs=-16.0,
+        target_lufs=mix_target_lufs,
         ceiling_dbfs=-1.2,
-        reverb_rt60=0.78,
+        reverb_rt60=mix_rt60,
     )
     if fo_n > 10:
         inst_mix[-fo_n:] *= fade_curve
@@ -354,14 +390,14 @@ def render_themed_session(
 
     unplug_mix, unplug_report = mix_quartet(
         [
-            StereoStem("piano", piano_combined_inst, gain_db=-0.5 if has_horns else 0.0, reverb_send=0.21, predelay_ms=9.1),
+            StereoStem("piano", piano_combined_inst, gain_db=piano_gain_db, reverb_send=piano_rev, predelay_ms=9.1),
             *horn_stems,
             StereoStem("bass", bass_full_audio, gain_db=bass_gain_db, reverb_send=0.08, predelay_ms=12.6),
-            StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=0.17, predelay_ms=7.8),
+            StereoStem("drums", drums_audio, gain_db=drum_gain_db, reverb_send=drum_rev, predelay_ms=7.8),
         ],
-        target_lufs=-16.0,
+        target_lufs=mix_target_lufs,
         ceiling_dbfs=-1.2,
-        reverb_rt60=0.78,
+        reverb_rt60=mix_rt60,
     )
     if fo_n > 10:
         unplug_mix[-fo_n:] *= fade_curve
@@ -465,7 +501,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--list-characters", action="store_true",
                         help="Print the saved bandstand & featured vocalist character roster as JSON and exit.")
     parser.add_argument("--session", choices=sorted(THEMED_SESSIONS.keys()), default=None,
-                        help="Render a full 3.5-4.5 min 7-section themed composition (001..008).")
+                        help="Render a full 3.5-4.5 min 7-section themed composition (001..009).")
     parser.add_argument("--preset", choices=sorted(PRESETS.keys()), default="modal_ballad")
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--choruses", type=int, default=None)

@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import BaseLayout from '@mcptoolshop/site-theme/components/BaseLayout.astro';
+import { config } from '../site-config';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout
+  title={`404 — ${config.brandName}`}
+  description="The page you requested could not be found."
+  logoBadge={config.logoBadge}
+  brandName={config.brandName}
+  handbookUrl={`${base}handbook/`}
+  handbookLabel="Handbook"
+  repoUrl={config.repoUrl}
+  packageUrl={config.packageUrl}
+  packageLabel={config.packageLabel}
+  footerText={config.footerText}
+  nav={[{ href: base, label: 'Home' }]}
+>
+  <main class="not-found">
+    <p class="eyebrow">404 · Off the chart</p>
+    <h1>Page not found</h1>
+    <p class="lead">
+      That measure does not exist on this site. Return to the studio slate or jump straight into the Starlight handbook.
+    </p>
+    <div class="actions">
+      <a class="btn-primary" href={base}>Back to Landing Page</a>
+      <a class="btn-secondary" href={`${base}handbook/`}>Open the Handbook</a>
+      <a class="btn-secondary" href={`${base}handbook/album-sessions/`}>Studio Slate (001–009)</a>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 680px;
+    margin: 5rem auto;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .eyebrow {
+    color: var(--color-accent, #34d399);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    color: var(--color-heading, #fafafa);
+    margin: 0 0 1rem;
+  }
+
+  .lead {
+    color: var(--color-muted, #d4d4d8);
+    line-height: 1.6;
+    margin: 0 auto 2rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--color-accent, #34d399);
+    color: #09090b;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-edge-interactive, #71717a);
+    color: var(--color-heading, #fafafa);
+  }
+
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible {
+    outline: 2px solid var(--color-accent, #34d399);
+    outline-offset: 2px;
+  }
+</style>

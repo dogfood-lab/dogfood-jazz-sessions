@@ -319,3 +319,117 @@ def build_trumpet_background_pads(
             )
         )
     return bg
+
+
+def build_amber_head(
+    unit_chords: Sequence[ChordSymbol],
+    is_head_out: bool = False,
+) -> tuple[list[SoloNoteEvent], list[SoloNoteEvent], FactorOracle]:
+    """Hand-scored 12-bar 'Amber on the Ledger (417)' Trumpet + Tenor frontline nocturne.
+
+    Chords (12 bars):
+      Phrase 0 (Bars 0-3):  Cm9 | Fm9 | Bb13 | Ebmaj9
+      Phrase 1 (Bars 4-7):  Abmaj7#11 | Dm7b5 | G7alt | Cm9
+      Phrase 2 (Bars 8-11): Ebmaj7#11 | Abmaj7#11 | Dm7b5 | G7alt
+
+    Zero avoid-note clashes; weaves a lyrical 4-note rising sigh, 1 glowing sustained
+    bell tone on Bb13, and a 7-note descending twilight arc into Ebmaj9 (the 4-1-7 motif).
+    """
+    raw: list[_RawHornNote] = [
+        # Phrase 0 (Bars 0-3, Cm9 -> Fm9 -> Bb13 -> Ebmaj9): The 4-1-7 Twilight Theme
+        (0.0, 0.92, 70, 0, True, False),     # Bb4 (b7 of Cm9)
+        (1.0, 0.48, 72, 0, False, False),    # C5 (root)
+        (1.5, 1.42, 74, 0, False, False),    # D5 (9th)
+        (3.0, 0.92, 75, 0, False, False),    # Eb5 (b3) [4 rising notes]
+        (4.0, 1.42, 79 if is_head_out else 77, 0, False, False),  # F5/G5 on Fm9
+        (5.5, 0.48, 75, 0, False, False),    # Eb5 (b7 of Fm9)
+        (6.0, 0.92, 72, 0, False, False),    # C5 (5th)
+        (7.0, 0.92, 70, 0, False, False),    # Bb4 (11th)
+        (8.0, 2.42, 74, 0, False, False),    # D5 (3rd of Bb13 — 1 suspended amber bell)
+        (10.5, 0.48, 72, 0, False, False),   # C5 (9th)
+        (11.0, 0.92, 70, 0, False, False),   # Bb4 (root)
+        (12.0, 0.48, 67, 0, False, False),   # G4 (3rd of Ebmaj9) [7-note twilight arc]
+        (12.5, 0.48, 70, 0, False, False),   # Bb4 (5th)
+        (13.0, 0.48, 74, 0, False, False),   # D5 (M7)
+        (13.5, 0.48, 77, 0, False, False),   # F5 (9th)
+        (14.0, 0.48, 75, 0, False, False),   # Eb5 (root)
+        (14.5, 0.48, 74, 0, False, False),   # D5 (M7)
+        (15.0, 1.45, 70, 0, False, True),    # Bb4 (5th — settles softly)
+
+        # Phrase 1 (Bars 4-7, Abmaj7#11 -> Dm7b5 -> G7alt -> Cm9): Forge Amber Lift
+        (17.0, 0.92, 72, 1, True, False),    # C5 (3rd of Abmaj7#11)
+        (18.0, 0.92, 74, 1, False, False),   # D5 (#11 Lydian amber glow)
+        (19.0, 0.92, 75, 1, False, False),   # Eb5 (5th)
+        (20.0, 1.42, 77, 1, False, False),   # F5 (b3 of Dm7b5)
+        (21.5, 0.48, 74, 1, False, False),   # D5 (root)
+        (22.0, 0.92, 72, 1, False, False),   # C5 (b7)
+        (23.0, 0.92, 68, 1, False, False),   # Ab4 (b5 cry)
+        (24.0, 1.42, 71, 1, False, False),   # B4 (3rd of G7alt)
+        (25.5, 0.92, 75, 1, False, False),   # Eb5 (b13 of G7alt)
+        (26.5, 0.48, 73, 1, False, False),   # Db5 (#11)
+        (27.0, 0.92, 71, 1, False, False),   # B4 (3rd)
+        (28.0, 0.92, 74, 1, False, False),   # D5 (9th of Cm9)
+        (29.0, 2.35, 72, 1, False, True),    # C5 (tonic home)
+
+        # Phrase 2 (Bars 8-11, Ebmaj7#11 -> Abmaj7#11 -> Dm7b5 -> G7alt): Closing the Ledger
+        (32.0, 0.92, 67, 2, True, False),    # G4 (3rd of Ebmaj7#11)
+        (33.0, 0.92, 69, 2, False, False),   # A4 (#11 Lydian shimmer)
+        (34.0, 0.92, 70, 2, False, False),   # Bb4 (5th)
+        (35.0, 0.92, 74, 2, False, False),   # D5 (M7)
+        (36.0, 1.42, 79 if is_head_out else 77, 2, False, False),  # F5 -> G5 Head Out crest
+        (37.5, 0.92, 74, 2, False, False),   # D5 (#11 of Abmaj7#11)
+        (38.5, 1.42, 72, 2, False, False),   # C5 (3rd)
+        (40.0, 0.92, 68, 2, False, False),   # Ab4 (b5 of Dm7b5)
+        (41.0, 0.92, 72, 2, False, False),   # C5 (b7)
+        (42.0, 0.92, 77, 2, False, False),   # F5 (b3)
+        (43.0, 0.92, 76, 2, False, False),   # E5 (9th of D Locrian nat2)
+        (44.0, 0.92, 75, 2, False, False),   # Eb5 (b13 of G7alt)
+        (45.0, 1.42, 71, 2, False, False),   # B4 (3rd)
+        (46.5, 1.10, 67, 2, False, True),    # G4 (root turnaround)
+    ]
+
+    oracle = FactorOracle()
+    trp: list[SoloNoteEvent] = []
+    prev_midi: int | None = None
+    n_bars = len(unit_chords)
+
+    for st, dur, midi, ph_idx, is_start, is_end in raw:
+        c_idx = max(0, min(n_bars - 1, int(max(0.0, st) // 4.0)))
+        ch = unit_chords[c_idx]
+        if prev_midi is not None:
+            sc = ch.scale_pitches_in_range(55, 86, exclude_avoid=False)
+            if sc:
+                i0 = min(range(len(sc)), key=lambda i: abs(sc[i] - prev_midi))
+                i1 = min(range(len(sc)), key=lambda i: abs(sc[i] - midi))
+                deg_delta = max(-6, min(6, i1 - i0))
+            else:
+                deg_delta = max(-6, min(6, midi - prev_midi))
+        else:
+            deg_delta = 0
+        oracle.add_letter((deg_delta, classify_duration_beats(dur)))
+
+        in_b = st % 4.0
+        is_off = abs((in_b % 1.0) - 0.5) < 0.08
+        crosses = math.floor(st + dur - 1e-4) > math.floor(st)
+        leap = abs(midi - prev_midi) if prev_midi is not None else 0
+
+        trp.append(
+            SoloNoteEvent(
+                start_beat=round(st, 4),
+                duration_beat=round(dur, 4),
+                midi=midi,
+                chord_idx=c_idx,
+                phrase_idx=ph_idx,
+                is_phrase_start=is_start,
+                is_phrase_end=is_end,
+                is_enclosure_approach=False,
+                is_strong_target=(round(in_b, 2) in (0.0, 2.0) or is_end),
+                is_syncopated_hold=(is_off and crosses),
+                prev_leap_semitones=leap,
+                is_motif_recall=is_head_out,
+            )
+        )
+        prev_midi = midi
+
+    ten = harmonize_tenor_frontline(trp, unit_chords, bar_offset=0)
+    return trp, ten, oracle

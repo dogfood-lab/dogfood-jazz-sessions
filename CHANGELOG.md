@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Session `009` — *"Amber on the Ledger (417)"* Nocturnal Two-Horn Blue Note Quintet + Hammond B3 (`src/jazz_improv/quintet_horns.py`, `presets.py`, `arrangement.py`, `dogfood_jazz_cli.py`, `sessions/009-amber-on-the-ledger/`):**
+  - Composed and mastered a `92`-bar (`4m 01s`) C Minor / Eb Major (`94 BPM`, seed `20261227`) 7-movement nocturnal quintet featuring a lyrical `4–1–7` two-horn frontline theme (`build_amber_head`, crossing-free `tenor <= trumpet - 3 st`, `0` sustained avoid notes, `100.0%` strong-beat consonance), Salamander Concert Grand solo (`66` Factor Oracle motif recalls), smoky Tenor Saxophone solo backed by soft Trumpet pads, Ray's `30`-note Upright Bass feature, a `-3.0 dB` Hammond B3 + Leslie 122 Chorale halo, and `4` Void-MLU zero-collision vocal cues from **Celeste**, **Ray**, and **Marcus** (`-18.15 LUFS`, `-1.26 dBFS` peak, `19.25 dB` crest, `0` clips).
+- **PAT-045 SFZ Key-Release Sample Gate (`src/rhythm_dsp/salamander_piano.py`):**
+  - Ported `dogfood-vocals` `v0.3.0` `PAT-045`: gated `rel*.wav` damper-release noise strictly to sustained holds (`note.duration_sec >= 1.35 s` at `<= 0.006` per-voice gain) so short rhythmic comping chords stay completely free of periodic mechanical key-off clicks (`68/68` `pytest` checks).
+- **Landing Page, Handbook & `site-theme@^2.4.0` Polish (`site/`, `README.md`):**
+  - Upgraded `@mcptoolshop/site-theme` to `^2.4.0`, wired concise `config.nav` + top-level `Handbook` and `npm` links in `site/src/pages/index.astro`, added branded trailing-slash-safe `site/src/pages/404.astro`, refreshed all 7 handbook pages for the `001`–`009` slate, and documented the cross-repo lessons export into `@mcptoolshop/ai-jam-sessions`.
+
 ## [0.2.1] - 2026-12-17
 
 ### Added

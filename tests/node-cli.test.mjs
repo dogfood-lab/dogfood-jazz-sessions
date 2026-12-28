@@ -64,9 +64,9 @@ test("character roster persists off-mic bandstand and deliberate in-the-mic voca
   assert.equal(directive.micMode, "in_the_mic_lead_vocalist");
 });
 
-test("published sessions expose all eight 4+ minute studio masters with zero clipped samples", () => {
+test("published sessions expose all nine 4+ minute studio masters with zero clipped samples", () => {
   const sessions = listSessions();
-  assert.equal(sessions.length, 8);
+  assert.equal(sessions.length, 9);
   for (const s of sessions) {
     assert.ok(s.durationSec >= 240, `${s.slug} duration < 240s`);
     assert.equal(s.clippedSamples, 0);
@@ -80,6 +80,7 @@ test("published sessions expose all eight 4+ minute studio masters with zero cli
   assert.equal(getSession("006").title, "God Rest Ye Merry, Gentlemen");
   assert.equal(getSession("007").title, "Silent Night");
   assert.equal(getSession("008").title, "Wake Up");
+  assert.equal(getSession("009").title, "Amber on the Ledger (417)");
 });
 
 test("shipped CLI binary satisfies --version, --help, JSON commands, and structured exit code 2 on bad args", () => {
@@ -94,7 +95,7 @@ test("shipped CLI binary satisfies --version, --help, JSON commands, and structu
 
   const sess = runCli(["sessions", "--json"]);
   assert.equal(sess.status, 0);
-  assert.equal(JSON.parse(sess.stdout).length, 8);
+  assert.equal(JSON.parse(sess.stdout).length, 9);
 
   const showChar = runCli(["show", "ray-wood", "--json"]);
   assert.equal(showChar.status, 0);
