@@ -1,19 +1,16 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2026-12-28 from commit bc00a50 by Atlas 1.29.0.
+Mapped at 2026-12-28 from commit 84ddf35 by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly Python (26 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
+9 parts, mostly Python (31 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 5 doors; CI, Release and dogfood-jazz each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-28 (24f7c48)
+## What changed since 2026-12-28 (bc00a50)
 
-- Deploy site to GitHub Pages's push trigger now also names `roster/**` and `sessions/**`.
-- Deploy site to GitHub Pages now also runs site/scripts/stage-media.mjs.
-- site/public/media is now written by site/scripts/stage-media.mjs.
-- site/public/media/* is now written by site/scripts/stage-media.mjs.
-- sessions/ is now also read by site/scripts/stage-media.mjs.
-- 4 files added and 9 changed content, across 3 parts.
+- src/dogfood_jazz_cli.py is now also read by tests/node-cli.test.mjs.
+- src/index.mjs is now read by tests/node-cli.test.mjs.
+- 5 files added and 8 changed content, across 3 parts.
 
 ## What comes in
 
@@ -26,7 +23,7 @@ Mapped at 2026-12-28 from commit bc00a50 by Atlas 1.29.0.
 ## What happens through CI
 
 1. The workflow runs tests/node-cli.test.mjs and tests/ in tests.
-2. That reaches src (25 files).
+2. That reaches src (26 files).
 
 ## Who reads the results
 
@@ -50,8 +47,8 @@ CI writes nothing this map can see.
 ## What tends to change together
 
 - **src/rhythm_dsp/__init__.py** and **tests/test_improv_invariants.py** changed together in 5 of 7 commits, and the tests part imports the src part.
-- **src/dogfood_jazz_cli.py** and **src/rhythm_dsp/__init__.py** changed together in 5 of 8 commits, inside the src part.
-- **src/dogfood_jazz_cli.py** and **tests/test_improv_invariants.py** changed together in 5 of 8 commits, and the tests part imports the src part.
+- **src/dogfood_jazz_cli.py** and **src/rhythm_dsp/__init__.py** changed together in 5 of 9 commits, inside the src part.
+- **src/dogfood_jazz_cli.py** and **tests/test_improv_invariants.py** changed together in 5 of 9 commits, and the tests part imports the src part.
 
 Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
@@ -91,7 +88,7 @@ Read those in order to follow one run of dogfood-jazz end to end. This path foll
 - 2 writes go to places this repository does not track, so they are not listed as generated.
 - 7 writes and 7 reads go to a path their caller passes, not to this repository.
 - 11 reads go to the directory the command is run in (roster/ and sessions/), not to this repository.
-- 1 command is built at run time and not followed.
+- 2 commands are built at run time and not followed, 1 of them in tests.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

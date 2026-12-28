@@ -756,7 +756,7 @@
           "path": "site/src/assets/logo.png"
         },
         {
-          "hash": "aed575c6a9d2f36dd7a81c7d3d29366676cc9fd058a34e3f03e34024d200a4eb",
+          "hash": "124f8f43a511b89cdf396e27de5bb2fb312572e48081acc8db294b1577a9c228",
           "importsFiles": [
             "site/src/lib/sessions.ts"
           ],
@@ -836,7 +836,7 @@
           "path": "site/src/lib/sessions.ts"
         },
         {
-          "hash": "2bbd9711ad49b822280200bf467027d242e18bb1efabc0ac90a058469b775954",
+          "hash": "9df18468907c569510962eaf17fa3cefe36ac4f870838156db221a440d1a54e2",
           "importNames": [
             {
               "form": "import",
@@ -974,7 +974,7 @@
           "path": "site/src/pages/index.astro"
         },
         {
-          "hash": "0b91c4c665cb18787d3dc9ba788d6f6bd7b267a2c5fc65dba2c38f03912e7f9c",
+          "hash": "db86109d6313f6276e731d0b63a6f5eb67a7c2dbab0424a8c709e7c8998fd734",
           "importNames": [
             {
               "form": "import",
@@ -1107,14 +1107,14 @@
             {
               "in": "main",
               "kind": "except",
-              "line": 579
+              "line": 611
             },
             {
               "kind": "raise",
-              "line": 595
+              "line": 627
             }
           ],
-          "hash": "7a2ed8bb9a408adf6c9ab8fa76e721e51575a5b96251a160d14ee1c930e4f5ce",
+          "hash": "deef881a8d34d003f8d8ae968fe257131cf4d01e6a5de6f6b509a664e0b92089",
           "importsFiles": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/__init__.py"
@@ -1533,7 +1533,7 @@
             "mix_quartet",
             "write_wav_stereo"
           ],
-          "hash": "ea693f137b14ccd73d4283c7148ec5917dad7e2b5e29d89cd32e7f984d0292c0",
+          "hash": "485935871d8b6ea9c8be8492a6919c92ea0a3545504c60572549749fcd8115b7",
           "path": "src/rhythm_dsp/mixer.py"
         },
         {
@@ -1562,15 +1562,20 @@
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 137
+              "line": 156
             },
             {
               "in": "_load_wav",
               "kind": "raise",
-              "line": 194
+              "line": 216
+            },
+            {
+              "in": "_find_region",
+              "kind": "raise",
+              "line": 251
             }
           ],
-          "hash": "8af5a70ddc82c61663f8d948b83a22270045629029eccd7ad943808a82c371f1",
+          "hash": "0eeda83cc725621a031965265074cbcd56a556b847c82900a612ef06f88b3126",
           "path": "src/rhythm_dsp/salamander_piano.py"
         },
         {
@@ -1622,23 +1627,39 @@
         "node --test",
         "pytest"
       ],
-      "testedBy": 2,
+      "testedBy": 7,
       "unresolvedSites": 0
     },
     {
       "dynamicReads": 0,
-      "dynamicSpawns": 0,
-      "dynamicSpawnsInTests": 0,
+      "dynamicSpawns": 1,
+      "dynamicSpawnsInTests": 1,
       "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
       "files": [
         {
+          "exports": [
+            "build_synthetic_salamander_sfz",
+            "synthetic_salamander_sfz",
+            "write_stereo_wav_16bit"
+          ],
+          "hash": "fa7e9a66f9892cc8afd7313a8840f2176fee8b0bd2e8586629a0944acfc90964",
+          "importsFiles": [
+            "src/rhythm_dsp/salamander_piano.py"
+          ],
+          "path": "tests/conftest.py",
+          "testFramework": "pytest"
+        },
+        {
           "entry": "runCli",
           "entryRule": 1,
-          "hash": "a19fb107e7b8910ad0e913d35dc22eddc920587c19db7094005c1f7271dbc2c6",
+          "hash": "f720cc78d9f8618c1db570083b01f726b386306e0ab5317a33f0fa804215f8b9",
           "importsFiles": [
             "src/index.mjs"
+          ],
+          "names": [
+            "src/dogfood_jazz_cli.py"
           ],
           "path": "tests/node-cli.test.mjs",
           "sequences": [],
@@ -1646,6 +1667,42 @@
             "bin/dogfood-jazz.mjs"
           ],
           "testFramework": "node --test"
+        },
+        {
+          "exports": [
+            "test_cli_list_characters_outputs_roster_json",
+            "test_cli_main_preset_render_session_short_duration",
+            "test_cli_main_themed_bossa_and_gospel_short_runs",
+            "test_cli_missing_out_returns_exit_code_2_with_structured_error",
+            "test_cli_render_exception_returns_exit_code_1_json",
+            "test_encode_mp3_absent_and_present_ffmpeg"
+          ],
+          "hash": "41ffb9b20a05a5ecba312d703aaa2f6b6b89bd9b522c4cb81b18970e54f16faf",
+          "importsFiles": [
+            "src/dogfood_jazz_cli.py",
+            "src/rhythm_dsp/salamander_piano.py"
+          ],
+          "path": "tests/test_dogfood_jazz_cli.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_mixer_reverb_duck_mix_and_wav_export",
+            "test_nylon_guitar_empty_and_bossa_short_clip",
+            "test_salamander_piano_fixture_io_and_warm_pad",
+            "test_upright_bass_empty_and_walking_short_clip"
+          ],
+          "hash": "3dcdc2f67dfcfb08db2630ef64584dda8e1a0a5fdc7753719dfe9f9233dcf0c1",
+          "importsFiles": [
+            "src/rhythm_dsp/mixer.py",
+            "src/rhythm_dsp/nylon_guitar.py",
+            "src/rhythm_dsp/salamander_piano.py",
+            "src/rhythm_dsp/upright_bass.py"
+          ],
+          "path": "tests/test_dsp_renderers.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         },
         {
           "exports": [
@@ -1666,7 +1723,7 @@
             "test_wake_up_two_horn_quintet_harmony_and_ci_fallback_dsp",
             "test_whitebox_svs_v4_1_boundary_hygiene_and_zero_phase_envelope_tilt"
           ],
-          "hash": "be6c9608938b2ee2cb4761f7cc71d760711c29f561e00301f6f2e6463dbef085",
+          "hash": "48c2796eaff559d3035a0f66ce5234c29321ccb5c07fc5a051e1e6c251bc3f54",
           "importOrder": [
             "src/jazz_improv/__init__.py",
             "src/rhythm_dsp/vocal_prosody.py",
@@ -1680,6 +1737,41 @@
             "src/rhythm_dsp/vocal_prosody.py"
           ],
           "path": "tests/test_improv_invariants.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_apply_vocal_midrange_duck_no_unused_csum_and_exact_output",
+            "test_audio_equivalence_cached_vs_uncached_mix_quartet",
+            "test_call_count_regressions_themed_sessions_and_render_session",
+            "test_loudness_equivalence_vectorized_and_analytical_regating"
+          ],
+          "hash": "f59c5b9baaccc58bd199da817d539e2cdf220a547dbf648d4bd49710ed5a730b",
+          "importsFiles": [
+            "src/dogfood_jazz_cli.py",
+            "src/rhythm_dsp/__init__.py",
+            "src/rhythm_dsp/mixer.py"
+          ],
+          "path": "tests/test_mixer_optimizations.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_find_region_table_matches_linear_scan_and_fallback",
+            "test_pitched_cache_hit_and_growth_behavior",
+            "test_render_bit_exact_parity_shifted_unshifted_growing_and_clipped",
+            "test_render_very_short_wav_and_target_exceeding_full_length",
+            "test_resample_pitch_bounded_bit_exact_parity",
+            "test_resample_pitch_short_max_out_avoids_full_length_allocation",
+            "test_resample_pitch_very_short_inputs"
+          ],
+          "hash": "15bbb26457bbe31beb6e9f02272e432c5b331573f0ec4f54eb22211a6320cddb",
+          "importsFiles": [
+            "src/rhythm_dsp/salamander_piano.py"
+          ],
+          "path": "tests/test_salamander_piano.py",
           "pytestStyle": true,
           "testFramework": "pytest"
         }
@@ -1809,16 +1901,16 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 2
+          "files": 7
         },
         {
           "boundary": "src",
           "depth": 1,
           "enters": {
-            "file": "src/index.mjs",
-            "from": "tests/node-cli.test.mjs"
+            "file": "src/rhythm_dsp/salamander_piano.py",
+            "from": "tests/conftest.py"
           },
-          "files": 25
+          "files": 26
         }
       ],
       "readers": [],
@@ -1862,7 +1954,7 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 2,
+          "files": 7,
           "job": "python",
           "runner": "pytest",
           "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants"
@@ -2254,16 +2346,16 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 2
+          "files": 7
         },
         {
           "boundary": "src",
           "depth": 1,
           "enters": {
-            "file": "src/index.mjs",
-            "from": "tests/node-cli.test.mjs"
+            "file": "src/rhythm_dsp/salamander_piano.py",
+            "from": "tests/conftest.py"
           },
-          "files": 25
+          "files": 26
         }
       ],
       "readers": [],
@@ -2322,7 +2414,7 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 2,
+          "files": 7,
           "job": "publish",
           "runner": "pytest",
           "step": "Run full Node & Python pre-publish verification"
@@ -2472,8 +2564,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "bc00a5078999fca75ba7276ef8a7773c96fc3a79",
-    "tracked": 162
+    "commit": "84ddf35ed8a08046d7cf15241bf55bebf53c7d57",
+    "tracked": 167
   },
   "landings": [
     {
@@ -3207,9 +3299,27 @@
           "by": "bin/dogfood-jazz.mjs",
           "call": "existsSync",
           "confidence": "ast"
+        },
+        {
+          "by": "tests/node-cli.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "src/dogfood_jazz_cli.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/node-cli.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/index.mjs",
       "writers": []
     }
   ],
@@ -3299,6 +3409,6 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 2,
+  "testFiles": 7,
   "unassigned": []
 }
