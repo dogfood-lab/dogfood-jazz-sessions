@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-31
+
+### Added
+
+- [Stroll & Trade](https://dogfood-lab.github.io/dogfood-jazz-sessions/listen/?session=010), a 147-bar instrumental quintet in B♭ minor at 156 BPM. The 3:46.485 studio master comes with piano and quintet MIDI, a spectrogram, a piano roll and liner notes.
+- A trade arranger with 19-bar rehearsal, 51-bar club and 147-bar album charts, optional horn resolutions and custom fours. Performed onsets and releases drive both the MIDI and acoustic render.
+- Context-sensitive swing and chord rolls, phrase-based horn sample selection and a separate drum reply stream. Regression tests cover the final tenor-to-snare handoff and the 18 MIDI baselines for Sessions 001–009.
+
+### Changed
+
+- Both players open on 010 and respect session links. The controls, measurements, visualizations and cues follow the selected recording.
+- The npm catalog includes ten sessions. `urls.pianoMidi` and `urls.quintetMidi` expose the scores, and `urls.quartetMidi` remains the full-band link for existing clients. Rendering remains a checkout feature.
+
 ## [0.4.0] - 2026-12-28
 
 ### Added & Changed

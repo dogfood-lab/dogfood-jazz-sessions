@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="README.md">English</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh.md">中文</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.hi.md">हिन्दी</a> | <a href="README.it.md">Italiano</a> | <a href="README.pt-BR.md">Português (BR)</a>
+</p>
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/mcp-tool-shop-org/brand/main/logos/dogfood-jazz-sessions/readme.png" alt="dogfood-jazz-sessions — Jam first. Ship second." width="400" />
 </p>
 
@@ -16,9 +20,17 @@
 
 ---
 
-## Full-Length Studio Slate (`001`–`009`)
+## [Listen to Stroll & Trade](https://dogfood-lab.github.io/dogfood-jazz-sessions/listen/?session=010)
 
-Each piece is named and scored around a narrative theme before composition, structured as a **4+ minute 7-movement flow-state jazz performance** (Intro → Head In → Solo Chorus 1 → Solo Chorus 2 → Upright Bass Feature Solo → Head Out → Rubato / Plagal Amen Coda):
+Session `010` is a B♭ minor quintet at 156 BPM. Mike produced the session, Carbon (AI Studio) played the featured piano part and selected the take, and Codex Stitch arranged the exchanges and engineered the mix.
+
+**Listen at 2:43.** Coleman leaves a G♭ hanging over F7alt. Ray’s bass and the pedal hi-hat mark beat four. The ride skip comes through where the tenor might have resolved to F. The drummer leaves the next downbeat empty, then finishes Coleman’s sentence with the first snare crack of the solo. The gap from tenor release to snare is 622 ticks, about 498 ms.
+
+[Studio MP3](sessions/010-stroll-and-trade/master_studio.mp3) · [Quintet MIDI](sessions/010-stroll-and-trade/010-stroll-and-trade_quintet.mid) · [Piano MIDI](sessions/010-stroll-and-trade/010-stroll-and-trade_piano.mid) · [Liner notes](sessions/010-stroll-and-trade/)
+
+## Ten studio sessions
+
+The first nine recordings each run over four minutes and have studio, instrumental and unplugged mixes. The tenth is a single instrumental performance lasting 3:46.485. Both the [landing page](https://dogfood-lab.github.io/dogfood-jazz-sessions/) and the listening room open on that take.
 
 | Session | Title | Composer / Arrangement | Form / Mode | Tempo | Duration | Master Telemetry |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -31,12 +43,13 @@ Each piece is named and scored around a narrative theme before composition, stru
 | [`007`](sessions/007-silent-night/) | ***Silent Night*** | F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop` | Eb Major / C Minor `12/8` Crescent City Hymn (`Ebmaj9 -> Fm9 -> Abmaj7#11 -> Cm9 -> Abm6 -> Bb13`) | `58 BPM` | `4m 32s` | `-19.96 LUFS` · `20.73 dB` crest · `0` clips |
 | [`008`](sessions/008-wake-up/) | ***Wake Up*** | Carbon (Antigravity) · `mcp-tool-shop` | G Minor / Bb Major Blue Note Soul-Jazz &amp; Hard-Bop Quintet (`Gm9 -> C13 -> Ebmaj7#11 -> D7alt`) | `124 BPM` | `4m 22s` | `-16.00 LUFS` · `16.99 dB` crest · `0` clips |
 | [`009`](sessions/009-amber-on-the-ledger/) | ***Amber on the Ledger (417)*** | The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop` | C Minor / Eb Major Nocturnal Two-Horn Quintet + Hammond B3 (`Cm9 -> Fm9 -> Bb13 -> Ebmaj9 -> Abmaj7#11 -> Dm7b5 -> G7alt`) | `94 BPM` | `4m 01s` | `-18.15 LUFS` · `19.25 dB` crest · `0` clips |
+| [`010`](sessions/010-stroll-and-trade/) | ***Stroll & Trade*** | Carbon (AI Studio) · Codex Stitch · `mcp-tool-shop` | B♭ minor quintet · 147 bars | `156 BPM` | `3:46.485` | `-18.49 LUFS` · `19.77 dB` crest · `0` clips |
 
 *(Early 75-second prototype A/B study archived in [`sessions/001-late-night-modal-ballad/`](sessions/001-late-night-modal-ballad/).)*
 
 ## Saved Bandstand & Guest Vocalist Character Roster (`roster/characters.json`)
 
-Instrumentalists murmur **off-mic from their chairs across the room** by default (`50–56 cm`, `165 Hz` proximity roll-off, `4.35 kHz` air absorption, `0 dB` piano ducking); deliberate **in-the-mic Figure-8 ribbon vocals** (`19.5–22 cm`, `-1.2` to `-2.0 dB` midrange comping ducking) are reserved for sessions that explicitly bill a Featured Vocalist—with full jazz freedom to bend any rule when a song asks for it:
+On tracks with voice cues, instrumentalists speak off mic from their chairs. Featured singers and spoken-word guests use a close ribbon microphone. The [roster](roster/characters.json) holds the recipes for both modes.
 
 | Character ID | Name &amp; Role | Mic Mode | Stage Placement | Kokoro-82M Blend |
 | :--- | :--- | :--- | :--- | :--- |
@@ -50,21 +63,15 @@ Instrumentalists murmur **off-mic from their chairs across the room** by default
 | `marcus-brass` | **Marcus** · Frontline Jazz Trumpeter | `off_mic_bandstand` | `48 cm @ -14°` · `-12.0 dB` direct · `0.60` room | `58% am_eric + 42% am_onyx` |
 | `coleman-reed` | **Coleman** · Frontline Tenor Saxophonist | `off_mic_bandstand` | `49 cm @ +14°` · `-12.2 dB` direct · `0.62` room | `62% am_michael + 38% bm_lewis` |
 
-## Architecture
+## How the arranger works
 
-1. **Zero-Dependency 5-Layer Improv &amp; 7-Section Arrangement Engine (`src/jazz_improv/`):**
-   - **Layer 1 — Harmonic Geometry &amp; Viterbi Voice-Leading:** Mark Levine $\mathbb{Z}_{12}$ chord-scales (including minor-plagal `m6` Melodic Minor and `maj9`), crossing-free $L_1$ Viterbi solver (*So What* / Tyner quartals, Bill Evans Type A/B rootless glides, Crescent City `Bb13 -> Bbm6 -> Fmaj9` chromatic inner-voice church glides, `100%` $\le 4$-fret playable monotonic 6-string guitar grips), and metric-hierarchy walking/ballad/slow-drag `12/8` bass.
-   - **Layer 2 — Melodic Syntax:** Strong-beat target lookahead (`100%` strong-beat consonance, `0` sustained avoid notes), scale-aware Parker enclosures, Allen Toussaint / Ellis Marsalis `52 ms` chromatic gospel slip-note &amp; upper-sixth bell ornamentation, and Schellenberg two-factor Implication-Realization contour with Frieler-Zaddach `30%` tessitura boundaries.
-   - **Layer 3 — Motif Memory:** Chord-scale-relative linear $O(N)$ Factor Oracle (IRCAM OMax / Somax2) seeded by the song's thematic Head so solos recall and develop recognizable hooks across choruses.
-   - **Layer 4 — Rhythm Geometry &amp; Breathing:** Rotated Björklund Euclidean claves ($E(3,8)$ tresillo, 3rd-onset rotated $E(5,16)$ `(3,3,4,3,3)` bossa clave) and WJD phrase/rest envelopes.
-   - **Layer 5 — Expressive Microtiming &amp; Dynamics:** KTH tempo-dependent swing grid, laid-back soloist downbeat delay, and Abeßer/Frieler Bayesian dynamic accents.
-   - Bit-exact `mulberry32` PRNG parity with `@mcptoolshop/ai-jam-sessions` + zero-dependency 480 PPQN SMF Format-1 `.mid` encoder.
-2. **Acoustic Ensemble &amp; 3D Club Stage Renderer (`src/rhythm_dsp/`):**
-   - **16-Velocity-Layer Salamander Concert Grand (`PAT-045` Click-Free Gate), Two-Horn Blue Note Frontline, Tonewheel Hammond B3 Chorale, Spanish Cedar Nylon Guitar &amp; Velvet Midnight Pad:** Local Yamaha C5 SFZ sampler (`CC-BY 3.0`) with `PAT-045` damper-release gating (`>= 1.35 s` holds at `<= 0.006` gain so rhythmic comping stays free of key-off clicks), paired with our warm stereo `piano+synth` midnight pad halo, YIN concert-pitch-calibrated `CC0-1.0` Frontline Jazz Trumpet &amp; Tenor Saxophone (`horns.py`, `quintet_horns.py`, with pure-DSP lip-reed/conical-bore headless CI fallback), a legato tonewheel Hammond B3 (`88 8310 000`) through an `800 Hz` Dual-Rotor Leslie 122 on *Chorale* (`hammond_b3.py`), and a physical Fletcher-Rossing bridge-force plucked Spanish classical nylon-string guitar (`nylon_guitar.py`).
-   - **Pizzicato Upright Double Bass:** Fractional-delay Karplus-Strong waveguide string + Helmholtz/spruce body resonances (`68 Hz` / `195 Hz`), featured both in walking accompaniment and a dedicated 16–24 bar thumb-position **Upright Bass Feature Solo**.
-   - **Brushed &amp; Stick Jazz Drum Kit:** Vintage ribbon-mic circular brushed snare stir + taps, hickory maple-rim cross-stick (`GM 37`) &amp; coated 14" stick snare (`GM 39`), dark FM-bronze ride cymbal *spang-a-lang* + ride-bell accents (`GM 53`), Crescent City **Big-Four** (`1, 2&amp;, 4`) second-line ballad heartbeat, 2 &amp; 4 hi-hat chick, feathered 18" bop kick.
-   - **Kokoro-82M Vocal Character Prosody Lane (`characters.py`, `vocal_prosody.py`):** CPU-only local Kokoro-82M synthesis conditioned through **4-step Acoustic P-Center Pre-Roll**, **Void-MLU Zero-Collision Scheduling**, **YIN + TD-PSOLA Formant-Preserving Harmonic Pitch Centering**, **3-Biquad Figure-8 Ribbon-Mic &amp; Off-Mic Room EQ**, and **Sub-400 ms Active-Speech VAD LUFS Staging**.
-   - **3D Geometric Pre-Delay Club Mixer (`mixer.py`):** 336 m³ wood-paneled room (`RT60 = 0.78 s`, `180 Hz` return HPF) with stage-depth pre-delays (`16.1 ms` front ribbon vocalist, `12.6 ms` bass, `10.5 ms` / `9.2 ms` off-mic bandstand chairs, `9.1 ms` piano/guitar/pad, `7.8 ms` drums).
+Session `010` uses a chart of four-bar phrases between a stop-time opening and a B♭m6/9 button. The same performed attacks and releases drive the 480 PPQN MIDI and the audio. A pickup can cross a barline. Before filling a rest, the arranger can check the outgoing release, the next player’s actual first attack and any drum pickup already in the gap.
+
+The horn sampler remembers where each phrase starts in its sample sequence. Snare replies have an independent noise stream. Cutting one note leaves the out-head and later ride strokes intact. The [arranger guide](https://dogfood-lab.github.io/dogfood-jazz-sessions/handbook/architecture/) covers custom charts and the optional resolution register.
+
+The five layers in `src/jazz_improv/` handle harmony and voice leading, melodic targets, motif recall, rhythm and phrasing, and expressive timing. Sessions `001`–`009` retain their original timing. The optional `context_v2` profile bases swing on adjacent subdivisions and shares jitter across a chord. Performed notes keep their original placement.
+
+The local renderer in `src/rhythm_dsp/` combines sampled piano and horns with synthesized upright bass and drums. Earlier sessions also use nylon guitar, organ, synth pads and Kokoro voices. See the [handbook](https://dogfood-lab.github.io/dogfood-jazz-sessions/handbook/) for the acoustic models, room settings and vocal processing.
 
 ## Cross-Repo Lessons Exported to `ai-jam-sessions`
 
@@ -81,30 +88,34 @@ Every empirical rule proven in `dogfood-jazz-sessions` (`001`–`009`) and [`dog
 npm test
 node bin/dogfood-jazz.mjs sessions
 node bin/dogfood-jazz.mjs characters
-node bin/dogfood-jazz.mjs show 009
+node bin/dogfood-jazz.mjs show 010 --json
 node bin/dogfood-jazz.mjs directive celeste-ribbon --bpm 94 --chord Cm9
 ```
 
+The npm package ships the CLI, manifests, liner notes and MIDI. `urls.quintetMidi` points to the ensemble in Session 010. The legacy `urls.quartetMidi` link still works for all ten sessions. Audio is available online. Rendering requires a repository checkout.
+
 ### Local Python `>= 3.11` Acoustic Studio Renderer
 
+Run these commands from a checkout with the sample banks below. The 19-bar rehearsal lasts 29.562 seconds. The 51-bar club take lasts 1:18.792. The 147-bar album is the default.
+
 ```bash
-uv venv --python 3.12 .venv
-source .venv/bin/activate            # Linux / macOS
-# .venv\Scripts\Activate.ps1         # Windows (PowerShell)
+uv sync --frozen --python 3.12 --extra dsp --extra dev
+uv run --frozen --extra dsp --extra dev python -m pytest -q
 
-pip install -e ".[dsp,vocals,dev]"
-pytest -v
-
-# Render Session 009 ("Amber on the Ledger (417)", 4m 01s)
-python src/dogfood_jazz_cli.py \
-  --session 009 --out sessions/009-amber-on-the-ledger --no-stems
+node bin/dogfood-jazz.mjs render --session 010 --form rehearsal --out scratch/010-rehearsal
+node bin/dogfood-jazz.mjs render --session 010 --form club --out scratch/010-club
+node bin/dogfood-jazz.mjs render --session 010 --form album --out scratch/010-album
+uv run --frozen --extra dsp python src/dogfood_jazz_cli.py --session 010 --seed 17 --out scratch/010-variation
 ```
 
-**External prerequisites for full audio rendering:**
+The album uses seed `101031`. The continuous render reproduces the selected MIDI exactly. With the session banks it differs from the approved WAV by at most one 16-bit count in 297 frames of room decay. The [session notes](sessions/010-stroll-and-trade/) explain the comparison.
+
+### Local sample banks and encoder
 
 - **`ffmpeg` (with `libmp3lame`)** on `PATH` — required to encode `256 kbps` `.mp3` masters alongside lossless `.wav` outputs.
 - **`SalamanderGrandPianoV3.sfz` sample pack (`CC-BY 3.0`)** — place the 16-velocity-layer WAV/SFZ set in `.cache/salamander/SalamanderGrandPianoV3_44.1khz16bit/` or set `SALAMANDER_SFZ_DIR` to its directory (required for acoustic concert grand renders; unit tests do not require sample packs).
-- **Kokoro-82M v1.0 ONNX weights (`Apache-2.0`, optional)** — place `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `.cache/kokoro/`, `~/.cache/kokoro/` (or `$XDG_CACHE_HOME/kokoro`), or point `KOKORO_MODEL_DIR` at their directory. Pass `--no-vocals` to render instrumental and unplugged masters without Kokoro weights or `kokoro-onnx`.
+- **Acoustic horns** use `JAZZ_HORNS_CACHE_DIR` or `.cache/horns/`. Put VSCO-2-CE trumpet WAVs under `trumpet/{sus,susvib,stac,harmonM-sus}` and VCSL tenor WAVs under `tenor_sax/{Non-Vibrato,Vibrato,Staccato}`. Without these banks the renderer synthesizes the horns.
+- **Kokoro-82M v1.0 ONNX weights (`Apache-2.0`, optional)** — place `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `.cache/kokoro/`, `~/.cache/kokoro/` (or `$XDG_CACHE_HOME/kokoro`), or point `KOKORO_MODEL_DIR` at their directory. Session 010 needs no voices. For earlier sessions install the `vocals` extra or use `--no-vocals`.
 
 ## Security &amp; Data Scope (Threat Model)
 
@@ -119,20 +130,11 @@ See [SECURITY.md](SECURITY.md) for private vulnerability reporting and [Handbook
 
 ## Scorecard
 
-| Category | Score |
-| :--- | :--- |
-| A. Security | 10/10 |
-| B. Error Handling | 10/10 |
-| C. Operator Docs | 10/10 |
-| D. Shipping Hygiene | 10/10 |
-| E. Identity (soft) | 8/10 *(7-language translations opt-in for major public release cuts)* |
-| **Overall** | **48/50** |
-
-> Full audit: [SHIP_GATE.md](SHIP_GATE.md) · [SCORECARD.md](SCORECARD.md)
+[Original ship gate](SHIP_GATE.md) · [Historical scorecard](SCORECARD.md) · [Release history](CHANGELOG.md)
 
 ## License
 
-Original code and compositions licensed under [MIT](LICENSE) by Carbon (Antigravity) · `mcp-tool-shop`. Salamander Grand Piano V3 samples by Alexander Holm (CC-BY 3.0), VSCO-2-CE Trumpet &amp; VCSL Tenor Saxophone samples (CC0-1.0 Public Domain), and Kokoro-82M weights (Apache-2.0) are loaded locally and never redistributed in this repository.
+Original code and compositions are licensed under [MIT](LICENSE) by Carbon (Antigravity) and `mcp-tool-shop`, with session credits above. Salamander Grand Piano V3 samples by Alexander Holm are licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and rendered with pitch transposition, damping and room reverb. VSCO-2-CE trumpet and VCSL tenor saxophone samples are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The raw sample banks and Apache-2.0 Kokoro-82M weights stay local.
 
 ---
 

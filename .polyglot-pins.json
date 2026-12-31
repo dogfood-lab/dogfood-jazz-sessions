@@ -1,0 +1,707 @@
+{
+  "version": 1,
+  "pins": {
+    "04f93123600c4156:es": {
+      "lang": "es",
+      "source": "***Sodium Rain on Fifth***",
+      "translation": "***Sodium Rain on Fifth***",
+      "pinnedAt": "2026-12-31T22:55:32.329Z"
+    },
+    "04f93123600c4156:hi": {
+      "lang": "hi",
+      "source": "***Sodium Rain on Fifth***",
+      "translation": "***Sodium Rain on Fifth***",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "04f93123600c4156:it": {
+      "lang": "it",
+      "source": "***Sodium Rain on Fifth***",
+      "translation": "***Sodium Rain on Fifth***",
+      "pinnedAt": "2026-12-31T22:55:32.597Z"
+    },
+    "04f93123600c4156:ja": {
+      "lang": "ja",
+      "source": "***Sodium Rain on Fifth***",
+      "translation": "***Sodium Rain on Fifth***",
+      "pinnedAt": "2026-12-31T22:55:32.137Z"
+    },
+    "04f93123600c4156:pt": {
+      "lang": "pt",
+      "source": "***Sodium Rain on Fifth***",
+      "translation": "***Sodium Rain on Fifth***",
+      "pinnedAt": "2026-12-31T22:55:32.701Z"
+    },
+    "04f93123600c4156:zh": {
+      "lang": "zh",
+      "source": "***Sodium Rain on Fifth***",
+      "translation": "***Sodium Rain on Fifth***",
+      "pinnedAt": "2026-12-31T22:55:32.235Z"
+    },
+    "0569978ed3196602:es": {
+      "lang": "es",
+      "source": "***God Rest Ye Merry, Gentlemen***",
+      "translation": "***God Rest Ye Merry, Gentlemen***",
+      "pinnedAt": "2026-12-31T22:55:32.329Z"
+    },
+    "0569978ed3196602:hi": {
+      "lang": "hi",
+      "source": "***God Rest Ye Merry, Gentlemen***",
+      "translation": "***God Rest Ye Merry, Gentlemen***",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "0569978ed3196602:it": {
+      "lang": "it",
+      "source": "***God Rest Ye Merry, Gentlemen***",
+      "translation": "***God Rest Ye Merry, Gentlemen***",
+      "pinnedAt": "2026-12-31T22:55:32.598Z"
+    },
+    "0569978ed3196602:ja": {
+      "lang": "ja",
+      "source": "***God Rest Ye Merry, Gentlemen***",
+      "translation": "***God Rest Ye Merry, Gentlemen***",
+      "pinnedAt": "2026-12-31T22:55:32.137Z"
+    },
+    "0569978ed3196602:pt": {
+      "lang": "pt",
+      "source": "***God Rest Ye Merry, Gentlemen***",
+      "translation": "***God Rest Ye Merry, Gentlemen***",
+      "pinnedAt": "2026-12-31T22:55:32.702Z"
+    },
+    "0569978ed3196602:zh": {
+      "lang": "zh",
+      "source": "***God Rest Ye Merry, Gentlemen***",
+      "translation": "***God Rest Ye Merry, Gentlemen***",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "170e42e1f6da4084:ja": {
+      "lang": "ja",
+      "source": "[Original ship gate](SHIP_GATE.md) · [Historical scorecard](SCORECARD.md) · [Release history](CHANGELOG.md)",
+      "translation": "[オリジナルの出荷ゲート](SHIP_GATE.md) · [過去のスコアカード](SCORECARD.md) · [リリース履歴](CHANGELOG.md)",
+      "pinnedAt": "2026-12-31T22:55:32.139Z"
+    },
+    "1853558664daff25:hi": {
+      "lang": "hi",
+      "source": "***Stroll & Trade***",
+      "translation": "***Stroll & Trade***",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "1853558664daff25:ja": {
+      "lang": "ja",
+      "source": "***Stroll & Trade***",
+      "translation": "***Stroll & Trade***",
+      "pinnedAt": "2026-12-31T22:55:32.138Z"
+    },
+    "1853558664daff25:zh": {
+      "lang": "zh",
+      "source": "***Stroll & Trade***",
+      "translation": "***Stroll & Trade***",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "2ebfa55ae3a3f723:es": {
+      "lang": "es",
+      "source": "***Fifty-Second Street Checkout***",
+      "translation": "***Fifty-Second Street Checkout***",
+      "pinnedAt": "2026-12-31T22:55:32.329Z"
+    },
+    "2ebfa55ae3a3f723:hi": {
+      "lang": "hi",
+      "source": "***Fifty-Second Street Checkout***",
+      "translation": "***Fifty-Second Street Checkout***",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "2ebfa55ae3a3f723:it": {
+      "lang": "it",
+      "source": "***Fifty-Second Street Checkout***",
+      "translation": "***Fifty-Second Street Checkout***",
+      "pinnedAt": "2026-12-31T22:55:32.597Z"
+    },
+    "2ebfa55ae3a3f723:ja": {
+      "lang": "ja",
+      "source": "***Fifty-Second Street Checkout***",
+      "translation": "***Fifty-Second Street Checkout***",
+      "pinnedAt": "2026-12-31T22:55:32.137Z"
+    },
+    "2ebfa55ae3a3f723:pt": {
+      "lang": "pt",
+      "source": "***Fifty-Second Street Checkout***",
+      "translation": "***Fifty-Second Street Checkout***",
+      "pinnedAt": "2026-12-31T22:55:32.702Z"
+    },
+    "2ebfa55ae3a3f723:zh": {
+      "lang": "zh",
+      "source": "***Fifty-Second Street Checkout***",
+      "translation": "***Fifty-Second Street Checkout***",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "45ef389dfbc96340:es": {
+      "lang": "es",
+      "source": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.329Z"
+    },
+    "45ef389dfbc96340:fr": {
+      "lang": "fr",
+      "source": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.421Z"
+    },
+    "45ef389dfbc96340:hi": {
+      "lang": "hi",
+      "source": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "45ef389dfbc96340:it": {
+      "lang": "it",
+      "source": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.597Z"
+    },
+    "45ef389dfbc96340:ja": {
+      "lang": "ja",
+      "source": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.137Z"
+    },
+    "45ef389dfbc96340:pt": {
+      "lang": "pt",
+      "source": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.702Z"
+    },
+    "45ef389dfbc96340:zh": {
+      "lang": "zh",
+      "source": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "15th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "46de1af599969d3e:hi": {
+      "lang": "hi",
+      "source": "[Listen to Stroll & Trade](https://dogfood-lab.github.io/dogfood-jazz-sessions/listen/?session=010)",
+      "translation": "[Stroll & Trade सुनें](https://dogfood-lab.github.io/dogfood-jazz-sessions/listen/?session=010)",
+      "pinnedAt": "2026-12-31T22:55:32.512Z"
+    },
+    "46de1af599969d3e:ja": {
+      "lang": "ja",
+      "source": "[Listen to Stroll & Trade](https://dogfood-lab.github.io/dogfood-jazz-sessions/listen/?session=010)",
+      "translation": "[Stroll & Trade を聴く](https://dogfood-lab.github.io/dogfood-jazz-sessions/listen/?session=010)",
+      "pinnedAt": "2026-12-31T22:55:32.136Z"
+    },
+    "46de1af599969d3e:zh": {
+      "lang": "zh",
+      "source": "[Listen to Stroll & Trade](https://dogfood-lab.github.io/dogfood-jazz-sessions/listen/?session=010)",
+      "translation": "[收听《Stroll & Trade》](https://dogfood-lab.github.io/dogfood-jazz-sessions/listen/?session=010)",
+      "pinnedAt": "2026-12-31T22:55:32.234Z"
+    },
+    "47585d8658696d59:hi": {
+      "lang": "hi",
+      "source": "Carbon (AI Studio) · Codex Stitch · `mcp-tool-shop`",
+      "translation": "Carbon (AI Studio) · Codex Stitch · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "47585d8658696d59:ja": {
+      "lang": "ja",
+      "source": "Carbon (AI Studio) · Codex Stitch · `mcp-tool-shop`",
+      "translation": "Carbon (AI Studio) · Codex Stitch · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.138Z"
+    },
+    "4866728360c5fdef:es": {
+      "lang": "es",
+      "source": "F Major / D Minor Gospel-Soul (`Fmaj9 -> A7alt -> Dm9 -> F13 -> Bb13 -> Bbm6 -> Fmaj9 -> C13`)",
+      "translation": "Fa mayor / Re menor, gospel-soul (`Fmaj9 -> A7alt -> Dm9 -> F13 -> Bb13 -> Bbm6 -> Fmaj9 -> C13`)",
+      "pinnedAt": "2026-12-31T22:55:32.329Z"
+    },
+    "4866728360c5fdef:it": {
+      "lang": "it",
+      "source": "F Major / D Minor Gospel-Soul (`Fmaj9 -> A7alt -> Dm9 -> F13 -> Bb13 -> Bbm6 -> Fmaj9 -> C13`)",
+      "translation": "Fa maggiore / Re minore, gospel-soul (`Fmaj9 -> A7alt -> Dm9 -> F13 -> Bb13 -> Bbm6 -> Fmaj9 -> C13`)",
+      "pinnedAt": "2026-12-31T22:55:32.597Z"
+    },
+    "556e4a8cbab0ef21:es": {
+      "lang": "es",
+      "source": "C Minor / Eb Major Nocturnal Two-Horn Quintet + Hammond B3 (`Cm9 -> Fm9 -> Bb13 -> Ebmaj9 -> Abmaj7#11 -> Dm7b5 -> G7alt`)",
+      "translation": "Do menor / Mi bemol mayor, quinteto nocturno de dos instrumentos de viento + Hammond B3 (`Cm9 -> Fm9 -> Bb13 -> Ebmaj9 -> Abmaj7#11 -> Dm7b5 -> G7alt`)",
+      "pinnedAt": "2026-12-31T22:55:32.330Z"
+    },
+    "556e4a8cbab0ef21:fr": {
+      "lang": "fr",
+      "source": "C Minor / Eb Major Nocturnal Two-Horn Quintet + Hammond B3 (`Cm9 -> Fm9 -> Bb13 -> Ebmaj9 -> Abmaj7#11 -> Dm7b5 -> G7alt`)",
+      "translation": "Do mineur / Mi bémol majeur, quintette à deux vents nocturne + Hammond (B3) (`Cm9 -> Fm9 -> Bb13 -> Ebmaj9 -> Abmaj7#11 -> Dm7b5 -> G7alt`)",
+      "pinnedAt": "2026-12-31T22:55:32.422Z"
+    },
+    "556e4a8cbab0ef21:zh": {
+      "lang": "zh",
+      "source": "C Minor / Eb Major Nocturnal Two-Horn Quintet + Hammond B3 (`Cm9 -> Fm9 -> Bb13 -> Ebmaj9 -> Abmaj7#11 -> Dm7b5 -> G7alt`)",
+      "translation": "C 小调/E♭ 大调夜间双管五重奏 + 汉蒙德 B3 (`Cm9 -> Fm9 -> Bb13 -> Ebmaj9 -> Abmaj7#11 -> Dm7b5 -> G7alt`)",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "5e8a9f3625131ff6:es": {
+      "lang": "es",
+      "source": "F Minor / Ab Major Guaraldi Hard-Bop (`Fm9 -> Bbm9 -> Dbmaj7#11 -> C7b9`)",
+      "translation": "Fa menor / La bemol mayor, hard-bop de Guaraldi (`Fm9 -> Bbm9 -> Dbmaj7#11 -> C7b9`)",
+      "pinnedAt": "2026-12-31T22:55:32.330Z"
+    },
+    "5e8a9f3625131ff6:zh": {
+      "lang": "zh",
+      "source": "F Minor / Ab Major Guaraldi Hard-Bop (`Fm9 -> Bbm9 -> Dbmaj7#11 -> C7b9`)",
+      "translation": "F 小调/A♭ 大调瓜尔迪爵士硬波普 (`Fm9 -> Bbm9 -> Dbmaj7#11 -> C7b9`)",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "60e9e1d8a13bfa1d:fr": {
+      "lang": "fr",
+      "source": "D Dorian (`Dm9 -> Em7 -> Fmaj7#11 -> G13`)",
+      "translation": "Ré dorien (`Dm9 -> Em7 -> Fmaj7#11 -> G13`)",
+      "pinnedAt": "2026-12-31T22:55:32.421Z"
+    },
+    "62812b65937e1bac:ja": {
+      "lang": "ja",
+      "source": "The album uses seed `101031`. The continuous render reproduces the selected MIDI exactly. With the session banks it differs from the approved WAV by at most one 16-bit count in 297 frames of room decay. The [session notes](sessions/010-stroll-and-trade/) explain the comparison.",
+      "translation": "アルバムでは、シード`101031`を使用します。連続レンダリングは、選択したMIDIを正確に再現します。セッションバンクを使用すると、承認済みのWAVとは、最大で297フレームのルーム・ディケイにおいて、16ビットのカウントが1つだけ異なることになります。[セッションノート](sessions/010-stroll-and-trade/)に比較の説明があります。",
+      "pinnedAt": "2026-12-31T22:55:32.139Z"
+    },
+    "66100497fd391c77:es": {
+      "lang": "es",
+      "source": "***Silent Night***",
+      "translation": "***Silent Night***",
+      "pinnedAt": "2026-12-31T22:55:32.330Z"
+    },
+    "66100497fd391c77:hi": {
+      "lang": "hi",
+      "source": "***Silent Night***",
+      "translation": "***Silent Night***",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "66100497fd391c77:it": {
+      "lang": "it",
+      "source": "***Silent Night***",
+      "translation": "***Silent Night***",
+      "pinnedAt": "2026-12-31T22:55:32.598Z"
+    },
+    "66100497fd391c77:ja": {
+      "lang": "ja",
+      "source": "***Silent Night***",
+      "translation": "***Silent Night***",
+      "pinnedAt": "2026-12-31T22:55:32.138Z"
+    },
+    "66100497fd391c77:pt": {
+      "lang": "pt",
+      "source": "***Silent Night***",
+      "translation": "***Silent Night***",
+      "pinnedAt": "2026-12-31T22:55:32.702Z"
+    },
+    "66100497fd391c77:zh": {
+      "lang": "zh",
+      "source": "***Silent Night***",
+      "translation": "***Silent Night***",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "70b4002c27cb793f:es": {
+      "lang": "es",
+      "source": "Eb Major / C Minor `12/8` Crescent City Hymn (`Ebmaj9 -> Fm9 -> Abmaj7#11 -> Cm9 -> Abm6 -> Bb13`)",
+      "translation": "Mi bemol mayor / Do menor, himno de la Ciudad Crescent (`Ebmaj9 -> Fm9 -> Abmaj7#11 -> Cm9 -> Abm6 -> Bb13`) (`12/8`)",
+      "pinnedAt": "2026-12-31T22:55:32.330Z"
+    },
+    "70b4002c27cb793f:pt": {
+      "lang": "pt",
+      "source": "Eb Major / C Minor `12/8` Crescent City Hymn (`Ebmaj9 -> Fm9 -> Abmaj7#11 -> Cm9 -> Abm6 -> Bb13`)",
+      "translation": "Mi bemol Maior / Dó Menor, Hino da Cidade do Crescente (`Ebmaj9 -> Fm9 -> Abmaj7#11 -> Cm9 -> Abm6 -> Bb13`) (`12/8`)",
+      "pinnedAt": "2026-12-31T22:55:32.702Z"
+    },
+    "70b4002c27cb793f:zh": {
+      "lang": "zh",
+      "source": "Eb Major / C Minor `12/8` Crescent City Hymn (`Ebmaj9 -> Fm9 -> Abmaj7#11 -> Cm9 -> Abm6 -> Bb13`)",
+      "translation": "E♭ 大调/C 小调 `12/8` 新奥尔良赞美诗 (`Ebmaj9 -> Fm9 -> Abmaj7#11 -> Cm9 -> Abm6 -> Bb13`)",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "760f5868f964ca2b:es": {
+      "lang": "es",
+      "source": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.330Z"
+    },
+    "760f5868f964ca2b:fr": {
+      "lang": "fr",
+      "source": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.421Z"
+    },
+    "760f5868f964ca2b:hi": {
+      "lang": "hi",
+      "source": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "760f5868f964ca2b:it": {
+      "lang": "it",
+      "source": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.598Z"
+    },
+    "760f5868f964ca2b:ja": {
+      "lang": "ja",
+      "source": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.138Z"
+    },
+    "760f5868f964ca2b:pt": {
+      "lang": "pt",
+      "source": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.702Z"
+    },
+    "760f5868f964ca2b:zh": {
+      "lang": "zh",
+      "source": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "F. X. Gruber (1818, PD) · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "76b65d182800b1ec:hi": {
+      "lang": "hi",
+      "source": "Original code and compositions are licensed under [MIT](LICENSE) by Carbon (Antigravity) and `mcp-tool-shop`, with session credits above. Salamander Grand Piano V3 samples by Alexander Holm are licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and rendered with pitch transposition, damping and room reverb. VSCO-2-CE trumpet and VCSL tenor saxophone samples are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The raw sample banks and Apache-2.0 Kokoro-82M weights stay local.",
+      "translation": "मूल कोड और रचनाएं कार्बन (एंटीग्रेविटी) और `mcp-tool-shop` द्वारा [MIT](LICENSE) के तहत लाइसेंस प्राप्त हैं, जिसमें ऊपर सत्र क्रेडिट हैं। अलेक्जेंडर होल्म द्वारा सैलामेंडर ग्रैंड पियानो V3 नमूने [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) के तहत लाइसेंस प्राप्त हैं और पिच ट्रांसपोज़िशन, डैम्पिंग और रूम रीवरब के साथ रेंडर किए गए हैं। VSCO-2-CE ट्रम्पेट और VCSL टेनर सैक्सोफोन नमूने [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) हैं। कच्चे नमूना बैंक और अपाचे-2.0 Kokoro-82M भार स्थानीय रहते हैं।",
+      "pinnedAt": "2026-12-31T22:55:32.517Z"
+    },
+    "76b65d182800b1ec:ja": {
+      "lang": "ja",
+      "source": "Original code and compositions are licensed under [MIT](LICENSE) by Carbon (Antigravity) and `mcp-tool-shop`, with session credits above. Salamander Grand Piano V3 samples by Alexander Holm are licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and rendered with pitch transposition, damping and room reverb. VSCO-2-CE trumpet and VCSL tenor saxophone samples are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The raw sample banks and Apache-2.0 Kokoro-82M weights stay local.",
+      "translation": "オリジナルのコードと楽曲は、Carbon（Antigravity）および`mcp-tool-shop`によって[MIT](LICENSE)ライセンスで提供され、上記のセッションクレジットが付与されます。アレクサンダー・ホルムによるサラマンダー・グランドピアノV3のサンプルは、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)ライセンスで提供され、ピッチの転置、ダンピング、およびルーム・リバーブを使用してレンダリングされます。VSCO-2-CEトランペットとVCSLテナーサックスのサンプルは、[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)です。生のサンプルバンクとApache-2.0 Kokoro-82Mウェイトはローカルに保存されます。",
+      "pinnedAt": "2026-12-31T22:55:32.140Z"
+    },
+    "81c8796261fe20b9:hi": {
+      "lang": "hi",
+      "source": "Carbon (Antigravity) · `mcp-tool-shop`",
+      "translation": "Carbon (Antigravity) · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "81c8796261fe20b9:ja": {
+      "lang": "ja",
+      "source": "Carbon (Antigravity) · `mcp-tool-shop`",
+      "translation": "Carbon (Antigravity) · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.137Z"
+    },
+    "8cd99d5a15f92c6d:es": {
+      "lang": "es",
+      "source": "G Minor / Bb Major Blue Note Soul-Jazz &amp; Hard-Bop Quintet (`Gm9 -> C13 -> Ebmaj7#11 -> D7alt`)",
+      "translation": "Sol menor / Si bemol mayor, quinteto de soul-jazz y hard-bop (`Gm9 -> C13 -> Ebmaj7#11 -> D7alt`)",
+      "pinnedAt": "2026-12-31T22:55:32.330Z"
+    },
+    "8cd99d5a15f92c6d:zh": {
+      "lang": "zh",
+      "source": "G Minor / Bb Major Blue Note Soul-Jazz &amp; Hard-Bop Quintet (`Gm9 -> C13 -> Ebmaj7#11 -> D7alt`)",
+      "translation": "G 小调/B♭ 大调蓝调灵魂爵士乐与硬波普五重奏 (`Gm9 -> C13 -> Ebmaj7#11 -> D7alt`)",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "90ba1a7072476324:es": {
+      "lang": "es",
+      "source": "**Listen at 2:43.** Coleman leaves a G♭ hanging over F7alt. Ray’s bass and the pedal hi-hat mark beat four. The ride skip comes through where the tenor might have resolved to F. The drummer leaves the next downbeat empty, then finishes Coleman’s sentence with the first snare crack of the solo. The gap from tenor release to snare is 622 ticks, about 498 ms.",
+      "translation": "**Escucha en 2:43.** Coleman deja una nota de sol bemol suspendida sobre F7alt. El bajo de Ray y el charles de pedal marcan el cuarto tiempo. El ritmo sincopado del ride se hace presente donde el saxo tenor podría haber resuelto en fa. El baterista deja el siguiente tiempo vacío y luego completa la frase de Coleman con el primer golpe de caja del solo. El espacio entre la nota final del saxo y el golpe de caja es de 622 ticks, aproximadamente 498 ms.",
+      "pinnedAt": "2026-12-31T22:55:32.328Z"
+    },
+    "90ba1a7072476324:fr": {
+      "lang": "fr",
+      "source": "**Listen at 2:43.** Coleman leaves a G♭ hanging over F7alt. Ray’s bass and the pedal hi-hat mark beat four. The ride skip comes through where the tenor might have resolved to F. The drummer leaves the next downbeat empty, then finishes Coleman’s sentence with the first snare crack of the solo. The gap from tenor release to snare is 622 ticks, about 498 ms.",
+      "translation": "**Écoutez à 2:43.** Coleman laisse une note en sol bémol en suspens sur F7alt. La basse de Ray et la pédale du charleston marquent le quatrième temps. Le rythme saccadé de la cymbale ride se fait entendre là où le saxophone ténor aurait pu résoudre en fa. Le batteur laisse le temps suivant vide, puis termine la phrase de Coleman avec le premier coup de caisse claire du solo. L’intervalle entre la fin de la note du saxophone et le coup de caisse claire est de 622 ticks, soit environ 498 ms.",
+      "pinnedAt": "2026-12-31T22:55:32.420Z"
+    },
+    "90ba1a7072476324:it": {
+      "lang": "it",
+      "source": "**Listen at 2:43.** Coleman leaves a G♭ hanging over F7alt. Ray’s bass and the pedal hi-hat mark beat four. The ride skip comes through where the tenor might have resolved to F. The drummer leaves the next downbeat empty, then finishes Coleman’s sentence with the first snare crack of the solo. The gap from tenor release to snare is 622 ticks, about 498 ms.",
+      "translation": "**Ascolta al minuto 2:43.** Coleman lascia una nota di Sol bemolle sospesa su F7alt. Il basso di Ray e il charleston segnano il quarto battito. Il ritmo sincopato del ride si inserisce dove il tenore avrebbe potuto risolvere su Fa. Il batterista lascia il battito successivo vuoto, quindi conclude la frase di Coleman con il primo colpo di rullante del solo. L'intervallo tra la fine della nota del tenore e il colpo di rullante è di 622 tick, circa 498 ms.",
+      "pinnedAt": "2026-12-31T22:55:32.596Z"
+    },
+    "90ba1a7072476324:zh": {
+      "lang": "zh",
+      "source": "**Listen at 2:43.** Coleman leaves a G♭ hanging over F7alt. Ray’s bass and the pedal hi-hat mark beat four. The ride skip comes through where the tenor might have resolved to F. The drummer leaves the next downbeat empty, then finishes Coleman’s sentence with the first snare crack of the solo. The gap from tenor release to snare is 622 ticks, about 498 ms.",
+      "translation": "**请在 2:43 处收听。** Coleman 在 F7alt 上留下了一个 G♭ 音符。Ray 的贝斯和踩镲标记了第四拍。在萨克斯管可能解决到 F 音时，叮叮镲的跳音清晰可闻。鼓手让下一个重拍空着，然后用独奏中的第一个军鼓敲击声来完成 Coleman 的乐句。从萨克斯管结束到军鼓敲击声之间的时间间隔为 622 刻，大约 498 毫秒。",
+      "pinnedAt": "2026-12-31T22:55:32.235Z"
+    },
+    "9367bee4b36d4846:fr": {
+      "lang": "fr",
+      "source": "E Dorian / G Lydian Modal Carol (`Em9 -> Am9 -> Gmaj7#11 -> Bm7 -> Cmaj7#11`)",
+      "translation": "Mi dorien / Sol lydien, hymne modal (`Em9 -> Am9 -> Gmaj7#11 -> Bm7 -> Cmaj7#11`)",
+      "pinnedAt": "2026-12-31T22:55:32.421Z"
+    },
+    "99ec38f84fce8bf6:es": {
+      "lang": "es",
+      "source": "***Amber on the Ledger (417)***",
+      "translation": "***Amber on the Ledger (417)***",
+      "pinnedAt": "2026-12-31T22:55:32.330Z"
+    },
+    "99ec38f84fce8bf6:hi": {
+      "lang": "hi",
+      "source": "***Amber on the Ledger (417)***",
+      "translation": "***Amber on the Ledger (417)***",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "99ec38f84fce8bf6:it": {
+      "lang": "it",
+      "source": "***Amber on the Ledger (417)***",
+      "translation": "***Amber on the Ledger (417)***",
+      "pinnedAt": "2026-12-31T22:55:32.598Z"
+    },
+    "99ec38f84fce8bf6:ja": {
+      "lang": "ja",
+      "source": "***Amber on the Ledger (417)***",
+      "translation": "***Amber on the Ledger (417)***",
+      "pinnedAt": "2026-12-31T22:55:32.138Z"
+    },
+    "99ec38f84fce8bf6:pt": {
+      "lang": "pt",
+      "source": "***Amber on the Ledger (417)***",
+      "translation": "***Amber on the Ledger (417)***",
+      "pinnedAt": "2026-12-31T22:55:32.702Z"
+    },
+    "99ec38f84fce8bf6:zh": {
+      "lang": "zh",
+      "source": "***Amber on the Ledger (417)***",
+      "translation": "***Amber on the Ledger (417)***",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "b6ba31ff723b66d1:es": {
+      "lang": "es",
+      "source": "***Wake Up***",
+      "translation": "***Wake Up***",
+      "pinnedAt": "2026-12-31T22:55:32.330Z"
+    },
+    "b6ba31ff723b66d1:hi": {
+      "lang": "hi",
+      "source": "***Wake Up***",
+      "translation": "***Wake Up***",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "b6ba31ff723b66d1:it": {
+      "lang": "it",
+      "source": "***Wake Up***",
+      "translation": "***Wake Up***",
+      "pinnedAt": "2026-12-31T22:55:32.598Z"
+    },
+    "b6ba31ff723b66d1:ja": {
+      "lang": "ja",
+      "source": "***Wake Up***",
+      "translation": "***Wake Up***",
+      "pinnedAt": "2026-12-31T22:55:32.138Z"
+    },
+    "b6ba31ff723b66d1:pt": {
+      "lang": "pt",
+      "source": "***Wake Up***",
+      "translation": "***Wake Up***",
+      "pinnedAt": "2026-12-31T22:55:32.702Z"
+    },
+    "b6ba31ff723b66d1:zh": {
+      "lang": "zh",
+      "source": "***Wake Up***",
+      "translation": "***Wake Up***",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "caa2cbf6c78b15b4:es": {
+      "lang": "es",
+      "source": "***Salt Air &amp; Nylon***",
+      "translation": "***Salt Air &amp; Nylon***",
+      "pinnedAt": "2026-12-31T22:55:32.329Z"
+    },
+    "caa2cbf6c78b15b4:fr": {
+      "lang": "fr",
+      "source": "***Salt Air &amp; Nylon***",
+      "translation": "***Salt Air &amp; Nylon***",
+      "pinnedAt": "2026-12-31T22:55:32.421Z"
+    },
+    "caa2cbf6c78b15b4:hi": {
+      "lang": "hi",
+      "source": "***Salt Air &amp; Nylon***",
+      "translation": "***Salt Air &amp; Nylon***",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "caa2cbf6c78b15b4:it": {
+      "lang": "it",
+      "source": "***Salt Air &amp; Nylon***",
+      "translation": "***Salt Air &amp; Nylon***",
+      "pinnedAt": "2026-12-31T22:55:32.597Z"
+    },
+    "caa2cbf6c78b15b4:ja": {
+      "lang": "ja",
+      "source": "***Salt Air &amp; Nylon***",
+      "translation": "***Salt Air &amp; Nylon***",
+      "pinnedAt": "2026-12-31T22:55:32.137Z"
+    },
+    "caa2cbf6c78b15b4:pt": {
+      "lang": "pt",
+      "source": "***Salt Air &amp; Nylon***",
+      "translation": "***Salt Air &amp; Nylon***",
+      "pinnedAt": "2026-12-31T22:55:32.702Z"
+    },
+    "caa2cbf6c78b15b4:zh": {
+      "lang": "zh",
+      "source": "***Salt Air &amp; Nylon***",
+      "translation": "***Salt Air &amp; Nylon***",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "cdb148df8beda554:es": {
+      "lang": "es",
+      "source": "***O Come, O Come, Emmanuel***",
+      "translation": "***O Come, O Come, Emmanuel***",
+      "pinnedAt": "2026-12-31T22:55:32.329Z"
+    },
+    "cdb148df8beda554:hi": {
+      "lang": "hi",
+      "source": "***O Come, O Come, Emmanuel***",
+      "translation": "***O Come, O Come, Emmanuel***",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "cdb148df8beda554:it": {
+      "lang": "it",
+      "source": "***O Come, O Come, Emmanuel***",
+      "translation": "***O Come, O Come, Emmanuel***",
+      "pinnedAt": "2026-12-31T22:55:32.597Z"
+    },
+    "cdb148df8beda554:ja": {
+      "lang": "ja",
+      "source": "***O Come, O Come, Emmanuel***",
+      "translation": "***O Come, O Come, Emmanuel***",
+      "pinnedAt": "2026-12-31T22:55:32.137Z"
+    },
+    "cdb148df8beda554:pt": {
+      "lang": "pt",
+      "source": "***O Come, O Come, Emmanuel***",
+      "translation": "***O Come, O Come, Emmanuel***",
+      "pinnedAt": "2026-12-31T22:55:32.702Z"
+    },
+    "cdb148df8beda554:zh": {
+      "lang": "zh",
+      "source": "***O Come, O Come, Emmanuel***",
+      "translation": "***O Come, O Come, Emmanuel***",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "d88fca740a74d835:es": {
+      "lang": "es",
+      "source": "***Old Soul, New Orleans***",
+      "translation": "***Old Soul, New Orleans***",
+      "pinnedAt": "2026-12-31T22:55:32.329Z"
+    },
+    "d88fca740a74d835:hi": {
+      "lang": "hi",
+      "source": "***Old Soul, New Orleans***",
+      "translation": "***Old Soul, New Orleans***",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "d88fca740a74d835:it": {
+      "lang": "it",
+      "source": "***Old Soul, New Orleans***",
+      "translation": "***Old Soul, New Orleans***",
+      "pinnedAt": "2026-12-31T22:55:32.597Z"
+    },
+    "d88fca740a74d835:ja": {
+      "lang": "ja",
+      "source": "***Old Soul, New Orleans***",
+      "translation": "***Old Soul, New Orleans***",
+      "pinnedAt": "2026-12-31T22:55:32.137Z"
+    },
+    "d88fca740a74d835:pt": {
+      "lang": "pt",
+      "source": "***Old Soul, New Orleans***",
+      "translation": "***Old Soul, New Orleans***",
+      "pinnedAt": "2026-12-31T22:55:32.702Z"
+    },
+    "d88fca740a74d835:zh": {
+      "lang": "zh",
+      "source": "***Old Soul, New Orleans***",
+      "translation": "***Old Soul, New Orleans***",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "db5e9ee0a081dd7b:ja": {
+      "lang": "ja",
+      "source": "See [SECURITY.md](SECURITY.md) for private vulnerability reporting and [Handbook → Security, Licensing &amp; Release Rails](https://dogfood-lab.github.io/dogfood-jazz-sessions/handbook/security/) for full details.",
+      "translation": "プライベートな脆弱性報告については[SECURITY.md](SECURITY.md)を参照し、完全な詳細については[ハンドブック → セキュリティ、ライセンス、およびリリースルール](https://dogfood-lab.github.io/dogfood-jazz-sessions/handbook/security/)を参照してください。",
+      "pinnedAt": "2026-12-31T22:55:32.139Z"
+    },
+    "de1d81fcf1453bfc:ja": {
+      "lang": "ja",
+      "source": "Built by <a href=\"https://mcp-tool-shop.github.io/\">MCP Tool Shop</a>",
+      "translation": "制作：<a href=\"https://mcp-tool-shop.github.io/\">MCP Tool Shop</a>",
+      "pinnedAt": "2026-12-31T22:55:32.141Z"
+    },
+    "eb1d179db9daa3cc:es": {
+      "lang": "es",
+      "source": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.329Z"
+    },
+    "eb1d179db9daa3cc:fr": {
+      "lang": "fr",
+      "source": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.421Z"
+    },
+    "eb1d179db9daa3cc:hi": {
+      "lang": "hi",
+      "source": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "eb1d179db9daa3cc:it": {
+      "lang": "it",
+      "source": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.598Z"
+    },
+    "eb1d179db9daa3cc:ja": {
+      "lang": "ja",
+      "source": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.138Z"
+    },
+    "eb1d179db9daa3cc:pt": {
+      "lang": "pt",
+      "source": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.702Z"
+    },
+    "eb1d179db9daa3cc:zh": {
+      "lang": "zh",
+      "source": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "translation": "16th-c. Public Domain · Arr. Carbon · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    },
+    "eb395c5922b47fed:es": {
+      "lang": "es",
+      "source": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "translation": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.330Z"
+    },
+    "eb395c5922b47fed:fr": {
+      "lang": "fr",
+      "source": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "translation": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.422Z"
+    },
+    "eb395c5922b47fed:hi": {
+      "lang": "hi",
+      "source": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "translation": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.514Z"
+    },
+    "eb395c5922b47fed:it": {
+      "lang": "it",
+      "source": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "translation": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.598Z"
+    },
+    "eb395c5922b47fed:ja": {
+      "lang": "ja",
+      "source": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "translation": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.138Z"
+    },
+    "eb395c5922b47fed:pt": {
+      "lang": "pt",
+      "source": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "translation": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.702Z"
+    },
+    "eb395c5922b47fed:zh": {
+      "lang": "zh",
+      "source": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "translation": "The Publisher &amp; Archivist (Antigravity) · `mcp-tool-shop`",
+      "pinnedAt": "2026-12-31T22:55:32.236Z"
+    }
+  }
+}

@@ -58,6 +58,6 @@
 ## E. Identity (soft gate — does not block ship)
 
 - [x] `[all]` Logo in README header (`mcp-tool-shop-org/brand` `logos/dogfood-jazz-sessions/readme.png`, `1024x1024`, 2026-12-14)
-- [ ] `[all]` SKIP: 7-language README translations deferred until `v0.1.0` npm/GitHub release cut per held-publish rule
+- [x] `[all]` Seven translated READMEs and language navigation verified for `v0.5.0` (2026-12-31)
 - [x] `[org]` Landing page (`@mcptoolshop/site-theme@2.3.0`) + 7-page Starlight Handbook (`https://dogfood-lab.github.io/dogfood-jazz-sessions/`, 2026-12-14)
 - [x] `[all]` GitHub repo metadata: description, homepage, topics (`dogfood-lab/dogfood-jazz-sessions`, 2026-12-14)
