@@ -39,6 +39,7 @@ class DrumHit:
     midi: int
     velocity: int  # 1..127
     duration_sec: float = 0.25
+    stream: int = 0  # independent variation for a reply or fill
 
 
 def _pan_stereo(mono: np.ndarray, pan: float) -> np.ndarray:
@@ -331,11 +332,15 @@ def render_brushed_drums(
         level=continuous_stir_level,
     )
 
+    streams = {0: rng}
     for hit in sorted(hits, key=lambda h: h.start_sec):
         start_idx = max(0, int(round(hit.start_sec * sr)))
         if start_idx >= n_total:
             continue
 
+        if hit.stream not in streams:
+            streams[hit.stream] = np.random.default_rng(seed + 7919 + hit.stream)
+        rng = streams[hit.stream]
         if hit.midi == GM_KICK:
             mono = _synth_feathered_kick(hit.velocity, sr, rng)
             pan = 0.0

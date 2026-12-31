@@ -102,6 +102,15 @@ CHORD_SCALE_TABLE: dict[str, ChordScaleSpec] = {
         tensions=(2, 5, 11),
         avoid_notes=(),
     ),
+    "m6/9": ChordScaleSpec(
+        quality="m6/9",
+        mode_name="Melodic Minor",
+        scale=(0, 2, 3, 5, 7, 9, 11),
+        guide_tones=(3, 9),
+        chord_tones=(0, 2, 3, 7, 9),
+        tensions=(5, 11),
+        avoid_notes=(),
+    ),
     "m7phryg": ChordScaleSpec(
         quality="m7phryg",
         mode_name="Phrygian",
@@ -158,7 +167,7 @@ CHORD_SCALE_TABLE: dict[str, ChordScaleSpec] = {
     ),
 }
 
-_CHORD_RE = re.compile(r"^([A-G][#b]?)(maj7#11|maj9|maj7|m7phryg|m7b5|m9|m7|m6|7alt|7b9|13|7)$")
+_CHORD_RE = re.compile(r"^([A-G][#b]?)(maj7#11|maj9|maj7|m7phryg|m7b5|m9|m7|m6/9|m6|7alt|7b9|13|7)$")
 
 
 @dataclass(frozen=True)
@@ -235,7 +244,9 @@ def generate_modal_quartal_candidates(
 ) -> list[tuple[int, ...]]:
     """5-voice diatonic So What & McCoy Tyner quartal voicings."""
     q = chord.quality
-    if q in ("m7", "m9", "m7phryg"):
+    if q == "m6/9":
+        templates = ((0, 3, 7, 9, 14), (-3, 2, 7, 12, 15))
+    elif q in ("m7", "m9", "m7phryg"):
         # Canonical Bill Evans 'So What' (1-4-b7-b3-5 -> [0,5,10,15,19]) + safe diatonic quartal
         templates = (
             (0, 5, 10, 15, 19),     # So What (Dm9: D3-G3-C4-F4-A4; Em7: E3-A3-D4-G4-B4)
@@ -301,6 +312,8 @@ def generate_bebop_rootless_candidates(
             (4, 7, 9, 14),        # Type A 6/9: 3-5-6-9
             (-3, 2, 4, 7),        # Type B 6/9
         )
+    elif q == "m6/9":
+        templates = ((3, 7, 9, 14), (-3, 2, 3, 7), (-3, 3, 7, 14))
     elif q == "m6":
         templates = (
             (3, 7, 9, 14),        # Type A m6/9: b3-5-6-9
@@ -376,7 +389,9 @@ def generate_bossa_guitar_candidates(
 ) -> list[tuple[int, ...]]:
     """Playable 4-note 6-string guitar grips (root/shell + upper tensions, span <= 4 frets)."""
     q = chord.quality
-    if q in ("m7", "m9"):
+    if q == "m6/9":
+        templates = ((0, 3, 9, 14), (0, 9, 14, 15), (3, 9, 14, 19))
+    elif q in ("m7", "m9"):
         templates = (
             (3, 10, 14, 19),     # Rootless Am9 grip (C3-G3-B3-E4)
             (0, 10, 14, 15),     # Root-position m9
@@ -437,6 +452,8 @@ def generate_gospel_soul_candidates(
             (-1, 2, 4, 9),        # Warm maj13/6-9 Type B (E3-G3-A3-D4)
             (-3, 2, 4, 7),        # Type B 6/9 (D3-G3-A3-C4)
         )
+    elif q == "m6/9":
+        templates = ((-3, 2, 3, 7), (0, 3, 9, 14), (3, 7, 9, 14))
     elif q == "m6":
         templates = (
             (-5, 0, 3, 9),        # Minor-plagal church pedal (Bbm6/F: F3-Bb3-Db4-G4 -> 2 st to Fadd9!)
@@ -620,7 +637,7 @@ def generate_bass_line(
         next_root = _nearest_midi_for_pc(next_ch.root_pc, root, lo, hi)
 
         fifth_pc = (ch.root_pc + (6 if ch.quality == "m7b5" else 7)) % 12
-        third_pc = (ch.root_pc + (3 if ch.quality in ("m7", "m9", "m6", "m7b5", "m7phryg") else 4)) % 12
+        third_pc = (ch.root_pc + (3 if ch.quality in ("m7", "m9", "m6", "m6/9", "m7b5", "m7phryg") else 4)) % 12
         fifth = _nearest_midi_for_pc(fifth_pc, root + 5, lo, hi)
         third = _nearest_midi_for_pc(third_pc, root + 3, lo, hi)
 

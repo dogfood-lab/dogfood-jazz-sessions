@@ -35,6 +35,15 @@ class StereoStem:
 
 
 @dataclass(frozen=True)
+class MasterSettings:
+    """Hold the DC trim and two pre-limiter gains fixed for matched-performance edits."""
+
+    dc: tuple[float, float]
+    loudness_gain: float
+    peak_gain: float
+
+
+@dataclass(frozen=True)
 class AudioReport:
     """Acoustic verification metrics (BS.1770-4 approx LUFS, peak, clipping, crest)."""
 
@@ -327,6 +336,7 @@ def mix_quartet(
     reverb_rt60: float = 0.78,
     reverb_cache: dict[object, object] | None = None,
     compute_report: bool = True,
+    master: MasterSettings | None = None,
 ) -> tuple[np.ndarray, AudioReport | None]:
     """Sum stereo stems with per-stem 3D geometric pre-delays into shared club reverb."""
     if not stems:
@@ -413,22 +423,26 @@ def mix_quartet(
                 reverb_cache[bus_key] = (all_refs, wet_bus)
 
     mix = dry_bus + wet_bus
-    mix -= np.mean(mix, axis=0, keepdims=True)
-
-    cur_lufs, block_energies, is_short = _k_weighted_lufs(mix, sr=sr, _return_energies=True)  # type: ignore[misc]
     ceiling_lin = 10.0 ** (ceiling_dbfs / 20.0)
     total_gain_lin = 1.0
-    if cur_lufs > -90.0:
-        gain_db = np.clip(target_lufs - cur_lufs, -18.0, 18.0)
-        g_lufs = float(10.0 ** (gain_db / 20.0))
-        mix *= g_lufs
-        total_gain_lin *= g_lufs
+    if master is not None:
+        mix -= master.dc
+        mix *= master.loudness_gain
+        mix *= master.peak_gain
+    else:
+        mix -= np.mean(mix, axis=0, keepdims=True)
+        cur_lufs, block_energies, is_short = _k_weighted_lufs(mix, sr=sr, _return_energies=True)
+        if cur_lufs > -90.0:
+            gain_db = np.clip(target_lufs - cur_lufs, -18.0, 18.0)
+            g_lufs = float(10.0 ** (gain_db / 20.0))
+            mix *= g_lufs
+            total_gain_lin *= g_lufs
 
-    peak = float(np.max(np.abs(mix)))
-    if peak > ceiling_lin * 1.18:
-        g_peak = (ceiling_lin * 1.12) / peak
-        mix *= g_peak
-        total_gain_lin *= g_peak
+        peak = float(np.max(np.abs(mix)))
+        if peak > ceiling_lin * 1.18:
+            g_peak = (ceiling_lin * 1.12) / peak
+            mix *= g_peak
+            total_gain_lin *= g_peak
     knee = ceiling_lin * 0.86
     over = np.abs(mix) > knee
     soft_clipped = bool(np.any(over))
@@ -448,7 +462,7 @@ def mix_quartet(
         return mix, None
 
     lufs_override: float | None = None
-    if not soft_clipped:
+    if master is None and not soft_clipped:
         lufs_override = _lufs_from_block_energies(
             block_energies * (total_gain_lin ** 2),
             is_short=is_short,

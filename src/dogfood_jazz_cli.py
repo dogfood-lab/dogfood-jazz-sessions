@@ -77,15 +77,17 @@ def _encode_mp3(wav_path: Path, mp3_path: Path) -> Path:
         "-y",
         "-loglevel",
         "error",
+        "-nostdin", "-threads", "1", "-filter_threads", "1",
         "-i",
         str(wav_path),
+        "-threads", "1",
         "-codec:a",
         "libmp3lame",
         "-b:a",
         "256k",
         str(mp3_path),
     ]
-    res = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    res = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=90)
     if res.returncode != 0:
         stderr = (res.stderr or "").strip() or "(no stderr output)"
         raise RuntimeError(
@@ -100,8 +102,16 @@ def render_themed_session(
     seed: int | None = None,
     with_vocals: bool = True,
     write_stems: bool = True,
+    form: str | None = None,
 ) -> dict[str, object]:
-    """Render a full 3.5-4.5 minute 7-section themed composition with 3D club stage & Kokoro vocals."""
+    """Render a themed composition, including instrumental trading sessions."""
+    if session_key == "010":
+        from rhythm_dsp.trade_render import render_trade
+
+        arr = compose_full_arrangement(session_key, seed, form=form)
+        return render_trade(arr, out_dir, form or "album", write_stems, _encode_mp3)
+    if form is not None:
+        raise ValueError("--form applies only to session 010")
     _ensure_dsp_imports()
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -565,7 +575,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--list-characters", action="store_true",
                         help="Print the saved bandstand & featured vocalist character roster as JSON and exit.")
     parser.add_argument("--session", choices=sorted(THEMED_SESSIONS.keys()), default=None,
-                        help="Render a full 3.5-4.5 min 7-section themed composition (001..009).")
+                        help="Render a themed composition (001..010).")
+    parser.add_argument("--form", choices=("rehearsal", "club", "album"),
+                        help="Instrumental session 010 only. Defaults to the album.")
     parser.add_argument("--preset", choices=sorted(PRESETS.keys()), default="modal_ballad")
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--choruses", type=int, default=None)
@@ -576,6 +588,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-pad", action="store_true")
     parser.add_argument("--no-stems", action="store_true")
     args = parser.parse_args(argv)
+    if args.form is not None and args.session != "010":
+        parser.error("--form applies only to session 010")
 
     if args.list_characters:
         from rhythm_dsp.characters import load_character_roster
@@ -615,6 +629,7 @@ def main(argv: list[str] | None = None) -> int:
                 seed=args.seed,
                 with_vocals=not args.no_vocals,
                 write_stems=not args.no_stems,
+                form=args.form,
             )
             print(
                 json.dumps(

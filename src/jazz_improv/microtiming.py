@@ -5,6 +5,7 @@ and Abesser/Frieler Bayesian Empirical Dynamic Accents & Articulation.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 from typing import Sequence
 
 from .harmony_viterbi import SymbolicNote
@@ -43,6 +44,37 @@ def _is_swing_offbeat(beat: float) -> bool:
     return abs(frac - 0.5) < 0.04
 
 
+def _collect_sixteenth_subdivision_beats(beats: Sequence[float]) -> set[int]:
+    """Index 0.25-grid steps occupied by explicit 16th-note subdivisions (.25 / .75)."""
+    occupied_quarters: set[int] = set()
+    for b in beats:
+        frac = b % 1.0
+        if abs(frac - 0.25) < 0.04 or abs(frac - 0.75) < 0.04:
+            occupied_quarters.add(int(round(b * 4.0)))
+    return occupied_quarters
+
+
+def _is_swing_eligible_onset(beat: float, sixteenth_steps: set[int]) -> bool:
+    """Decide .5 swing shift from onset grid alone (independent of release duration).
+
+    Swings every isolated/eighth-grid `.5` onset (including short .28-.30 stabs),
+    skipping swing only when adjacent to an explicit `.25`/`.75` sixteenth-note run.
+    """
+    if not _is_swing_offbeat(beat):
+        return False
+    step = int(round(beat * 4.0))
+    return (step - 1) not in sixteenth_steps and (step + 1) not in sixteenth_steps
+
+
+def _comp_roll_ms_per_voice(note: SymbolicNote, cushion_roll_ms: float = 2.0) -> float:
+    """Context-sensitive bottom-to-top chord roll (0, 2, 4, 6 ms on 4-voice cushions)."""
+    if note.role in ("comp_jab", "planing_stab") or note.duration_beat <= 0.40:
+        return 0.0
+    if note.role == "tutti_button" or note.duration_beat < 0.75:
+        return 1.0
+    return cushion_roll_ms
+
+
 def _beat_to_ms(beat: float, bpm: float) -> float:
     return beat * (60_000.0 / bpm)
 
@@ -63,6 +95,55 @@ class TimedEvent:
     midi: int
     velocity: int
     role: str
+    sample_slot: int | None = None  # stable across edits to a performed part
+
+
+@dataclass(frozen=True)
+class PerformedNote:
+    """Pre-timed / human- or agent-performed event (already swung, gated, and voiced).
+
+    Bypasses grid swing, downbeat lag, random jitter, gate scaling, overlap clipping,
+    velocity re-scoring, and chord roll while emitting unified seconds + SMF-1 ticks.
+    """
+
+    start_beat: float      # 0-based global beat (swing already written into fractional beat)
+    duration_beat: float   # exact performed gate in beats
+    midi: int
+    velocity: int
+    role: str = "performed"
+
+
+def performed_notes_to_timed(
+    notes: Sequence[PerformedNote],
+    bpm: float,
+    ppqn: int = 480,
+) -> list[TimedEvent]:
+    """Convert performed events once into shared DSP seconds and SMF-1 MIDI ticks."""
+    if not isfinite(bpm) or bpm <= 0 or not isinstance(ppqn, int) or ppqn <= 0:
+        raise ValueError("bpm must be positive and ppqn must be a positive integer")
+    out: list[TimedEvent] = []
+    for n in notes:
+        if not isfinite(n.start_beat) or n.start_beat < 0 or not isfinite(n.duration_beat) or n.duration_beat <= 0:
+            raise ValueError("Performed notes require a nonnegative onset and a positive duration")
+        if not (isinstance(n.midi, int) and 0 <= n.midi <= 127
+                and isinstance(n.velocity, int) and 1 <= n.velocity <= 127):
+            raise ValueError("Invalid MIDI pitch or note-on velocity")
+        start_ms = _beat_to_ms(n.start_beat, bpm)
+        dur_ms = _beat_to_ms(n.duration_beat, bpm)
+        start_tick = _ms_to_ticks(start_ms, bpm, ppqn)
+        end_tick = _ms_to_ticks(start_ms + dur_ms, bpm, ppqn)
+        out.append(
+            TimedEvent(
+                start_sec=start_ms / 1000.0,
+                duration_sec=dur_ms / 1000.0,
+                start_tick=start_tick,
+                duration_tick=max(1, end_tick - start_tick),
+                midi=n.midi,
+                velocity=n.velocity,
+                role=n.role,
+            )
+        )
+    return out
 
 
 def apply_solo_microtiming_and_dynamics(
@@ -74,6 +155,7 @@ def apply_solo_microtiming_and_dynamics(
     ppqn: int = 480,
     jitter_std_ms: float = 3.5,
     base_velocity: int = 74,
+    timing_profile: str = "legacy",
 ) -> list[TimedEvent]:
     """Apply KTH/WJD soloist microtiming + Abesser/Frieler Bayesian dynamic accents.
 
@@ -86,12 +168,24 @@ def apply_solo_microtiming_and_dynamics(
     """
     dt_offbeat = kth_offbeat_shift_ms(bpm, k_swing)
     beat_ms = 60_000.0 / bpm
+    if timing_profile not in ("legacy", "context_v2"):
+        raise ValueError(f"Unknown timing profile: {timing_profile}")
+    use_v2 = timing_profile == "context_v2"
+    sixteenth_steps = (
+        _collect_sixteenth_subdivision_beats([e.start_beat for e in solo_events])
+        if use_v2
+        else set()
+    )
     out: list[TimedEvent] = []
 
     for idx, ev in enumerate(solo_events):
         nom_ms = _beat_to_ms(ev.start_beat, bpm)
         dur_ms = ev.duration_beat * beat_ms
-        is_off = _is_swing_offbeat(ev.start_beat) and ev.duration_beat >= 0.35
+        is_off = (
+            _is_swing_eligible_onset(ev.start_beat, sixteenth_steps)
+            if use_v2
+            else (_is_swing_offbeat(ev.start_beat) and ev.duration_beat >= 0.35)
+        )
 
         # Rhythm-section offbeat lock vs. laid-back soloist downbeat pocket
         if is_off:
@@ -119,7 +213,11 @@ def apply_solo_microtiming_and_dynamics(
         if idx + 1 < len(solo_events):
             nxt = solo_events[idx + 1]
             nxt_nom = _beat_to_ms(nxt.start_beat, bpm)
-            nxt_off = _is_swing_offbeat(nxt.start_beat) and nxt.duration_beat >= 0.35
+            nxt_off = (
+                _is_swing_eligible_onset(nxt.start_beat, sixteenth_steps)
+                if use_v2
+                else (_is_swing_offbeat(nxt.start_beat) and nxt.duration_beat >= 0.35)
+            )
             nxt_shift = dt_offbeat if nxt_off else (solo_delay_ms * (0.38 if nxt.is_phrase_end else 1.0))
             gap_ms = (nxt_nom + nxt_shift) - start_ms
             if gap_ms > 55.0:
@@ -167,40 +265,84 @@ def apply_rhythm_microtiming(
     ppqn: int = 480,
     track_kind: str = "comp",
     k_bass: float = 0.5,
+    timing_profile: str = "legacy",
+    cushion_roll_ms: float = 2.0,
 ) -> list[TimedEvent]:
     """Apply KTH rhythm-section swing, bass pocket, subtle chord micro-roll, and articulation."""
     dt_offbeat = kth_offbeat_shift_ms(bpm, k_swing)
     bass_lag_ms = kth_soloist_downbeat_delay_ms(bpm, k_solo=k_bass) if track_kind == "bass" else 0.0
     beat_ms = 60_000.0 / bpm
 
-    # Group simultaneous comping chord notes so they share one onset jitter + clean micro-roll
+    if timing_profile not in ("legacy", "context_v2"):
+        raise ValueError(f"Unknown timing profile: {timing_profile}")
+    use_v2 = timing_profile == "context_v2"
+    contextual_comp = use_v2 and track_kind == "comp"
+    if contextual_comp and (not isfinite(cushion_roll_ms) or cushion_roll_ms < 0):
+        raise ValueError("cushion_roll_ms must be finite and nonnegative")
+
+    def onset(n: SymbolicNote) -> float:
+        return round(n.start_beat, 6) if contextual_comp else n.start_beat
+
+    sorted_notes = sorted(notes, key=lambda n: (onset(n), n.midi))
+    sixteenth_steps = (
+        _collect_sixteenth_subdivision_beats([n.start_beat for n in sorted_notes])
+        if use_v2
+        else set()
+    )
+
+    # Pick one spacing for the entire grip. A short top note must not jump ahead
+    # of a held lower voice when a grip contains multiple articulations.
+    grip_roll: dict[float, float] = {}
+    if contextual_comp:
+        for n in sorted_notes:
+            key = onset(n)
+            spacing = _comp_roll_ms_per_voice(n, cushion_roll_ms)
+            grip_roll[key] = min(grip_roll.get(key, spacing), spacing)
     chord_roll_offsets: dict[float, int] = {}
+    # The sorted sequence keeps all voices of each grip together.
+    grip_start_ms = 0.0
     out: list[TimedEvent] = []
 
-    for note in sorted(notes, key=lambda n: (n.start_beat, n.midi)):
-        nom_ms = _beat_to_ms(note.start_beat, bpm)
-        is_off = _is_swing_offbeat(note.start_beat) and (
-            track_kind == "drums" or note.duration_beat >= 0.35
-        )
+    for note in sorted_notes:
+        beat = onset(note)
+        nom_ms = _beat_to_ms(beat, bpm)
+        if use_v2:
+            is_off = _is_swing_eligible_onset(beat, sixteenth_steps)
+        else:
+            is_off = _is_swing_offbeat(note.start_beat) and (
+                track_kind == "drums" or note.duration_beat >= 0.35
+            )
         shift_ms = dt_offbeat if is_off else bass_lag_ms
 
         if track_kind == "comp":
-            # Subtle bottom-to-top pianist chord roll (3.5 ms per voice)
-            voice_idx = chord_roll_offsets.get(note.start_beat, 0)
-            chord_roll_offsets[note.start_beat] = voice_idx + 1
-            roll_ms = voice_idx * 3.5
-            jitter = max(-5.0, min(5.0, rng.normal(0.0, 2.0))) if voice_idx == 0 else 0.0
-            gate = 0.68 if note.role == "comp_jab" else 0.94
+            voice_idx = chord_roll_offsets.get(beat, 0)
+            chord_roll_offsets[beat] = voice_idx + 1
+            if use_v2:
+                if voice_idx == 0:
+                    jitter_ms = max(-5.0, min(5.0, rng.normal(0.0, 2.0)))
+                    # Clamp once before rolling. Clamping individual notes at
+                    # beat zero collapses a negative-jitter chord's spread.
+                    grip_start_ms = max(0.0, nom_ms + shift_ms + jitter_ms)
+                start_ms = grip_start_ms + voice_idx * grip_roll[beat]
+                if note.role in ("planing_stab", "tutti_button", "comp_cushion"):
+                    gate = 1.0
+                else:
+                    gate = 0.68 if note.role == "comp_jab" else 0.94
+            else:
+                # Legacy path: 3.5 ms/voice, jitter applied only to voice 0
+                roll_ms = voice_idx * 3.5
+                jitter = max(-5.0, min(5.0, rng.normal(0.0, 2.0))) if voice_idx == 0 else 0.0
+                start_ms = max(0.0, nom_ms + shift_ms + roll_ms + jitter)
+                gate = 0.68 if note.role == "comp_jab" else 0.94
         elif track_kind == "bass":
-            roll_ms = 0.0
             jitter = max(-6.0, min(6.0, rng.normal(0.0, 2.4)))
+            start_ms = max(0.0, nom_ms + shift_ms + jitter)
             gate = 0.93
         else:  # drums
-            roll_ms = 0.0
             jitter = max(-4.5, min(4.5, rng.normal(0.0, 1.8)))
+            start_ms = max(0.0, nom_ms + shift_ms + jitter)
             gate = 1.0
 
-        start_ms = max(0.0, nom_ms + shift_ms + roll_ms + jitter)
         dur_ms = max(45.0, note.duration_beat * beat_ms * gate)
         vel = max(1, min(127, int(round(note.velocity + rng.normal(0.0, 1.8)))))
 

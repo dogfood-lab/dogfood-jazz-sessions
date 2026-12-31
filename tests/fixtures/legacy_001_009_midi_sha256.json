@@ -1,0 +1,38 @@
+{
+  "001": {
+    "piano_sha256": "0298ed4c22b655ca8365cf81e5abf7b23fb0ecf6237abf03904e1be5e1bdd909",
+    "quartet_sha256": "e27fcafa6bc802a471d7831fd61e5d5e2eec043b91e02ada4ac51671f7af318e"
+  },
+  "002": {
+    "piano_sha256": "79efa9e5c0b3dea5901025171604bbee4a598455573ff42a4901ffe85542dcf5",
+    "quartet_sha256": "a17a7efbf80d39278851eee8d08c3b2fe62646840b5a8d9bd60a2e5550e7afee"
+  },
+  "003": {
+    "piano_sha256": "88cf592ce1fff997c6b8748c49e13234923c1a8397076527cc3ab5492130f230",
+    "quartet_sha256": "753dbb527383e6f8ed26da37125817ebd1ead50775facf676544532ded909b15"
+  },
+  "004": {
+    "piano_sha256": "9fc1e8b1431978274b1b1fc1d970edb7ca8800f0dffd564e6afa952ffe829d26",
+    "quartet_sha256": "7b5ce26b7c3ce3b75d0170654c061f4cd1f04c31cb649344e87f2b2ea545c4f4"
+  },
+  "005": {
+    "piano_sha256": "045a305b648631e466cae3fca89bce67428ce64a31e348784bb14cd36fba2f97",
+    "quartet_sha256": "66b860cf1929154eef77bc3a06f689f630a9a16776c451ee84a59c4bbf714dd6"
+  },
+  "006": {
+    "piano_sha256": "85fa69716cca3d1ec5ea8386045b52bcf5570c5dc4c4534f9d21be81579341c2",
+    "quartet_sha256": "17058e9d19866fcb28f537cecd391b081fe1f43aa4367f8272613b8b101ea094"
+  },
+  "007": {
+    "piano_sha256": "979332a84d3e43e1dafecb3710974fda2c77ec2d420dfa7eaf6d4e591d44f870",
+    "quartet_sha256": "f8c603eedc105f5316fa2c6fc6853941b533b9451b0f427b0fde7642993e7f86"
+  },
+  "008": {
+    "piano_sha256": "89889c95e55313b1c4fdca64157fa2612473a00da9dafc5ed3d39341776c8ea2",
+    "quartet_sha256": "92d4fa3257119c78741c8ed99b915ead4de6143aed73dc82537ba66970ca4c06"
+  },
+  "009": {
+    "piano_sha256": "e43393bb14fb8ece37278b99da516f5981e444b6a74d7776a304a9be7b560f1a",
+    "quartet_sha256": "3753745f6adfe7067fb188b05aec6e4a4c272c2a316a160ec6e4b84cae3f091f"
+  }
+}
