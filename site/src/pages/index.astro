@@ -34,10 +34,10 @@ const nav = config.nav ?? config.sections.map((s) => ({ href: `#${s.id}`, label:
 
   <Section
     id="listen"
-    title="Listening Room — Audition Sessions 001–009"
-    subtitle="Stream all nine 4+ minute offline studio masters directly on the page, switch Studio / Instrumental / Unplugged Trio mixes in real time, and click the Magma CQT spectrogram or movement markers to jump anywhere."
+    title="Listening Room — Audition Sessions 001–010"
+    subtitle="Start with Stroll & Trade. At 2:43 the tenor leaves an opening for the drummer. Explore all ten recordings, jump between chapters or seek on the spectrogram."
   >
-    <JazzListeningRoom mode="embedded" defaultSession="009" />
+    <JazzListeningRoom mode="embedded" />
   </Section>
 
   {config.sections.map((s) => (
@@ -49,7 +49,7 @@ const nav = config.nav ?? config.sections.map((s) => ({ href: `#${s.id}`, label:
       {s.id === 'sessions' && (
         <p class="section-more">
           Read movement-by-movement liner notes, seeds, and audio telemetry in{' '}
-          <a href={`${base}handbook/album-sessions/`}>Handbook → The Studio Slate (001–009)</a>.
+          <a href={`${base}handbook/album-sessions/`}>Handbook → The Studio Slate (001–010)</a>.
         </p>
       )}
     </Section>

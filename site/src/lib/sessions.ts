@@ -38,10 +38,10 @@ export interface JazzSessionTrack {
   peakDbfs: number;
   crestDb: number;
   clippedSamples: number;
-  strongBeatConsonancePct: number;
-  avoidNotes: number;
+  strongBeatLabel: string;
+  strongBeatValue: string | null;
   soloNoteCount: number;
-  motifRecalls: number;
+  motifRecalls: number | null;
   restDensity: number;
   bassSoloNotes: number;
   trumpetNotes: number;
@@ -132,6 +132,17 @@ export function loadJazzSessions(baseUrl: string): JazzSessionTrack[] {
         }))
       : [];
 
+    const tension = metrics.strong_beat_guide_or_tension_rate;
+    const rate = tension ?? metrics.strong_beat_guide_or_chord_rate;
+    const avoids = metrics.sustained_avoid_note_count;
+    const chapters = Array.isArray(raw.chapters)
+      ? raw.chapters.map((c: JazzSection, i: number) => ({
+          ...c, name: c.label,
+          end_bar: raw.chapters[i + 1]?.start_bar ?? metrics.total_bars,
+          end_sec: raw.chapters[i + 1]?.start_sec ?? studio.duration_sec,
+        }))
+      : sections;
+
     return {
       number: String(theme.session_number ?? slug.slice(0, 3)),
       slug,
@@ -149,15 +160,15 @@ export function loadJazzSessions(baseUrl: string): JazzSessionTrack[] {
       peakDbfs: Number(studio.peak_dbfs ?? 0),
       crestDb: Number(studio.crest_db ?? 0),
       clippedSamples: Number(studio.clipped_samples ?? 0),
-      strongBeatConsonancePct: Math.round(Number(metrics.strong_beat_guide_or_tension_rate ?? 1) * 1000) / 10,
-      avoidNotes: Number(metrics.sustained_avoid_note_count ?? 0),
+      strongBeatLabel: tension != null ? 'Strong beat · guide or tension' : 'Strong beat · guide or chord',
+      strongBeatValue: rate == null ? null : `${(rate * 100).toFixed(1)}%${avoids == null ? '' : ' · ' + avoids + ' avoid'}`,
       soloNoteCount: Number(metrics.solo_note_count ?? 0),
-      motifRecalls: Number(metrics.motif_recall_notes ?? 0),
+      motifRecalls: metrics.motif_recall_notes ?? null,
       restDensity: Number(metrics.realized_rest_density ?? 0),
       bassSoloNotes: Number(raw.bass_feature_solo_notes ?? 0),
       trumpetNotes: Number(raw.trumpet_notes ?? 0),
       tenorNotes: Number(raw.tenor_sax_notes ?? 0),
-      sections,
+      sections: chapters,
       vocalCues,
       mixes: {
         studio: `${mediaBase}master_studio.mp3`,

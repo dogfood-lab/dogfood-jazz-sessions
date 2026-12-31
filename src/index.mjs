@@ -226,7 +226,10 @@ export function listSessions() {
         masterStudioMp3: artifactUrl(artifacts.master_studio_mp3),
         masterInstrumentalMp3: artifactUrl(artifacts.master_instrumental_mp3),
         masterUnpluggedMp3: artifactUrl(artifacts.master_unplugged_mp3),
-        quartetMidi: artifactUrl(artifacts.quartet_midi),
+        pianoMidi: artifactUrl(artifacts.piano_midi),
+        quintetMidi: artifactUrl(artifacts.quintet_midi),
+        // Legacy consumers use quartetMidi as the full-band link.
+        quartetMidi: artifactUrl(artifacts.quartet_midi ?? artifacts.quintet_midi),
       },
       manifest: raw,
     });

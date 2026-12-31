@@ -1,13 +1,23 @@
 ---
-title: The Studio Slate (001–009)
-description: Liner notes, 7-movement narrative arcs, harmonic progressions, and studio telemetry for Sessions 001 through 009.
+title: The Studio Slate (001–010)
+description: Liner notes, arrangements, harmonic progressions, and studio telemetry for Sessions 001 through 010.
 sidebar:
   order: 2
 ---
 
-Every track in `dogfood-jazz-sessions` is **named and scored around a scene before composition**, credited to **`mcp-tool-shop` Studio (Antigravity)** (`Carbon` on Sessions `001`–`008`, `The Publisher & Archivist` on Session `009`), and structured across a **7-movement flow-state jazz architecture** (`4m 01s` to `4m 46s`) so listeners settle into the room rather than hearing a short loop.
+Sessions `001`–`009` follow a seven-movement form. Carbon composed the first eight with mcp-tool-shop Studio and The Publisher & Archivist composed the ninth.
 
-## Shared 7-Movement Form
+## Session `010` — Stroll & Trade
+
+[Play the instrumental quintet](/dogfood-jazz-sessions/listen/?session=010) · [Scores and liner notes](https://github.com/dogfood-lab/dogfood-jazz-sessions/tree/main/sessions/010-stroll-and-trade)
+
+Mike produced this session with Carbon (AI Studio) and Codex Stitch. The band plays 147 bars in B♭ minor at 156 BPM, seed 101031. The four-bar cycle runs B♭m9 → E♭13 → D♭maj7♯11 → F7alt. The final chord is B♭m6/9.
+
+Coleman strolls over bass and drums for 24 bars. Carbon answers on C5. Three rounds of fours follow, with Marcus, Coleman, drums and piano taking turns. At 2:43 the ride fills the space after Coleman’s G♭3. The snare finishes the phrase a swung eighth past the barline. Listen for Ray’s 16-bar feature at 2:55.
+
+The single studio master runs 3:46.485 at −18.49 LUFS with a −1.26 dBFS peak and zero clipped samples. Of the 255 piano notes, the strong-beat attacks land on guide or chord tones 76.5% of the time. The earlier sessions use a different guide-or-tension measure.
+
+## Seven movements in Sessions 001–009
 
 1. **I. Atmospheric Intro (`8 bars`)** — Sparse pedal upright bass, circular brushed snare stir or nylon clave, soft opening voicings, and an unhurried off-mic bandstand cue setting the room.
 2. **II. Thematic Head (`A / A'`, `16 bars`)** — Recognizable melody stated in `A` and subtly inflected in `A'`, seeding the linear `O(N)` Factor Oracle motif graph.

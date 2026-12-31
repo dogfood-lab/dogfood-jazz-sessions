@@ -51,12 +51,21 @@ def compute_improv_metrics(
     phrases: Sequence[PhraseSpan],
     solo_events: Sequence[SoloNoteEvent],
     solo_timed: Sequence[TimedEvent],
+    *,
+    performed_polyphony: bool = False,
 ) -> ImprovMetrics:
     total_bars = len(bar_chords)
     total_beats = total_bars * 4.0
 
     # Realized rest density from actual sounding solo durations
     active_beats = sum(ev.duration_beat for ev in solo_events if ev.start_beat < total_beats)
+    if performed_polyphony:
+        # A grip occupies one interval, even if its fingers release separately.
+        active_beats = end = 0.0
+        for ev in sorted(solo_events, key=lambda e: e.start_beat):
+            stop = min(total_beats, ev.start_beat + ev.duration_beat)
+            active_beats += max(0.0, stop - max(end, ev.start_beat))
+            end = max(end, stop)
     realized_rest = max(0.0, min(1.0, 1.0 - (active_beats / max(1.0, total_beats))))
 
     # Strong-beat harmonic targeting & sustained avoid-note check
@@ -73,7 +82,7 @@ def compute_improv_metrics(
         if not ev.is_enclosure_approach and ev.duration_beat >= 0.5 and pc in ch.avoid_pcs:
             sustained_avoid += 1
         in_bar = round(ev.start_beat % 4.0, 3)
-        if in_bar in (0.0, 2.0):
+        if (ev.is_strong_target if performed_polyphony else in_bar in (0.0, 2.0)):
             strong_total += 1
             if pc in ch.guide_pcs or pc in ch.chord_pcs:
                 strong_guide_or_chord += 1
@@ -81,10 +90,19 @@ def compute_improv_metrics(
                 strong_guide_or_tension += 1
 
     # Mean melodic interval (WJD historical mean ~ 2.7 semitones)
+    melody = solo_events
+    if performed_polyphony:
+        top = {}
+        for ev, note in zip(solo_events, solo_timed, strict=True):
+            if note.role == "left_hand":
+                continue
+            if ev.start_beat not in top or ev.midi > top[ev.start_beat].midi:
+                top[ev.start_beat] = ev
+        melody = [top[t] for t in sorted(top)]
     intervals = [
-        abs(solo_events[i].midi - solo_events[i - 1].midi)
-        for i in range(1, len(solo_events))
-        if solo_events[i].phrase_idx == solo_events[i - 1].phrase_idx
+        abs(melody[i].midi - melody[i - 1].midi)
+        for i in range(1, len(melody))
+        if melody[i].phrase_idx == melody[i - 1].phrase_idx
     ]
     mean_iv = sum(intervals) / max(1, len(intervals))
 

@@ -24,7 +24,8 @@ Usage:
   dogfood-jazz characters [--json]
   dogfood-jazz show <session-or-character> [--json]
   dogfood-jazz directive <character-id> [--bpm <n>] [--chord <sym>] [--swing <0..1>]
-  dogfood-jazz render --session <001..009> --out <dir> [--no-vocals] [--no-stems]
+  dogfood-jazz render --session <001..010> --out <dir> [--no-vocals] [--no-stems]
+    Session 010 is instrumental. Use --form rehearsal, club or album (default).
   dogfood-jazz --version
   dogfood-jazz --help
 
@@ -277,7 +278,7 @@ function run(argv) {
         process.stdout.write(`${JSON.stringify(session, null, 2)}\n`);
       } else {
         process.stdout.write(
-          `Session ${session.sessionNumber}: "${session.title}"\nComposer: ${session.composer}\nKey/Tempo: ${session.key} @ ${session.bpm} BPM (seed ${session.seed})\nRuntime: ${formatDuration(session.durationSec)} (${session.lufsIntegrated} LUFS, ${session.crestDb} dB crest)\nStudio Master: ${session.urls.masterStudioMp3}\n`,
+          `Session ${session.sessionNumber}: "${session.title}"\nComposer: ${session.composer}\nKey/Tempo: ${session.key} @ ${session.bpm} BPM (seed ${session.seed})\nRuntime: ${formatDuration(session.durationSec)} (${session.lufsIntegrated} LUFS, ${session.crestDb} dB crest)\nStudio Master: ${session.urls.masterStudioMp3}\nEnsemble MIDI: ${session.urls.quintetMidi ?? session.urls.quartetMidi}\nPiano MIDI: ${session.urls.pianoMidi}\n`,
         );
       }
       return;

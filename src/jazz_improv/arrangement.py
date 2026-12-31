@@ -260,6 +260,16 @@ THEMED_SESSIONS: dict[str, SongThemeSpec] = {
             ("coda", "celeste-ribbon", "Amber on the ledger, good night."),
         ),
     ),
+    "010": SongThemeSpec(
+        session_number="010",
+        slug="010-stroll-and-trade",
+        title="Stroll & Trade",
+        composer="Carbon (AI Studio) · Codex Stitch · mcp-tool-shop",
+        preset_id="bebop_swing",
+        seed=101031,
+        story="Four bars at a time, a three-note call moves from the horns to the kit and back through the piano.",
+        vocal_script=(),
+    ),
 }
 
 
@@ -277,7 +287,7 @@ class SectionMarker:
 
 @dataclass(frozen=True)
 class FullArrangementTake:
-    """Complete 7-section ~4-minute studio arrangement ready for stem synthesis."""
+    """A studio arrangement and its performed tracks, ready for stem synthesis."""
 
     theme: SongThemeSpec
     preset: JazzPreset
@@ -296,8 +306,16 @@ class FullArrangementTake:
     oracle_states: int
     trumpet_timed: tuple[TimedEvent, ...] = ()
     tenor_sax_timed: tuple[TimedEvent, ...] = ()
+    piano_gain_spans: tuple[tuple[float, float, float], ...] = ()  # start, end (seconds), dB
+
+    trade_album: bool = False
 
     def piano_only_midi_bytes(self) -> bytes:
+        if self.theme.session_number == "010":
+            return encode_smf1_midi(
+                [MidiTrack("Carbon Keys", channel=0, program=0, notes=to_midi_notes(self.piano_solo_timed))],
+                bpm=self.preset.bpm, ppqn=self.preset.ppqn,
+            )
         prog = 24 if self.preset.style == "euclidean_bossa" else 0
         tracks = [
             MidiTrack("Lead Solo", channel=0, program=prog, notes=to_midi_notes(self.piano_solo_timed)),
@@ -315,6 +333,16 @@ class FullArrangementTake:
             [*self.bass_accompany_timed, *self.bass_solo_timed],
             key=lambda e: (e.start_tick, e.midi),
         )
+        if self.theme.session_number == "010":
+            parts = (
+                ("piano", 0, 0, self.piano_solo_timed), ("bass", 2, 32, all_bass),
+                ("trumpet", 3, 56, self.trumpet_timed), ("tenor", 4, 66, self.tenor_sax_timed),
+                ("drums", 9, 0, self.drums_timed),
+            )
+            return encode_smf1_midi(
+                [MidiTrack(name, ch, program, to_midi_notes(events)) for name, ch, program, events in parts],
+                bpm=self.preset.bpm, ppqn=self.preset.ppqn,
+            )
         tracks = [
             MidiTrack("Lead Solo", channel=0, program=prog, notes=to_midi_notes(self.piano_solo_timed)),
             MidiTrack("Comping", channel=1, program=prog, notes=to_midi_notes(self.comp_timed)),
@@ -439,8 +467,16 @@ def _vary_head_events(
 def compose_full_arrangement(
     session_key: str = "001",
     seed_override: int | None = None,
+    *,
+    form: str | None = None,
 ) -> FullArrangementTake:
-    """Compose a full 3.5-4.5 minute 7-section narrative jazz performance."""
+    """Compose a themed performance, with optional lengths for Stroll & Trade."""
+    if session_key == "010":
+        from .trade import compose_trade_session
+
+        return compose_trade_session(form="album" if form is None else form, seed_override=seed_override)
+    if form is not None:
+        raise ValueError("Only session 010 accepts a form")
     theme = THEMED_SESSIONS[session_key]
     base_preset = PRESETS[theme.preset_id]
     seed = seed_override if seed_override is not None else theme.seed

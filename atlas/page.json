@@ -49,105 +49,102 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 25,
       "assigned": 0,
-      "changed": 19,
+      "changed": 31,
       "moved": 0,
-      "parts": 7,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "tests now imports bin.",
+        "kind": "landing",
+        "sentence": "sessions/010-stroll-and-trade/010-stroll-and-trade_piano.mid is now read by sessions/010-stroll-and-trade/manifest.json.",
         "subjects": [
-          "tests",
-          "bin"
+          "sessions/010-stroll-and-trade/010-stroll-and-trade_piano.mid",
+          "sessions/010-stroll-and-trade/manifest.json"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "sessions/001-late-night-modal-ballad/manifest.json is now read by tests/node-cli.test.mjs.",
+        "sentence": "sessions/010-stroll-and-trade/010-stroll-and-trade_quintet.mid is now read by sessions/010-stroll-and-trade/manifest.json.",
         "subjects": [
-          "sessions/001-late-night-modal-ballad/manifest.json",
-          "tests/node-cli.test.mjs"
+          "sessions/010-stroll-and-trade/010-stroll-and-trade_quintet.mid",
+          "sessions/010-stroll-and-trade/manifest.json"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "site/scripts/stage-media.mjs is now read by tests/node-cli.test.mjs.",
+        "sentence": "sessions/010-stroll-and-trade/master_studio.mp3 is now read by sessions/010-stroll-and-trade/manifest.json.",
         "subjects": [
-          "site/scripts/stage-media.mjs",
-          "tests/node-cli.test.mjs"
+          "sessions/010-stroll-and-trade/master_studio.mp3",
+          "sessions/010-stroll-and-trade/manifest.json"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "site/src/lib/sessions.ts is now read by tests/node-cli.test.mjs.",
-        "subjects": [
-          "site/src/lib/sessions.ts",
-          "tests/node-cli.test.mjs"
-        ]
+        "sentence": "And 3 more new writers and readers of places.",
+        "subjects": []
       },
       {
         "kind": "sequence",
-        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `mkdir`, before `improvise_jazz`.",
+        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `compose_full_arrangement`, before `render_trade`.",
         "subjects": [
           "src/dogfood_jazz_cli.py"
         ]
       },
       {
         "kind": "sequence",
-        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `improvise_jazz`, after `mkdir`.",
+        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `render_trade`, before `mkdir`.",
         "subjects": [
           "src/dogfood_jazz_cli.py"
         ]
       },
       {
         "kind": "sequence",
-        "sentence": "In src/dogfood_jazz_cli.py, `main` lost a step, `PianoNote`.",
+        "sentence": "In src/jazz_improv/arrangement.py, `compose_full_arrangement` gained a step, `compose_trade_session`, before `Mulberry32`.",
         "subjects": [
-          "src/dogfood_jazz_cli.py"
+          "src/jazz_improv/arrangement.py"
         ]
       },
       {
         "kind": "sequence",
-        "sentence": "And 19 more changes to the order of work.",
+        "sentence": "And 3 more changes to the order of work.",
         "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "1 file added and 19 changed content, across 7 parts.",
+        "sentence": "25 files added and 31 changed content, across 6 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "f0ff8dd1f85223f09c025db789d41bae4af4e552",
-      "generatedAt": "2026-12-28T22:26:15.695Z"
+      "commit": "ef9bb2b6e6a5104767beff2e9d9622a6aa529f29",
+      "generatedAt": "2026-12-28T22:44:39.196Z"
     },
     "unchanged": false
   },
   "changesTogether": [
     {
-      "a": "src/rhythm_dsp/__init__.py",
-      "b": "tests/test_improv_invariants.py",
+      "a": "bin/dogfood-jazz.mjs",
+      "b": "tests/node-cli.test.mjs",
       "either": 8,
       "partLabels": [
-        "src",
+        "bin",
         "tests"
       ],
       "parts": [
-        "src",
+        "bin",
         "tests"
       ],
       "relation": "b-imports-a",
-      "shared": 5
+      "shared": 6
     },
     {
-      "a": "src/dogfood_jazz_cli.py",
-      "b": "src/rhythm_dsp/__init__.py",
-      "either": 9,
+      "a": "src/jazz_improv/__init__.py",
+      "b": "src/jazz_improv/arrangement.py",
+      "either": 6,
       "partLabels": [
         "src",
         "src"
@@ -157,10 +154,40 @@
         "src"
       ],
       "relation": "inside",
+      "shared": 4
+    },
+    {
+      "a": "bin/dogfood-jazz.mjs",
+      "b": "site/src/site-config.ts",
+      "either": 8,
+      "partLabels": [
+        "bin",
+        "the site"
+      ],
+      "parts": [
+        "bin",
+        "site"
+      ],
+      "relation": "none",
       "shared": 5
     },
     {
-      "a": "src/dogfood_jazz_cli.py",
+      "a": "site/src/site-config.ts",
+      "b": "tests/node-cli.test.mjs",
+      "either": 8,
+      "partLabels": [
+        "the site",
+        "tests"
+      ],
+      "parts": [
+        "site",
+        "tests"
+      ],
+      "relation": "none",
+      "shared": 5
+    },
+    {
+      "a": "src/rhythm_dsp/__init__.py",
       "b": "tests/test_improv_invariants.py",
       "either": 10,
       "partLabels": [
@@ -172,17 +199,17 @@
         "tests"
       ],
       "relation": "b-imports-a",
-      "shared": 5
+      "shared": 6
     }
   ],
   "changesTogetherNote": [
-    "Confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.",
-    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
+    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "ef9bb2b6e6a5104767beff2e9d9622a6aa529f29",
+  "commit": "161599d1d47ad0c9d3ec52e01e0ddc964edab8a1",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (31 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
+  "derived": "9 parts, mostly Python (40 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
     {
       "checks": [],
@@ -202,12 +229,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 23
+          "files": 31
         },
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 7
+          "files": 10
         },
         {
           "boundary": "bin",
@@ -224,7 +251,7 @@
         "tests/"
       ],
       "runsCount": 6,
-      "runsMore": 11,
+      "runsMore": 14,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -247,7 +274,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 7
+          "files": 10
         },
         {
           "boundary": "bin",
@@ -257,7 +284,7 @@
         {
           "boundary": "src",
           "depth": 1,
-          "files": 23
+          "files": 31
         }
       ],
       "runs": [
@@ -382,7 +409,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 16
+          "files": 28
         }
       ],
       "runs": [
@@ -417,15 +444,15 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-28T22:44:39.196Z",
+  "generatedAt": "2026-12-31T22:57:52.881Z",
   "limits": [
     "2 imports could not be resolved: `src/dogfood_jazz_cli.py` imports a path built at run time; `src/rhythm_dsp/__init__.py` imports a path built at run time.",
     "2 reads use paths built at run time and are not named here.",
     "2 writes go to places this repository does not track, so they are not listed as generated.",
-    "7 writes and 9 reads go to a path their caller passes, not to this repository.",
+    "10 writes and 9 reads go to a path their caller passes, not to this repository.",
     "11 reads go to the directory the command is run in (roster/ and sessions/), not to this repository.",
     "2 commands are built at run time and not followed, 1 of them in tests.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -458,6 +485,18 @@
         },
         {
           "steps": [
+            {
+              "name": "compose_full_arrangement",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`compose_full_arrangement`"
+            },
+            {
+              "name": "render_trade",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`render_trade`"
+            },
             {
               "name": "compose_full_arrangement",
               "part": "src",
@@ -543,12 +582,144 @@
               "part": "src",
               "partLabel": "src",
               "phrase": "`build_trumpet_background_pads`"
+            }
+          ]
+        },
+        {
+          "file": "src/rhythm_dsp/trade_render.py",
+          "name": "render_trade",
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`render_trade`",
+          "steps": [
+            {
+              "name": "HornSectionSampler",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`HornSectionSampler`"
+            },
+            {
+              "name": "HornNote",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`HornNote`"
+            },
+            {
+              "name": "BassNote",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`BassNote`"
+            },
+            {
+              "name": "render_upright_bass",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`render_upright_bass`"
+            },
+            {
+              "name": "DrumHit",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`DrumHit`"
+            },
+            {
+              "name": "render_brushed_drums",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`render_brushed_drums`"
+            },
+            {
+              "name": "PianoNote",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`PianoNote`"
+            },
+            {
+              "name": "SalamanderGrandSampler",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`SalamanderGrandSampler`"
+            },
+            {
+              "name": "StereoStem",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`StereoStem`"
+            }
+          ]
+        },
+        {
+          "file": "src/jazz_improv/arrangement.py",
+          "name": "compose_full_arrangement",
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`compose_full_arrangement`",
+          "steps": [
+            {
+              "name": "Mulberry32",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`Mulberry32`"
+            },
+            {
+              "name": "parse_chord",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`parse_chord`"
+            },
+            {
+              "name": "solve_viterbi_voicings",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`solve_viterbi_voicings`"
+            },
+            {
+              "name": "build_amber_head",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`build_amber_head`"
+            },
+            {
+              "name": "SoloNoteEvent",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`SoloNoteEvent`"
             },
             {
               "name": "plan_phrase_structure",
               "part": "src",
               "partLabel": "src",
               "phrase": "`plan_phrase_structure`"
+            },
+            {
+              "name": "generate_solo_melody",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`generate_solo_melody`"
+            },
+            {
+              "name": "SoloNoteEvent",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`SoloNoteEvent`"
+            },
+            {
+              "name": "plan_phrase_structure",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`plan_phrase_structure`"
+            },
+            {
+              "name": "generate_solo_melody",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`generate_solo_melody`"
+            },
+            {
+              "name": "build_trumpet_background_pads",
+              "part": "src",
+              "partLabel": "src",
+              "phrase": "`build_trumpet_background_pads`"
             }
           ]
         },
@@ -635,7 +806,8 @@
     {
       "files": [
         "src/jazz_improv/engine.py",
-        "src/rhythm_dsp/characters.py"
+        "src/rhythm_dsp/characters.py",
+        "src/rhythm_dsp/trade_render.py"
       ],
       "from": "src/dogfood_jazz_cli.py"
     },
@@ -643,7 +815,8 @@
       "files": [
         "src/jazz_improv/quintet_horns.py",
         "src/jazz_improv/melody_ir.py",
-        "src/jazz_improv/rhythm_euclid.py"
+        "src/jazz_improv/rhythm_euclid.py",
+        "src/jazz_improv/trade.py"
       ],
       "from": "src/jazz_improv/arrangement.py"
     }
@@ -659,10 +832,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 7,
+  "testFiles": 11,
   "testedBy": {
     "bin": 1,
-    "src": 7
+    "src": 10
   },
   "testedCodeParts": 2,
   "unnamedWrites": 0,

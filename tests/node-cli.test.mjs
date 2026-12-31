@@ -80,11 +80,12 @@ test("character roster persists off-mic bandstand and deliberate in-the-mic voca
   assert.equal(directive.micMode, "in_the_mic_lead_vocalist");
 });
 
-test("published sessions expose all nine 4+ minute studio masters with zero clipped samples", () => {
+test("published sessions expose ten studio masters with zero clipped samples", () => {
   const sessions = listSessions();
-  assert.equal(sessions.length, 9);
+  assert.equal(sessions.length, 10);
   for (const s of sessions) {
-    assert.ok(s.durationSec >= 240, `${s.slug} duration < 240s`);
+    if (s.sessionNumber === "010") assert.equal(s.durationSec, 226.485);
+    else assert.ok(s.durationSec >= 240, `${s.slug} duration < 240s`);
     assert.equal(s.clippedSamples, 0);
     assert.ok(s.urls.masterStudioMp3.endsWith("/master_studio.mp3"));
   }
@@ -99,6 +100,27 @@ test("published sessions expose all nine 4+ minute studio masters with zero clip
   assert.equal(getSession("009").title, "Amber on the Ledger (417)");
 });
 
+test("010 exposes the quintet to both new and legacy MIDI clients", () => {
+  const s = getSession("010");
+  assert.equal(s.title, "Stroll & Trade");
+  assert.equal(s.vocalCues, 0);
+  assert.equal(s.urls.masterInstrumentalMp3, null);
+  assert.equal(s.urls.masterUnpluggedMp3, null);
+  assert.equal(s.urls.quartetMidi, s.urls.quintetMidi);
+  assert.match(s.urls.quintetMidi, /_quintet\.mid$/);
+  assert.match(s.urls.pianoMidi, /_piano\.mid$/);
+  assert.equal(getSession("009").urls.quintetMidi, null);
+  assert.match(getSession("009").urls.quartetMidi, /_quartet\.mid$/);
+  for (const id of [s.sessionNumber, s.slug]) {
+    const res = runCli(["show", id, "--json"]);
+    assert.equal(res.status, 0);
+    assert.deepEqual(JSON.parse(res.stdout), s);
+  }
+  for (const file of Object.values(s.manifest.artifacts)) {
+    assert.ok(existsSync(join(ROOT, "sessions", s.slug, file)), file);
+  }
+});
+
 test("shipped CLI binary satisfies --version, --help, JSON commands, and structured exit code 2 on bad args", () => {
   const ver = runCli(["--version"]);
   assert.equal(ver.status, 0);
@@ -111,7 +133,7 @@ test("shipped CLI binary satisfies --version, --help, JSON commands, and structu
 
   const sess = runCli(["sessions", "--json"]);
   assert.equal(sess.status, 0);
-  assert.equal(JSON.parse(sess.stdout).length, 9);
+  assert.equal(JSON.parse(sess.stdout).length, 10);
 
   const showChar = runCli(["show", "ray-wood", "--json"]);
   assert.equal(showChar.status, 0);

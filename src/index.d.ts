@@ -64,8 +64,11 @@ export interface SessionSummary {
   bassFeatureSoloNotes: number;
   urls: {
     masterStudioMp3: string;
-    masterInstrumentalMp3: string;
-    masterUnpluggedMp3: string;
+    masterInstrumentalMp3: string | null;
+    masterUnpluggedMp3: string | null;
+    pianoMidi: string;
+    quintetMidi: string | null;
+    /** Full ensemble MIDI, including the quintet for Session 010. */
     quartetMidi: string;
   };
   manifest: Record<string, unknown>;

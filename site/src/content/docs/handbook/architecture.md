@@ -63,3 +63,11 @@ This laboratory exists to stress-test musical algorithms under real acoustic mas
 
 - **Harmony & Frontline Verification:** `verifyHarmony(..., { voicingStyle: "jazz" })` (Bill Evans rootless & *So What* quartals), `verifyTwoHornFrontline` (`tenor <= trumpet - 3 st` & zero avoid clashes from Sessions `008`–`009`), and `auditArrangementBreath` (rest density & lay-out spotlight guard matching `PAT-044`).
 - **Studio Vocal Craft & Lessons Catalog:** `auditStudioVocalScorecard` (5-gate glitch forensics + vibrato mastery + expressiveness/breath-swoosh/de-glare checks from `dogfood-vocals v0.3.0`) and `get_production_lessons` (`JAZZ-001..012` + `PAT-*`).
+
+## Session 010 performed trades
+
+The trade composer keeps authored gates and pickups in beats. It converts each performance once, rounding the attack and release independently to 480 PPQN while retaining seconds for the sampler. The generated timing profile `context_v2` uses neighboring subdivisions for swing and one jitter value per grip. Sessions 001–009 retain the legacy profile.
+
+A `Trade` can name a trumpet `catch_midi` after a piano four. Before a drum solo, an optional horn `ending` uses a cue-relative `PerformedNote`. The arranger checks its gate against the outgoing release and the incoming attack. It yields to a drum pickup on the same subdivision unless `double_pickup=True`. Omitting the ending leaves the phrase open.
+
+The horn sampler restarts its sample sequence at phrase boundaries. Stick replies have an independent noise stream. These choices keep the out-head and later ride strokes stable when a reply changes. The acoustic album uses fixed master gains so an edit cannot change the whole track’s level.

@@ -1,6 +1,6 @@
 {
   "name": "@dogfood-lab/dogfood-jazz-sessions",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
   "description": "Full-length algorithmic jazz compositions, acoustic rhythm-section DSP, and pocket-locked vocal character prosody.",
   "license": "MIT",
@@ -66,6 +66,10 @@
     "sessions/009-amber-on-the-ledger/README.md",
     "sessions/009-amber-on-the-ledger/009-amber-on-the-ledger_piano.mid",
     "sessions/009-amber-on-the-ledger/009-amber-on-the-ledger_quartet.mid",
+    "sessions/010-stroll-and-trade/manifest.json",
+    "sessions/010-stroll-and-trade/README.md",
+    "sessions/010-stroll-and-trade/010-stroll-and-trade_piano.mid",
+    "sessions/010-stroll-and-trade/010-stroll-and-trade_quintet.mid",
     "README.md",
     "CHANGELOG.md",
     "SECURITY.md",

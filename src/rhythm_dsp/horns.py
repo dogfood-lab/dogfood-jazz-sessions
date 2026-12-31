@@ -64,6 +64,7 @@ class HornNote:
     midi: int
     velocity: int  # 1..127
     articulation: str = "auto"  # 'auto' | 'staccato' | 'legato' | 'vibrato' | 'scoop' | 'fall'
+    sample_slot: int | None = None
 
 
 @dataclass(frozen=True)
@@ -471,9 +472,10 @@ class HornSectionSampler:
                 instrument=instrument,
                 note=adj_note,
                 is_slurred_legato=is_legato,
-                rr_counter=idx,
+                rr_counter=idx if note.sample_slot is None else note.sample_slot,
                 sr=sr,
-                rng=rng,
+                rng=(rng if note.sample_slot is None or self.has_acoustic_samples
+                     else np.random.default_rng([seed, note.sample_slot])),
             )
             end_idx = min(n_total, start_idx + len(clip))
             if end_idx > start_idx:
