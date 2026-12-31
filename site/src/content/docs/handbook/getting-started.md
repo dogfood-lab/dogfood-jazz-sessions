@@ -46,6 +46,7 @@ Example output from `node bin/dogfood-jazz.mjs sessions`:
 007  Silent Night (Eb Major / C Minor, 58 BPM, 4:32) — -19.96 LUFS, 0 clips
 008  Wake Up (G Minor / Bb Major, 124 BPM, 4:22) — -16 LUFS, 0 clips
 009  Amber on the Ledger (417) (C Minor / Eb Major, 94 BPM, 4:01) — -18.15 LUFS, 0 clips
+010  Stroll & Trade (B-flat minor, 156 BPM, 3:46) — -18.49 LUFS, 0 clips
 ```
 
 ## 2. Set Up the Local Python 3.12 DSP Studio
@@ -83,20 +84,32 @@ Full audio rendering uses three open-licensed local asset directories (all exclu
 > [!TIP]
 > Ensure `ffmpeg` is available on your `PATH` if you want `dogfood_jazz_cli.py` to automatically encode `256 kbps` `.mp3` masters alongside the lossless 16-bit TPDF-dithered `.wav` files.
 
-## 4. Render a Full 7-Movement Studio Session
+## 4. Render Stroll & Trade from a checkout
+
+Use FFmpeg, the DSP extra and Salamander Grand Piano V3. For acoustic horns set `JAZZ_HORNS_CACHE_DIR` to a local directory with VSCO-2-CE `trumpet/{sus,susvib,stac,harmonM-sus}` and VCSL `tenor_sax/{Non-Vibrato,Vibrato,Staccato}` WAV folders. The sampler falls back to synthesized horns without those banks.
+
+```bash
+node bin/dogfood-jazz.mjs render --session 010 --form rehearsal --out scratch/010-rehearsal
+node bin/dogfood-jazz.mjs render --session 010 --form club --out scratch/010-club
+node bin/dogfood-jazz.mjs render --session 010 --form album --out scratch/010-album
+```
+
+The 19-, 51- and 147-bar forms each write one instrumental mix, piano and quintet MIDI, a manifest and optional stems. Album is the default.
+
+## 5. Render an earlier session
 
 ```bash
 # Render Session 009 ("Amber on the Ledger (417)", ~4m 01s) via the Node CLI bridge
-node bin/dogfood-jazz.mjs render --session 009 --out sessions/009-amber-on-the-ledger --no-stems
+node bin/dogfood-jazz.mjs render --session 009 --out scratch/009 --no-stems
 
 # Or invoke the Python renderer directly (with .venv activated)
 python src/dogfood_jazz_cli.py \
   --session 009 \
-  --out sessions/009-amber-on-the-ledger \
+  --out scratch/009 \
   --no-stems
 ```
 
-Every themed render writes three distinct masters plus deterministic MIDI and auditable receipts:
+Sessions 001–009 write three distinct masters plus deterministic MIDI and auditable receipts:
 
 - `master_studio.{wav,mp3}` — **Flagship Studio Master** (Acoustic Quartet/Trio + Velvet Midnight Pad + Character Vocals)
 - `master_instrumental.{wav,mp3}` — **Instrumental Studio Master** (Acoustic Quartet/Trio + Velvet Midnight Pad, no vocals)
@@ -104,4 +117,4 @@ Every themed render writes three distinct masters plus deterministic MIDI and au
 - `<slug>_piano.mid` & `<slug>_quartet.mid` — 480 PPQN Standard MIDI File Format 1 scores
 - `manifest.json` — Seed, 7-section bar/second markers, MIR metrics, per-cue P-center/TD-PSOLA receipts, and BS.1770-4 LUFS reports
 
-Return to the [landing page](/dogfood-jazz-sessions/) or continue to [The Studio Slate (`001`–`009`)](../album-sessions/).
+Return to the [landing page](/dogfood-jazz-sessions/) or continue to [The Studio Slate (`001`–`010`)](../album-sessions/).

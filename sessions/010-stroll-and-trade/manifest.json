@@ -1,0 +1,665 @@
+{
+  "theme": {
+    "session_number": "010",
+    "slug": "010-stroll-and-trade",
+    "title": "Stroll & Trade",
+    "composer": "Carbon (AI Studio) · Codex Stitch · mcp-tool-shop",
+    "preset_id": "bebop_swing",
+    "seed": 101031,
+    "story": "Coleman strolls over bass and drums until Carbon answers his low C two octaves higher. At 2:43 the tenor leaves G♭ hanging. Listen for the ride in the gap and the snare finishing his sentence.",
+    "vocal_script": []
+  },
+  "preset": {
+    "preset_id": "bebop_swing",
+    "title": "Stroll & Trade",
+    "style": "bebop_swing",
+    "key_label": "B-flat minor",
+    "progression": [
+      "Bbm9",
+      "Eb13",
+      "Dbmaj7#11",
+      "F7alt"
+    ],
+    "choruses": 36,
+    "bpm": 156.0,
+    "swing_scale": 0.75,
+    "solo_delay_ms": 18.0,
+    "tau": 0.9,
+    "enclosure_prob": 0.58,
+    "motif_recall_prob": 0.38,
+    "rest_density": 0.32,
+    "seed": 101031,
+    "ppqn": 480
+  },
+  "form": "album",
+  "sections": [
+    {
+      "name": "stop_time_001",
+      "label": "stop_time",
+      "start_bar": 0,
+      "end_bar": 2,
+      "start_sec": 0.0,
+      "end_sec": 3.076923076923077
+    },
+    {
+      "name": "head_in_003",
+      "label": "head_in",
+      "start_bar": 2,
+      "end_bar": 6,
+      "start_sec": 3.076923076923077,
+      "end_sec": 9.230769230769232
+    },
+    {
+      "name": "head_in_007",
+      "label": "head_in",
+      "start_bar": 6,
+      "end_bar": 10,
+      "start_sec": 9.230769230769232,
+      "end_sec": 15.384615384615385
+    },
+    {
+      "name": "head_in_011",
+      "label": "head_in",
+      "start_bar": 10,
+      "end_bar": 14,
+      "start_sec": 15.384615384615385,
+      "end_sec": 21.53846153846154
+    },
+    {
+      "name": "head_in_015",
+      "label": "head_in",
+      "start_bar": 14,
+      "end_bar": 18,
+      "start_sec": 21.53846153846154,
+      "end_sec": 27.692307692307693
+    },
+    {
+      "name": "tenor_019",
+      "label": "tenor",
+      "start_bar": 18,
+      "end_bar": 22,
+      "start_sec": 27.692307692307693,
+      "end_sec": 33.84615384615385
+    },
+    {
+      "name": "tenor_023",
+      "label": "tenor",
+      "start_bar": 22,
+      "end_bar": 26,
+      "start_sec": 33.84615384615385,
+      "end_sec": 40.0
+    },
+    {
+      "name": "tenor_027",
+      "label": "tenor",
+      "start_bar": 26,
+      "end_bar": 30,
+      "start_sec": 40.0,
+      "end_sec": 46.15384615384615
+    },
+    {
+      "name": "tenor_031",
+      "label": "tenor",
+      "start_bar": 30,
+      "end_bar": 34,
+      "start_sec": 46.15384615384615,
+      "end_sec": 52.307692307692314
+    },
+    {
+      "name": "tenor_035",
+      "label": "tenor",
+      "start_bar": 34,
+      "end_bar": 38,
+      "start_sec": 52.307692307692314,
+      "end_sec": 58.46153846153847
+    },
+    {
+      "name": "tenor_039",
+      "label": "tenor",
+      "start_bar": 38,
+      "end_bar": 42,
+      "start_sec": 58.46153846153847,
+      "end_sec": 64.61538461538461
+    },
+    {
+      "name": "piano_043",
+      "label": "piano",
+      "start_bar": 42,
+      "end_bar": 46,
+      "start_sec": 64.61538461538461,
+      "end_sec": 70.76923076923077
+    },
+    {
+      "name": "piano_047",
+      "label": "piano",
+      "start_bar": 46,
+      "end_bar": 50,
+      "start_sec": 70.76923076923077,
+      "end_sec": 76.92307692307693
+    },
+    {
+      "name": "piano_051",
+      "label": "piano",
+      "start_bar": 50,
+      "end_bar": 54,
+      "start_sec": 76.92307692307693,
+      "end_sec": 83.07692307692308
+    },
+    {
+      "name": "piano_055",
+      "label": "piano",
+      "start_bar": 54,
+      "end_bar": 58,
+      "start_sec": 83.07692307692308,
+      "end_sec": 89.23076923076924
+    },
+    {
+      "name": "piano_059",
+      "label": "piano",
+      "start_bar": 58,
+      "end_bar": 62,
+      "start_sec": 89.23076923076924,
+      "end_sec": 95.38461538461539
+    },
+    {
+      "name": "piano_063",
+      "label": "piano",
+      "start_bar": 62,
+      "end_bar": 66,
+      "start_sec": 95.38461538461539,
+      "end_sec": 101.53846153846155
+    },
+    {
+      "name": "trumpet_067",
+      "label": "trumpet",
+      "start_bar": 66,
+      "end_bar": 70,
+      "start_sec": 101.53846153846155,
+      "end_sec": 107.6923076923077
+    },
+    {
+      "name": "tenor_071",
+      "label": "tenor",
+      "start_bar": 70,
+      "end_bar": 74,
+      "start_sec": 107.6923076923077,
+      "end_sec": 113.84615384615385
+    },
+    {
+      "name": "drums_075",
+      "label": "drums",
+      "start_bar": 74,
+      "end_bar": 78,
+      "start_sec": 113.84615384615385,
+      "end_sec": 120.0
+    },
+    {
+      "name": "piano_079",
+      "label": "piano",
+      "start_bar": 78,
+      "end_bar": 82,
+      "start_sec": 120.0,
+      "end_sec": 126.15384615384616
+    },
+    {
+      "name": "trumpet_083",
+      "label": "trumpet",
+      "start_bar": 82,
+      "end_bar": 86,
+      "start_sec": 126.15384615384616,
+      "end_sec": 132.30769230769232
+    },
+    {
+      "name": "tenor_087",
+      "label": "tenor",
+      "start_bar": 86,
+      "end_bar": 90,
+      "start_sec": 132.30769230769232,
+      "end_sec": 138.46153846153848
+    },
+    {
+      "name": "drums_091",
+      "label": "drums",
+      "start_bar": 90,
+      "end_bar": 94,
+      "start_sec": 138.46153846153848,
+      "end_sec": 144.6153846153846
+    },
+    {
+      "name": "piano_095",
+      "label": "piano",
+      "start_bar": 94,
+      "end_bar": 98,
+      "start_sec": 144.6153846153846,
+      "end_sec": 150.76923076923077
+    },
+    {
+      "name": "trumpet_099",
+      "label": "trumpet",
+      "start_bar": 98,
+      "end_bar": 102,
+      "start_sec": 150.76923076923077,
+      "end_sec": 156.92307692307693
+    },
+    {
+      "name": "tenor_103",
+      "label": "tenor",
+      "start_bar": 102,
+      "end_bar": 106,
+      "start_sec": 156.92307692307693,
+      "end_sec": 163.0769230769231
+    },
+    {
+      "name": "drums_107",
+      "label": "drums",
+      "start_bar": 106,
+      "end_bar": 110,
+      "start_sec": 163.0769230769231,
+      "end_sec": 169.23076923076923
+    },
+    {
+      "name": "piano_111",
+      "label": "piano",
+      "start_bar": 110,
+      "end_bar": 114,
+      "start_sec": 169.23076923076923,
+      "end_sec": 175.3846153846154
+    },
+    {
+      "name": "bass_115",
+      "label": "bass",
+      "start_bar": 114,
+      "end_bar": 118,
+      "start_sec": 175.3846153846154,
+      "end_sec": 181.53846153846155
+    },
+    {
+      "name": "bass_119",
+      "label": "bass",
+      "start_bar": 118,
+      "end_bar": 122,
+      "start_sec": 181.53846153846155,
+      "end_sec": 187.6923076923077
+    },
+    {
+      "name": "bass_123",
+      "label": "bass",
+      "start_bar": 122,
+      "end_bar": 126,
+      "start_sec": 187.6923076923077,
+      "end_sec": 193.84615384615387
+    },
+    {
+      "name": "bass_127",
+      "label": "bass",
+      "start_bar": 126,
+      "end_bar": 130,
+      "start_sec": 193.84615384615387,
+      "end_sec": 200.0
+    },
+    {
+      "name": "head_out_131",
+      "label": "head_out",
+      "start_bar": 130,
+      "end_bar": 134,
+      "start_sec": 200.0,
+      "end_sec": 206.15384615384616
+    },
+    {
+      "name": "head_out_135",
+      "label": "head_out",
+      "start_bar": 134,
+      "end_bar": 138,
+      "start_sec": 206.15384615384616,
+      "end_sec": 212.30769230769232
+    },
+    {
+      "name": "head_out_139",
+      "label": "head_out",
+      "start_bar": 138,
+      "end_bar": 142,
+      "start_sec": 212.30769230769232,
+      "end_sec": 218.46153846153848
+    },
+    {
+      "name": "trumpet_143",
+      "label": "trumpet",
+      "start_bar": 142,
+      "end_bar": 146,
+      "start_sec": 218.46153846153848,
+      "end_sec": 224.61538461538464
+    },
+    {
+      "name": "tutti_button_147",
+      "label": "tutti_button",
+      "start_bar": 146,
+      "end_bar": 147,
+      "start_sec": 224.61538461538464,
+      "end_sec": 226.15384615384616
+    }
+  ],
+  "bar_chords": [
+    "Bbm9",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm9",
+    "Eb13",
+    "Dbmaj7#11",
+    "F7alt",
+    "Bbm6/9"
+  ],
+  "metrics": {
+    "total_bars": 147,
+    "solo_note_count": 255,
+    "realized_rest_density": 0.843,
+    "strong_beat_guide_or_chord_rate": 0.765,
+    "mean_melodic_interval_st": 2.58,
+    "pitch_class_entropy_bits": 3.286
+  },
+  "metric_scope": "Piano including the button. Rests use the union of gates, intervals the upper voice excluding left-hand shells.",
+  "bass_feature_solo_notes": 62,
+  "trumpet_notes": 188,
+  "tenor_sax_notes": 244,
+  "vocal_cues": [],
+  "audio_master_studio": {
+    "duration_sec": 226.485,
+    "sample_rate": 44100,
+    "peak_dbfs": -1.26,
+    "rms_dbfs": -21.03,
+    "lufs_integrated": -18.49,
+    "crest_db": 19.77,
+    "clipped_samples": 0,
+    "dc_offset": 0.0
+  },
+  "acoustic_horns": true,
+  "piano_gain_spans_sec_db": [
+    [
+      64.61538461538461,
+      70.76923076923077,
+      2.7
+    ],
+    [
+      70.76923076923077,
+      76.92307692307693,
+      2.7
+    ],
+    [
+      76.92307692307693,
+      83.07692307692308,
+      2.7
+    ],
+    [
+      83.07692307692308,
+      89.23076923076924,
+      2.7
+    ],
+    [
+      89.23076923076924,
+      95.38461538461539,
+      2.7
+    ],
+    [
+      95.38461538461539,
+      101.53846153846155,
+      2.7
+    ],
+    [
+      120.0,
+      126.15384615384616,
+      2.7
+    ],
+    [
+      144.6153846153846,
+      150.76923076923077,
+      2.7
+    ],
+    [
+      169.23076923076923,
+      175.3846153846154,
+      2.7
+    ]
+  ],
+  "gain_db": {
+    "trumpet": -0.8151337171771118,
+    "tenor": -1.9687027326894473,
+    "bass": -2.9264326208756017,
+    "drums": 12.162500604377215,
+    "piano": -6.113984201955422
+  },
+  "master_settings": {
+    "dc": [
+      -5.621765494486796e-10,
+      -3.428210279026228e-11
+    ],
+    "loudness_gain": 1.0113758996744495,
+    "peak_gain": 0.8627444638608138
+  },
+  "piano_credit": "Salamander Grand Piano V3, Alexander Holm, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ (transposition, damping, reverb)",
+  "artifacts": {
+    "piano_midi": "010-stroll-and-trade_piano.mid",
+    "quintet_midi": "010-stroll-and-trade_quintet.mid",
+    "master_studio_mp3": "master_studio.mp3",
+    "spectrogram": "spectrogram.png",
+    "piano_roll": "piano_roll.svg"
+  },
+  "credits": {
+    "producer": "Mike (mcp-tool-shop)",
+    "piano": "Carbon (AI Studio)",
+    "arrangement": "Codex Stitch",
+    "horn_samples": "VSCO-2-CE trumpet and VCSL tenor saxophone, CC0 1.0"
+  },
+  "recording": {
+    "take": "Air",
+    "source_wav_sha256": "e3019b372b2b98ffbf02ed2f3e90a913a181b7b6dc2c80d27d8df7801578b975",
+    "mp3_sha256": "a307888eabc6295a4df302eed49655538ae1413f3d5f6112b0750639cc07cf06",
+    "bitrate_kbps": 256,
+    "channels": 2,
+    "ppqn": 480
+  },
+  "chapters": [
+    {
+      "label": "Stop time",
+      "start_bar": 0,
+      "start_sec": 0.0
+    },
+    {
+      "label": "Head in",
+      "start_bar": 2,
+      "start_sec": 3.076923076923077
+    },
+    {
+      "label": "Coleman strolls",
+      "start_bar": 18,
+      "start_sec": 27.692307692307693
+    },
+    {
+      "label": "Carbon enters",
+      "start_bar": 42,
+      "start_sec": 64.61538461538461
+    },
+    {
+      "label": "First fours",
+      "start_bar": 66,
+      "start_sec": 101.53846153846155
+    },
+    {
+      "label": "Second fours",
+      "start_bar": 82,
+      "start_sec": 126.15384615384616
+    },
+    {
+      "label": "Marcus holds",
+      "start_bar": 98,
+      "start_sec": 150.76923076923077
+    },
+    {
+      "label": "Tenor & sticks",
+      "start_bar": 102,
+      "start_sec": 156.92307692307693
+    },
+    {
+      "label": "Drum break",
+      "start_bar": 106,
+      "start_sec": 163.0769230769231
+    },
+    {
+      "label": "Last four",
+      "start_bar": 110,
+      "start_sec": 169.23076923076923
+    },
+    {
+      "label": "Ray’s solo",
+      "start_bar": 114,
+      "start_sec": 175.3846153846154
+    },
+    {
+      "label": "Head out",
+      "start_bar": 130,
+      "start_sec": 200.0
+    },
+    {
+      "label": "B♭m6/9",
+      "start_bar": 146,
+      "start_sec": 224.61538461538464
+    }
+  ]
+}

@@ -17,7 +17,7 @@ const nav = [
 
 <BaseLayout
   title="Listening Room — dogfood-jazz-sessions"
-  description="Stream all nine 4+ minute offline studio masters (001–009) with 3-mix A/B switching, live CQT spectrograms, piano rolls, movement chapters, and bandstand cues."
+  description="Play Stroll & Trade and nine earlier sessions. Follow each performance with chapter markers, a spectrogram and a piano roll."
   logoBadge={config.logoBadge}
   brandName={config.brandName}
   handbookUrl={`${base}handbook/`}
@@ -34,13 +34,13 @@ const nav = [
       <p class="listen-eyebrow">336 m³ WOOD-PANELED STUDIO · 100% OFFLINE CPU MASTERS · 0 CLIPPED SAMPLES</p>
       <h1>Jazz Listening Room</h1>
       <p class="listen-lead">
-        Audition all nine deterministic sessions (<code>001</code>–<code>009</code>), switch seamlessly between{' '}
-        <strong>Studio Master</strong>, <strong>Instrumental</strong>, and <strong>Unplugged Trio</strong> mixes without
-        losing your playhead, jump across 7-movement chapter markers, and inspect live Magma CQT spectrograms and MIDI piano rolls.
+        Start with <strong>Stroll & Trade</strong>, an instrumental quintet. Listen for the ride
+        and the snare at 2:43. Choose any of the nine earlier recordings to compare the studio,
+        instrumental and unplugged mixes.
       </p>
     </header>
 
-    <JazzListeningRoom mode="full" defaultSession="009" />
+    <JazzListeningRoom mode="full" />
   </div>
 </BaseLayout>
 

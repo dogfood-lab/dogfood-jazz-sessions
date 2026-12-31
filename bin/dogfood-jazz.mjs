@@ -278,7 +278,7 @@ function run(argv) {
         process.stdout.write(`${JSON.stringify(session, null, 2)}\n`);
       } else {
         process.stdout.write(
-          `Session ${session.sessionNumber}: "${session.title}"\nComposer: ${session.composer}\nKey/Tempo: ${session.key} @ ${session.bpm} BPM (seed ${session.seed})\nRuntime: ${formatDuration(session.durationSec)} (${session.lufsIntegrated} LUFS, ${session.crestDb} dB crest)\nStudio Master: ${session.urls.masterStudioMp3}\n`,
+          `Session ${session.sessionNumber}: "${session.title}"\nComposer: ${session.composer}\nKey/Tempo: ${session.key} @ ${session.bpm} BPM (seed ${session.seed})\nRuntime: ${formatDuration(session.durationSec)} (${session.lufsIntegrated} LUFS, ${session.crestDb} dB crest)\nStudio Master: ${session.urls.masterStudioMp3}\nEnsemble MIDI: ${session.urls.quintetMidi ?? session.urls.quartetMidi}\nPiano MIDI: ${session.urls.pianoMidi}\n`,
         );
       }
       return;

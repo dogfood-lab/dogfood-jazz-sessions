@@ -42,9 +42,9 @@ export const config: SiteConfig = {
     {
       kind: 'data-table',
       id: 'sessions',
-      title: 'Full-Length Studio Slate (001–009)',
+      title: 'Full-Length Studio Slate (001–010)',
       subtitle:
-        'Every performance is named around a narrative theme before composition, arranged across 7 movements (Intro → Head In → Solo 1 → Solo 2 → Upright Bass Feature → Head Out → Coda), and mastered with 0 clipped samples.',
+        'Sessions 001–009 follow a seven-movement arc. The tenth opens with a stop-time call, trades fours and ends on a B♭m6/9 chord.',
       columns: ['Session', 'Title', 'Form / Mode', 'Tempo & Seed', 'Runtime', 'Master Telemetry'],
       rows: [
         [
@@ -119,13 +119,21 @@ export const config: SiteConfig = {
           '4m 01s (92 bars)',
           '-18.15 LUFS · 19.25 dB crest · 0 clips',
         ],
+        [
+          '010',
+          'Stroll & Trade',
+          'B♭ minor · instrumental quintet trading fours',
+          '156 BPM · seed 101031',
+          '3m 46s (147 bars)',
+          '-18.49 LUFS · 19.77 dB crest · 0 clips',
+        ],
       ],
     },
     {
       kind: 'features',
       id: 'architecture',
       title: 'Five-Layer Mathematical Improv & Acoustic DSP',
-      subtitle: 'Deterministic mulberry32 PRNG parity between Python 3.12 and TypeScript — zero sustained avoid clashes across 2,397 solo notes, with proven laws exported upstream to ai-jam-sessions.',
+      subtitle: 'Deterministic mulberry32 PRNG parity between Python 3.12 and TypeScript — the trade arranger preserves performed attacks and releases for both MIDI and audio.',
       features: [
         {
           title: 'Z₁₂ Viterbi Voice-Leading',
@@ -233,11 +241,11 @@ export const config: SiteConfig = {
       cards: [
         {
           title: 'Inspect Sessions & Character Recipes (Node >= 22)',
-          code: `# List all 9 full-length studio masters & telemetry\ndogfood-jazz sessions\n\n# Inspect Session 009 ("Amber on the Ledger (417)")\ndogfood-jazz show 009\n\n# Export a voice-soundboard MusicalVoiceDirective v1 payload\ndogfood-jazz directive celeste-ribbon --bpm 94 --chord Cm9`,
+          code: `# List all 10 full-length studio masters & telemetry\ndogfood-jazz sessions\n\n# Inspect Session 010 (Stroll & Trade)\ndogfood-jazz show 010\n\n# Export a voice-soundboard MusicalVoiceDirective v1 payload\ndogfood-jazz directive celeste-ribbon --bpm 94 --chord Cm9`,
         },
         {
           title: 'Reproduce Full 44.1 kHz Studio Masters Locally (Python 3.12)',
-          code: `uv venv --python 3.12 .venv\nsource .venv/bin/activate      # Linux / macOS (.venv\\Scripts\\Activate.ps1 on Windows)\npip install -e ".[dsp,vocals,dev]"\n\n# Run theory, PRNG, SMF-1, two-horn, B3, PAT-045 & prosody checks\npytest -v\n\n# Render Session 009 ("Amber on the Ledger (417)", 4m 01s)\npython src/dogfood_jazz_cli.py \\\n  --session 009 --out sessions/009-amber-on-the-ledger --no-stems`,
+          code: `uv venv --python 3.12 .venv\nsource .venv/bin/activate      # Linux / macOS (.venv\\Scripts\\Activate.ps1 on Windows)\npip install -e ".[dsp,vocals,dev]"\n\n# Run theory, PRNG, SMF-1, two-horn, B3, PAT-045 & prosody checks\npytest -v\n\n# Render Session 010 (Stroll & Trade, 3m 46s)\npython src/dogfood_jazz_cli.py \\\n  --session 010 --form album --out scratch/010-album --no-stems`,
         },
       ],
     },

@@ -6,7 +6,7 @@ interface Props {
   defaultSession?: string;
 }
 
-const { mode = 'embedded', defaultSession = '009' } = Astro.props;
+const { mode = 'embedded', defaultSession = '010' } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -17,7 +17,7 @@ const initial = sessions.find((s) => s.number === defaultSession) ?? sessions[se
 const uid = mode === 'full' ? 'jlr-full' : 'jlr-home';
 
 function fmtTime(sec: number): string {
-  const s = Math.max(0, Math.round(sec));
+  const s = Math.max(0, Math.floor(sec));
   const m = Math.floor(s / 60);
   const rem = s % 60;
   return `${m}:${String(rem).padStart(2, '0')}`;
@@ -27,16 +27,16 @@ function fmtTime(sec: number): string {
 <div
   class:list={['jlr-shell', mode === 'full' ? 'jlr-full' : 'jlr-embedded']}
   data-jlr-root={uid}
-  data-initial-session={initial?.number ?? '009'}
+  data-initial-session={initial?.number}
 >
-  <script type="application/json" data-jlr-sessions set:html={JSON.stringify(sessions)} />
+  <script type="application/json" data-jlr-sessions set:html={JSON.stringify(sessions).replaceAll('<', '\\u003c')} />
 
   <div class="jlr-grid">
     <aside class="jlr-rail" aria-label="Album sessions">
       <div class="jlr-rail-head">
         <span class="jlr-kicker">STUDIO SLATE · {sessions.length} MASTERS</span>
         {mode === 'embedded' && (
-          <a class="jlr-expand-link" href={`${base}listen/`}>
+          <a class="jlr-expand-link" href={`${base}listen/?session=${initial?.number}`}>
             Full Room →
           </a>
         )}
@@ -86,7 +86,7 @@ function fmtTime(sec: number): string {
             <p class="jlr-composer" data-jlr-composer>{initial.composer}</p>
           </div>
 
-          <div class="jlr-mix-switch" role="group" aria-label="Audio mix selection">
+          <div class="jlr-mix-switch" hidden={!initial.mixes.instrumental && !initial.mixes.unplugged} role="group" aria-label="Audio mix selection">
             <button type="button" class="jlr-mix-btn is-active" data-mix-btn="studio" aria-pressed="true">
               Studio Master
             </button>
@@ -199,13 +199,13 @@ function fmtTime(sec: number): string {
             <span class="jlr-stat-label">Clipped Samples</span>
             <strong class="jlr-stat-val jlr-stat-good" data-stat="clips">{initial.clippedSamples} clips</strong>
           </div>
-          <div class="jlr-stat">
-            <span class="jlr-stat-label">Strong-Beat Consonance</span>
-            <strong class="jlr-stat-val jlr-stat-good" data-stat="consonance">{initial.strongBeatConsonancePct.toFixed(1)}% · {initial.avoidNotes} avoid</strong>
+          <div class="jlr-stat" data-strong-stat hidden={initial.strongBeatValue == null}>
+            <span class="jlr-stat-label" data-strong-label>{initial.strongBeatLabel}</span>
+            <strong class="jlr-stat-val jlr-stat-good" data-stat="consonance">{initial.strongBeatValue}</strong>
           </div>
           <div class="jlr-stat">
-            <span class="jlr-stat-label">Factor Oracle Recalls</span>
-            <strong class="jlr-stat-val" data-stat="recalls">{initial.motifRecalls} / {initial.soloNoteCount} solo notes</strong>
+            <span class="jlr-stat-label" data-count-label>{initial.motifRecalls == null ? 'Piano' : 'Factor Oracle Recalls'}</span>
+            <strong class="jlr-stat-val" data-stat="recalls">{initial.motifRecalls == null ? `${initial.soloNoteCount} notes` : `${initial.motifRecalls} / ${initial.soloNoteCount} solo notes`}</strong>
           </div>
           <div class="jlr-stat">
             <span class="jlr-stat-label">Ensemble Features</span>
@@ -253,7 +253,7 @@ function fmtTime(sec: number): string {
               tabindex="-1"
               data-jlr-tab="notes"
             >
-              Liner Notes &amp; Bandstand Cues
+              Liner Notes
             </button>
           </div>
 
@@ -265,19 +265,17 @@ function fmtTime(sec: number): string {
             data-jlr-panel="spec"
           >
             <div class="jlr-spec-stage" data-jlr-spec-stage>
-              {initial.spectrogram && (
-                <img
-                  src={initial.spectrogram}
-                  alt={`Magma CQT spectrogram of Session ${initial.number}: ${initial.title}`}
-                  class="jlr-spec-img"
-                  data-jlr-spec-img
-                  loading="lazy"
-                />
-              )}
+              <img
+                src={initial.spectrogram ?? undefined}
+                alt={`Magma CQT spectrogram of Session ${initial.number}: ${initial.title}`}
+                class="jlr-spec-img"
+                data-jlr-spec-img
+                loading="lazy"
+              />
               <div class="jlr-playhead" data-jlr-playhead aria-hidden="true"></div>
             </div>
             <p class="jlr-panel-hint">
-              Click anywhere on the spectrogram to seek directly to that moment in the 7-movement arrangement.
+              Click anywhere on the spectrogram to seek directly to that moment in the recording.
             </p>
           </div>
 
@@ -290,15 +288,13 @@ function fmtTime(sec: number): string {
             hidden
           >
             <div class="jlr-roll-stage">
-              {initial.pianoRoll && (
-                <img
-                  src={initial.pianoRoll}
-                  alt={`Symbolic MIDI piano roll for Session ${initial.number}: ${initial.title}`}
-                  class="jlr-roll-img"
-                  data-jlr-roll-img
-                  loading="lazy"
-                />
-              )}
+              <img
+                src={initial.pianoRoll ?? undefined}
+                alt={`Symbolic MIDI piano roll for Session ${initial.number}: ${initial.title}`}
+                class="jlr-roll-img"
+                data-jlr-roll-img
+                loading="lazy"
+              />
             </div>
           </div>
 
@@ -316,8 +312,8 @@ function fmtTime(sec: number): string {
                 <span class="jlr-chord-chip">{ch}</span>
               ))}
             </div>
-            <div class="jlr-cues-block">
-              <span class="jlr-kicker">VOID-MLU BANDSTAND &amp; VOCAL CUES (CLICK TO JUMP)</span>
+            <div class="jlr-cues-block" hidden={!initial.vocalCues.length}>
+              <span class="jlr-kicker">Bandstand and vocal cues</span>
               <div class="jlr-cues-list" data-jlr-cues>
                 {initial.vocalCues.map((cue) => (
                   <button
@@ -370,39 +366,11 @@ function fmtTime(sec: number): string {
 </div>
 
 <script>
+  import type { JazzSessionTrack } from '../lib/sessions';
   document.querySelectorAll<HTMLElement>('[data-jlr-root]').forEach((root) => {
     const dataEl = root.querySelector<HTMLScriptElement>('script[data-jlr-sessions]');
     if (!dataEl?.textContent) return;
-    const sessions = JSON.parse(dataEl.textContent) as Array<{
-      number: string;
-      slug: string;
-      title: string;
-      composer: string;
-      story: string;
-      keyLabel: string;
-      bpm: number;
-      totalBars: number;
-      seed: number;
-      progression: string[];
-      durationSec: number;
-      lufs: number;
-      peakDbfs: number;
-      crestDb: number;
-      clippedSamples: number;
-      strongBeatConsonancePct: number;
-      avoidNotes: number;
-      soloNoteCount: number;
-      motifRecalls: number;
-      restDensity: number;
-      bassSoloNotes: number;
-      trumpetNotes: number;
-      tenorNotes: number;
-      sections: Array<{ label: string; start_sec: number }>;
-      vocalCues: Array<{ character_name: string; text: string; wav_start_sec: number }>;
-      mixes: { studio: string; instrumental: string | null; unplugged: string | null };
-      spectrogram: string | null;
-      pianoRoll: string | null;
-    }>;
+    const sessions = JSON.parse(dataEl.textContent) as JazzSessionTrack[];
 
     const audio = root.querySelector<HTMLAudioElement>('[data-jlr-audio]');
     const playBtn = root.querySelector<HTMLButtonElement>('[data-jlr-play]');
@@ -445,20 +413,23 @@ function fmtTime(sec: number): string {
       playBtn.setAttribute('aria-label', playing ? 'Pause session' : 'Play session');
     };
 
-    const bindSeekButtons = (container: Element | null) => {
-      container?.querySelectorAll<HTMLButtonElement>('[data-seek-sec]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const t = Number(btn.dataset.seekSec ?? '0');
-          if (Number.isFinite(t)) {
-            audio.currentTime = t;
-            audio.play().catch(() => {});
-          }
-        });
-      });
-    };
+    root.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest<HTMLButtonElement>('[data-seek-sec]');
+      if (!button) return;
+      const t = Number(button.dataset.seekSec);
+      if (Number.isFinite(t)) {
+        audio.currentTime = t;
+        audio.play().catch(() => {});
+      }
+    });
 
+    let pendingMix: AbortController | undefined;
     const renderSession = (session: typeof currentSession, autoplay = false) => {
+      pendingMix?.abort();
       currentSession = session;
+      const expand = root.querySelector<HTMLAnchorElement>('.jlr-expand-link');
+      if (expand) expand.search = `?session=${session.number}`;
       if (!session.mixes[currentMix]) currentMix = 'studio';
 
       root.querySelectorAll<HTMLButtonElement>('[data-session-btn]').forEach((b) => {
@@ -480,8 +451,13 @@ function fmtTime(sec: number): string {
       setText('[data-stat="lufs"]', `${session.lufs.toFixed(2)} LUFS`);
       setText('[data-stat="crest"]', `${session.peakDbfs.toFixed(2)} dBFS · ${session.crestDb.toFixed(1)} dB`);
       setText('[data-stat="clips"]', `${session.clippedSamples} clips`);
-      setText('[data-stat="consonance"]', `${session.strongBeatConsonancePct.toFixed(1)}% · ${session.avoidNotes} avoid`);
-      setText('[data-stat="recalls"]', `${session.motifRecalls} / ${session.soloNoteCount} solo notes`);
+      root.querySelector<HTMLElement>('[data-strong-stat]')!.hidden = session.strongBeatValue == null;
+      setText('[data-strong-label]', session.strongBeatLabel);
+      setText('[data-stat="consonance"]', session.strongBeatValue ?? '');
+      setText('[data-count-label]', session.motifRecalls == null ? 'Piano' : 'Factor Oracle Recalls');
+      setText('[data-stat="recalls"]', session.motifRecalls == null
+        ? `${session.soloNoteCount} notes`
+        : `${session.motifRecalls} / ${session.soloNoteCount} solo notes`);
       setText(
         '[data-stat="ensemble"]',
         session.trumpetNotes > 0
@@ -490,16 +466,20 @@ function fmtTime(sec: number): string {
       );
       setText('[data-jlr-story]', session.story);
 
-      const specImg = root.querySelector<HTMLImageElement>('[data-jlr-spec-img]');
-      if (specImg && session.spectrogram) {
-        specImg.src = session.spectrogram;
-        specImg.alt = `Magma CQT spectrogram of Session ${session.number}: ${session.title}`;
+      for (const [key, url, label] of [
+        ['spec', session.spectrogram, 'Magma CQT spectrogram'],
+        ['roll', session.pianoRoll, 'Symbolic MIDI piano roll'],
+      ] as const) {
+        const image = root.querySelector<HTMLImageElement>(`[data-jlr-${key}-img]`)!;
+        if (url) image.src = url;
+        else image.removeAttribute('src');
+        image.alt = url ? `${label} of Session ${session.number}: ${session.title}` : '';
+        root.querySelector<HTMLButtonElement>(`[data-jlr-tab="${key}"]`)!.hidden = !url;
       }
-      const rollImg = root.querySelector<HTMLImageElement>('[data-jlr-roll-img]');
-      if (rollImg && session.pianoRoll) {
-        rollImg.src = session.pianoRoll;
-        rollImg.alt = `Symbolic MIDI piano roll for Session ${session.number}: ${session.title}`;
+      if (!tabs.some(t => !t.hidden && t.getAttribute('aria-selected') === 'true')) {
+        activateTab(tabs.find(t => !t.hidden)!);
       }
+      root.querySelector<HTMLElement>('.jlr-roll-stage')!.scrollLeft = 0;
 
       const chaptersEl = root.querySelector<HTMLElement>('[data-jlr-chapters]');
       if (chaptersEl) {
@@ -518,7 +498,6 @@ function fmtTime(sec: number): string {
           b.append(tSpan, lSpan);
           chaptersEl.append(b);
         }
-        bindSeekButtons(chaptersEl);
       }
 
       const progEl = root.querySelector<HTMLElement>('[data-jlr-progression]');
@@ -552,18 +531,19 @@ function fmtTime(sec: number): string {
           b.append(t, w, l);
           cuesEl.append(b);
         }
-        bindSeekButtons(cuesEl);
+        cuesEl.closest<HTMLElement>('.jlr-cues-block')!.hidden = currentMix !== 'studio' || !session.vocalCues.length;
       }
 
       root.querySelectorAll<HTMLButtonElement>('[data-mix-btn]').forEach((mb) => {
         const key = mb.dataset.mixBtn as 'studio' | 'instrumental' | 'unplugged';
         const avail = Boolean(session.mixes[key]);
-        mb.disabled = !avail;
+        mb.hidden = mb.disabled = !avail;
         const active = key === currentMix;
         mb.classList.toggle('is-active', active);
         mb.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
 
+      root.querySelector<HTMLElement>('.jlr-mix-switch')!.hidden = !session.mixes.instrumental && !session.mixes.unplugged;
       const src = session.mixes[currentMix] ?? session.mixes.studio;
       audio.src = src;
       audio.setAttribute('aria-label', `Audio player for Session ${session.number}: ${session.title}`);
@@ -581,18 +561,7 @@ function fmtTime(sec: number): string {
       }
     };
 
-    // Deep link support (?session=001..009)
-    const params = new URLSearchParams(window.location.search);
-    const qSession = params.get('session');
-    if (qSession) {
-      const matched = sessions.find((s) => s.number === qSession || s.slug === qSession);
-      if (matched && matched.number !== currentSession.number) {
-        renderSession(matched, false);
-      }
-    }
 
-    bindSeekButtons(root.querySelector('[data-jlr-chapters]'));
-    bindSeekButtons(root.querySelector('[data-jlr-cues]'));
 
     root.querySelectorAll<HTMLButtonElement>('[data-session-btn]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -617,6 +586,8 @@ function fmtTime(sec: number): string {
         const pos = audio.currentTime;
         const wasPlaying = !audio.paused;
         currentMix = key;
+        root.querySelector<HTMLElement>('.jlr-cues-block')!.hidden =
+          currentMix !== 'studio' || !currentSession.vocalCues.length;
         root.querySelectorAll<HTMLButtonElement>('[data-mix-btn]').forEach((b) => {
           const active = b.dataset.mixBtn === key;
           b.classList.toggle('is-active', active);
@@ -624,6 +595,8 @@ function fmtTime(sec: number): string {
         });
         if (mixCapEl) mixCapEl.textContent = MIX_LABELS[key];
         announce(`Switched mix to ${btn.textContent?.trim() ?? key} for Session ${currentSession.number}: ${currentSession.title}`);
+        pendingMix?.abort();
+        pendingMix = new AbortController();
         audio.src = nextUrl;
         audio.addEventListener(
           'loadedmetadata',
@@ -631,7 +604,7 @@ function fmtTime(sec: number): string {
             audio.currentTime = Math.min(pos, audio.duration || pos);
             if (wasPlaying) audio.play().catch(() => {});
           },
-          { once: true },
+          { once: true, signal: pendingMix.signal },
         );
       });
     });
@@ -699,6 +672,10 @@ function fmtTime(sec: number): string {
       }
     });
     audio.addEventListener('timeupdate', () => {
+      const current = currentSession.sections.findLastIndex(s => s.start_sec <= audio.currentTime);
+      root.querySelectorAll('[data-jlr-chapters] button').forEach((b, i) => {
+        b.setAttribute('aria-current', String(i === current));
+      });
       const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : currentSession.durationSec;
       seekInput.value = String(audio.currentTime);
       if (curEl) curEl.textContent = fmtTime(audio.currentTime);
@@ -722,24 +699,35 @@ function fmtTime(sec: number): string {
       if (moveFocus) tab.focus();
     };
 
-    tabs.forEach((tab, idx) => {
+    tabs.forEach((tab) => {
       tab.addEventListener('click', () => activateTab(tab, false));
       tab.addEventListener('keydown', (ev) => {
+        const visible = tabs.filter(t => !t.hidden);
+        const idx = visible.indexOf(tab);
         let nextIdx: number | null = null;
-        if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
-        else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % visible.length;
+        else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + visible.length) % visible.length;
         else if (ev.key === 'Home') nextIdx = 0;
-        else if (ev.key === 'End') nextIdx = tabs.length - 1;
+        else if (ev.key === 'End') nextIdx = visible.length - 1;
         if (nextIdx !== null) {
           ev.preventDefault();
-          activateTab(tabs[nextIdx], true);
+          activateTab(visible[nextIdx], true);
         }
       });
     });
+
+    const requested = new URLSearchParams(location.search).get('session');
+    const match = sessions.find(s => s.number === requested || s.slug === requested);
+    if (match || !currentSession.spectrogram || !currentSession.pianoRoll) renderSession(match ?? currentSession);
   });
 </script>
 
-<style>
+<style is:global>
+  .jlr-shell [hidden] { display: none !important; }
+  .jlr-grid > *, .jlr-deck > * { min-width: 0; }
+  .jlr-chapter-btn[aria-current="true"] { border-color: #fbbf24; }
+  .jlr-roll-stage .jlr-roll-img { width: auto; min-width: 100%; max-width: none; max-height: 340px; }
+
   .jlr-shell {
     max-width: 1120px;
     margin: 0 auto;
@@ -1318,8 +1306,12 @@ function fmtTime(sec: number): string {
 
   @media (max-width: 860px) {
     .jlr-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
+    .jlr-deck { order: -1; }
+    .jlr-roster-grid { grid-template-columns: minmax(0, 1fr); }
+    .jlr-char-card { min-width: 0; }
+    .jlr-stat-val { overflow-wrap: anywhere; }
     .jlr-telemetry {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
