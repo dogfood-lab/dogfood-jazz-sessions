@@ -1,23 +1,14 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2027-01-02 from commit 8905696 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit a30f9b8 by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly Python (72 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.
+9 parts, mostly Python (41 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2027-01-02 (7b938b9)
+## What changed since 2027-01-02 (8905696)
 
-- build/lib/rhythm_dsp/data/characters.json is now read by build/lib/rhythm_dsp/characters.py.
-- roster/characters.json is now also read by build/lib/rhythm_dsp/characters.py.
-- site/src/components/JazzListeningRoom.astro is now read by tests/node-cli.test.mjs.
-- And 1 more new writer or reader of a place.
-- In src/dogfood_jazz_cli.py, `main` lost a step, `load_character_roster`.
-- build/lib/dogfood_jazz_cli.py is new and belongs to no part, so atlas check fails on it against the previous map.
-- build/lib/jazz_improv/__init__.py is new and belongs to no part, so atlas check fails on it against the previous map.
-- build/lib/jazz_improv/arrangement.py is new and belongs to no part, so atlas check fails on it against the previous map.
-- And 29 more new files that belong to no part.
-- 33 files added and 9 changed content, across 5 parts.
+Nothing structural changed since 2027-01-02; 32 files removed.
 
 ## What comes in
 
@@ -106,9 +97,9 @@ CI writes only to site/public/media/, which is not tracked.
 
 - **bin/dogfood-jazz.mjs** and **tests/node-cli.test.mjs** changed together in 6 of 8 commits, and the tests part imports the bin part.
 - **bin/dogfood-jazz.mjs** and **site/src/site-config.ts** changed together in 5 of 7 commits, though neither part imports the other.
-- **src/dogfood_jazz_cli.py** and **src/rhythm_dsp/__init__.py** changed together in 7 of 11 commits, inside the src part.
 - **src/rhythm_dsp/__init__.py** and **tests/test_improv_invariants.py** changed together in 7 of 11 commits, and the tests part imports the src part.
 - **tests/node-cli.test.mjs** and **tests/test_improv_invariants.py** changed together in 7 of 11 commits, inside the tests part.
+- **bin/dogfood-jazz.mjs** and **tests/test_improv_invariants.py** changed together in 6 of 10 commits, and the tests part imports the bin part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
@@ -150,7 +141,6 @@ Beside the path, src/dogfood_jazz_cli.py also calls src/jazz_improv/engine.py an
 - 10 writes and 8 reads go to a path their caller passes, not to this repository.
 - 11 reads go to the directory the command is run in (roster/ and sessions/), not to this repository.
 - 2 commands are built at run time and not followed, 1 of them in tests.
-- 32 files belong to no part: build/lib/dogfood_jazz_cli.py, build/lib/jazz_improv/__init__.py, build/lib/jazz_improv/arrangement.py and 29 more.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.
