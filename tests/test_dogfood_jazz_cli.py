@@ -72,6 +72,68 @@ def test_cli_list_characters_outputs_roster_json(capsys: pytest.CaptureFixture[s
     assert out.err == ""
 
 
+def test_character_roster_resolution_editable_and_wheel_fallback(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from rhythm_dsp import characters as chars
+
+    repo_roster = Path(__file__).resolve().parents[1] / "roster" / "characters.json"
+    pkg_roster = chars.packaged_roster_path()
+    assert repo_roster.is_file()
+    assert pkg_roster.is_file()
+    assert repo_roster.read_bytes() == pkg_roster.read_bytes()
+    assert chars.default_roster_path() == repo_roster.resolve()
+
+    # Simulate a wheel install inside site-packages where repo-level roster/characters.json is absent.
+    fake_pkg_dir = tmp_path / "venv" / "lib" / "site-packages" / "rhythm_dsp"
+    fake_data_dir = fake_pkg_dir / "data"
+    fake_data_dir.mkdir(parents=True)
+    fake_roster = fake_data_dir / "characters.json"
+    fake_roster.write_bytes(pkg_roster.read_bytes())
+    fake_module_file = fake_pkg_dir / "characters.py"
+    fake_module_file.write_text("# stub\n", encoding="utf-8")
+
+    monkeypatch.setattr(chars, "__file__", str(fake_module_file))
+    assert chars.packaged_roster_path() == fake_roster.resolve()
+    assert chars.default_roster_path() == fake_roster.resolve()
+
+    by_id, _, ethos = chars.load_character_roster()
+    assert "celeste-ribbon" in by_id
+    assert ethos
+    assert chars.resolve_character_voice("celeste-ribbon").id == "celeste-ribbon"
+
+    rc = cli.main(["--list-characters"])
+    assert rc == 0
+    out = capsys.readouterr()
+    assert out.err == ""
+    payload = json.loads(out.out)
+    assert any(c["id"] == "celeste-ribbon" for c in payload["characters"])
+
+
+def test_cli_list_characters_missing_roster_returns_json_error(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from rhythm_dsp import characters as chars
+
+    fake_module_file = tmp_path / "venv" / "lib" / "site-packages" / "rhythm_dsp" / "characters.py"
+    fake_module_file.parent.mkdir(parents=True)
+    fake_module_file.write_text("# stub\n", encoding="utf-8")
+
+    monkeypatch.setattr(chars, "__file__", str(fake_module_file))
+    rc = cli.main(["--list-characters"])
+    assert rc == 1
+    out = capsys.readouterr()
+    assert out.out == ""
+    err = json.loads(out.err)
+    assert err["code"] == "ROSTER_LOAD_FAILED"
+    assert err["retryable"] is False
+    assert "characters.json" in err["message"]
+
+
 def test_cli_missing_out_returns_exit_code_2_with_structured_error(capsys: pytest.CaptureFixture[str]) -> None:
     rc = cli.main(["--session", "001"])
     assert rc == 2

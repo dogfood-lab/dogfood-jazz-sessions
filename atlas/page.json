@@ -49,24 +49,24 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 1,
+      "changed": 0,
       "moved": 0,
-      "parts": 2,
-      "removed": 0,
+      "parts": 0,
+      "removed": 32,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-31; 1 file added and 1 changed content.",
+        "sentence": "Nothing structural changed since 2027-01-02; 32 files removed.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "161599d1d47ad0c9d3ec52e01e0ddc964edab8a1",
-      "generatedAt": "2026-12-31T22:57:52.881Z"
+      "commit": "89056960b75fc5695f99ce69f6181eedff1f81cb",
+      "generatedAt": "2027-01-02T07:13:31.086Z"
     },
     "unchanged": true
   },
@@ -74,7 +74,7 @@
     {
       "a": "bin/dogfood-jazz.mjs",
       "b": "tests/node-cli.test.mjs",
-      "either": 7,
+      "either": 8,
       "partLabels": [
         "bin",
         "tests"
@@ -102,36 +102,6 @@
       "shared": 5
     },
     {
-      "a": "tests/node-cli.test.mjs",
-      "b": "tests/test_improv_invariants.py",
-      "either": 10,
-      "partLabels": [
-        "tests",
-        "tests"
-      ],
-      "parts": [
-        "tests",
-        "tests"
-      ],
-      "relation": "inside",
-      "shared": 7
-    },
-    {
-      "a": "src/dogfood_jazz_cli.py",
-      "b": "src/rhythm_dsp/__init__.py",
-      "either": 11,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 7
-    },
-    {
       "a": "src/rhythm_dsp/__init__.py",
       "b": "tests/test_improv_invariants.py",
       "either": 11,
@@ -145,6 +115,36 @@
       ],
       "relation": "b-imports-a",
       "shared": 7
+    },
+    {
+      "a": "tests/node-cli.test.mjs",
+      "b": "tests/test_improv_invariants.py",
+      "either": 11,
+      "partLabels": [
+        "tests",
+        "tests"
+      ],
+      "parts": [
+        "tests",
+        "tests"
+      ],
+      "relation": "inside",
+      "shared": 7
+    },
+    {
+      "a": "bin/dogfood-jazz.mjs",
+      "b": "tests/test_improv_invariants.py",
+      "either": 10,
+      "partLabels": [
+        "bin",
+        "tests"
+      ],
+      "parts": [
+        "bin",
+        "tests"
+      ],
+      "relation": "b-imports-a",
+      "shared": 6
     }
   ],
   "changesTogetherNote": [
@@ -152,7 +152,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "7b938b99c1511e925bc0ecf3381142d63da32979",
+  "commit": "a30f9b8a6190bf1e12f4824982f5d31b3ed84da1",
   "defaultBranch": "main",
   "derived": "9 parts, mostly Python (41 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
@@ -387,14 +387,14 @@
       "to": "src"
     }
   ],
-  "engine": "1.29.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T00:49:33.564Z",
+  "generatedAt": "2027-01-02T07:13:52.826Z",
   "limits": [
     "2 imports could not be resolved: `src/dogfood_jazz_cli.py` imports a path built at run time; `src/rhythm_dsp/__init__.py` imports a path built at run time.",
     "2 reads use paths built at run time and are not named here.",
     "2 writes go to places this repository does not track, so they are not listed as generated.",
-    "10 writes and 9 reads go to a path their caller passes, not to this repository.",
+    "10 writes and 8 reads go to a path their caller passes, not to this repository.",
     "11 reads go to the directory the command is run in (roster/ and sessions/), not to this repository.",
     "2 commands are built at run time and not followed, 1 of them in tests.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -417,17 +417,6 @@
   "sequences": [
     {
       "alternatives": [
-        {
-          "steps": [
-            {
-              "name": "load_character_roster",
-              "part": "src",
-              "partLabel": "src",
-              "phrase": "`load_character_roster`"
-            }
-          ],
-          "when": "args.list_characters"
-        },
         {
           "steps": [
             {
@@ -751,7 +740,6 @@
     {
       "files": [
         "src/jazz_improv/engine.py",
-        "src/rhythm_dsp/characters.py",
         "src/rhythm_dsp/trade_render.py"
       ],
       "from": "src/dogfood_jazz_cli.py"
