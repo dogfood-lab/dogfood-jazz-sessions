@@ -138,12 +138,12 @@
         ],
         "importsOnly": []
       },
-      "cohesion": 0.337735,
+      "cohesion": 0.375182,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 13,
+      "qualifyingSourceCommits": 14,
       "rebaseline": null
     },
     {
@@ -158,12 +158,12 @@
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": 0.141215,
+      "cohesion": 0.150914,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 12,
+      "qualifyingSourceCommits": 14,
       "rebaseline": null
     }
   ],
@@ -281,8 +281,8 @@
         "path": "assets/logo.jpg"
       },
       {
-        "commits": 16,
-        "lines": 495,
+        "commits": 17,
+        "lines": 525,
         "path": "atlas/README.md"
       },
       {
@@ -291,18 +291,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 16,
-        "lines": 1782,
+        "commits": 17,
+        "lines": 1921,
         "path": "atlas/page.json"
       },
       {
-        "commits": 16,
-        "lines": 3307,
+        "commits": 17,
+        "lines": 3717,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 16,
-        "lines": 8567,
+        "commits": 17,
+        "lines": 8601,
         "path": "atlas/structure.json"
       },
       {
@@ -856,8 +856,8 @@
         "path": "site/src/assets/logo.png"
       },
       {
-        "commits": 3,
-        "lines": 1605,
+        "commits": 4,
+        "lines": 1612,
         "path": "site/src/components/JazzListeningRoom.astro"
       },
       {
@@ -1056,8 +1056,8 @@
         "path": "src/rhythm_dsp/__init__.py"
       },
       {
-        "commits": 3,
-        "lines": 380,
+        "commits": 4,
+        "lines": 490,
         "path": "src/rhythm_dsp/brushed_drums.py"
       },
       {
@@ -1116,9 +1116,14 @@
         "path": "tests/fixtures/legacy_001_009_midi_sha256.json"
       },
       {
-        "commits": 9,
-        "lines": 571,
+        "commits": 10,
+        "lines": 581,
         "path": "tests/node-cli.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 177,
+        "path": "tests/test_brushed_drums_optimizations.py"
       },
       {
         "commits": 1,
@@ -1171,9 +1176,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T00:49:33.564Z",
+  "generatedAt": "2027-01-02T07:13:31.086Z",
   "generatedFrom": {
-    "commit": "7b938b99c1511e925bc0ecf3381142d63da32979"
+    "commit": "89056960b75fc5695f99ce69f6181eedff1f81cb"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1243,100 +1248,44 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 14,
-      "shared": 14,
+      "either": 15,
+      "shared": 15,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 14,
-      "shared": 14,
+      "either": 15,
+      "shared": 15,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 14,
-      "shared": 14,
+      "either": 15,
+      "shared": 15,
       "strength": 1
-    },
-    {
-      "a": "atlas/README.md",
-      "b": "tests/node-cli.test.mjs",
-      "either": 14,
-      "shared": 7,
-      "strength": 0.5
-    },
-    {
-      "a": "atlas/README.md",
-      "b": "tests/test_improv_invariants.py",
-      "either": 16,
-      "shared": 8,
-      "strength": 0.5
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 14,
-      "shared": 14,
+      "either": 15,
+      "shared": 15,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 14,
-      "shared": 14,
+      "either": 15,
+      "shared": 15,
       "strength": 1
-    },
-    {
-      "a": "atlas/page.json",
-      "b": "tests/node-cli.test.mjs",
-      "either": 14,
-      "shared": 7,
-      "strength": 0.5
-    },
-    {
-      "a": "atlas/page.json",
-      "b": "tests/test_improv_invariants.py",
-      "either": 16,
-      "shared": 8,
-      "strength": 0.5
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 14,
-      "shared": 14,
+      "either": 15,
+      "shared": 15,
       "strength": 1
-    },
-    {
-      "a": "atlas/statistics.json",
-      "b": "tests/node-cli.test.mjs",
-      "either": 14,
-      "shared": 7,
-      "strength": 0.5
-    },
-    {
-      "a": "atlas/statistics.json",
-      "b": "tests/test_improv_invariants.py",
-      "either": 16,
-      "shared": 8,
-      "strength": 0.5
-    },
-    {
-      "a": "atlas/structure.json",
-      "b": "tests/node-cli.test.mjs",
-      "either": 14,
-      "shared": 7,
-      "strength": 0.5
-    },
-    {
-      "a": "atlas/structure.json",
-      "b": "tests/test_improv_invariants.py",
-      "either": 16,
-      "shared": 8,
-      "strength": 0.5
     },
     {
       "a": "bin/dogfood-jazz.mjs",
@@ -1376,9 +1325,9 @@
     {
       "a": "bin/dogfood-jazz.mjs",
       "b": "tests/node-cli.test.mjs",
-      "either": 7,
+      "either": 8,
       "shared": 6,
-      "strength": 0.857143
+      "strength": 0.75
     },
     {
       "a": "bin/dogfood-jazz.mjs",
@@ -1424,13 +1373,6 @@
     },
     {
       "a": "site/src/content/docs/handbook/character-voices.md",
-      "b": "tests/node-cli.test.mjs",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
-    },
-    {
-      "a": "site/src/content/docs/handbook/character-voices.md",
       "b": "tests/test_improv_invariants.py",
       "either": 10,
       "shared": 5,
@@ -1460,9 +1402,9 @@
     {
       "a": "site/src/content/docs/handbook/getting-started.md",
       "b": "tests/node-cli.test.mjs",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "site/src/content/docs/handbook/getting-started.md",
@@ -1488,9 +1430,9 @@
     {
       "a": "site/src/content/docs/handbook/reference.md",
       "b": "tests/node-cli.test.mjs",
-      "either": 7,
+      "either": 8,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.625
     },
     {
       "a": "site/src/content/docs/handbook/reference.md",
@@ -1509,9 +1451,9 @@
     {
       "a": "site/src/site-config.ts",
       "b": "tests/node-cli.test.mjs",
-      "either": 8,
+      "either": 9,
       "shared": 5,
-      "strength": 0.625
+      "strength": 0.555556
     },
     {
       "a": "src/dogfood_jazz_cli.py",
@@ -1533,13 +1475,6 @@
       "either": 13,
       "shared": 7,
       "strength": 0.538462
-    },
-    {
-      "a": "src/jazz_improv/arrangement.py",
-      "b": "tests/node-cli.test.mjs",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
     },
     {
       "a": "src/jazz_improv/arrangement.py",
@@ -1565,9 +1500,9 @@
     {
       "a": "tests/node-cli.test.mjs",
       "b": "tests/test_improv_invariants.py",
-      "either": 10,
+      "either": 11,
       "shared": 7,
-      "strength": 0.7
+      "strength": 0.636364
     }
   ],
   "parameters": {
@@ -1580,16 +1515,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-31T18:02:39-05:00",
-    "inScopeFiles": 200,
+    "headDate": "2027-01-02T00:10:06-05:00",
+    "inScopeFiles": 233,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 30,
+    "qualifyingCommits": 32,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-04T23:02:39.000Z",
+    "since": "2026-07-06T05:10:06.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

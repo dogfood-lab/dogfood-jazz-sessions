@@ -49,32 +49,94 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 33,
       "assigned": 0,
-      "changed": 1,
+      "changed": 9,
       "moved": 0,
-      "parts": 2,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "landing",
+        "sentence": "build/lib/rhythm_dsp/data/characters.json is now read by build/lib/rhythm_dsp/characters.py.",
+        "subjects": [
+          "build/lib/rhythm_dsp/data/characters.json",
+          "build/lib/rhythm_dsp/characters.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "roster/characters.json is now also read by build/lib/rhythm_dsp/characters.py.",
+        "subjects": [
+          "roster/characters.json",
+          "build/lib/rhythm_dsp/characters.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/src/components/JazzListeningRoom.astro is now read by tests/node-cli.test.mjs.",
+        "subjects": [
+          "site/src/components/JazzListeningRoom.astro",
+          "tests/node-cli.test.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 1 more new writer or reader of a place.",
+        "subjects": []
+      },
+      {
+        "kind": "sequence",
+        "sentence": "In src/dogfood_jazz_cli.py, `main` lost a step, `load_character_roster`.",
+        "subjects": [
+          "src/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "unassigned",
+        "sentence": "build/lib/dogfood_jazz_cli.py is new and belongs to no part, so atlas check fails on it against the previous map.",
+        "subjects": [
+          "build/lib/dogfood_jazz_cli.py"
+        ]
+      },
+      {
+        "kind": "unassigned",
+        "sentence": "build/lib/jazz_improv/__init__.py is new and belongs to no part, so atlas check fails on it against the previous map.",
+        "subjects": [
+          "build/lib/jazz_improv/__init__.py"
+        ]
+      },
+      {
+        "kind": "unassigned",
+        "sentence": "build/lib/jazz_improv/arrangement.py is new and belongs to no part, so atlas check fails on it against the previous map.",
+        "subjects": [
+          "build/lib/jazz_improv/arrangement.py"
+        ]
+      },
+      {
+        "kind": "unassigned",
+        "sentence": "And 29 more new files that belong to no part.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-31; 1 file added and 1 changed content.",
+        "sentence": "33 files added and 9 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "161599d1d47ad0c9d3ec52e01e0ddc964edab8a1",
-      "generatedAt": "2026-12-31T22:57:52.881Z"
+      "commit": "7b938b99c1511e925bc0ecf3381142d63da32979",
+      "generatedAt": "2027-01-02T00:49:33.564Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
       "a": "bin/dogfood-jazz.mjs",
       "b": "tests/node-cli.test.mjs",
-      "either": 7,
+      "either": 8,
       "partLabels": [
         "bin",
         "tests"
@@ -100,21 +162,6 @@
       ],
       "relation": "none",
       "shared": 5
-    },
-    {
-      "a": "tests/node-cli.test.mjs",
-      "b": "tests/test_improv_invariants.py",
-      "either": 10,
-      "partLabels": [
-        "tests",
-        "tests"
-      ],
-      "parts": [
-        "tests",
-        "tests"
-      ],
-      "relation": "inside",
-      "shared": 7
     },
     {
       "a": "src/dogfood_jazz_cli.py",
@@ -145,6 +192,21 @@
       ],
       "relation": "b-imports-a",
       "shared": 7
+    },
+    {
+      "a": "tests/node-cli.test.mjs",
+      "b": "tests/test_improv_invariants.py",
+      "either": 11,
+      "partLabels": [
+        "tests",
+        "tests"
+      ],
+      "parts": [
+        "tests",
+        "tests"
+      ],
+      "relation": "inside",
+      "shared": 7
     }
   ],
   "changesTogetherNote": [
@@ -152,9 +214,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "7b938b99c1511e925bc0ecf3381142d63da32979",
+  "commit": "89056960b75fc5695f99ce69f6181eedff1f81cb",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (41 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
+  "derived": "9 parts, mostly Python (72 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
     {
       "checks": [],
@@ -387,16 +449,17 @@
       "to": "src"
     }
   ],
-  "engine": "1.29.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T00:49:33.564Z",
+  "generatedAt": "2027-01-02T07:13:31.086Z",
   "limits": [
     "2 imports could not be resolved: `src/dogfood_jazz_cli.py` imports a path built at run time; `src/rhythm_dsp/__init__.py` imports a path built at run time.",
     "2 reads use paths built at run time and are not named here.",
     "2 writes go to places this repository does not track, so they are not listed as generated.",
-    "10 writes and 9 reads go to a path their caller passes, not to this repository.",
+    "10 writes and 8 reads go to a path their caller passes, not to this repository.",
     "11 reads go to the directory the command is run in (roster/ and sessions/), not to this repository.",
     "2 commands are built at run time and not followed, 1 of them in tests.",
+    "32 files belong to no part: build/lib/dogfood_jazz_cli.py, build/lib/jazz_improv/__init__.py, build/lib/jazz_improv/arrangement.py and 29 more.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -417,17 +480,6 @@
   "sequences": [
     {
       "alternatives": [
-        {
-          "steps": [
-            {
-              "name": "load_character_roster",
-              "part": "src",
-              "partLabel": "src",
-              "phrase": "`load_character_roster`"
-            }
-          ],
-          "when": "args.list_characters"
-        },
         {
           "steps": [
             {
@@ -751,7 +803,6 @@
     {
       "files": [
         "src/jazz_improv/engine.py",
-        "src/rhythm_dsp/characters.py",
         "src/rhythm_dsp/trade_render.py"
       ],
       "from": "src/dogfood_jazz_cli.py"

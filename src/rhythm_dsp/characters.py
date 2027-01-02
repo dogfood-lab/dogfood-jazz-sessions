@@ -85,8 +85,15 @@ class CharacterVoiceRecipe:
         }
 
 
+def packaged_roster_path() -> Path:
+    return Path(__file__).resolve().parent / "data" / "characters.json"
+
+
 def default_roster_path() -> Path:
-    return Path(__file__).resolve().parents[2] / "roster" / "characters.json"
+    checkout_path = Path(__file__).resolve().parents[2] / "roster" / "characters.json"
+    if checkout_path.is_file():
+        return checkout_path
+    return packaged_roster_path()
 
 
 def load_character_roster(path: Path | None = None) -> tuple[dict[str, CharacterVoiceRecipe], dict[str, CharacterVoiceRecipe], str]:

@@ -124,6 +124,50 @@ def test_button_candidates_retain_the_ninth():
             assert {0, 1, 7} <= pcs <= {0, 1, 5, 7, 10}
 
 
+def test_instrumental_cli_real_dsp_short_chart(tmp_path, synthetic_salamander_sfz, monkeypatch):
+    from dataclasses import replace
+    import dogfood_jazz_cli as cli
+
+    base = compose_trade_session(chart=(OPEN, Trade("drums"), BUTTON))
+
+    def _clip_track(events, limit=2):
+        return tuple(
+            replace(e, start_sec=0.05 + idx * 0.25, duration_sec=min(e.duration_sec, 0.35))
+            for idx, e in enumerate(events[:limit])
+        )
+
+    short_take = replace(
+        base,
+        piano_solo_timed=_clip_track(base.piano_solo_timed),
+        bass_accompany_timed=_clip_track(base.bass_accompany_timed),
+        trumpet_timed=_clip_track(base.trumpet_timed),
+        tenor_sax_timed=_clip_track(base.tenor_sax_timed),
+        drums_timed=_clip_track(base.drums_timed, limit=3),
+        total_duration_sec=1.2,
+        piano_gain_spans=((0.1, 0.6, 2.7),),
+    )
+
+    monkeypatch.setenv("SALAMANDER_SFZ_DIR", str(synthetic_salamander_sfz))
+    monkeypatch.setenv("JAZZ_HORNS_CACHE_DIR", str(tmp_path / "empty"))
+    monkeypatch.setattr(cli, "compose_full_arrangement", lambda *_a, **_kw: short_take)
+    monkeypatch.setattr(cli, "_encode_mp3", lambda wav, dest: dest)
+    out = tmp_path / "render_short"
+    assert cli.main(["--session", "010", "--form", "rehearsal", "--out", str(out)]) == 0
+    manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["vocal_cues"] == []
+    assert manifest["audio_master_studio"]["clipped_samples"] == 0
+    assert {p.stem for p in (out / "stems").glob("*.wav")} == {"bass", "piano", "trumpet", "tenor", "drums"}
+    with wave.open(str(out / "master_studio.wav")) as audio:
+        assert audio.getnchannels() == 2 and audio.getframerate() == 44100
+        assert audio.getnframes() == round(short_take.total_duration_sec * 44100)
+    assert not manifest["acoustic_horns"] and manifest["master_settings"] is None
+    assert (out / manifest["artifacts"]["quintet_midi"]).read_bytes() == short_take.quartet_midi_bytes()
+    with pytest.raises(SystemExit) as exc:
+        cli.main(["--session", "001", "--form", "club", "--out", str(out)])
+    assert exc.value.code == 2
+
+
+@pytest.mark.slow
 @pytest.mark.parametrize("form", ["rehearsal", "album"])
 def test_instrumental_cli_real_dsp(tmp_path, synthetic_salamander_sfz, monkeypatch, form):
     import dogfood_jazz_cli as cli

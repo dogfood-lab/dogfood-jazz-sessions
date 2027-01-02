@@ -27,6 +27,16 @@ py-modules = ["dogfood_jazz_cli"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+rhythm_dsp = ["data/characters.json"]
+
+[tool.uv]
+required-version = ">=0.13.0,<0.15"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = [
+    "slow: full-length multi-minute DSP renders (deselected by default; run with pytest -m slow or pytest -m '')",
+]
+addopts = "-m 'not slow'"

@@ -9,11 +9,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "d773d60ed9571c3c9f7fb8c14b7af865b6a41d2c57a661290d36efdbbb89babe",
+          "hash": "fd2ec719df8dbb68ec4f9361f1cb4e55337753fd3c8c4c482dc6a068e91a7a20",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "e6961d8cbf6c4ac6e9d50f5daae604e7b50a0882ac057f4bea1369d90603706b",
+          "hash": "5684becb8ff2a7a4e9245f0f8bfb87d6561e12b3daaa4f997bdf1453f7e5bf41",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -320,7 +320,7 @@
           "path": "package.json"
         },
         {
-          "hash": "3d85748b4c89759252fcad872d200c24509d49661f522e6e2acff0400089c3e5",
+          "hash": "6bc32ee37a037df0a700fcc34f9c412c43b9e644b7dd279e5397aa6ada904602",
           "path": "pyproject.toml"
         },
         {
@@ -861,7 +861,7 @@
           "path": "site/src/assets/logo.png"
         },
         {
-          "hash": "fc7aa49ca6173c6226ab7f63737cea048378aa96300a94170217199a404169a0",
+          "hash": "e0d648cc510ea374e079fe51195c326cdc03d1b3a93958763c4cbe29eb7f4045",
           "importsFiles": [
             "site/src/lib/sessions.ts"
           ],
@@ -1235,17 +1235,21 @@
             {
               "in": "main",
               "kind": "except",
-              "line": 660
+              "line": 598
+            },
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 673
             },
             {
               "kind": "raise",
-              "line": 676
+              "line": 689
             }
           ],
-          "hash": "fa9dd10c7bdadc0e3f56125f5c88c07f68c086f69200d84a79e1cca79e5716c8",
+          "hash": "e8308e253ae9eb50b95c2a548ed29819e89bb4e0db61caa919b1139673a04e14",
           "importsFiles": [
             "src/jazz_improv/__init__.py",
-            "src/rhythm_dsp/characters.py",
             "src/rhythm_dsp/trade_render.py"
           ],
           "path": "src/dogfood_jazz_cli.py",
@@ -1313,14 +1317,6 @@
                   "name": "keys",
                   "target": {
                     "file": "src/jazz_improv/__init__.py"
-                  }
-                },
-                {
-                  "branch": "args.list_characters",
-                  "line": 597,
-                  "name": "load_character_roster",
-                  "target": {
-                    "file": "src/rhythm_dsp/characters.py"
                   }
                 },
                 {
@@ -2846,17 +2842,22 @@
           "exports": [
             "default_roster_path",
             "load_character_roster",
+            "packaged_roster_path",
             "resolve_character_voice"
           ],
           "failurePaths": [
             {
               "in": "resolve_character_voice",
               "kind": "raise",
-              "line": 147
+              "line": 154
             }
           ],
-          "hash": "8cb9a5f614d53fdc8239f046188fc99190fc1aeceaaf6955fadf40f855c30df5",
+          "hash": "771ce9a8797c39bee0304f9a45ea605835d5d4151f52946760ba9c7a6771b2e4",
           "path": "src/rhythm_dsp/characters.py"
+        },
+        {
+          "hash": "0550b7973a523f363f898e8fece153eb289ddcb4eda041e60bf9e69730ad72a0",
+          "path": "src/rhythm_dsp/data/characters.json"
         },
         {
           "exports": [
@@ -3160,14 +3161,14 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 9,
+          "reads": 8,
           "where": [
             "caller"
           ],
           "writes": 10
         }
       ],
-      "outsideReads": 9,
+      "outsideReads": 8,
       "outsideWrites": 10,
       "role": "code",
       "testRunners": [
@@ -3217,7 +3218,7 @@
         {
           "entry": "runCli",
           "entryRule": 1,
-          "hash": "a33610c01ad63dbd129ec2ecf1e8b18606e50c806c6d1a4fbb3bb4459b80a5f1",
+          "hash": "becd54e61b556a3da4f708f66cde4dfa66e9e7a971a60a6d5af7ffc60d3d5d78",
           "importsFiles": [
             "bin/dogfood-jazz.mjs",
             "src/index.mjs"
@@ -3252,6 +3253,8 @@
         },
         {
           "exports": [
+            "test_character_roster_resolution_editable_and_wheel_fallback",
+            "test_cli_list_characters_missing_roster_returns_json_error",
             "test_cli_list_characters_outputs_roster_json",
             "test_cli_main_preset_render_session_short_duration",
             "test_cli_main_themed_bossa_and_gospel_short_runs",
@@ -3259,9 +3262,17 @@
             "test_cli_render_exception_returns_exit_code_1_json",
             "test_encode_mp3_absent_and_present_ffmpeg"
           ],
-          "hash": "97f803a7962c0f11f49842f71c7aeeb47f2dd064810a8ac7042ee6efbe960110",
+          "hash": "b583d39008d936c12be43c29d10aa9132f5940b6ceec01c996cb6fd2abde48e1",
+          "importOrder": [
+            "src/dogfood_jazz_cli.py",
+            "src/rhythm_dsp/salamander_piano.py",
+            "src/rhythm_dsp/__init__.py",
+            "src/rhythm_dsp/characters.py"
+          ],
           "importsFiles": [
             "src/dogfood_jazz_cli.py",
+            "src/rhythm_dsp/__init__.py",
+            "src/rhythm_dsp/characters.py",
             "src/rhythm_dsp/salamander_piano.py"
           ],
           "path": "tests/test_dogfood_jazz_cli.py",
@@ -3423,10 +3434,11 @@
             "test_every_piano_trumpet_trade_resolves_in_the_same_register",
             "test_expanded_chart",
             "test_instrumental_cli_real_dsp",
+            "test_instrumental_cli_real_dsp_short_chart",
             "test_native_rehearsal_matches_both_independently_decoded_midi_files",
             "test_the_breaks_are_played_space"
           ],
-          "hash": "1056ab1f8101ebaea1acc80aadf5a944f824ac416f753dc56c608efc596c61ae",
+          "hash": "55694f026ceaeca84ef051ef1630b2a036ba96751dd637e2ffbb6baebb4895df",
           "importOrder": [
             "src/jazz_improv/__init__.py",
             "src/jazz_improv/harmony_viterbi.py",
@@ -3512,8 +3524,18 @@
           "dir": "",
           "job": "python",
           "programs": [
+            "uv",
+            "uvx"
+          ],
+          "step": "Audit locked Python dependencies (pip-audit)"
+        },
+        {
+          "dir": "",
+          "job": "python",
+          "programs": [
             ".venv/bin/dogfood-jazz-cli",
             ".venv/bin/python",
+            "cd",
             "rm",
             "uv"
           ],
@@ -3781,6 +3803,11 @@
           "adds": "words",
           "job": "python",
           "step": "Install package with dev & DSP dependencies"
+        },
+        {
+          "adds": "words",
+          "job": "python",
+          "step": "Verify wheel packaging & console script"
         }
       ],
       "untrackedLandings": [
@@ -4417,10 +4444,10 @@
       "to": "src"
     }
   ],
-  "engine": "1.29.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "7b938b99c1511e925bc0ecf3381142d63da32979",
-    "tracked": 195
+    "commit": "89056960b75fc5695f99ce69f6181eedff1f81cb",
+    "tracked": 228
   },
   "landings": [
     {
@@ -4475,6 +4502,17 @@
     {
       "readers": [
         {
+          "by": "build/lib/rhythm_dsp/characters.py",
+          "call": "read_text",
+          "confidence": "ast"
+        }
+      ],
+      "target": "build/lib/rhythm_dsp/data/characters.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": ".github/workflows/release.yml",
           "confidence": "config"
         },
@@ -4499,6 +4537,11 @@
     },
     {
       "readers": [
+        {
+          "by": "build/lib/rhythm_dsp/characters.py",
+          "call": "read_text",
+          "confidence": "ast"
+        },
         {
           "by": "src/index.mjs",
           "call": "existsSync",
@@ -5203,6 +5246,18 @@
     {
       "readers": [
         {
+          "by": "tests/node-cli.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/components/JazzListeningRoom.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -5261,6 +5316,17 @@
         }
       ],
       "target": "src/index.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "src/rhythm_dsp/characters.py",
+          "call": "read_text",
+          "confidence": "ast"
+        }
+      ],
+      "target": "src/rhythm_dsp/data/characters.json",
       "writers": []
     },
     {
@@ -5363,5 +5429,743 @@
   "submodules": [],
   "symlinks": [],
   "testFiles": 12,
-  "unassigned": []
+  "unassigned": [
+    {
+      "exports": [
+        "main",
+        "render_session",
+        "render_themed_session"
+      ],
+      "failurePaths": [
+        {
+          "in": "__getattr__",
+          "kind": "raise",
+          "line": 51
+        },
+        {
+          "in": "_encode_mp3",
+          "kind": "raise",
+          "line": 72
+        },
+        {
+          "in": "_encode_mp3",
+          "kind": "raise",
+          "line": 93
+        },
+        {
+          "in": "render_themed_session",
+          "kind": "raise",
+          "line": 114
+        },
+        {
+          "in": "main",
+          "kind": "except",
+          "line": 598
+        },
+        {
+          "in": "main",
+          "kind": "except",
+          "line": 673
+        },
+        {
+          "kind": "raise",
+          "line": 689
+        }
+      ],
+      "hash": "e8308e253ae9eb50b95c2a548ed29819e89bb4e0db61caa919b1139673a04e14",
+      "importsFiles": [
+        "src/jazz_improv/__init__.py",
+        "src/rhythm_dsp/trade_render.py"
+      ],
+      "path": "build/lib/dogfood_jazz_cli.py"
+    },
+    {
+      "hash": "c698a145bda56832b9728b9b4d2a6c913180ef921b44d1de572b542798d12e35",
+      "importOrder": [
+        "build/lib/jazz_improv/arrangement.py",
+        "build/lib/jazz_improv/carols.py",
+        "build/lib/jazz_improv/engine.py",
+        "build/lib/jazz_improv/trade.py",
+        "build/lib/jazz_improv/quintet_horns.py",
+        "build/lib/jazz_improv/factor_oracle.py",
+        "build/lib/jazz_improv/harmony_viterbi.py",
+        "build/lib/jazz_improv/melody_ir.py",
+        "build/lib/jazz_improv/metrics.py",
+        "build/lib/jazz_improv/microtiming.py",
+        "build/lib/jazz_improv/presets.py",
+        "build/lib/jazz_improv/prng.py",
+        "build/lib/jazz_improv/rhythm_euclid.py",
+        "build/lib/jazz_improv/smf1.py"
+      ],
+      "importsFiles": [
+        "build/lib/jazz_improv/arrangement.py",
+        "build/lib/jazz_improv/carols.py",
+        "build/lib/jazz_improv/engine.py",
+        "build/lib/jazz_improv/factor_oracle.py",
+        "build/lib/jazz_improv/harmony_viterbi.py",
+        "build/lib/jazz_improv/melody_ir.py",
+        "build/lib/jazz_improv/metrics.py",
+        "build/lib/jazz_improv/microtiming.py",
+        "build/lib/jazz_improv/presets.py",
+        "build/lib/jazz_improv/prng.py",
+        "build/lib/jazz_improv/quintet_horns.py",
+        "build/lib/jazz_improv/rhythm_euclid.py",
+        "build/lib/jazz_improv/smf1.py",
+        "build/lib/jazz_improv/trade.py"
+      ],
+      "path": "build/lib/jazz_improv/__init__.py"
+    },
+    {
+      "exports": [
+        "compose_full_arrangement"
+      ],
+      "failurePaths": [
+        {
+          "in": "compose_full_arrangement",
+          "kind": "raise",
+          "line": 479
+        }
+      ],
+      "hash": "d9ed2bc86b62a6e59ef63a8dddc189e6471cd9770161f2e3867f0ac3103b38ae",
+      "importOrder": [
+        "build/lib/jazz_improv/carols.py",
+        "build/lib/jazz_improv/factor_oracle.py",
+        "build/lib/jazz_improv/quintet_horns.py",
+        "build/lib/jazz_improv/harmony_viterbi.py",
+        "build/lib/jazz_improv/melody_ir.py",
+        "build/lib/jazz_improv/metrics.py",
+        "build/lib/jazz_improv/microtiming.py",
+        "build/lib/jazz_improv/presets.py",
+        "build/lib/jazz_improv/prng.py",
+        "build/lib/jazz_improv/rhythm_euclid.py",
+        "build/lib/jazz_improv/smf1.py",
+        "build/lib/jazz_improv/trade.py"
+      ],
+      "importsFiles": [
+        "build/lib/jazz_improv/carols.py",
+        "build/lib/jazz_improv/factor_oracle.py",
+        "build/lib/jazz_improv/harmony_viterbi.py",
+        "build/lib/jazz_improv/melody_ir.py",
+        "build/lib/jazz_improv/metrics.py",
+        "build/lib/jazz_improv/microtiming.py",
+        "build/lib/jazz_improv/presets.py",
+        "build/lib/jazz_improv/prng.py",
+        "build/lib/jazz_improv/quintet_horns.py",
+        "build/lib/jazz_improv/rhythm_euclid.py",
+        "build/lib/jazz_improv/smf1.py",
+        "build/lib/jazz_improv/trade.py"
+      ],
+      "path": "build/lib/jazz_improv/arrangement.py"
+    },
+    {
+      "exports": [
+        "build_carol_head_events"
+      ],
+      "hash": "833dc9a70b69ac4d50ea8fee23d59aaa96a6311fabc43400f5fc3b05342e4801",
+      "importsFiles": [
+        "build/lib/jazz_improv/factor_oracle.py",
+        "build/lib/jazz_improv/harmony_viterbi.py",
+        "build/lib/jazz_improv/melody_ir.py",
+        "build/lib/jazz_improv/prng.py"
+      ],
+      "path": "build/lib/jazz_improv/carols.py"
+    },
+    {
+      "exports": [
+        "improvise_jazz"
+      ],
+      "hash": "3a99b35d81f5cf24b8387c4b7bda84730a463793c79e19051b99912ae01afeef",
+      "importsFiles": [
+        "build/lib/jazz_improv/factor_oracle.py",
+        "build/lib/jazz_improv/harmony_viterbi.py",
+        "build/lib/jazz_improv/melody_ir.py",
+        "build/lib/jazz_improv/metrics.py",
+        "build/lib/jazz_improv/microtiming.py",
+        "build/lib/jazz_improv/presets.py",
+        "build/lib/jazz_improv/prng.py",
+        "build/lib/jazz_improv/rhythm_euclid.py",
+        "build/lib/jazz_improv/smf1.py"
+      ],
+      "path": "build/lib/jazz_improv/engine.py"
+    },
+    {
+      "exports": [
+        "classify_duration_beats"
+      ],
+      "hash": "43db4b1104c8d96dc5ae1541234a3765f767e8acf603ccbc1c5bb13edd460beb",
+      "importsFiles": [
+        "build/lib/jazz_improv/prng.py"
+      ],
+      "path": "build/lib/jazz_improv/factor_oracle.py"
+    },
+    {
+      "exports": [
+        "generate_bass_line",
+        "generate_bebop_rootless_candidates",
+        "generate_bossa_guitar_candidates",
+        "generate_gospel_soul_candidates",
+        "generate_modal_quartal_candidates",
+        "is_playable_guitar_voicing",
+        "l1_voice_leading",
+        "parse_chord",
+        "solve_viterbi_voicings"
+      ],
+      "failurePaths": [
+        {
+          "in": "parse_chord",
+          "kind": "raise",
+          "line": 211
+        },
+        {
+          "in": "l1_voice_leading",
+          "kind": "raise",
+          "line": 503
+        },
+        {
+          "in": "solve_viterbi_voicings",
+          "kind": "raise",
+          "line": 546
+        }
+      ],
+      "hash": "8fde0297e755c8e81e2a0103d80afd19e7f96546f5149ae734a2249b7dd3b30b",
+      "importsFiles": [
+        "build/lib/jazz_improv/prng.py"
+      ],
+      "path": "build/lib/jazz_improv/harmony_viterbi.py"
+    },
+    {
+      "exports": [
+        "generate_solo_melody",
+        "scale_aware_enclosure",
+        "schellenberg_reversal",
+        "tessitura_boundary_penalty"
+      ],
+      "hash": "820b93072dde17b4752cdad19f05684976632a65a558a384e61bf68da523fb39",
+      "importsFiles": [
+        "build/lib/jazz_improv/factor_oracle.py",
+        "build/lib/jazz_improv/harmony_viterbi.py",
+        "build/lib/jazz_improv/prng.py",
+        "build/lib/jazz_improv/rhythm_euclid.py"
+      ],
+      "path": "build/lib/jazz_improv/melody_ir.py"
+    },
+    {
+      "exports": [
+        "compute_improv_metrics"
+      ],
+      "hash": "a9b1d6c1c871b6dd4e81d44b03ee6a705917670a1e41b382020ae4d5995ab772",
+      "importsFiles": [
+        "build/lib/jazz_improv/harmony_viterbi.py",
+        "build/lib/jazz_improv/melody_ir.py",
+        "build/lib/jazz_improv/microtiming.py",
+        "build/lib/jazz_improv/rhythm_euclid.py"
+      ],
+      "path": "build/lib/jazz_improv/metrics.py"
+    },
+    {
+      "exports": [
+        "apply_rhythm_microtiming",
+        "apply_solo_microtiming_and_dynamics",
+        "effective_grid_bur",
+        "kth_grid_swing_ratio",
+        "kth_offbeat_shift_ms",
+        "kth_soloist_downbeat_delay_ms",
+        "performed_notes_to_timed",
+        "to_midi_notes"
+      ],
+      "failurePaths": [
+        {
+          "in": "performed_notes_to_timed",
+          "kind": "raise",
+          "line": 123
+        },
+        {
+          "in": "performed_notes_to_timed",
+          "kind": "raise",
+          "line": 127
+        },
+        {
+          "in": "performed_notes_to_timed",
+          "kind": "raise",
+          "line": 130
+        },
+        {
+          "in": "apply_solo_microtiming_and_dynamics",
+          "kind": "raise",
+          "line": 172
+        },
+        {
+          "in": "apply_rhythm_microtiming",
+          "kind": "raise",
+          "line": 277
+        },
+        {
+          "in": "apply_rhythm_microtiming",
+          "kind": "raise",
+          "line": 281
+        }
+      ],
+      "hash": "4e1c9777bafeeb3186616d5948d4b41e0da0564ba5fa04f67c13511ba3dfb78f",
+      "importsFiles": [
+        "build/lib/jazz_improv/harmony_viterbi.py",
+        "build/lib/jazz_improv/melody_ir.py",
+        "build/lib/jazz_improv/prng.py",
+        "build/lib/jazz_improv/smf1.py"
+      ],
+      "path": "build/lib/jazz_improv/microtiming.py"
+    },
+    {
+      "hash": "5f72fb1bba91f70adeaf04f13c20bedaf7138225ef50c46b7de39b3ee997c2f2",
+      "path": "build/lib/jazz_improv/presets.py"
+    },
+    {
+      "failurePaths": [
+        {
+          "in": "choice",
+          "kind": "raise",
+          "line": 43
+        },
+        {
+          "in": "weighted_choice",
+          "kind": "raise",
+          "line": 49
+        }
+      ],
+      "hash": "309df3769c79fdec8b113fff05fb26a5ca043c7370cffd45592ffbf84def771c",
+      "path": "build/lib/jazz_improv/prng.py"
+    },
+    {
+      "exports": [
+        "build_amber_head",
+        "build_quintet_shout_chorus",
+        "build_trumpet_background_pads",
+        "build_wake_up_head",
+        "harmonize_tenor_frontline"
+      ],
+      "hash": "c763fb232f44a906dac3529b47e3ca3f4015400c2c9742f4bf915b26c43fcc73",
+      "importsFiles": [
+        "build/lib/jazz_improv/factor_oracle.py",
+        "build/lib/jazz_improv/harmony_viterbi.py",
+        "build/lib/jazz_improv/melody_ir.py",
+        "build/lib/jazz_improv/prng.py"
+      ],
+      "path": "build/lib/jazz_improv/quintet_horns.py"
+    },
+    {
+      "exports": [
+        "bjorklund",
+        "generate_drum_track",
+        "inter_onset_intervals",
+        "plan_phrase_structure",
+        "schedule_comping_rhythm"
+      ],
+      "failurePaths": [
+        {
+          "in": "bjorklund",
+          "kind": "raise",
+          "line": 35
+        }
+      ],
+      "hash": "d5717f1a443d3460a8aad1b6cffca9ff8b885e04dfb0aa5dcf02824daa6542c1",
+      "importsFiles": [
+        "build/lib/jazz_improv/harmony_viterbi.py",
+        "build/lib/jazz_improv/prng.py"
+      ],
+      "path": "build/lib/jazz_improv/rhythm_euclid.py"
+    },
+    {
+      "exports": [
+        "encode_smf1_midi",
+        "validate_smf1_bytes",
+        "write_smf1_midi"
+      ],
+      "failurePaths": [
+        {
+          "in": "_encode_vlq",
+          "kind": "raise",
+          "line": 33
+        },
+        {
+          "in": "validate_smf1_bytes",
+          "kind": "raise",
+          "line": 118
+        },
+        {
+          "in": "validate_smf1_bytes",
+          "kind": "raise",
+          "line": 121
+        },
+        {
+          "in": "validate_smf1_bytes",
+          "kind": "raise",
+          "line": 132
+        },
+        {
+          "in": "validate_smf1_bytes",
+          "kind": "raise",
+          "line": 140
+        },
+        {
+          "in": "validate_smf1_bytes",
+          "kind": "raise",
+          "line": 175
+        }
+      ],
+      "hash": "2be9b3209776286070a629bca1ed9b5b9b91bb9702598463a2086bcc21233b74",
+      "path": "build/lib/jazz_improv/smf1.py"
+    },
+    {
+      "exports": [
+        "compose_trade_session",
+        "trade_chart"
+      ],
+      "failurePaths": [
+        {
+          "in": "trade_chart",
+          "kind": "raise",
+          "line": 55
+        },
+        {
+          "in": "_passage",
+          "kind": "raise",
+          "line": 75
+        },
+        {
+          "in": "_passage",
+          "kind": "raise",
+          "line": 89
+        },
+        {
+          "in": "_catch_baton",
+          "kind": "raise",
+          "line": 98
+        },
+        {
+          "in": "compose_trade_session",
+          "kind": "raise",
+          "line": 135
+        },
+        {
+          "in": "compose_trade_session",
+          "kind": "raise",
+          "line": 175
+        },
+        {
+          "in": "compose_trade_session",
+          "kind": "raise",
+          "line": 180
+        }
+      ],
+      "hash": "2c2df2a9656d56f64d5f777c7a832ceae5dfaeca5fd0eeae2d05b2c840459b69",
+      "importOrder": [
+        "build/lib/jazz_improv/__init__.py",
+        "build/lib/jazz_improv/trade_score.py",
+        "build/lib/jazz_improv/arrangement.py",
+        "build/lib/jazz_improv/harmony_viterbi.py",
+        "build/lib/jazz_improv/melody_ir.py",
+        "build/lib/jazz_improv/metrics.py",
+        "build/lib/jazz_improv/microtiming.py",
+        "build/lib/jazz_improv/presets.py",
+        "build/lib/jazz_improv/prng.py",
+        "build/lib/jazz_improv/rhythm_euclid.py",
+        "build/lib/jazz_improv/trade_album.py",
+        "build/lib/jazz_improv/trade_lines.py"
+      ],
+      "importsFiles": [
+        "build/lib/jazz_improv/__init__.py",
+        "build/lib/jazz_improv/arrangement.py",
+        "build/lib/jazz_improv/harmony_viterbi.py",
+        "build/lib/jazz_improv/melody_ir.py",
+        "build/lib/jazz_improv/metrics.py",
+        "build/lib/jazz_improv/microtiming.py",
+        "build/lib/jazz_improv/presets.py",
+        "build/lib/jazz_improv/prng.py",
+        "build/lib/jazz_improv/rhythm_euclid.py",
+        "build/lib/jazz_improv/trade_album.py",
+        "build/lib/jazz_improv/trade_lines.py",
+        "build/lib/jazz_improv/trade_score.py"
+      ],
+      "path": "build/lib/jazz_improv/trade.py"
+    },
+    {
+      "exports": [
+        "arrange_album",
+        "catch",
+        "handoff",
+        "keys",
+        "voice_phrases"
+      ],
+      "failurePaths": [
+        {
+          "in": "finish",
+          "kind": "raise",
+          "line": 34
+        },
+        {
+          "in": "arrange_album",
+          "kind": "raise",
+          "line": 112
+        }
+      ],
+      "hash": "d1941c697c8f7170beed72ec09a5a3b2e651f0c69a50890ae0d54437c8a24082",
+      "importsFiles": [
+        "build/lib/jazz_improv/microtiming.py",
+        "build/lib/jazz_improv/trade_tenor.py"
+      ],
+      "path": "build/lib/jazz_improv/trade_album.py"
+    },
+    {
+      "exports": [
+        "drum_answer",
+        "play_line",
+        "rhythm_section"
+      ],
+      "failurePaths": [
+        {
+          "in": "__post_init__",
+          "kind": "raise",
+          "line": 20
+        }
+      ],
+      "hash": "2b500034cc391e6db56826e927d563969fde60ae0427b8d9309118c1601b3d2d",
+      "importOrder": [
+        "build/lib/jazz_improv/__init__.py",
+        "build/lib/jazz_improv/trade_score.py",
+        "build/lib/jazz_improv/microtiming.py",
+        "build/lib/jazz_improv/prng.py"
+      ],
+      "importsFiles": [
+        "build/lib/jazz_improv/__init__.py",
+        "build/lib/jazz_improv/microtiming.py",
+        "build/lib/jazz_improv/prng.py",
+        "build/lib/jazz_improv/trade_score.py"
+      ],
+      "path": "build/lib/jazz_improv/trade_lines.py"
+    },
+    {
+      "hash": "d70704577edd5d1a2a165edb515bcc389e0f927f47f15743d1b1108f9628eab1",
+      "importsFiles": [
+        "build/lib/jazz_improv/microtiming.py"
+      ],
+      "path": "build/lib/jazz_improv/trade_score.py"
+    },
+    {
+      "exports": [
+        "beat",
+        "coleman"
+      ],
+      "failurePaths": [
+        {
+          "in": "phrase",
+          "kind": "raise",
+          "line": 27
+        }
+      ],
+      "hash": "73da56471634aa44c869985a5c42419071d28a515bc6a6303d6c265c6b563787",
+      "importsFiles": [
+        "build/lib/jazz_improv/microtiming.py"
+      ],
+      "path": "build/lib/jazz_improv/trade_tenor.py"
+    },
+    {
+      "failurePaths": [
+        {
+          "in": "__getattr__",
+          "kind": "raise",
+          "line": 59
+        }
+      ],
+      "hash": "ed10ee1b6d54d1376730d47bbfd1816462969cc9fc595c9c4a7239ca68c3776b",
+      "importsFiles": [
+        "build/lib/rhythm_dsp/characters.py"
+      ],
+      "path": "build/lib/rhythm_dsp/__init__.py"
+    },
+    {
+      "exports": [
+        "render_brushed_drums"
+      ],
+      "hash": "364786010b034f9f707c5f092c5c6f28d6cb1f4c83be196c026d6c268de87b7b",
+      "path": "build/lib/rhythm_dsp/brushed_drums.py"
+    },
+    {
+      "exports": [
+        "default_roster_path",
+        "load_character_roster",
+        "packaged_roster_path",
+        "resolve_character_voice"
+      ],
+      "failurePaths": [
+        {
+          "in": "resolve_character_voice",
+          "kind": "raise",
+          "line": 154
+        }
+      ],
+      "hash": "771ce9a8797c39bee0304f9a45ea605835d5d4151f52946760ba9c7a6771b2e4",
+      "path": "build/lib/rhythm_dsp/characters.py"
+    },
+    {
+      "hash": "0550b7973a523f363f898e8fece153eb289ddcb4eda041e60bf9e69730ad72a0",
+      "path": "build/lib/rhythm_dsp/data/characters.json"
+    },
+    {
+      "exports": [
+        "apply_leslie_122_chorale",
+        "render_hammond_b3"
+      ],
+      "hash": "c16f6912585613ac107e328f3cce581b8fd0002acb931e9de4a2c3e985f52cce",
+      "importsFiles": [
+        "build/lib/rhythm_dsp/salamander_piano.py"
+      ],
+      "path": "build/lib/rhythm_dsp/hammond_b3.py"
+    },
+    {
+      "exports": [
+        "default_horns_cache_dir",
+        "render_jazz_trumpet",
+        "render_tenor_sax"
+      ],
+      "failurePaths": [
+        {
+          "in": "default_horns_cache_dir",
+          "kind": "except",
+          "line": 106
+        }
+      ],
+      "hash": "4a2e0e24ed5a847168f83e789a72ad60ee2e51fdd3b30cb446e0a072f6fb5fe5",
+      "importsFiles": [
+        "build/lib/rhythm_dsp/salamander_piano.py",
+        "build/lib/rhythm_dsp/upright_bass.py",
+        "build/lib/rhythm_dsp/vocal_prosody.py"
+      ],
+      "path": "build/lib/rhythm_dsp/horns.py"
+    },
+    {
+      "exports": [
+        "analyze_stereo",
+        "apply_jazz_club_reverb",
+        "apply_vocal_midrange_duck",
+        "mix_quartet",
+        "write_wav_stereo"
+      ],
+      "hash": "0d91b888164557b75652f92a3197383424a8244f555d2c3cbe897c76bd25ab0d",
+      "path": "build/lib/rhythm_dsp/mixer.py"
+    },
+    {
+      "exports": [
+        "render_nylon_guitar"
+      ],
+      "hash": "606f3d96734f7cc4378c4732012acc80321201012b3bb66e98f2103e6a032c1e",
+      "path": "build/lib/rhythm_dsp/nylon_guitar.py"
+    },
+    {
+      "exports": [
+        "default_salamander_dir",
+        "render_warm_pad"
+      ],
+      "failurePaths": [
+        {
+          "in": "default_salamander_dir",
+          "kind": "except",
+          "line": 72
+        },
+        {
+          "in": "_read_wav_stereo_float64",
+          "kind": "raise",
+          "line": 96
+        },
+        {
+          "in": "__init__",
+          "kind": "raise",
+          "line": 156
+        },
+        {
+          "in": "_load_wav",
+          "kind": "raise",
+          "line": 216
+        },
+        {
+          "in": "_find_region",
+          "kind": "raise",
+          "line": 251
+        }
+      ],
+      "hash": "0eeda83cc725621a031965265074cbcd56a556b847c82900a612ef06f88b3126",
+      "path": "build/lib/rhythm_dsp/salamander_piano.py"
+    },
+    {
+      "exports": [
+        "render_trade"
+      ],
+      "failurePaths": [
+        {
+          "in": "_active_gain",
+          "kind": "raise",
+          "line": 61
+        },
+        {
+          "in": "render_trade",
+          "kind": "raise",
+          "line": 108
+        }
+      ],
+      "hash": "b91dec2f68fc45a210cdb66eba4342d3a5c5b00dfb9e2396de94dcae49210aee",
+      "importOrder": [
+        "src/jazz_improv/arrangement.py",
+        "build/lib/rhythm_dsp/brushed_drums.py",
+        "build/lib/rhythm_dsp/horns.py",
+        "build/lib/rhythm_dsp/mixer.py",
+        "build/lib/rhythm_dsp/salamander_piano.py",
+        "build/lib/rhythm_dsp/upright_bass.py"
+      ],
+      "importsFiles": [
+        "build/lib/rhythm_dsp/brushed_drums.py",
+        "build/lib/rhythm_dsp/horns.py",
+        "build/lib/rhythm_dsp/mixer.py",
+        "build/lib/rhythm_dsp/salamander_piano.py",
+        "build/lib/rhythm_dsp/upright_bass.py",
+        "src/jazz_improv/arrangement.py"
+      ],
+      "path": "build/lib/rhythm_dsp/trade_render.py"
+    },
+    {
+      "exports": [
+        "render_upright_bass"
+      ],
+      "hash": "fe702a6e079ce350c790918cd8c0148434a46b24960ba99bbe2f3f510ac85da4",
+      "path": "build/lib/rhythm_dsp/upright_bass.py"
+    },
+    {
+      "exports": [
+        "apply_ribbon_mic_eq",
+        "apply_zero_phase_envelope_coupled_tilt",
+        "default_kokoro_paths",
+        "equal_power_pan",
+        "estimate_pcenter_preroll",
+        "resolve_harmonic_pitch_shift",
+        "stage_active_speech_lufs",
+        "td_psola_pitch_shift",
+        "verify_whitebox_svs_boundary_hygiene",
+        "yin_pitch_track"
+      ],
+      "failurePaths": [
+        {
+          "in": "__init__",
+          "kind": "except",
+          "line": 607
+        },
+        {
+          "in": "__init__",
+          "kind": "raise",
+          "line": 608
+        }
+      ],
+      "hash": "16add970d3810d522285921d33df840e1e10b87458afc9fccc7bd118127806d5",
+      "importsFiles": [
+        "build/lib/rhythm_dsp/characters.py"
+      ],
+      "path": "build/lib/rhythm_dsp/vocal_prosody.py"
+    }
+  ]
 }

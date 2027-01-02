@@ -592,9 +592,22 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--form applies only to session 010")
 
     if args.list_characters:
-        from rhythm_dsp.characters import load_character_roster
-
-        by_id, _, ethos = load_character_roster()
+        try:
+            loader = globals().get("load_character_roster") or __getattr__("load_character_roster")
+            by_id, _, ethos = loader()
+        except Exception as exc:
+            sys.stderr.write(
+                json.dumps(
+                    {
+                        "code": "ROSTER_LOAD_FAILED",
+                        "message": str(exc),
+                        "hint": "Ensure the packaged character roster (roster/characters.json) is intact or reinstall dogfood-jazz-sessions.",
+                        "retryable": False,
+                    }
+                )
+                + "\n"
+            )
+            return 1
         print(
             json.dumps(
                 {

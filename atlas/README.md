@@ -1,14 +1,23 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2027-01-02 from commit 7b938b9 by Atlas 1.29.0.
+Mapped at 2027-01-02 from commit 8905696 by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly Python (41 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.
+9 parts, mostly Python (72 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-31 (161599d)
+## What changed since 2027-01-02 (7b938b9)
 
-Nothing structural changed since 2026-12-31; 1 file added and 1 changed content.
+- build/lib/rhythm_dsp/data/characters.json is now read by build/lib/rhythm_dsp/characters.py.
+- roster/characters.json is now also read by build/lib/rhythm_dsp/characters.py.
+- site/src/components/JazzListeningRoom.astro is now read by tests/node-cli.test.mjs.
+- And 1 more new writer or reader of a place.
+- In src/dogfood_jazz_cli.py, `main` lost a step, `load_character_roster`.
+- build/lib/dogfood_jazz_cli.py is new and belongs to no part, so atlas check fails on it against the previous map.
+- build/lib/jazz_improv/__init__.py is new and belongs to no part, so atlas check fails on it against the previous map.
+- build/lib/jazz_improv/arrangement.py is new and belongs to no part, so atlas check fails on it against the previous map.
+- And 29 more new files that belong to no part.
+- 33 files added and 9 changed content, across 5 parts.
 
 ## What comes in
 
@@ -23,9 +32,8 @@ Nothing structural changed since 2026-12-31; 1 file added and 1 changed content.
 
 1. The workflow runs site/scripts/stage-media.mjs, site/astro.config.mjs and site/src/ in the site, src/dogfood_jazz_cli.py in src, and tests/node-cli.test.mjs and tests/ in tests.
    1. Inside src/dogfood_jazz_cli.py, `main` does, in order: `keys` and `improvise_jazz`.
-   2. Or, when `args.list_characters`, `main` does `load_character_roster` instead.
-   3. Or, when `args.session is not None`, `main` does `compose_full_arrangement`, `render_trade` and `compose_full_arrangement` instead.
-   4. **`compose_full_arrangement`** runs, in order:
+   2. Or, when `args.session is not None`, `main` does `compose_full_arrangement`, `render_trade` and `compose_full_arrangement` instead.
+   3. **`compose_full_arrangement`** runs, in order:
       1. `Mulberry32`
       2. `parse_chord`
       3. `solve_viterbi_voicings`
@@ -37,7 +45,7 @@ Nothing structural changed since 2026-12-31; 1 file added and 1 changed content.
       9. `plan_phrase_structure`
       10. `generate_solo_melody`
       11. `build_trumpet_background_pads`
-   5. **`render_trade`** runs, in order:
+   4. **`render_trade`** runs, in order:
       1. `HornSectionSampler`
       2. `HornNote`
       3. `BassNote`
@@ -47,7 +55,7 @@ Nothing structural changed since 2026-12-31; 1 file added and 1 changed content.
       7. `PianoNote`
       8. `SalamanderGrandSampler`
       9. `StereoStem`
-   6. **`compose_full_arrangement`** runs, in order:
+   5. **`compose_full_arrangement`** runs, in order:
       1. `Mulberry32`
       2. `parse_chord`
       3. `solve_viterbi_voicings`
@@ -59,7 +67,7 @@ Nothing structural changed since 2026-12-31; 1 file added and 1 changed content.
       9. `plan_phrase_structure`
       10. `generate_solo_melody`
       11. `build_trumpet_background_pads`
-   7. **`improvise_jazz`** runs, in order:
+   6. **`improvise_jazz`** runs, in order:
       1. `JazzPreset`
       2. `Mulberry32`
       3. `harmony_viterbi.py` (3 steps)
@@ -96,11 +104,11 @@ CI writes only to site/public/media/, which is not tracked.
 
 ## What tends to change together
 
-- **bin/dogfood-jazz.mjs** and **tests/node-cli.test.mjs** changed together in 6 of 7 commits, and the tests part imports the bin part.
+- **bin/dogfood-jazz.mjs** and **tests/node-cli.test.mjs** changed together in 6 of 8 commits, and the tests part imports the bin part.
 - **bin/dogfood-jazz.mjs** and **site/src/site-config.ts** changed together in 5 of 7 commits, though neither part imports the other.
-- **tests/node-cli.test.mjs** and **tests/test_improv_invariants.py** changed together in 7 of 10 commits, inside the tests part.
 - **src/dogfood_jazz_cli.py** and **src/rhythm_dsp/__init__.py** changed together in 7 of 11 commits, inside the src part.
 - **src/rhythm_dsp/__init__.py** and **tests/test_improv_invariants.py** changed together in 7 of 11 commits, and the tests part imports the src part.
+- **tests/node-cli.test.mjs** and **tests/test_improv_invariants.py** changed together in 7 of 11 commits, inside the tests part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
@@ -132,16 +140,17 @@ People write .github/, the repository root, sessions/ and site/. Nothing in this
 
 Read those in order to follow one pull request end to end.
 
-Beside the path, src/dogfood_jazz_cli.py also calls src/jazz_improv/engine.py, src/rhythm_dsp/characters.py and src/rhythm_dsp/trade_render.py. Beside the path, src/jazz_improv/arrangement.py also calls src/jazz_improv/quintet_horns.py, src/jazz_improv/melody_ir.py, src/jazz_improv/rhythm_euclid.py and src/jazz_improv/trade.py.
+Beside the path, src/dogfood_jazz_cli.py also calls src/jazz_improv/engine.py and src/rhythm_dsp/trade_render.py. Beside the path, src/jazz_improv/arrangement.py also calls src/jazz_improv/quintet_horns.py, src/jazz_improv/melody_ir.py, src/jazz_improv/rhythm_euclid.py and src/jazz_improv/trade.py.
 
 ## What this map cannot see
 
 - 2 imports could not be resolved: `src/dogfood_jazz_cli.py` imports a path built at run time; `src/rhythm_dsp/__init__.py` imports a path built at run time.
 - 2 reads use paths built at run time and are not named here.
 - 2 writes go to places this repository does not track, so they are not listed as generated.
-- 10 writes and 9 reads go to a path their caller passes, not to this repository.
+- 10 writes and 8 reads go to a path their caller passes, not to this repository.
 - 11 reads go to the directory the command is run in (roster/ and sessions/), not to this repository.
 - 2 commands are built at run time and not followed, 1 of them in tests.
+- 32 files belong to no part: build/lib/dogfood_jazz_cli.py, build/lib/jazz_improv/__init__.py, build/lib/jazz_improv/arrangement.py and 29 more.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.
