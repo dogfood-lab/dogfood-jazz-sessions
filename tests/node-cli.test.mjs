@@ -40,6 +40,16 @@ function runCli(args, options = {}) {
   });
 }
 
+test("the listening room exposes a named, keyboard-focusable piano roll scroller", () => {
+  const source = readFileSync(join(ROOT, "site/src/components/JazzListeningRoom.astro"), "utf8");
+  const stage = source.match(/<div\b[^>]*class="jlr-roll-stage"[^>]*>/)?.[0] ?? "";
+  assert.match(stage, /\btabindex="0"/);
+  assert.match(stage, /\brole="region"/);
+  assert.match(stage, /\baria-label="[^"]*piano roll[^"]*"/i);
+  assert.match(source, /\.jlr-roll-stage\s*\{[^}]*overflow:\s*auto/);
+  assert.match(source, /\.jlr-roll-stage:focus-visible\s*\{[^}]*outline:\s*\d+px solid/);
+});
+
 test("character roster persists off-mic bandstand and deliberate in-the-mic vocalist recipes", () => {
   const roster = loadCharacterRoster();
   assert.equal(roster.schema_version, "dogfood-jazz-character-roster/v1");
