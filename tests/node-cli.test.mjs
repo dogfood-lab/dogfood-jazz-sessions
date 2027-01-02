@@ -48,6 +48,8 @@ test("the listening room exposes a named, keyboard-focusable piano roll scroller
   assert.match(stage, /\baria-label="[^"]*piano roll[^"]*"/i);
   assert.match(source, /\.jlr-roll-stage\s*\{[^}]*overflow:\s*auto/);
   assert.match(source, /\.jlr-roll-stage:focus-visible\s*\{[^}]*outline:\s*\d+px solid/);
+  // WCAG 2.2 SC 2.4.3 Focus Order: mobile layout must not visually reorder .jlr-deck above .jlr-rail
+  assert.doesNotMatch(source, /\.jlr-deck\s*\{[^}]*\border\s*:\s*-/);
 });
 
 test("character roster persists off-mic bandstand and deliberate in-the-mic vocalist recipes", () => {
