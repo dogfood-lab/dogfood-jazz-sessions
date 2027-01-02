@@ -13,9 +13,11 @@ Tuned specifically for late-night acoustic jazz (Bill Evans / Miles Davis trio):
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Iterable
 
 import numpy as np
+from scipy.fft import irfft, next_fast_len, rfft, rfftfreq
 from scipy.signal import butter, sosfilt
 
 
@@ -50,15 +52,63 @@ def _pan_stereo(mono: np.ndarray, pan: float) -> np.ndarray:
     return out
 
 
-def _pinkish_noise(n: int, rng: np.random.Generator) -> np.ndarray:
-    """Smooth 1/f-tilted velvet noise via FFT spectral shaping (warm, non-hissy)."""
-    white = rng.standard_normal(n)
-    spec = np.fft.rfft(white)
-    freqs = np.fft.rfftfreq(n, d=1.0 / SAMPLE_RATE)
+_TILT_CACHE_MAX_FFT = 131_072
+
+
+@lru_cache(maxsize=64)
+def _butter_sos(
+    order: int,
+    cutoff: float | tuple[float, float],
+    btype: str,
+    sr: int,
+) -> np.ndarray:
+    """Design and cache second-order-section Butterworth filter coefficients."""
+    return butter(order, cutoff, btype=btype, fs=sr, output="sos")
+
+
+@lru_cache(maxsize=16)
+def _kit_overhead_sos(sr: int) -> np.ndarray:
+    """Warm vintage ribbon overhead rolloff (42 Hz HPF, silky 9.2 kHz LPF)."""
+    return np.vstack([
+        _butter_sos(2, 42.0, "highpass", sr),
+        _butter_sos(2, 9_200.0, "lowpass", sr),
+    ])
+
+
+@lru_cache(maxsize=32)
+def _cached_pinkish_tilt(n_fft: int, sr: int) -> np.ndarray:
+    freqs = rfftfreq(n_fft, d=1.0 / sr)
     # 1 / f^0.55 tilt (~ -3.3 dB/oct) for natural acoustic brush/cymbal silkiness
     tilt = 1.0 / np.maximum(freqs, 40.0) ** 0.55
     tilt[0] = 0.0
-    shaped = np.fft.irfft(spec * tilt, n=n)
+    tilt.flags.writeable = False
+    return tilt
+
+
+def _pinkish_tilt(n_fft: int, sr: int = SAMPLE_RATE) -> np.ndarray:
+    if n_fft <= _TILT_CACHE_MAX_FFT:
+        return _cached_pinkish_tilt(n_fft, sr)
+    freqs = rfftfreq(n_fft, d=1.0 / sr)
+    tilt = 1.0 / np.maximum(freqs, 40.0) ** 0.55
+    tilt[0] = 0.0
+    return tilt
+
+
+def _pinkish_noise(
+    n: int,
+    rng: np.random.Generator,
+    sr: int = SAMPLE_RATE,
+) -> np.ndarray:
+    """Smooth 1/f-tilted velvet noise via padded FFT spectral shaping (warm, non-hissy)."""
+    if n <= 0:
+        return np.zeros(0, dtype=np.float64)
+    white = rng.standard_normal(n)
+    if n == 1:
+        return np.zeros(1, dtype=np.float64)
+    n_fft = next_fast_len(n, real=True)
+    spec = rfft(white, n=n_fft)
+    tilt = _pinkish_tilt(n_fft, sr)
+    shaped = irfft(spec * tilt, n=n_fft)[:n]
     std = float(np.std(shaped))
     return shaped / std if std > 1e-9 else shaped
 
@@ -76,7 +126,7 @@ def _synth_feathered_kick(velocity: int, sr: int, rng: np.random.Generator) -> n
 
     body = np.sin(phase) * np.exp(-t / (0.105 + 0.035 * vel))
     raw = rng.standard_normal(n)
-    beater_bp = butter(2, [110.0, 340.0], btype="bandpass", fs=sr, output="sos")
+    beater_bp = _butter_sos(2, (110.0, 340.0), "bandpass", sr)
     beater = sosfilt(beater_bp, raw) * np.exp(-t / 0.015) * 0.22
 
     sig = (body + beater) * (0.24 + 0.76 * (vel ** 1.35))
@@ -92,13 +142,13 @@ def _synth_hihat_chick(velocity: int, sr: int, rng: np.random.Generator) -> np.n
     t = np.arange(n, dtype=np.float64) / sr
 
     # Velvety pink-tilted noise bandpassed to crisp bronze chick range (no piercing >10k fizz)
-    pink = _pinkish_noise(n, rng)
-    hh_bp = butter(3, [3400.0, 8200.0], btype="bandpass", fs=sr, output="sos")
+    pink = _pinkish_noise(n, rng, sr=sr)
+    hh_bp = _butter_sos(3, (3400.0, 8200.0), "bandpass", sr)
     chick = sosfilt(hh_bp, pink)
 
     # Subtle high-band metallic modulation for genuine brass cymbal bite
     fm_mod = np.sin(2.0 * np.pi * 5180.0 * t + 2.4 * np.sin(2.0 * np.pi * 3690.0 * t))
-    fm_bp = butter(2, [4200.0, 8500.0], btype="bandpass", fs=sr, output="sos")
+    fm_bp = _butter_sos(2, (4200.0, 8500.0), "bandpass", sr)
     metal = sosfilt(fm_bp, fm_mod)
 
     env = np.exp(-t / (0.013 + 0.007 * vel))
@@ -120,8 +170,8 @@ def _synth_side_stick(velocity: int, sr: int, rng: np.random.Generator) -> np.nd
         + 0.64 * np.sin(2.0 * np.pi * 1685.0 * t + 0.4) * np.exp(-t / 0.0095)
         + 0.36 * np.sin(2.0 * np.pi * 2940.0 * t + 1.1) * np.exp(-t / 0.0055)
     )
-    pink = _pinkish_noise(n, rng)
-    wood_bp = butter(2, [950.0, 4200.0], btype="bandpass", fs=sr, output="sos")
+    pink = _pinkish_noise(n, rng, sr=sr)
+    wood_bp = _butter_sos(2, (950.0, 4200.0), "bandpass", sr)
     snap = sosfilt(wood_bp, pink) * np.exp(-t / 0.0065)
 
     sig = (0.72 * modes + 0.48 * snap) * (0.22 + 0.78 * (vel ** 1.15))
@@ -145,8 +195,8 @@ def _synth_snare_stick(velocity: int, sr: int, rng: np.random.Generator) -> np.n
     )
 
     # Crisp snare-wire rattle under the bottom head (1.3 - 6.2 kHz)
-    pink = _pinkish_noise(n, rng)
-    wire_bp = butter(2, [1300.0, 6200.0], btype="bandpass", fs=sr, output="sos")
+    pink = _pinkish_noise(n, rng, sr=sr)
+    wire_bp = _butter_sos(2, (1300.0, 6200.0), "bandpass", sr)
     wires = sosfilt(wire_bp, pink) * np.exp(-t / (0.042 + 0.036 * vel))
 
     sig = (0.46 * body + (0.48 + 0.36 * vel) * wires) * (0.16 + 0.84 * (vel ** 1.25))
@@ -167,8 +217,8 @@ def _synth_brush_tap(velocity: int, sr: int, rng: np.random.Generator) -> np.nda
     head = np.sin(head_phase) * np.exp(-t / 0.042)
 
     # Warm pink-tilted wire-bristle slap rolled off smoothly above 5.8 kHz
-    pink = _pinkish_noise(n, rng)
-    bristle_bp = butter(2, [1100.0, 5600.0], btype="bandpass", fs=sr, output="sos")
+    pink = _pinkish_noise(n, rng, sr=sr)
+    bristle_bp = _butter_sos(2, (1100.0, 5600.0), "bandpass", sr)
     bristles = sosfilt(bristle_bp, pink)
 
     b_env = np.exp(-t / (0.032 + 0.020 * vel))
@@ -192,9 +242,9 @@ def _synth_brush_swish(
     n = int(round(dur * sr))
     t = np.arange(n, dtype=np.float64) / sr
 
-    pink = _pinkish_noise(n, rng)
-    warm_bp = butter(2, [1100.0, 3400.0], btype="bandpass", fs=sr, output="sos")
-    silk_bp = butter(2, [3000.0, 5800.0], btype="bandpass", fs=sr, output="sos")
+    pink = _pinkish_noise(n, rng, sr=sr)
+    warm_bp = _butter_sos(2, (1100.0, 3400.0), "bandpass", sr)
+    silk_bp = _butter_sos(2, (3000.0, 5800.0), "bandpass", sr)
     warm = sosfilt(warm_bp, pink)
     silk = sosfilt(silk_bp, pink)
 
@@ -224,8 +274,8 @@ def _synth_ride_cymbal(
     t = np.arange(n, dtype=np.float64) / sr
 
     # 1. Crisp hickory wood-tip stick ping (focused high-mid transient, 22-40 ms)
-    pink = _pinkish_noise(n, rng)
-    wood_bp = butter(3, [2300.0, 4600.0], btype="bandpass", fs=sr, output="sos")
+    pink = _pinkish_noise(n, rng, sr=sr)
+    wood_bp = _butter_sos(3, (2300.0, 4600.0), "bandpass", sr)
     wood_click = sosfilt(wood_bp, pink) * np.exp(-t / 0.0075)
 
     # Tiny focused metallic ping sheen (Strictly high-frequency, short decay!)
@@ -247,12 +297,12 @@ def _synth_ride_cymbal(
         np.sin(2.0 * np.pi * c1 * t + mod_idx * np.sin(2.0 * np.pi * m1 * t))
         + 0.72 * np.sin(2.0 * np.pi * c2 * t + mod_idx * np.sin(2.0 * np.pi * m2 * t))
     )
-    bronze_bp = butter(3, [3200.0, 9200.0], btype="bandpass", fs=sr, output="sos")
+    bronze_bp = _butter_sos(3, (3200.0, 9200.0), "bandpass", sr)
     bronze = sosfilt(bronze_bp, bronze_fm)
 
     # 3. Silky ribbon-mic bronze air shimmer (warmly rolled off above 8.2 kHz)
-    air_bp = butter(3, [3600.0, 8200.0], btype="bandpass", fs=sr, output="sos")
-    shimmer = sosfilt(air_bp, _pinkish_noise(n, rng))
+    air_bp = _butter_sos(3, (3600.0, 8200.0), "bandpass", sr)
+    shimmer = sosfilt(air_bp, _pinkish_noise(n, rng, sr=sr))
 
     wash_tau = (0.20 + 0.18 * vel) if not bell else 0.22
     wash_env = (1.0 - np.exp(-t / 0.014)) * np.exp(-t / wash_tau)
@@ -284,11 +334,11 @@ def _synth_continuous_brush_stir(
     t = np.arange(n, dtype=np.float64) / sr
     beat_hz = bpm / 60.0
 
-    pink_l = _pinkish_noise(n, rng)
-    pink_r = 0.72 * pink_l + 0.69 * _pinkish_noise(n, rng)
+    pink_l = _pinkish_noise(n, rng, sr=sr)
+    pink_r = 0.72 * pink_l + 0.69 * _pinkish_noise(n, rng, sr=sr)
 
-    dark_bp = butter(2, [950.0, 2900.0], btype="bandpass", fs=sr, output="sos")
-    silk_bp = butter(2, [2400.0, 5400.0], btype="bandpass", fs=sr, output="sos")
+    dark_bp = _butter_sos(2, (950.0, 2900.0), "bandpass", sr)
+    silk_bp = _butter_sos(2, (2400.0, 5400.0), "bandpass", sr)
     dark_l, silk_l = sosfilt(dark_bp, pink_l), sosfilt(silk_bp, pink_l)
     dark_r, silk_r = sosfilt(dark_bp, pink_r), sosfilt(silk_bp, pink_r)
 
@@ -372,9 +422,7 @@ def render_brushed_drums(
         stereo[start_idx:end_idx] += _pan_stereo(mono[: end_idx - start_idx], pan)
 
     # Warm vintage ribbon overhead rolloff (42 Hz HPF, silky 9.2 kHz LPF)
-    hpf = butter(2, 42.0, btype="highpass", fs=sr, output="sos")
-    lpf = butter(2, 9_200.0, btype="lowpass", fs=sr, output="sos")
-    kit_sos = np.vstack([hpf, lpf])
+    kit_sos = _kit_overhead_sos(sr)
     stereo[:, 0] = sosfilt(kit_sos, stereo[:, 0])
     stereo[:, 1] = sosfilt(kit_sos, stereo[:, 1])
     return stereo
