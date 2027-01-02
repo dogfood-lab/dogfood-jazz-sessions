@@ -2839,7 +2839,7 @@
           "exports": [
             "render_brushed_drums"
           ],
-          "hash": "f958b1a120ba64841c7d6ce3289921d6cf9125b1aea1929f55cd3d54bd4adc02",
+          "hash": "364786010b034f9f707c5f092c5c6f28d6cb1f4c83be196c026d6c268de87b7b",
           "path": "src/rhythm_dsp/brushed_drums.py"
         },
         {
@@ -3174,7 +3174,7 @@
         "node --test",
         "pytest"
       ],
-      "testedBy": 10,
+      "testedBy": 11,
       "unresolvedNamed": [
         {
           "path": "src/dogfood_jazz_cli.py",
@@ -3233,6 +3233,22 @@
             "bin/dogfood-jazz.mjs"
           ],
           "testFramework": "node --test"
+        },
+        {
+          "exports": [
+            "test_butterworth_filter_coefficients_are_cached_across_hits_and_renders",
+            "test_continuous_brush_stir_prime_length_performance_regression",
+            "test_pinkish_noise_exact_parity_on_smooth_lengths_and_edge_cases",
+            "test_pinkish_noise_spectral_parity_and_padding_on_prime_lengths"
+          ],
+          "hash": "a52cf0c456c281c07bb4571bde71ce279a4a17467ee7c83e48c3e01757f7d818",
+          "importsFiles": [
+            "src/rhythm_dsp/__init__.py",
+            "src/rhythm_dsp/brushed_drums.py"
+          ],
+          "path": "tests/test_brushed_drums_optimizations.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         },
         {
           "exports": [
@@ -3639,7 +3655,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 10
+          "files": 11
         },
         {
           "boundary": "bin",
@@ -3717,7 +3733,7 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 10,
+          "files": 11,
           "job": "python",
           "runner": "pytest",
           "step": "Run 5-layer theory, PRNG parity, SMF-1 & prosody invariants"
@@ -4128,7 +4144,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 10
+          "files": 11
         },
         {
           "boundary": "bin",
@@ -4205,7 +4221,7 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 10,
+          "files": 11,
           "job": "publish",
           "runner": "pytest",
           "step": "Run full Node & Python pre-publish verification"
@@ -4403,8 +4419,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "161599d1d47ad0c9d3ec52e01e0ddc964edab8a1",
-    "tracked": 194
+    "commit": "7b938b99c1511e925bc0ecf3381142d63da32979",
+    "tracked": 195
   },
   "landings": [
     {
@@ -5346,6 +5362,6 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 11,
+  "testFiles": 12,
   "unassigned": []
 }

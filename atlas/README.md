@@ -1,26 +1,18 @@
 # dogfood-jazz-sessions: how it works
 
-Mapped at 2026-12-31 from commit 161599d by Atlas 1.29.0.
+Mapped at 2027-01-02 from commit 7b938b9 by Atlas 1.29.0.
 
 ## What this is
 
-9 parts, mostly Python (40 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.
+9 parts, mostly Python (41 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.
 
-## What changed since 2026-12-28 (ef9bb2b)
+## What changed since 2026-12-31 (161599d)
 
-- sessions/010-stroll-and-trade/010-stroll-and-trade_piano.mid is now read by sessions/010-stroll-and-trade/manifest.json.
-- sessions/010-stroll-and-trade/010-stroll-and-trade_quintet.mid is now read by sessions/010-stroll-and-trade/manifest.json.
-- sessions/010-stroll-and-trade/master_studio.mp3 is now read by sessions/010-stroll-and-trade/manifest.json.
-- And 3 more new writers and readers of places.
-- In src/dogfood_jazz_cli.py, `main` gained a step, `compose_full_arrangement`, before `render_trade`.
-- In src/dogfood_jazz_cli.py, `main` gained a step, `render_trade`, before `mkdir`.
-- In src/jazz_improv/arrangement.py, `compose_full_arrangement` gained a step, `compose_trade_session`, before `Mulberry32`.
-- And 3 more changes to the order of work.
-- 25 files added and 31 changed content, across 6 parts.
+Nothing structural changed since 2026-12-31; 1 file added and 1 changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main; or by hand. Runs site/scripts/stage-media.mjs, src/dogfood_jazz_cli.py, tests/node-cli.test.mjs and 14 more.
+1. **CI.** On a pull request to main; on a push to main; or by hand. Runs site/scripts/stage-media.mjs, src/dogfood_jazz_cli.py, tests/node-cli.test.mjs and 15 more.
 2. **Release.** When a tag matching `v*.*.*` is pushed; or by hand. Runs tests/node-cli.test.mjs and tests/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 4 paths; or by hand. Runs site/scripts/stage-media.mjs, site/astro.config.mjs and site/src/.
 4. **dogfood-jazz** (a command people run). Runs bin/dogfood-jazz.mjs.
@@ -104,15 +96,15 @@ CI writes only to site/public/media/, which is not tracked.
 
 ## What tends to change together
 
-- **bin/dogfood-jazz.mjs** and **tests/node-cli.test.mjs** changed together in 6 of 8 commits, and the tests part imports the bin part.
-- **src/jazz_improv/__init__.py** and **src/jazz_improv/arrangement.py** changed together in 4 of 6 commits, inside the src part.
-- **bin/dogfood-jazz.mjs** and **site/src/site-config.ts** changed together in 5 of 8 commits, though neither part imports the other.
-- **site/src/site-config.ts** and **tests/node-cli.test.mjs** changed together in 5 of 8 commits, though neither part imports the other.
-- **src/rhythm_dsp/__init__.py** and **tests/test_improv_invariants.py** changed together in 6 of 10 commits, and the tests part imports the src part.
+- **bin/dogfood-jazz.mjs** and **tests/node-cli.test.mjs** changed together in 6 of 7 commits, and the tests part imports the bin part.
+- **bin/dogfood-jazz.mjs** and **site/src/site-config.ts** changed together in 5 of 7 commits, though neither part imports the other.
+- **tests/node-cli.test.mjs** and **tests/test_improv_invariants.py** changed together in 7 of 10 commits, inside the tests part.
+- **src/dogfood_jazz_cli.py** and **src/rhythm_dsp/__init__.py** changed together in 7 of 11 commits, inside the src part.
+- **src/rhythm_dsp/__init__.py** and **tests/test_improv_invariants.py** changed together in 7 of 11 commits, and the tests part imports the src part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

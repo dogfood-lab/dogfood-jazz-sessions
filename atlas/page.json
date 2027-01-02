@@ -49,87 +49,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 25,
+      "added": 1,
       "assigned": 0,
-      "changed": 31,
+      "changed": 1,
       "moved": 0,
-      "parts": 6,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "landing",
-        "sentence": "sessions/010-stroll-and-trade/010-stroll-and-trade_piano.mid is now read by sessions/010-stroll-and-trade/manifest.json.",
-        "subjects": [
-          "sessions/010-stroll-and-trade/010-stroll-and-trade_piano.mid",
-          "sessions/010-stroll-and-trade/manifest.json"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "sessions/010-stroll-and-trade/010-stroll-and-trade_quintet.mid is now read by sessions/010-stroll-and-trade/manifest.json.",
-        "subjects": [
-          "sessions/010-stroll-and-trade/010-stroll-and-trade_quintet.mid",
-          "sessions/010-stroll-and-trade/manifest.json"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "sessions/010-stroll-and-trade/master_studio.mp3 is now read by sessions/010-stroll-and-trade/manifest.json.",
-        "subjects": [
-          "sessions/010-stroll-and-trade/master_studio.mp3",
-          "sessions/010-stroll-and-trade/manifest.json"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 3 more new writers and readers of places.",
-        "subjects": []
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `compose_full_arrangement`, before `render_trade`.",
-        "subjects": [
-          "src/dogfood_jazz_cli.py"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In src/dogfood_jazz_cli.py, `main` gained a step, `render_trade`, before `mkdir`.",
-        "subjects": [
-          "src/dogfood_jazz_cli.py"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In src/jazz_improv/arrangement.py, `compose_full_arrangement` gained a step, `compose_trade_session`, before `Mulberry32`.",
-        "subjects": [
-          "src/jazz_improv/arrangement.py"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "And 3 more changes to the order of work.",
-        "subjects": []
-      },
-      {
         "kind": "counts",
-        "sentence": "25 files added and 31 changed content, across 6 parts.",
+        "sentence": "Nothing structural changed since 2026-12-31; 1 file added and 1 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ef9bb2b6e6a5104767beff2e9d9622a6aa529f29",
-      "generatedAt": "2026-12-28T22:44:39.196Z"
+      "commit": "161599d1d47ad0c9d3ec52e01e0ddc964edab8a1",
+      "generatedAt": "2026-12-31T22:57:52.881Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
       "a": "bin/dogfood-jazz.mjs",
       "b": "tests/node-cli.test.mjs",
-      "either": 8,
+      "either": 7,
       "partLabels": [
         "bin",
         "tests"
@@ -142,24 +87,9 @@
       "shared": 6
     },
     {
-      "a": "src/jazz_improv/__init__.py",
-      "b": "src/jazz_improv/arrangement.py",
-      "either": 6,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 4
-    },
-    {
       "a": "bin/dogfood-jazz.mjs",
       "b": "site/src/site-config.ts",
-      "either": 8,
+      "either": 7,
       "partLabels": [
         "bin",
         "the site"
@@ -172,24 +102,39 @@
       "shared": 5
     },
     {
-      "a": "site/src/site-config.ts",
-      "b": "tests/node-cli.test.mjs",
-      "either": 8,
+      "a": "tests/node-cli.test.mjs",
+      "b": "tests/test_improv_invariants.py",
+      "either": 10,
       "partLabels": [
-        "the site",
+        "tests",
         "tests"
       ],
       "parts": [
-        "site",
+        "tests",
         "tests"
       ],
-      "relation": "none",
-      "shared": 5
+      "relation": "inside",
+      "shared": 7
+    },
+    {
+      "a": "src/dogfood_jazz_cli.py",
+      "b": "src/rhythm_dsp/__init__.py",
+      "either": 11,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 7
     },
     {
       "a": "src/rhythm_dsp/__init__.py",
       "b": "tests/test_improv_invariants.py",
-      "either": 10,
+      "either": 11,
       "partLabels": [
         "src",
         "tests"
@@ -199,17 +144,17 @@
         "tests"
       ],
       "relation": "b-imports-a",
-      "shared": 6
+      "shared": 7
     }
   ],
   "changesTogetherNote": [
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "161599d1d47ad0c9d3ec52e01e0ddc964edab8a1",
+  "commit": "7b938b99c1511e925bc0ecf3381142d63da32979",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (40 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
+  "derived": "9 parts, mostly Python (41 files), JavaScript (5), Astro (4), TypeScript (4) and CSS (2). Work enters through 6 doors; the busiest is CI, which reaches 4 parts. It publishes to npm. It deploys a site to GitHub Pages. People run dogfood-jazz and dogfood-jazz-cli. People import @dogfood-lab/dogfood-jazz-sessions.",
   "doors": [
     {
       "checks": [],
@@ -234,7 +179,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 10
+          "files": 11
         },
         {
           "boundary": "bin",
@@ -251,7 +196,7 @@
         "tests/"
       ],
       "runsCount": 6,
-      "runsMore": 14,
+      "runsMore": 15,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -274,7 +219,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 10
+          "files": 11
         },
         {
           "boundary": "bin",
@@ -444,7 +389,7 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-31T22:57:52.881Z",
+  "generatedAt": "2027-01-02T00:49:33.564Z",
   "limits": [
     "2 imports could not be resolved: `src/dogfood_jazz_cli.py` imports a path built at run time; `src/rhythm_dsp/__init__.py` imports a path built at run time.",
     "2 reads use paths built at run time and are not named here.",
@@ -832,10 +777,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 11,
+  "testFiles": 12,
   "testedBy": {
     "bin": 1,
-    "src": 10
+    "src": 11
   },
   "testedCodeParts": 2,
   "unnamedWrites": 0,

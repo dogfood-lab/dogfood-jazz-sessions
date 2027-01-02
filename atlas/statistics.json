@@ -54,7 +54,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "bin",
-      "qualifyingSourceCommits": 7,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -109,6 +109,7 @@
       "breakage": {
         "coChangesOnly": [
           "bin",
+          "src",
           "tests"
         ],
         "collapsed": false,
@@ -126,7 +127,9 @@
     },
     {
       "breakage": {
-        "coChangesOnly": [],
+        "coChangesOnly": [
+          "site"
+        ],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [
@@ -135,12 +138,12 @@
         ],
         "importsOnly": []
       },
-      "cohesion": 0.711447,
+      "cohesion": 0.337735,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 14,
+      "qualifyingSourceCommits": 13,
       "rebaseline": null
     },
     {
@@ -155,12 +158,12 @@
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": 0.23301,
+      "cohesion": 0.141215,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 13,
+      "qualifyingSourceCommits": 12,
       "rebaseline": null
     }
   ],
@@ -199,12 +202,17 @@
       },
       {
         "commits": 1,
+        "lines": 707,
+        "path": ".polyglot-pins.json"
+      },
+      {
+        "commits": 1,
         "lines": 16,
         "path": "AGENTS.md"
       },
       {
-        "commits": 10,
-        "lines": 109,
+        "commits": 11,
+        "lines": 122,
         "path": "CHANGELOG.md"
       },
       {
@@ -213,9 +221,44 @@
         "path": "LICENSE"
       },
       {
-        "commits": 11,
-        "lines": 331,
+        "commits": 1,
+        "lines": 141,
+        "path": "README.es.md"
+      },
+      {
+        "commits": 1,
+        "lines": 141,
+        "path": "README.fr.md"
+      },
+      {
+        "commits": 1,
+        "lines": 141,
+        "path": "README.hi.md"
+      },
+      {
+        "commits": 1,
+        "lines": 141,
+        "path": "README.it.md"
+      },
+      {
+        "commits": 1,
+        "lines": 141,
+        "path": "README.ja.md"
+      },
+      {
+        "commits": 12,
+        "lines": 415,
         "path": "README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 141,
+        "path": "README.pt-BR.md"
+      },
+      {
+        "commits": 1,
+        "lines": 141,
+        "path": "README.zh.md"
       },
       {
         "commits": 1,
@@ -228,8 +271,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 1,
-        "lines": 63,
+        "commits": 2,
+        "lines": 65,
         "path": "SHIP_GATE.md"
       },
       {
@@ -238,8 +281,8 @@
         "path": "assets/logo.jpg"
       },
       {
-        "commits": 15,
-        "lines": 424,
+        "commits": 16,
+        "lines": 495,
         "path": "atlas/README.md"
       },
       {
@@ -248,38 +291,38 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 15,
-        "lines": 1503,
+        "commits": 16,
+        "lines": 1782,
         "path": "atlas/page.json"
       },
       {
-        "commits": 15,
-        "lines": 2817,
+        "commits": 16,
+        "lines": 3307,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 15,
-        "lines": 7398,
+        "commits": 16,
+        "lines": 8567,
         "path": "atlas/structure.json"
       },
       {
-        "commits": 9,
+        "commits": 8,
         "lines": 519,
         "path": "bin/dogfood-jazz.mjs"
       },
       {
-        "commits": 5,
-        "lines": 35,
+        "commits": 6,
+        "lines": 39,
         "path": "package-lock.json"
       },
       {
         "commits": 11,
-        "lines": 106,
+        "lines": 108,
         "path": "package.json"
       },
       {
-        "commits": 9,
-        "lines": 52,
+        "commits": 10,
+        "lines": 54,
         "path": "pyproject.toml"
       },
       {
@@ -1118,8 +1161,8 @@
         "path": "tests/test_trade_session.py"
       },
       {
-        "commits": 2,
-        "lines": 571,
+        "commits": 3,
+        "lines": 573,
         "path": "uv.lock"
       }
     ]
@@ -1128,9 +1171,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-31T22:57:52.881Z",
+  "generatedAt": "2027-01-02T00:49:33.564Z",
   "generatedFrom": {
-    "commit": "161599d1d47ad0c9d3ec52e01e0ddc964edab8a1"
+    "commit": "7b938b99c1511e925bc0ecf3381142d63da32979"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1143,94 +1186,255 @@
   "pairs": [
     {
       "a": "CHANGELOG.md",
+      "b": "package-lock.json",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "CHANGELOG.md",
       "b": "package.json",
       "either": 9,
-      "shared": 8,
-      "strength": 0.888889
+      "shared": 9,
+      "strength": 1
     },
     {
       "a": "README.md",
-      "b": "tests/test_improv_invariants.py",
+      "b": "site/src/content/docs/handbook/getting-started.md",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": "README.md",
+      "b": "site/src/content/docs/handbook/reference.md",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": "README.md",
+      "b": "src/dogfood_jazz_cli.py",
+      "either": 13,
+      "shared": 7,
+      "strength": 0.538462
+    },
+    {
+      "a": "README.md",
+      "b": "src/jazz_improv/arrangement.py",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": "README.md",
+      "b": "src/rhythm_dsp/__init__.py",
       "either": 12,
       "shared": 6,
       "strength": 0.5
     },
     {
+      "a": "README.md",
+      "b": "tests/test_improv_invariants.py",
+      "either": 13,
+      "shared": 7,
+      "strength": 0.538462
+    },
+    {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 13,
-      "shared": 13,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 13,
-      "shared": 13,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 13,
-      "shared": 13,
+      "either": 14,
+      "shared": 14,
       "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "tests/node-cli.test.mjs",
+      "either": 14,
+      "shared": 7,
+      "strength": 0.5
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "tests/test_improv_invariants.py",
+      "either": 16,
+      "shared": 8,
+      "strength": 0.5
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 13,
-      "shared": 13,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 13,
-      "shared": 13,
+      "either": 14,
+      "shared": 14,
       "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "tests/node-cli.test.mjs",
+      "either": 14,
+      "shared": 7,
+      "strength": 0.5
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "tests/test_improv_invariants.py",
+      "either": 16,
+      "shared": 8,
+      "strength": 0.5
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 13,
-      "shared": 13,
+      "either": 14,
+      "shared": 14,
       "strength": 1
+    },
+    {
+      "a": "atlas/statistics.json",
+      "b": "tests/node-cli.test.mjs",
+      "either": 14,
+      "shared": 7,
+      "strength": 0.5
+    },
+    {
+      "a": "atlas/statistics.json",
+      "b": "tests/test_improv_invariants.py",
+      "either": 16,
+      "shared": 8,
+      "strength": 0.5
+    },
+    {
+      "a": "atlas/structure.json",
+      "b": "tests/node-cli.test.mjs",
+      "either": 14,
+      "shared": 7,
+      "strength": 0.5
+    },
+    {
+      "a": "atlas/structure.json",
+      "b": "tests/test_improv_invariants.py",
+      "either": 16,
+      "shared": 8,
+      "strength": 0.5
+    },
+    {
+      "a": "bin/dogfood-jazz.mjs",
+      "b": "site/src/content/docs/handbook/character-voices.md",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
     },
     {
       "a": "bin/dogfood-jazz.mjs",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 7,
+      "either": 6,
       "shared": 5,
-      "strength": 0.714286
+      "strength": 0.833333
     },
     {
       "a": "bin/dogfood-jazz.mjs",
       "b": "site/src/content/docs/handbook/reference.md",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": "bin/dogfood-jazz.mjs",
+      "b": "site/src/site-config.ts",
       "either": 7,
       "shared": 5,
       "strength": 0.714286
     },
     {
       "a": "bin/dogfood-jazz.mjs",
-      "b": "site/src/site-config.ts",
-      "either": 8,
-      "shared": 5,
-      "strength": 0.625
+      "b": "src/jazz_improv/arrangement.py",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
     },
     {
       "a": "bin/dogfood-jazz.mjs",
+      "b": "tests/node-cli.test.mjs",
+      "either": 7,
+      "shared": 6,
+      "strength": 0.857143
+    },
+    {
+      "a": "bin/dogfood-jazz.mjs",
+      "b": "tests/test_improv_invariants.py",
+      "either": 10,
+      "shared": 6,
+      "strength": 0.6
+    },
+    {
+      "a": "package-lock.json",
+      "b": "package.json",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "site/src/content/docs/handbook/character-voices.md",
+      "b": "site/src/content/docs/handbook/getting-started.md",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "site/src/content/docs/handbook/character-voices.md",
+      "b": "site/src/content/docs/handbook/reference.md",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "site/src/content/docs/handbook/character-voices.md",
+      "b": "site/src/site-config.ts",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
+    },
+    {
+      "a": "site/src/content/docs/handbook/character-voices.md",
       "b": "src/jazz_improv/arrangement.py",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "site/src/content/docs/handbook/character-voices.md",
+      "b": "tests/node-cli.test.mjs",
       "either": 8,
       "shared": 4,
       "strength": 0.5
     },
     {
-      "a": "bin/dogfood-jazz.mjs",
-      "b": "tests/node-cli.test.mjs",
-      "either": 8,
-      "shared": 6,
-      "strength": 0.75
+      "a": "site/src/content/docs/handbook/character-voices.md",
+      "b": "tests/test_improv_invariants.py",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
     },
     {
       "a": "site/src/content/docs/handbook/getting-started.md",
@@ -1248,10 +1452,24 @@
     },
     {
       "a": "site/src/content/docs/handbook/getting-started.md",
+      "b": "src/jazz_improv/arrangement.py",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "site/src/content/docs/handbook/getting-started.md",
       "b": "tests/node-cli.test.mjs",
       "either": 7,
       "shared": 5,
       "strength": 0.714286
+    },
+    {
+      "a": "site/src/content/docs/handbook/getting-started.md",
+      "b": "tests/test_improv_invariants.py",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
     },
     {
       "a": "site/src/content/docs/handbook/reference.md",
@@ -1262,10 +1480,31 @@
     },
     {
       "a": "site/src/content/docs/handbook/reference.md",
+      "b": "src/jazz_improv/arrangement.py",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    },
+    {
+      "a": "site/src/content/docs/handbook/reference.md",
       "b": "tests/node-cli.test.mjs",
       "either": 7,
       "shared": 5,
       "strength": 0.714286
+    },
+    {
+      "a": "site/src/content/docs/handbook/reference.md",
+      "b": "tests/test_improv_invariants.py",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": "site/src/site-config.ts",
+      "b": "src/jazz_improv/arrangement.py",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
     },
     {
       "a": "site/src/site-config.ts",
@@ -1273,13 +1512,6 @@
       "either": 8,
       "shared": 5,
       "strength": 0.625
-    },
-    {
-      "a": "src/dogfood_jazz_cli.py",
-      "b": "src/jazz_improv/__init__.py",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
     },
     {
       "a": "src/dogfood_jazz_cli.py",
@@ -1292,40 +1524,54 @@
       "a": "src/dogfood_jazz_cli.py",
       "b": "src/rhythm_dsp/__init__.py",
       "either": 11,
-      "shared": 6,
-      "strength": 0.545455
+      "shared": 7,
+      "strength": 0.636364
     },
     {
-      "a": "src/jazz_improv/__init__.py",
-      "b": "src/jazz_improv/arrangement.py",
-      "either": 6,
-      "shared": 4,
-      "strength": 0.666667
+      "a": "src/dogfood_jazz_cli.py",
+      "b": "tests/test_improv_invariants.py",
+      "either": 13,
+      "shared": 7,
+      "strength": 0.538462
     },
     {
-      "a": "src/rhythm_dsp/__init__.py",
-      "b": "src/rhythm_dsp/vocal_prosody.py",
+      "a": "src/jazz_improv/arrangement.py",
+      "b": "tests/node-cli.test.mjs",
       "either": 8,
       "shared": 4,
       "strength": 0.5
     },
     {
-      "a": "src/rhythm_dsp/__init__.py",
+      "a": "src/jazz_improv/arrangement.py",
       "b": "tests/test_improv_invariants.py",
       "either": 10,
-      "shared": 6,
-      "strength": 0.6
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": "src/rhythm_dsp/__init__.py",
+      "b": "src/rhythm_dsp/vocal_prosody.py",
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
+    },
+    {
+      "a": "src/rhythm_dsp/__init__.py",
+      "b": "tests/test_improv_invariants.py",
+      "either": 11,
+      "shared": 7,
+      "strength": 0.636364
     },
     {
       "a": "tests/node-cli.test.mjs",
       "b": "tests/test_improv_invariants.py",
       "either": 10,
-      "shared": 6,
-      "strength": 0.6
+      "shared": 7,
+      "strength": 0.7
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 49.75,
+    "appliedChangesetLimit": 50,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -1334,16 +1580,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-31T17:46:24-05:00",
-    "inScopeFiles": 199,
+    "headDate": "2026-12-31T18:02:39-05:00",
+    "inScopeFiles": 200,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 31,
+    "qualifyingCommits": 30,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-04T22:46:24.000Z",
+    "since": "2026-07-04T23:02:39.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
@@ -1359,7 +1605,7 @@
     ],
     "sourceFileReach": 20,
     "sourceFileRise": 25,
-    "sourceFilesReachingStrongFloor": 1,
+    "sourceFilesReachingStrongFloor": 2,
     "strength": 0.5,
     "windowDays": 180
   },
