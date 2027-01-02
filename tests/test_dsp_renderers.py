@@ -238,3 +238,39 @@ def test_mixer_reverb_duck_mix_and_wav_export(tmp_path: Path) -> None:
         assert wf.getsampwidth() == 2
         assert wf.getframerate() == SAMPLE_RATE
         assert wf.getnframes() == mixed.shape[0]
+
+
+def test_yin_pitch_track_batched_accuracy_and_edges() -> None:
+    """Verify batched/decimated YIN pitch tracking preserves frame grid and accuracy (b074a806)."""
+    from rhythm_dsp.vocal_prosody import yin_pitch_track
+
+    # Short buffer and silence edge cases
+    t_empty, f0_empty, med_empty = yin_pitch_track(np.zeros(100, dtype=np.float64), sr=SAMPLE_RATE)
+    assert len(t_empty) == 0 and len(f0_empty) == 0 and med_empty == 0.0
+
+    t_sil, f0_sil, med_sil = yin_pitch_track(np.zeros(SAMPLE_RATE // 2, dtype=np.float64), sr=SAMPLE_RATE)
+    assert len(t_sil) == len(f0_sil) and len(t_sil) > 0
+    assert med_sil == 0.0 and np.all(f0_sil == 0.0)
+
+    # 44.1 kHz decimated path: harmonic tones across vocal and horn f0 ranges
+    dur = 0.6
+    n = int(round(dur * SAMPLE_RATE))
+    t = np.arange(n, dtype=np.float64) / SAMPLE_RATE
+    for target_hz, fmax in ((110.0, 360.0), (220.0, 360.0), (330.0, 520.0), (440.0, 520.0)):
+        sig = 0.6 * np.sin(2.0 * np.pi * target_hz * t) + 0.25 * np.sin(4.0 * np.pi * target_hz * t)
+        # Add leading/trailing silence to exercise frame RMS energy gating
+        padded = np.concatenate([np.zeros(SAMPLE_RATE // 10), sig, np.zeros(SAMPLE_RATE // 10)])
+        frames_t, f0_arr, med_hz = yin_pitch_track(padded, sr=SAMPLE_RATE, fmin=65.0, fmax=fmax)
+        win_orig = int(round(0.040 * SAMPLE_RATE))
+        hop_orig = int(round(0.010 * SAMPLE_RATE))
+        expected_n = len(range(0, len(padded) - win_orig, hop_orig))
+        assert len(frames_t) == expected_n and len(f0_arr) == expected_n
+        assert abs(med_hz - target_hz) < 1.5, f"target={target_hz} got={med_hz}"
+        assert f0_arr[0] == 0.0 and f0_arr[-1] == 0.0
+
+    # Native 16 kHz non-decimated path (dec == 1)
+    sr16 = 16_000
+    t16 = np.arange(int(0.5 * sr16), dtype=np.float64) / sr16
+    sig16 = 0.7 * np.sin(2.0 * np.pi * 185.0 * t16) + 0.2 * np.sin(4.0 * np.pi * 185.0 * t16)
+    _, f0_16, med_16 = yin_pitch_track(sig16, sr=sr16, fmin=65.0, fmax=360.0)
+    assert len(f0_16) > 0 and abs(med_16 - 185.0) < 1.5

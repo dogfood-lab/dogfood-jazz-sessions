@@ -260,75 +260,146 @@ def yin_pitch_track(
     fmax: float = 360.0,
     threshold: float = 0.16,
 ) -> tuple[np.ndarray, np.ndarray, float]:
-    """FFT-accelerated YIN CMNDF pitch tracker (40 ms window, 10 ms hop).
+    """Batched FFT-accelerated YIN CMNDF pitch tracker (40 ms window, 10 ms hop).
+
+    Decimates high-rate audio (e.g. 44.1 kHz -> ~14.7 kHz) when safe for `fmax`,
+    and evaluates voiced frames in vectorized NumPy batches to avoid per-frame
+    4096-point FFTs and per-lag Python loops (b074a806).
 
     Returns (frame_times_sec, f0_hz_per_frame_or_0, voiced_median_hz).
     """
-    win = int(round(0.040 * sr))
-    hop = int(round(0.010 * sr))
-    tau_min = max(2, int(sr / fmax))
-    tau_max = min(win // 2, int(sr / fmin))
+    x = np.asarray(mono, dtype=np.float64).reshape(-1)
+    win_orig = int(round(0.040 * sr))
+    hop_orig = int(round(0.010 * sr))
+    tau_max_orig = min(win_orig // 2, int(sr / fmin))
 
-    if len(mono) < win + tau_max:
+    if len(x) < win_orig + tau_max_orig or win_orig < 4 or hop_orig < 1:
         return np.zeros(0), np.zeros(0), 0.0
 
-    frames_t: list[float] = []
-    f0s: list[float] = []
-    n_fft = 1 << int(np.ceil(np.log2(win * 2)))
+    starts_orig = np.arange(0, len(x) - win_orig, hop_orig, dtype=np.int64)
+    n_frames = len(starts_orig)
+    if n_frames == 0:
+        return np.zeros(0), np.zeros(0), 0.0
+    frames_t = (starts_orig.astype(np.float64) + 0.5 * win_orig) / float(sr)
 
-    peak_rms = float(np.sqrt(np.mean(mono ** 2))) + 1e-12
-    for start in range(0, len(mono) - win, hop):
-        seg = mono[start : start + win]
-        frames_t.append((start + 0.5 * win) / sr)
-        rms = float(np.sqrt(np.mean(seg ** 2)))
-        if rms < 0.08 * peak_rms:
-            f0s.append(0.0)
-            continue
-
-        # Difference function d(tau) via autocorrelation
-        w = seg[: win // 2]
-        spec_a = np.fft.rfft(seg, n=n_fft)
-        spec_b = np.fft.rfft(w, n=n_fft)
-        acf = np.fft.irfft(spec_a * np.conj(spec_b), n=n_fft)[: tau_max + 1]
-
-        e_w = float(np.sum(w ** 2))
-        sq_cum = np.concatenate([[0.0], np.cumsum(seg ** 2)])
-        e_shift = sq_cum[np.arange(tau_max + 1) + len(w)] - sq_cum[np.arange(tau_max + 1)]
-        diff = np.maximum(0.0, e_w + e_shift - 2.0 * acf)
-
-        # Cumulative Mean Normalized Difference Function (CMNDF)
-        cmndf = np.ones(tau_max + 1, dtype=np.float64)
-        cum = np.cumsum(diff[1:])
-        taus = np.arange(1, tau_max + 1, dtype=np.float64)
-        valid = cum > 1e-12
-        cmndf[1:][valid] = diff[1:][valid] * taus[valid] / cum[valid]
-
-        # First local minimum below threshold inside [tau_min, tau_max]
-        chosen_tau = 0.0
-        for tau in range(tau_min, tau_max):
-            if cmndf[tau] < threshold and cmndf[tau] <= cmndf[tau + 1]:
-                chosen_tau = float(tau)
+    # Anti-aliased integer decimation toward ~14.7-16 kHz whenever Nyquist headroom
+    # exceeds 8x fmax and the frame hop divides cleanly (e.g. 44.1 kHz -> 14.7 kHz).
+    dec = 1
+    if sr > 16_000:
+        for cand in range(int(sr // 14_000), 1, -1):
+            eff = sr / float(cand)
+            if eff >= max(14_000.0, fmax * 8.0) and hop_orig % cand == 0:
+                dec = cand
                 break
-        if chosen_tau == 0.0:
-            best_i = int(tau_min + np.argmin(cmndf[tau_min : tau_max + 1]))
-            if cmndf[best_i] < 0.30:
-                chosen_tau = float(best_i)
 
-        if chosen_tau > 1.0 and int(chosen_tau) < tau_max:
-            ti = int(chosen_tau)
-            # Parabolic interpolation
-            y0, y1, y2 = cmndf[ti - 1], cmndf[ti], cmndf[ti + 1]
+    if dec > 1:
+        sr_eff = float(sr) / float(dec)
+        cutoff_norm = min(0.95, 0.42 / float(dec) * 2.0)
+        sos = butter(4, cutoff_norm, btype="low", output="sos")
+        x_proc = np.ascontiguousarray(sosfilt(sos, x)[::dec], dtype=np.float64)
+        starts = starts_orig // dec
+        win = max(4, int(round(0.040 * sr_eff)))
+    else:
+        sr_eff = float(sr)
+        x_proc = np.ascontiguousarray(x, dtype=np.float64)
+        starts = starts_orig
+        win = win_orig
+
+    half_w = win // 2
+    tau_min = max(2, int(sr_eff / fmax))
+    tau_max = min(half_w, int(sr_eff / fmin))
+    if tau_max <= tau_min or len(x_proc) < win:
+        return frames_t, np.zeros(n_frames, dtype=np.float64), 0.0
+
+    # Clamp any trailing frame index if decimation rounded length by 1 sample.
+    valid_frame_mask = (starts + win) <= len(x_proc)
+    if not np.any(valid_frame_mask):
+        return frames_t, np.zeros(n_frames, dtype=np.float64), 0.0
+
+    # Vectorized frame energy gate via a single prefix sum over x_proc**2.
+    sq_global = np.empty(len(x_proc) + 1, dtype=np.float64)
+    sq_global[0] = 0.0
+    np.cumsum(x_proc * x_proc, out=sq_global[1:])
+    peak_rms = float(np.sqrt(sq_global[-1] / float(len(x_proc)))) + 1e-12
+
+    valid_starts = starts[valid_frame_mask]
+    frame_energy = sq_global[valid_starts + win] - sq_global[valid_starts]
+    frame_rms = np.sqrt(np.maximum(0.0, frame_energy) / float(win))
+    active_rel = np.flatnonzero(frame_rms >= 0.08 * peak_rms)
+
+    f0_arr = np.zeros(n_frames, dtype=np.float64)
+    if len(active_rel) == 0:
+        return frames_t, f0_arr, 0.0
+
+    valid_indices = np.flatnonzero(valid_frame_mask)
+    active_frame_ids = valid_indices[active_rel]
+    active_starts = valid_starts[active_rel]
+
+    # Power-of-two FFT size >= win guarantees zero circular wraparound for
+    # lags 0..tau_max when correlating w (len half_w) against seg (len win).
+    n_fft = 1 << int(np.ceil(np.log2(max(win, half_w + tau_max + 1))))
+    tau_offsets = np.arange(tau_max + 1, dtype=np.int64)
+    taus_float = np.arange(1, tau_max + 1, dtype=np.float64)
+    win_offsets = np.arange(win, dtype=np.int64)
+
+    batch_size = 256
+    for b0 in range(0, len(active_starts), batch_size):
+        b_starts = active_starts[b0 : b0 + batch_size]
+        b_fids = active_frame_ids[b0 : b0 + batch_size]
+
+        segs = x_proc[b_starts[:, None] + win_offsets[None, :]]
+        w_batch = segs[:, :half_w]
+
+        spec_a = np.fft.rfft(segs, n=n_fft, axis=1)
+        spec_b = np.fft.rfft(w_batch, n=n_fft, axis=1)
+        acf = np.fft.irfft(spec_a * np.conj(spec_b), n=n_fft, axis=1)[:, : tau_max + 1]
+
+        e_w = sq_global[b_starts + half_w] - sq_global[b_starts]
+        shift_starts = b_starts[:, None] + tau_offsets[None, :]
+        e_shift = sq_global[shift_starts + half_w] - sq_global[shift_starts]
+        diff = np.maximum(0.0, e_w[:, None] + e_shift - 2.0 * acf)
+
+        cmndf = np.ones((len(b_starts), tau_max + 1), dtype=np.float64)
+        cum = np.cumsum(diff[:, 1:], axis=1)
+        valid_c = cum > 1e-12
+        cmndf_body = cmndf[:, 1:]
+        np.divide(
+            diff[:, 1:] * taus_float[None, :],
+            cum,
+            out=cmndf_body,
+            where=valid_c,
+        )
+
+        # Vectorized first local minimum below threshold inside [tau_min, tau_max)
+        dip = (cmndf[:, tau_min:tau_max] < threshold) & (
+            cmndf[:, tau_min:tau_max] <= cmndf[:, tau_min + 1 : tau_max + 1]
+        )
+        has_dip = np.any(dip, axis=1)
+        first_dip = tau_min + np.argmax(dip, axis=1)
+
+        # Fallback to global minimum in [tau_min, tau_max] when < 0.30
+        best_rel = np.argmin(cmndf[:, tau_min : tau_max + 1], axis=1)
+        best_tau = tau_min + best_rel
+        best_val = cmndf[np.arange(len(b_starts)), best_tau]
+
+        chosen_int = np.where(has_dip, first_dip, np.where(best_val < 0.30, best_tau, 0))
+        ok = (chosen_int > 1) & (chosen_int < tau_max)
+        if np.any(ok):
+            rows = np.flatnonzero(ok)
+            ti = chosen_int[rows]
+            y0 = cmndf[rows, ti - 1]
+            y1 = cmndf[rows, ti]
+            y2 = cmndf[rows, ti + 1]
             denom = 2.0 * (2.0 * y1 - y2 - y0)
-            if abs(denom) > 1e-12:
-                chosen_tau = ti + float(np.clip((y2 - y0) / denom, -0.5, 0.5))
-            f0s.append(sr / chosen_tau)
-        else:
-            f0s.append(0.0)
+            shift = np.zeros_like(denom)
+            good_d = np.abs(denom) > 1e-12
+            shift[good_d] = np.clip((y2[good_d] - y0[good_d]) / denom[good_d], -0.5, 0.5)
+            refined_tau = ti.astype(np.float64) + shift
+            f0_arr[b_fids[rows]] = sr_eff / refined_tau
 
-    f0_arr = np.array(f0s, dtype=np.float64)
     voiced = f0_arr[f0_arr > 0.0]
     median_hz = float(np.median(voiced)) if len(voiced) >= 3 else 0.0
-    return np.array(frames_t, dtype=np.float64), f0_arr, median_hz
+    return frames_t, f0_arr, median_hz
 
 
 # Allowed chord-scale centering targets (offset_from_root, degree_penalty_st) — excludes b9 avoid notes!
